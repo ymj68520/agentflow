@@ -1,0 +1,24 @@
+[package]
+name = "af-interaction-runtime"
+description = "AgentFlow P7 durable interaction internal model: Durable Await/Wait, Signal ingress with correlation and early-signal mailbox, FakeTimerService on explicit virtual time, ChildExecution lifecycle with Start/Cancel handler tombstones, deterministic Signal/Timer/Child canonical competition and owned-child closure. INTERNAL / NON-WIRE / NOT PRODUCTION PUBLISHED: fake ingress/timer/child services only; no HTTP/webhook, no production scheduler or child run service, no new workflow truth."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+af-core = { path = "../af-core" }
+af-spec = { path = "../af-spec" }
+af-durability = { path = "../af-durability" }
+af-reference-interpreter = { path = "../af-reference-interpreter" }
+
+[dev-dependencies]
+af-idl = { path = "../af-idl" }
+af-ir = { path = "../af-ir" }
+af-semantic = { path = "../af-semantic" }
+af-worker-protocol = { path = "../af-worker-protocol" }
+serde_json = "1"
+
+[lints]
+workspace = true

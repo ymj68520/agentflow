@@ -1,0 +1,23 @@
+[package]
+name = "af-durability"
+description = "AgentFlow P5 durability model: Canonical Journal, Canonical Acceptance Gate, atomic AppendTurn, Transactional Command Outbox, Checkpoint/Recovery and Writer Fencing as an INTERNAL single-process transaction model (clone-and-swap commit + failpoint crash injection). INTERNAL / NON-WIRE / NOT PRODUCTION PUBLISHED: no durable storage backend, no wire ABI, no new public digest domain."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+af-spec = { path = "../af-spec" }
+af-reference-interpreter = { path = "../af-reference-interpreter" }
+sha2 = "0.10"
+hex = "0.4"
+
+[dev-dependencies]
+af-idl = { path = "../af-idl" }
+af-ir = { path = "../af-ir" }
+af-semantic = { path = "../af-semantic" }
+serde_json = "1"
+
+[lints]
+workspace = true

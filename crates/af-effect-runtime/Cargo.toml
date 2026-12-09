@@ -1,0 +1,30 @@
+[package]
+name = "af-effect-runtime"
+description = "AgentFlow P8 internal security enforcement model: exact EffectIntent, eight-facet EffectGrant gate, ResourceHandle ceilings, delegation attenuation, PDP/PEP policy and obligations, provenance/taint/information flow, credential broker boundary, single adapter dispatch gate with committed ProviderDispatchRecord, EffectReceipt/UNKNOWN reconciliation, compensation, effect budget reserve/settle. INTERNAL / NON-WIRE / NOT PRODUCTION PUBLISHED: FakeProvider/FakePolicyEvaluator/FakeCredentialBroker only; no real external effects, credentials or security service."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+af-core = { path = "../af-core" }
+af-spec = { path = "../af-spec" }
+af-semantic = { path = "../af-semantic" }
+af-effect = { path = "../af-effect" }
+af-resource = { path = "../af-resource" }
+af-flow = { path = "../af-flow" }
+af-usage = { path = "../af-usage" }
+af-ir = { path = "../af-ir" }
+af-reference-interpreter = { path = "../af-reference-interpreter" }
+af-durability = { path = "../af-durability" }
+af-worker-protocol = { path = "../af-worker-protocol" }
+hex = "0.4"
+
+[dev-dependencies]
+af-idl = { path = "../af-idl" }
+af-interaction-runtime = { path = "../af-interaction-runtime" }
+serde_json = "1"
+
+[lints]
+workspace = true

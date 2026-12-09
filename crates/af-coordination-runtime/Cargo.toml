@@ -1,0 +1,27 @@
+[package]
+name = "af-coordination-runtime"
+description = "AgentFlow P9 internal distributed coordination simulation: scheduler governance pipeline (eligibility/quota/hierarchical fair queue/priority), deterministic placement over frozen execution-requirements matching, atomic capacity reservation, RunOwnershipLease and writer-fence CAS over P5 ownership, command dispatcher fencing, regional candidate ingress, partition/RPO safety. INTERNAL / NON-WIRE / NOT PRODUCTION PUBLISHED: single-process deterministic simulation; no real distributed scheduler, lease service or multi-region storage."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+af-core = { path = "../af-core" }
+af-spec = { path = "../af-spec" }
+af-semantic = { path = "../af-semantic" }
+af-execution = { path = "../af-execution" }
+af-durability = { path = "../af-durability" }
+af-worker-protocol = { path = "../af-worker-protocol" }
+af-effect-runtime = { path = "../af-effect-runtime" }
+af-usage = { path = "../af-usage" }
+af-reference-interpreter = { path = "../af-reference-interpreter" }
+
+[dev-dependencies]
+af-idl = { path = "../af-idl" }
+af-interaction-runtime = { path = "../af-interaction-runtime" }
+serde_json = "1"
+
+[lints]
+workspace = true

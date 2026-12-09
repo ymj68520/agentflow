@@ -1,0 +1,21 @@
+[package]
+name = "af-reference-interpreter"
+description = "AgentFlow reference interpreter: single-threaded pure deterministic semantic reducer over the 13 frozen opcodes, for cross-validation of the future production reducer (TODO-ARTIFACT-003). Reference/test-only inputs; no wire ABI."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+af-core = { path = "../af-core" }
+af-idl = { path = "../af-idl" }
+af-ir = { path = "../af-ir" }
+af-semantic = { path = "../af-semantic" }
+af-spec = { path = "../af-spec" }
+
+[dev-dependencies]
+serde_json = "1"
+
+[lints]
+workspace = true

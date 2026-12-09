@@ -1,0 +1,25 @@
+[package]
+name = "af-worker-protocol"
+description = "AgentFlow P6 worker protocol internal model: TaskInvocation/TaskAttempt lifecycle, SchedulingTicket, AttemptController, ExecutionGeneration fencing, AttemptExecutionLease, AttemptEnvelope prepare gate, Worker Started Barrier with bound StartPermit, pre-start re-placement vs post-start Lost, cancellation tombstones, Terminal Outcome protocol and Effect/Usage evidence separation. INTERNAL / NON-WIRE / NOT PRODUCTION PUBLISHED: no worker wire ABI, no real external effects, no production worker service; all effects are FakeEffectAdapter simulations with observable start counters."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+af-core = { path = "../af-core" }
+af-spec = { path = "../af-spec" }
+af-durability = { path = "../af-durability" }
+af-reference-interpreter = { path = "../af-reference-interpreter" }
+sha2 = "0.10"
+hex = "0.4"
+
+[dev-dependencies]
+af-idl = { path = "../af-idl" }
+af-ir = { path = "../af-ir" }
+af-semantic = { path = "../af-semantic" }
+serde_json = "1"
+
+[lints]
+workspace = true
