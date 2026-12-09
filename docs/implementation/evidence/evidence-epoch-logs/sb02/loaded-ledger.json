@@ -1,0 +1,1149 @@
+{
+  "assertions": [
+    {
+      "assertion_id": "xp46_02_writer_defers_while_cleanup_holds_domain#1",
+      "case_id": "xp46_02_writer_defers_while_cleanup_holds_domain",
+      "cleanup_result": "CLEANUP_HOLD_RELEASED",
+      "evidence_level": "RUNTIME_PROCESS",
+      "expected": "RELEASED",
+      "launch_id": "p46-launch-xp46_02_writer_defers_while_cleanup_holds_domain-cleanup-hold-1",
+      "parsed_actual": "RELEASED",
+      "scenario_id": "cleanup-hold-observed",
+      "shared_execution_group": "xp4602-pair",
+      "verdict": "PASS"
+    },
+    {
+      "assertion_id": "xp46_02_writer_defers_while_cleanup_holds_domain#2",
+      "case_id": "xp46_02_writer_defers_while_cleanup_holds_domain",
+      "cleanup_result": "WRITER_REJECTED",
+      "evidence_level": "RUNTIME_PROCESS",
+      "expected": "KLV-001",
+      "launch_id": "p46-launch-xp46_02_writer_defers_while_cleanup_holds_domain-writer-hold-2",
+      "parsed_actual": "KLV-001",
+      "scenario_id": "cleanup-hold-writer-defer",
+      "shared_execution_group": null,
+      "verdict": "PASS"
+    },
+    {
+      "assertion_id": "xp46_01_cleanup_defers_while_writer_holds_domain#1",
+      "case_id": "xp46_01_cleanup_defers_while_writer_holds_domain",
+      "cleanup_result": "WRITER_RELEASED",
+      "evidence_level": "RUNTIME_PROCESS",
+      "expected": "RELEASED",
+      "launch_id": "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-writer-hold-1",
+      "parsed_actual": "RELEASED",
+      "scenario_id": "writer-hold-observed",
+      "shared_execution_group": "xp4601-pair",
+      "verdict": "PASS"
+    },
+    {
+      "assertion_id": "xp46_01_cleanup_defers_while_writer_holds_domain#2",
+      "case_id": "xp46_01_cleanup_defers_while_writer_holds_domain",
+      "cleanup_result": "MAINTENANCE_DEFERRED",
+      "evidence_level": "RUNTIME_PROCESS",
+      "expected": "CMV-017",
+      "launch_id": "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-cleanup-once-2",
+      "parsed_actual": "CMV-017",
+      "scenario_id": "writer-hold-cleanup-defer",
+      "shared_execution_group": null,
+      "verdict": "PASS"
+    },
+    {
+      "assertion_id": "xp46_03_inflight_tmp_material_protected#1",
+      "case_id": "xp46_03_inflight_tmp_material_protected",
+      "cleanup_result": "WRITER_RELEASED",
+      "evidence_level": "RUNTIME_PROCESS",
+      "expected": "RELEASED",
+      "launch_id": "p46-launch-xp46_03_inflight_tmp_material_protected-writer-hold-1",
+      "parsed_actual": "RELEASED",
+      "scenario_id": "writer-hold-inflight-observed",
+      "shared_execution_group": "xp4603-pair",
+      "verdict": "PASS"
+    },
+    {
+      "assertion_id": "xp46_03_inflight_tmp_material_protected#2",
+      "case_id": "xp46_03_inflight_tmp_material_protected",
+      "cleanup_result": "MAINTENANCE_DEFERRED",
+      "evidence_level": "RUNTIME_PROCESS",
+      "expected": "CMV-017",
+      "launch_id": "p46-launch-xp46_03_inflight_tmp_material_protected-cleanup-once-2",
+      "parsed_actual": "CMV-017",
+      "scenario_id": "inflight-tmp-protected",
+      "shared_execution_group": null,
+      "verdict": "PASS"
+    },
+    {
+      "assertion_id": "xp46_04_unpublished_generation_survives#1",
+      "case_id": "xp46_04_unpublished_generation_survives",
+      "cleanup_result": "WRITER_RELEASED",
+      "evidence_level": "RUNTIME_PROCESS",
+      "expected": "RELEASED",
+      "launch_id": "p46-launch-xp46_04_unpublished_generation_survives-writer-hold-1",
+      "parsed_actual": "RELEASED",
+      "scenario_id": "writer-hold-unpublished-observed",
+      "shared_execution_group": "xp4604-pair",
+      "verdict": "PASS"
+    },
+    {
+      "assertion_id": "xp46_04_unpublished_generation_survives#2",
+      "case_id": "xp46_04_unpublished_generation_survives",
+      "cleanup_result": "MAINTENANCE_DEFERRED",
+      "evidence_level": "RUNTIME_PROCESS",
+      "expected": "CMV-017",
+      "launch_id": "p46-launch-xp46_04_unpublished_generation_survives-cleanup-once-2",
+      "parsed_actual": "CMV-017",
+      "scenario_id": "unpublished-generation-protected",
+      "shared_execution_group": null,
+      "verdict": "PASS"
+    },
+    {
+      "assertion_id": "xp46_05_published_head_protected_under_hold#1",
+      "case_id": "xp46_05_published_head_protected_under_hold",
+      "cleanup_result": "WRITER_RELEASED",
+      "evidence_level": "RUNTIME_PROCESS",
+      "expected": "RELEASED",
+      "launch_id": "p46-launch-xp46_05_published_head_protected_under_hold-writer-hold-1",
+      "parsed_actual": "RELEASED",
+      "scenario_id": "writer-hold-head-observed",
+      "shared_execution_group": "xp4605-pair",
+      "verdict": "PASS"
+    },
+    {
+      "assertion_id": "xp46_05_published_head_protected_under_hold#2",
+      "case_id": "xp46_05_published_head_protected_under_hold",
+      "cleanup_result": "MAINTENANCE_DEFERRED",
+      "evidence_level": "RUNTIME_PROCESS",
+      "expected": "CMV-017",
+      "launch_id": "p46-launch-xp46_05_published_head_protected_under_hold-cleanup-once-2",
+      "parsed_actual": "CMV-017",
+      "scenario_id": "published-head-protected",
+      "shared_execution_group": null,
+      "verdict": "PASS"
+    },
+    {
+      "assertion_id": "xp46_07_unknown_role_refused#1",
+      "case_id": "xp46_07_unknown_role_refused",
+      "cleanup_result": "ROLE_REJECTED",
+      "evidence_level": "RUNTIME_PROCESS",
+      "expected": "USAGE",
+      "launch_id": "p46-launch-xp46_07_unknown_role_refused-shell-exec-1",
+      "parsed_actual": "USAGE",
+      "scenario_id": "role-contract-enforcement",
+      "shared_execution_group": null,
+      "verdict": "PASS"
+    },
+    {
+      "assertion_id": "xp46_08_missing_arguments_usage_failure#1",
+      "case_id": "xp46_08_missing_arguments_usage_failure",
+      "cleanup_result": "USAGE_FAILURE",
+      "evidence_level": "RUNTIME_PROCESS",
+      "expected": "USAGE",
+      "launch_id": "p46-launch-xp46_08_missing_arguments_usage_failure-cleanup-once-1",
+      "parsed_actual": "USAGE",
+      "scenario_id": "usage-argument-validation",
+      "shared_execution_group": null,
+      "verdict": "PASS"
+    },
+    {
+      "assertion_id": "xp46_09_cross_process_no_candidates#1",
+      "case_id": "xp46_09_cross_process_no_candidates",
+      "cleanup_result": "NO_MUTATION_PERFORMED",
+      "evidence_level": "RUNTIME_PROCESS",
+      "expected": "NO_CANDIDATES",
+      "launch_id": "p46-launch-xp46_09_cross_process_no_candidates-cleanup-once-1",
+      "parsed_actual": "NO_CANDIDATES",
+      "scenario_id": "cross-process-noop",
+      "shared_execution_group": null,
+      "verdict": "PASS"
+    },
+    {
+      "assertion_id": "xp46_06_cleanup_readmitted_after_writer_exit#1",
+      "case_id": "xp46_06_cleanup_readmitted_after_writer_exit",
+      "cleanup_result": "WRITER_RELEASED",
+      "evidence_level": "RUNTIME_PROCESS",
+      "expected": "RELEASED",
+      "launch_id": "p46-launch-xp46_06_cleanup_readmitted_after_writer_exit-writer-hold-1",
+      "parsed_actual": "RELEASED",
+      "scenario_id": "writer-hold-readmission-observed",
+      "shared_execution_group": "xp4606-pair",
+      "verdict": "PASS"
+    },
+    {
+      "assertion_id": "xp46_06_cleanup_readmitted_after_writer_exit#2",
+      "case_id": "xp46_06_cleanup_readmitted_after_writer_exit",
+      "cleanup_result": "CLEANUP_COMPLETED",
+      "evidence_level": "RUNTIME_PROCESS",
+      "expected": "OK",
+      "launch_id": "p46-launch-xp46_06_cleanup_readmitted_after_writer_exit-cleanup-once-2",
+      "parsed_actual": "CLEANUP_COMPLETED",
+      "scenario_id": "cleanup-readmission",
+      "shared_execution_group": null,
+      "verdict": "PASS"
+    },
+    {
+      "assertion_id": "xp46_11_corrupted_genesis_fail_closed#1",
+      "case_id": "xp46_11_corrupted_genesis_fail_closed",
+      "cleanup_result": "CLEANUP_REJECTED",
+      "evidence_level": "RUNTIME_PROCESS",
+      "expected": "CPV-018",
+      "launch_id": "p46-launch-xp46_11_corrupted_genesis_fail_closed-cleanup-once-1",
+      "parsed_actual": "CPV-018",
+      "scenario_id": "cross-process-corrupted-genesis",
+      "shared_execution_group": null,
+      "verdict": "PASS"
+    },
+    {
+      "assertion_id": "xp46_10_cross_process_completed_cleanup#1",
+      "case_id": "xp46_10_cross_process_completed_cleanup",
+      "cleanup_result": "CLEANUP_COMPLETED",
+      "evidence_level": "RUNTIME_PROCESS",
+      "expected": "CLEANUP_COMPLETED",
+      "launch_id": "p46-launch-xp46_10_cross_process_completed_cleanup-cleanup-once-1",
+      "parsed_actual": "CLEANUP_COMPLETED",
+      "scenario_id": "cross-process-completed",
+      "shared_execution_group": null,
+      "verdict": "PASS"
+    },
+    {
+      "assertion_id": "xp46_13_unknown_provenance_fail_closed#1",
+      "case_id": "xp46_13_unknown_provenance_fail_closed",
+      "cleanup_result": "CLEANUP_REJECTED",
+      "evidence_level": "RUNTIME_PROCESS",
+      "expected": "CPV-020",
+      "launch_id": "p46-launch-xp46_13_unknown_provenance_fail_closed-cleanup-once-1",
+      "parsed_actual": "CPV-020",
+      "scenario_id": "cross-process-unknown-provenance",
+      "shared_execution_group": null,
+      "verdict": "PASS"
+    },
+    {
+      "assertion_id": "xp46_12_foreign_owner_rejected#1",
+      "case_id": "xp46_12_foreign_owner_rejected",
+      "cleanup_result": "CLEANUP_REJECTED",
+      "evidence_level": "RUNTIME_PROCESS",
+      "expected": "DLV-004",
+      "launch_id": "p46-launch-xp46_12_foreign_owner_rejected-cleanup-once-1",
+      "parsed_actual": "DLV-004",
+      "scenario_id": "cross-process-foreign-owner",
+      "shared_execution_group": null,
+      "verdict": "PASS"
+    },
+    {
+      "assertion_id": "xp46_15_reader_shared_lock_blocks_cleanup#1",
+      "case_id": "xp46_15_reader_shared_lock_blocks_cleanup",
+      "cleanup_result": "MAINTENANCE_DEFERRED",
+      "evidence_level": "RUNTIME_PROCESS",
+      "expected": "CMV-017",
+      "launch_id": "p46-launch-xp46_15_reader_shared_lock_blocks_cleanup-cleanup-once-1",
+      "parsed_actual": "CMV-017",
+      "scenario_id": "reader-shared-blocks-cleanup",
+      "shared_execution_group": null,
+      "verdict": "PASS"
+    },
+    {
+      "assertion_id": "xp46_14_hardlink_alias_rejected#1",
+      "case_id": "xp46_14_hardlink_alias_rejected",
+      "cleanup_result": "CLEANUP_REJECTED",
+      "evidence_level": "RUNTIME_PROCESS",
+      "expected": "CPV-032",
+      "launch_id": "p46-launch-xp46_14_hardlink_alias_rejected-cleanup-once-1",
+      "parsed_actual": "CPV-032",
+      "scenario_id": "cross-process-hardlink-alias",
+      "shared_execution_group": null,
+      "verdict": "PASS"
+    },
+    {
+      "assertion_id": "xp46_17_shared_execution_group_disclosed#1",
+      "case_id": "xp46_17_shared_execution_group_disclosed",
+      "cleanup_result": "NO_MUTATION_PERFORMED",
+      "evidence_level": "RUNTIME_PROCESS",
+      "expected": "NO_CANDIDATES",
+      "launch_id": "p46-launch-xp46_17_shared_execution_group_disclosed-cleanup-once-1",
+      "parsed_actual": "NO_CANDIDATES",
+      "scenario_id": "shared-execution-noop",
+      "shared_execution_group": "xp4617-noop-kind",
+      "verdict": "PASS"
+    },
+    {
+      "assertion_id": "xp46_17_shared_execution_group_disclosed#2",
+      "case_id": "xp46_17_shared_execution_group_disclosed",
+      "cleanup_result": "NO_MUTATION_PERFORMED",
+      "evidence_level": "RUNTIME_PROCESS",
+      "expected": "NO_CANDIDATES",
+      "launch_id": "p46-launch-xp46_17_shared_execution_group_disclosed-cleanup-once-1",
+      "parsed_actual": "NO_CANDIDATES",
+      "scenario_id": "shared-execution-noop",
+      "shared_execution_group": "xp4617-zero-removal",
+      "verdict": "PASS"
+    },
+    {
+      "assertion_id": "xp46_18_sigkill_not_run_without_gate#1",
+      "case_id": "xp46_18_sigkill_not_run_without_gate",
+      "cleanup_result": "NOT_RUN",
+      "evidence_level": "RUNTIME_PROCESS",
+      "expected": "NOT_RUN",
+      "launch_id": "p46-launch-xp46_18_sigkill_not_run_without_gate-cleanup-once-1",
+      "parsed_actual": "NO_CANDIDATES",
+      "scenario_id": "sigkill-gate-not-run",
+      "shared_execution_group": null,
+      "verdict": "PASS"
+    },
+    {
+      "assertion_id": "xp46_16_writer_reenters_after_cleanup#1",
+      "case_id": "xp46_16_writer_reenters_after_cleanup",
+      "cleanup_result": "CLEANUP_COMPLETED",
+      "evidence_level": "RUNTIME_PROCESS",
+      "expected": "OK",
+      "launch_id": "p46-launch-xp46_16_writer_reenters_after_cleanup-cleanup-once-1",
+      "parsed_actual": "CLEANUP_COMPLETED",
+      "scenario_id": "cleanup-before-writer-reentry",
+      "shared_execution_group": "xp4616-pair",
+      "verdict": "PASS"
+    },
+    {
+      "assertion_id": "xp46_16_writer_reenters_after_cleanup#2",
+      "case_id": "xp46_16_writer_reenters_after_cleanup",
+      "cleanup_result": "WRITER_READMITTED",
+      "evidence_level": "RUNTIME_PROCESS",
+      "expected": "RELEASED",
+      "launch_id": "p46-launch-xp46_16_writer_reenters_after_cleanup-writer-hold-2",
+      "parsed_actual": "RELEASED",
+      "scenario_id": "writer-reentry-after-cleanup",
+      "shared_execution_group": "xp4616-pair",
+      "verdict": "PASS"
+    }
+  ],
+  "crash_experiment_gate": "ABSENT",
+  "independent_process_starts": 25,
+  "launches": [
+    {
+      "case_id": "xp46_02_writer_defers_while_cleanup_holds_domain",
+      "child_pid": 2961735,
+      "command_argv": [
+        "cleanup-hold",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4602-1",
+        "p42-owner",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4602-1/barriers/xp4602"
+      ],
+      "command_role": "cleanup-hold",
+      "evidence_level": "RUNTIME_PROCESS",
+      "exit_status": 0,
+      "file_state_after": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap"
+      ],
+      "file_state_before": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap"
+      ],
+      "input_digest": "f76d5a10d9fdee90d2d1b198ad8c232c9831abb05009a69bc380d6059b09580b",
+      "launch_id": "p46-launch-xp46_02_writer_defers_while_cleanup_holds_domain-cleanup-hold-1",
+      "parent_pid": 2961732,
+      "phase_barrier": "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4602-1/barriers/xp4602",
+      "process_end_observed": true,
+      "process_start_observed": true,
+      "raw_byte_verification": "RAW_VERIFIED",
+      "raw_stderr": "",
+      "raw_stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_stdout": "P46_PHASE role=cleanup-hold phase=LOCK_HELD\nP46_CLEANUP_HOLD status=RELEASED\n",
+      "raw_stdout_digest": "713fc9ef17ae1e3bd77860c8a8f75ff7ea20727aae14c337f42bf298f4bb1b19",
+      "scenario_id": "cleanup-hold-observed"
+    },
+    {
+      "case_id": "xp46_02_writer_defers_while_cleanup_holds_domain",
+      "child_pid": 2961736,
+      "command_argv": [
+        "writer-hold",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4602-1",
+        "p42-owner",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4602-1/barriers/xp4602"
+      ],
+      "command_role": "writer-hold",
+      "evidence_level": "RUNTIME_PROCESS",
+      "exit_status": 1,
+      "file_state_after": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap"
+      ],
+      "file_state_before": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap"
+      ],
+      "input_digest": "8c044359f3723ae43dfafc082bdb5da57d79e00b2b3de12e482c6ccdf18638e7",
+      "launch_id": "p46-launch-xp46_02_writer_defers_while_cleanup_holds_domain-writer-hold-2",
+      "parent_pid": 2961732,
+      "phase_barrier": "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4602-1/barriers/xp4602",
+      "process_end_observed": true,
+      "process_start_observed": true,
+      "raw_byte_verification": "RAW_VERIFIED",
+      "raw_stderr": "",
+      "raw_stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_stdout": "P46_WRITER status=REJECTED code=KLV-001\n",
+      "raw_stdout_digest": "f1792fcdacd12f730ca6f95d3851545cf8a34964dff159383c9b8c01753f9e4a",
+      "scenario_id": "cleanup-hold-writer-defer"
+    },
+    {
+      "case_id": "xp46_01_cleanup_defers_while_writer_holds_domain",
+      "child_pid": 2961740,
+      "command_argv": [
+        "writer-hold",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4601-0",
+        "p42-owner",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4601-0/barriers/xp4601"
+      ],
+      "command_role": "writer-hold",
+      "evidence_level": "RUNTIME_PROCESS",
+      "exit_status": 0,
+      "file_state_after": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap",
+        "generations/gen-3.snap"
+      ],
+      "file_state_before": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap",
+        "generations/gen-3.snap"
+      ],
+      "input_digest": "409c4b7ee331d3ce27fa6dba5c1401083196503d2dfd4eadc322616ffddae8eb",
+      "launch_id": "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-writer-hold-1",
+      "parent_pid": 2961732,
+      "phase_barrier": "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4601-0/barriers/xp4601",
+      "process_end_observed": true,
+      "process_start_observed": true,
+      "raw_byte_verification": "RAW_VERIFIED",
+      "raw_stderr": "",
+      "raw_stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_stdout": "P46_PHASE role=writer-hold phase=LOCK_HELD\nP46_WRITER status=RELEASED\n",
+      "raw_stdout_digest": "ffa82e614775dcd524ecbe44788d5f3f8580dfe1273c5ccd4c37ee45eebbfa93",
+      "scenario_id": "writer-hold-observed"
+    },
+    {
+      "case_id": "xp46_01_cleanup_defers_while_writer_holds_domain",
+      "child_pid": 2961741,
+      "command_argv": [
+        "cleanup-once",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4601-0",
+        "p42-owner"
+      ],
+      "command_role": "cleanup-once",
+      "evidence_level": "RUNTIME_PROCESS",
+      "exit_status": 0,
+      "file_state_after": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap",
+        "generations/gen-3.snap"
+      ],
+      "file_state_before": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap",
+        "generations/gen-3.snap"
+      ],
+      "input_digest": "a529854c7bf26bcdf457a09ee1891bd2539b599ac1cb97ee3e72bfa45b968ceb",
+      "launch_id": "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-cleanup-once-2",
+      "parent_pid": 2961732,
+      "phase_barrier": "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4601-0/barriers/xp4601",
+      "process_end_observed": true,
+      "process_start_observed": true,
+      "raw_byte_verification": "RAW_VERIFIED",
+      "raw_stderr": "",
+      "raw_stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_stdout": "P46_CLEANUP status=REJECTED code=CMV-017\n",
+      "raw_stdout_digest": "5763e9839a28a7765b28a104f86420dfba074dea5c2c789abf04b6e5156a008d",
+      "scenario_id": "writer-hold-cleanup-defer"
+    },
+    {
+      "case_id": "xp46_03_inflight_tmp_material_protected",
+      "child_pid": 2961743,
+      "command_argv": [
+        "writer-hold",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4603-2",
+        "p42-owner",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4603-2/barriers/xp4603"
+      ],
+      "command_role": "writer-hold",
+      "evidence_level": "RUNTIME_PROCESS",
+      "exit_status": 0,
+      "file_state_after": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap",
+        "tmp/gen-9.tmp"
+      ],
+      "file_state_before": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap",
+        "tmp/gen-9.tmp"
+      ],
+      "input_digest": "c6075982e66ebf25f3ec504a579284799679b25d2a92794e31a391e035cf0dcb",
+      "launch_id": "p46-launch-xp46_03_inflight_tmp_material_protected-writer-hold-1",
+      "parent_pid": 2961732,
+      "phase_barrier": "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4603-2/barriers/xp4603",
+      "process_end_observed": true,
+      "process_start_observed": true,
+      "raw_byte_verification": "RAW_VERIFIED",
+      "raw_stderr": "",
+      "raw_stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_stdout": "P46_PHASE role=writer-hold phase=LOCK_HELD\nP46_WRITER status=RELEASED\n",
+      "raw_stdout_digest": "ffa82e614775dcd524ecbe44788d5f3f8580dfe1273c5ccd4c37ee45eebbfa93",
+      "scenario_id": "writer-hold-inflight-observed"
+    },
+    {
+      "case_id": "xp46_03_inflight_tmp_material_protected",
+      "child_pid": 2961744,
+      "command_argv": [
+        "cleanup-once",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4603-2",
+        "p42-owner"
+      ],
+      "command_role": "cleanup-once",
+      "evidence_level": "RUNTIME_PROCESS",
+      "exit_status": 0,
+      "file_state_after": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap",
+        "tmp/gen-9.tmp"
+      ],
+      "file_state_before": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap",
+        "tmp/gen-9.tmp"
+      ],
+      "input_digest": "c7f2e0bf987819f66ae669149c2aed1bc5ad0824816b9b95ea162498f5cc2f96",
+      "launch_id": "p46-launch-xp46_03_inflight_tmp_material_protected-cleanup-once-2",
+      "parent_pid": 2961732,
+      "phase_barrier": "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4603-2/barriers/xp4603",
+      "process_end_observed": true,
+      "process_start_observed": true,
+      "raw_byte_verification": "RAW_VERIFIED",
+      "raw_stderr": "",
+      "raw_stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_stdout": "P46_CLEANUP status=REJECTED code=CMV-017\n",
+      "raw_stdout_digest": "5763e9839a28a7765b28a104f86420dfba074dea5c2c789abf04b6e5156a008d",
+      "scenario_id": "inflight-tmp-protected"
+    },
+    {
+      "case_id": "xp46_04_unpublished_generation_survives",
+      "child_pid": 2961753,
+      "command_argv": [
+        "writer-hold",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4604-3",
+        "p42-owner",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4604-3/barriers/xp4604"
+      ],
+      "command_role": "writer-hold",
+      "evidence_level": "RUNTIME_PROCESS",
+      "exit_status": 0,
+      "file_state_after": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap",
+        "generations/gen-9.snap"
+      ],
+      "file_state_before": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap",
+        "generations/gen-9.snap"
+      ],
+      "input_digest": "e7905ab67c9d6b75b1721a1743990ff3d5b5905292cca701b72aac3e8ce3d8ba",
+      "launch_id": "p46-launch-xp46_04_unpublished_generation_survives-writer-hold-1",
+      "parent_pid": 2961732,
+      "phase_barrier": "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4604-3/barriers/xp4604",
+      "process_end_observed": true,
+      "process_start_observed": true,
+      "raw_byte_verification": "RAW_VERIFIED",
+      "raw_stderr": "",
+      "raw_stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_stdout": "P46_PHASE role=writer-hold phase=LOCK_HELD\nP46_WRITER status=RELEASED\n",
+      "raw_stdout_digest": "ffa82e614775dcd524ecbe44788d5f3f8580dfe1273c5ccd4c37ee45eebbfa93",
+      "scenario_id": "writer-hold-unpublished-observed"
+    },
+    {
+      "case_id": "xp46_04_unpublished_generation_survives",
+      "child_pid": 2961761,
+      "command_argv": [
+        "cleanup-once",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4604-3",
+        "p42-owner"
+      ],
+      "command_role": "cleanup-once",
+      "evidence_level": "RUNTIME_PROCESS",
+      "exit_status": 0,
+      "file_state_after": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap",
+        "generations/gen-9.snap"
+      ],
+      "file_state_before": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap",
+        "generations/gen-9.snap"
+      ],
+      "input_digest": "0a132b6775c9ce305666368fd6cd84bee5cda22118ff071096c0becdbbb93a28",
+      "launch_id": "p46-launch-xp46_04_unpublished_generation_survives-cleanup-once-2",
+      "parent_pid": 2961732,
+      "phase_barrier": "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4604-3/barriers/xp4604",
+      "process_end_observed": true,
+      "process_start_observed": true,
+      "raw_byte_verification": "RAW_VERIFIED",
+      "raw_stderr": "",
+      "raw_stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_stdout": "P46_CLEANUP status=REJECTED code=CMV-017\n",
+      "raw_stdout_digest": "5763e9839a28a7765b28a104f86420dfba074dea5c2c789abf04b6e5156a008d",
+      "scenario_id": "unpublished-generation-protected"
+    },
+    {
+      "case_id": "xp46_05_published_head_protected_under_hold",
+      "child_pid": 2961763,
+      "command_argv": [
+        "writer-hold",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4605-4",
+        "p42-owner",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4605-4/barriers/xp4605"
+      ],
+      "command_role": "writer-hold",
+      "evidence_level": "RUNTIME_PROCESS",
+      "exit_status": 0,
+      "file_state_after": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap",
+        "generations/gen-3.snap"
+      ],
+      "file_state_before": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap",
+        "generations/gen-3.snap"
+      ],
+      "input_digest": "4373e709f4c02ae9d96f64f9063771656c3b7fbb38530746141a92a6799fd72b",
+      "launch_id": "p46-launch-xp46_05_published_head_protected_under_hold-writer-hold-1",
+      "parent_pid": 2961732,
+      "phase_barrier": "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4605-4/barriers/xp4605",
+      "process_end_observed": true,
+      "process_start_observed": true,
+      "raw_byte_verification": "RAW_VERIFIED",
+      "raw_stderr": "",
+      "raw_stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_stdout": "P46_PHASE role=writer-hold phase=LOCK_HELD\nP46_WRITER status=RELEASED\n",
+      "raw_stdout_digest": "ffa82e614775dcd524ecbe44788d5f3f8580dfe1273c5ccd4c37ee45eebbfa93",
+      "scenario_id": "writer-hold-head-observed"
+    },
+    {
+      "case_id": "xp46_05_published_head_protected_under_hold",
+      "child_pid": 2961764,
+      "command_argv": [
+        "cleanup-once",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4605-4",
+        "p42-owner"
+      ],
+      "command_role": "cleanup-once",
+      "evidence_level": "RUNTIME_PROCESS",
+      "exit_status": 0,
+      "file_state_after": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap",
+        "generations/gen-3.snap"
+      ],
+      "file_state_before": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap",
+        "generations/gen-3.snap"
+      ],
+      "input_digest": "9a1259a533ee21c4b738827a094835586953f6abdc2e417b60a96b320438f6ce",
+      "launch_id": "p46-launch-xp46_05_published_head_protected_under_hold-cleanup-once-2",
+      "parent_pid": 2961732,
+      "phase_barrier": "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4605-4/barriers/xp4605",
+      "process_end_observed": true,
+      "process_start_observed": true,
+      "raw_byte_verification": "RAW_VERIFIED",
+      "raw_stderr": "",
+      "raw_stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_stdout": "P46_CLEANUP status=REJECTED code=CMV-017\n",
+      "raw_stdout_digest": "5763e9839a28a7765b28a104f86420dfba074dea5c2c789abf04b6e5156a008d",
+      "scenario_id": "published-head-protected"
+    },
+    {
+      "case_id": "xp46_07_unknown_role_refused",
+      "child_pid": 2961766,
+      "command_argv": [
+        "shell-exec",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4607-6",
+        "p42-owner"
+      ],
+      "command_role": "shell-exec",
+      "evidence_level": "RUNTIME_PROCESS",
+      "exit_status": 2,
+      "file_state_after": [],
+      "file_state_before": [],
+      "input_digest": "7ed9153582892546a05d91cbc33345d4d8330ad72abe57069251bb7f84a09b68",
+      "launch_id": "p46-launch-xp46_07_unknown_role_refused-shell-exec-1",
+      "parent_pid": 2961732,
+      "phase_barrier": "none",
+      "process_end_observed": true,
+      "process_start_observed": true,
+      "raw_byte_verification": "RAW_VERIFIED",
+      "raw_stderr": "",
+      "raw_stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_stdout": "P46_ERROR code=USAGE\n",
+      "raw_stdout_digest": "63f0076b9089e6a4467ad8b7a24265673b1399aa10baea7b2c01129a3a36ce41",
+      "scenario_id": "role-contract-enforcement"
+    },
+    {
+      "case_id": "xp46_08_missing_arguments_usage_failure",
+      "child_pid": 2961769,
+      "command_argv": [
+        "cleanup-once",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4608-7"
+      ],
+      "command_role": "cleanup-once",
+      "evidence_level": "RUNTIME_PROCESS",
+      "exit_status": 2,
+      "file_state_after": [],
+      "file_state_before": [],
+      "input_digest": "78db22d59d1b47e4b9a2a8a2101b32450c3937fb5a51e8d93a93a182ff069f72",
+      "launch_id": "p46-launch-xp46_08_missing_arguments_usage_failure-cleanup-once-1",
+      "parent_pid": 2961732,
+      "phase_barrier": "none",
+      "process_end_observed": true,
+      "process_start_observed": true,
+      "raw_byte_verification": "RAW_VERIFIED",
+      "raw_stderr": "",
+      "raw_stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_stdout": "P46_ERROR code=USAGE\n",
+      "raw_stdout_digest": "63f0076b9089e6a4467ad8b7a24265673b1399aa10baea7b2c01129a3a36ce41",
+      "scenario_id": "usage-argument-validation"
+    },
+    {
+      "case_id": "xp46_09_cross_process_no_candidates",
+      "child_pid": 2961771,
+      "command_argv": [
+        "cleanup-once",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4609-8",
+        "p42-owner"
+      ],
+      "command_role": "cleanup-once",
+      "evidence_level": "RUNTIME_PROCESS",
+      "exit_status": 0,
+      "file_state_after": [],
+      "file_state_before": [],
+      "input_digest": "2695d9ff76c28a0408394728dc29c4faa5754c6604f4210d80293ebdca7fbb73",
+      "launch_id": "p46-launch-xp46_09_cross_process_no_candidates-cleanup-once-1",
+      "parent_pid": 2961732,
+      "phase_barrier": "none",
+      "process_end_observed": true,
+      "process_start_observed": true,
+      "raw_byte_verification": "RAW_VERIFIED",
+      "raw_stderr": "",
+      "raw_stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_stdout": "P46_CLEANUP status=OK kind=NO_CANDIDATES lock=CLEANUP_LOCK_ABSENT_NO_COOPERATIVE_WRITER candidates=0 removed=0\n",
+      "raw_stdout_digest": "365e1cd870b19711aa845e16d6108e81bf519ca461f92c3906014caf25537391",
+      "scenario_id": "cross-process-noop"
+    },
+    {
+      "case_id": "xp46_06_cleanup_readmitted_after_writer_exit",
+      "child_pid": 2961767,
+      "command_argv": [
+        "writer-hold",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4606-5",
+        "p42-owner",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4606-5/barriers/xp4606"
+      ],
+      "command_role": "writer-hold",
+      "evidence_level": "RUNTIME_PROCESS",
+      "exit_status": 0,
+      "file_state_after": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap"
+      ],
+      "file_state_before": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap"
+      ],
+      "input_digest": "e05543b1a095861270aada7bb3688a8a254cecb502a96ec03f1fba79d5c57af0",
+      "launch_id": "p46-launch-xp46_06_cleanup_readmitted_after_writer_exit-writer-hold-1",
+      "parent_pid": 2961732,
+      "phase_barrier": "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4606-5/barriers/xp4606",
+      "process_end_observed": true,
+      "process_start_observed": true,
+      "raw_byte_verification": "RAW_VERIFIED",
+      "raw_stderr": "",
+      "raw_stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_stdout": "P46_PHASE role=writer-hold phase=LOCK_HELD\nP46_WRITER status=RELEASED\n",
+      "raw_stdout_digest": "ffa82e614775dcd524ecbe44788d5f3f8580dfe1273c5ccd4c37ee45eebbfa93",
+      "scenario_id": "writer-hold-readmission-observed"
+    },
+    {
+      "case_id": "xp46_06_cleanup_readmitted_after_writer_exit",
+      "child_pid": 2961773,
+      "command_argv": [
+        "cleanup-once",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4606-5",
+        "p42-owner"
+      ],
+      "command_role": "cleanup-once",
+      "evidence_level": "RUNTIME_PROCESS",
+      "exit_status": 0,
+      "file_state_after": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap"
+      ],
+      "file_state_before": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap"
+      ],
+      "input_digest": "076a77631bb9f2420bd7335e4b8b129ee0f802b371f502ba707db8467dae10f0",
+      "launch_id": "p46-launch-xp46_06_cleanup_readmitted_after_writer_exit-cleanup-once-2",
+      "parent_pid": 2961732,
+      "phase_barrier": "none",
+      "process_end_observed": true,
+      "process_start_observed": true,
+      "raw_byte_verification": "RAW_VERIFIED",
+      "raw_stderr": "",
+      "raw_stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_stdout": "P46_CLEANUP status=OK kind=CLEANUP_COMPLETED lock=CLEANUP_EXCLUSION_HELD candidates=2 removed=0\n",
+      "raw_stdout_digest": "8bc76a810eeb5c2b5ec798f5ba2ec7b68e2f9f40c781bb231efbddf989406fbb",
+      "scenario_id": "cleanup-readmission"
+    },
+    {
+      "case_id": "xp46_11_corrupted_genesis_fail_closed",
+      "child_pid": 2961775,
+      "command_argv": [
+        "cleanup-once",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4611-10",
+        "p42-owner"
+      ],
+      "command_role": "cleanup-once",
+      "evidence_level": "RUNTIME_PROCESS",
+      "exit_status": 0,
+      "file_state_after": [
+        "generations/gen-1.snap"
+      ],
+      "file_state_before": [
+        "generations/gen-1.snap"
+      ],
+      "input_digest": "cf1e93bb83ab9e464d0d9a64a0a9c97d510c5b0dc4aa3568115f545a509b4e63",
+      "launch_id": "p46-launch-xp46_11_corrupted_genesis_fail_closed-cleanup-once-1",
+      "parent_pid": 2961732,
+      "phase_barrier": "none",
+      "process_end_observed": true,
+      "process_start_observed": true,
+      "raw_byte_verification": "RAW_VERIFIED",
+      "raw_stderr": "",
+      "raw_stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_stdout": "P46_CLEANUP status=REJECTED code=CPV-018\n",
+      "raw_stdout_digest": "6fecc2e1ddd9d3d1430868589718386346561c3b2187b3a1e1680e3d9b91baab",
+      "scenario_id": "cross-process-corrupted-genesis"
+    },
+    {
+      "case_id": "xp46_10_cross_process_completed_cleanup",
+      "child_pid": 2961778,
+      "command_argv": [
+        "cleanup-once",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4610-9",
+        "p42-owner"
+      ],
+      "command_role": "cleanup-once",
+      "evidence_level": "RUNTIME_PROCESS",
+      "exit_status": 0,
+      "file_state_after": [
+        "generations/gen-1.snap",
+        "generations/gen-3.snap"
+      ],
+      "file_state_before": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap",
+        "generations/gen-3.snap"
+      ],
+      "input_digest": "b3ded794ab2b0a354957f49124ebcc649929fe15d412c39d0e41411530ed4c54",
+      "launch_id": "p46-launch-xp46_10_cross_process_completed_cleanup-cleanup-once-1",
+      "parent_pid": 2961732,
+      "phase_barrier": "none",
+      "process_end_observed": true,
+      "process_start_observed": true,
+      "raw_byte_verification": "RAW_VERIFIED",
+      "raw_stderr": "",
+      "raw_stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_stdout": "P46_CLEANUP status=OK kind=CLEANUP_COMPLETED lock=CLEANUP_EXCLUSION_HELD candidates=3 removed=1\n",
+      "raw_stdout_digest": "69d29ad4ccec0deb16c352818192430fa0ce656ae21390d60c1ee7f245da3dcf",
+      "scenario_id": "cross-process-completed"
+    },
+    {
+      "case_id": "xp46_13_unknown_provenance_fail_closed",
+      "child_pid": 2961780,
+      "command_argv": [
+        "cleanup-once",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4613-12",
+        "p42-owner"
+      ],
+      "command_role": "cleanup-once",
+      "evidence_level": "RUNTIME_PROCESS",
+      "exit_status": 0,
+      "file_state_after": [
+        "generations/gen-1.snap"
+      ],
+      "file_state_before": [
+        "generations/gen-1.snap"
+      ],
+      "input_digest": "58304c94dd6bd4ff7b4d934b1632b83c7d35fbe5d236978e27043984bc0af0db",
+      "launch_id": "p46-launch-xp46_13_unknown_provenance_fail_closed-cleanup-once-1",
+      "parent_pid": 2961732,
+      "phase_barrier": "none",
+      "process_end_observed": true,
+      "process_start_observed": true,
+      "raw_byte_verification": "RAW_VERIFIED",
+      "raw_stderr": "",
+      "raw_stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_stdout": "P46_CLEANUP status=REJECTED code=CPV-020\n",
+      "raw_stdout_digest": "2020f0b1061fc5f74108ff32d93d3b4f5b1a5ce24a6745461b0fc116bc1390d7",
+      "scenario_id": "cross-process-unknown-provenance"
+    },
+    {
+      "case_id": "xp46_12_foreign_owner_rejected",
+      "child_pid": 2961782,
+      "command_argv": [
+        "cleanup-once",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4612-11",
+        "foreign-owner"
+      ],
+      "command_role": "cleanup-once",
+      "evidence_level": "RUNTIME_PROCESS",
+      "exit_status": 0,
+      "file_state_after": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap"
+      ],
+      "file_state_before": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap"
+      ],
+      "input_digest": "0b204463d73412549a489fada054c0703baf7cb7c2541e5326987a07c9299ea9",
+      "launch_id": "p46-launch-xp46_12_foreign_owner_rejected-cleanup-once-1",
+      "parent_pid": 2961732,
+      "phase_barrier": "none",
+      "process_end_observed": true,
+      "process_start_observed": true,
+      "raw_byte_verification": "RAW_VERIFIED",
+      "raw_stderr": "",
+      "raw_stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_stdout": "P46_CLEANUP status=REJECTED code=DLV-004\n",
+      "raw_stdout_digest": "999d6f116ea49faa680f7f6af9969667004c8cfdcadab8d6304122f3425ca8d1",
+      "scenario_id": "cross-process-foreign-owner"
+    },
+    {
+      "case_id": "xp46_15_reader_shared_lock_blocks_cleanup",
+      "child_pid": 2961792,
+      "command_argv": [
+        "cleanup-once",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4615-14",
+        "p42-owner"
+      ],
+      "command_role": "cleanup-once",
+      "evidence_level": "RUNTIME_PROCESS",
+      "exit_status": 0,
+      "file_state_after": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap"
+      ],
+      "file_state_before": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap"
+      ],
+      "input_digest": "0d8a1ec8d56428a9fec1787975503b8b93ad76a0d12d148a372853248d469b55",
+      "launch_id": "p46-launch-xp46_15_reader_shared_lock_blocks_cleanup-cleanup-once-1",
+      "parent_pid": 2961732,
+      "phase_barrier": "none",
+      "process_end_observed": true,
+      "process_start_observed": true,
+      "raw_byte_verification": "RAW_VERIFIED",
+      "raw_stderr": "",
+      "raw_stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_stdout": "P46_CLEANUP status=REJECTED code=CMV-017\n",
+      "raw_stdout_digest": "5763e9839a28a7765b28a104f86420dfba074dea5c2c789abf04b6e5156a008d",
+      "scenario_id": "reader-shared-blocks-cleanup"
+    },
+    {
+      "case_id": "xp46_14_hardlink_alias_rejected",
+      "child_pid": 2961794,
+      "command_argv": [
+        "cleanup-once",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4614-13",
+        "p42-owner"
+      ],
+      "command_role": "cleanup-once",
+      "evidence_level": "RUNTIME_PROCESS",
+      "exit_status": 0,
+      "file_state_after": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap",
+        "generations/gen-3.snap",
+        "generations/gen-7.snap"
+      ],
+      "file_state_before": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap",
+        "generations/gen-3.snap",
+        "generations/gen-7.snap"
+      ],
+      "input_digest": "02d7c64681aaf197c7ba5ab4dee6fc9fdba2fcda437b906508b20b840e8d8021",
+      "launch_id": "p46-launch-xp46_14_hardlink_alias_rejected-cleanup-once-1",
+      "parent_pid": 2961732,
+      "phase_barrier": "none",
+      "process_end_observed": true,
+      "process_start_observed": true,
+      "raw_byte_verification": "RAW_VERIFIED",
+      "raw_stderr": "",
+      "raw_stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_stdout": "P46_CLEANUP status=REJECTED code=CPV-032\n",
+      "raw_stdout_digest": "54dd094a8703cf21148350887e10721fd675505644a98d0412642be0d2110992",
+      "scenario_id": "cross-process-hardlink-alias"
+    },
+    {
+      "case_id": "xp46_17_shared_execution_group_disclosed",
+      "child_pid": 2961796,
+      "command_argv": [
+        "cleanup-once",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4617-16",
+        "p42-owner"
+      ],
+      "command_role": "cleanup-once",
+      "evidence_level": "RUNTIME_PROCESS",
+      "exit_status": 0,
+      "file_state_after": [],
+      "file_state_before": [],
+      "input_digest": "3171d0b718fb4498c8c6122b9eb153e01be250cc348b5ca8a2d473928383d031",
+      "launch_id": "p46-launch-xp46_17_shared_execution_group_disclosed-cleanup-once-1",
+      "parent_pid": 2961732,
+      "phase_barrier": "none",
+      "process_end_observed": true,
+      "process_start_observed": true,
+      "raw_byte_verification": "RAW_VERIFIED",
+      "raw_stderr": "",
+      "raw_stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_stdout": "P46_CLEANUP status=OK kind=NO_CANDIDATES lock=CLEANUP_LOCK_ABSENT_NO_COOPERATIVE_WRITER candidates=0 removed=0\n",
+      "raw_stdout_digest": "365e1cd870b19711aa845e16d6108e81bf519ca461f92c3906014caf25537391",
+      "scenario_id": "shared-execution-noop"
+    },
+    {
+      "case_id": "xp46_18_sigkill_not_run_without_gate",
+      "child_pid": 2961798,
+      "command_argv": [
+        "cleanup-once",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4618-17",
+        "p42-owner"
+      ],
+      "command_role": "cleanup-once",
+      "evidence_level": "RUNTIME_PROCESS",
+      "exit_status": 0,
+      "file_state_after": [],
+      "file_state_before": [],
+      "input_digest": "719a97232ec136aa696039b2945f7df6c8a6f74d0cdb73940a1829096d6df108",
+      "launch_id": "p46-launch-xp46_18_sigkill_not_run_without_gate-cleanup-once-1",
+      "parent_pid": 2961732,
+      "phase_barrier": "none",
+      "process_end_observed": true,
+      "process_start_observed": true,
+      "raw_byte_verification": "RAW_VERIFIED",
+      "raw_stderr": "",
+      "raw_stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_stdout": "P46_CLEANUP status=OK kind=NO_CANDIDATES lock=CLEANUP_LOCK_ABSENT_NO_COOPERATIVE_WRITER candidates=0 removed=0\n",
+      "raw_stdout_digest": "365e1cd870b19711aa845e16d6108e81bf519ca461f92c3906014caf25537391",
+      "scenario_id": "sigkill-gate-not-run"
+    },
+    {
+      "case_id": "xp46_16_writer_reenters_after_cleanup",
+      "child_pid": 2961800,
+      "command_argv": [
+        "cleanup-once",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4616-15",
+        "p42-owner"
+      ],
+      "command_role": "cleanup-once",
+      "evidence_level": "RUNTIME_PROCESS",
+      "exit_status": 0,
+      "file_state_after": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap"
+      ],
+      "file_state_before": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap"
+      ],
+      "input_digest": "12e562507fc54734051225392a5b350948cf74e0f1410d7301a17dc92f90de81",
+      "launch_id": "p46-launch-xp46_16_writer_reenters_after_cleanup-cleanup-once-1",
+      "parent_pid": 2961732,
+      "phase_barrier": "none",
+      "process_end_observed": true,
+      "process_start_observed": true,
+      "raw_byte_verification": "RAW_VERIFIED",
+      "raw_stderr": "",
+      "raw_stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_stdout": "P46_CLEANUP status=OK kind=CLEANUP_COMPLETED lock=CLEANUP_EXCLUSION_HELD candidates=2 removed=0\n",
+      "raw_stdout_digest": "8bc76a810eeb5c2b5ec798f5ba2ec7b68e2f9f40c781bb231efbddf989406fbb",
+      "scenario_id": "cleanup-before-writer-reentry"
+    },
+    {
+      "case_id": "xp46_16_writer_reenters_after_cleanup",
+      "child_pid": 2961801,
+      "command_argv": [
+        "writer-hold",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4616-15",
+        "p42-owner",
+        "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4616-15/barriers/xp4616"
+      ],
+      "command_role": "writer-hold",
+      "evidence_level": "RUNTIME_PROCESS",
+      "exit_status": 0,
+      "file_state_after": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap"
+      ],
+      "file_state_before": [
+        "generations/gen-1.snap",
+        "generations/gen-2.snap"
+      ],
+      "input_digest": "1cea5d41fcf9d93dc444b53e9f899305bd1e37a8fb1a244f02cb5a94b980dea1",
+      "launch_id": "p46-launch-xp46_16_writer_reenters_after_cleanup-writer-hold-2",
+      "parent_pid": 2961732,
+      "phase_barrier": "/home/ymj68520/projects/agentflow/crates/af-audit-runtime/target/p42-genesis-handoff/xp4616-15/barriers/xp4616",
+      "process_end_observed": true,
+      "process_start_observed": true,
+      "raw_byte_verification": "RAW_VERIFIED",
+      "raw_stderr": "",
+      "raw_stderr_digest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_stdout": "P46_PHASE role=writer-hold phase=LOCK_HELD\nP46_WRITER status=RELEASED\n",
+      "raw_stdout_digest": "ffa82e614775dcd524ecbe44788d5f3f8580dfe1273c5ccd4c37ee45eebbfa93",
+      "scenario_id": "writer-reentry-after-cleanup"
+    }
+  ],
+  "legacy_v1_reconciliation": {
+    "actual_independent_process_starts": 25,
+    "archived_v1_ledger_path": "docs/implementation/evidence/p46-repair-logs/archive-pre-repair/process-observation-ledger.v1.json",
+    "cloned_launch_rows": 2,
+    "defect": "one XP46-17 spawn was recorded twice with distinct run ids; v1 independent_process_starts counted assertion rows instead of launches",
+    "repair_charter": "AF-PHASE-P46-EVIDENCE-REPAIR@1 R1",
+    "v1_artifact_is_append_only": true,
+    "v1_claimed_independent_process_starts": 26,
+    "v1_records": 26,
+    "v1_schema": "p46-process-observation-ledger-v1",
+    "v1_unique_child_pids": 25
+  },
+  "logical_process_assertions": 26,
+  "raw_byte_verification": "RAW_VERIFIED",
+  "schema": "p46-process-observation-ledger-v2",
+  "shared_execution_group_count": 9,
+  "shared_execution_reference_count": 10,
+  "spawn_event_count": 25,
+  "status_markers": [
+    "INTERNAL_DRAFT",
+    "NOT_NORMATIVE",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "thresholds": {
+    "min_independent_process_starts": 24,
+    "min_inputs": 16,
+    "min_scenarios": 16,
+    "require_blank_parsed_actuals": 0
+  },
+  "total_assertion_count": 26,
+  "unique_actual_observations": 10,
+  "unique_inputs": 25,
+  "unique_launch_ids": 25,
+  "unique_scenarios": 25
+}

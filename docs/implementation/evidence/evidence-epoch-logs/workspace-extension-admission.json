@@ -1,0 +1,102 @@
+{
+  "schema": "workspace-extension-admission-v1",
+  "historical_generation": "eev-gen-final0001",
+  "current_generation": "eev-gen-workspace0019",
+  "preserved_generations": [
+    "eev-gen-workspace0002",
+    "eev-gen-workspace0003",
+    "eev-gen-workspace0004",
+    "eev-gen-workspace0005",
+    "eev-gen-workspace0006",
+    "eev-gen-workspace0007",
+    "eev-gen-workspace0008",
+    "eev-gen-workspace0009",
+    "eev-gen-workspace0010",
+    "eev-gen-workspace0011",
+    "eev-gen-workspace0012",
+    "eev-gen-workspace0013",
+    "eev-gen-workspace0014",
+    "eev-gen-workspace0015",
+    "eev-gen-workspace0016",
+    "eev-gen-workspace0018"
+  ],
+  "release_readiness": "RELEASE_BLOCKED",
+  "rule": "historical generation verifies archived historical bytes; current generation verifies live inputs; Cargo.lock is not skipped and historical pins are not rewritten",
+  "current_generation_bindings": {
+    "input_manifest_entries": 186,
+    "new_vs_workspace0011": [
+      "deterministic typed model/tool adapter layer (adapter.rs): ModelRequest/Response, ToolRequest/Result, two model policies and four tool adapters with identity/contract pins and sealed registry digest",
+      "user-defined agent taxonomy (agent.rs): definitions, instances and non-1:1 sessions over the existing RunRepository/RunDriver, bounded conversation derived only from legal facts",
+      "multi-agent collaboration (collaboration.rs): sequential handoff, structural routing, supervisor-worker-reviewer recovery and cooperative fan-out with delegation provenance",
+      "cooperative scheduler (scheduler.rs) and structured conversation/context window (conversation.rs) with explicit crop, role filtering and cross-session isolation",
+      "SessionManager agent.* dispatch ops and agent run report/journal envelopes, plus the static editor agents.js panel with a headless VM check",
+      "end-to-end scenarios A-G and handler-free replay over the real compile-admission-reducer path; no new opcode, journal event, hash domain or runtime command"
+    ],
+    "new_vs_workspace0009": [
+      "af-composition session, budget, bundle, descriptor modules and af-session/af-bridge binaries",
+      "af-composition react loop, bridge, budget, descriptor, replay and stdio tests",
+      "full af-composition example and editor sets",
+      "interactive runtime process evidence v2: 7 OS process launches, 7 HTTP exchanges, 30 assertions",
+      "preserved v1 process evidence archive including the documented L09 drift",
+      "interactive runtime evidence and generation publication tools"
+    ],
+    "new_vs_workspace0010": [
+      "reusable workflow modules: INTERNAL/NON-WIRE module format, deterministic authoring expansion, provenance and recursive reference rejection",
+      "user-defined harness builder and four generated templates with bounded unrolling and real model-driven decisions",
+      "unified component registry with immutable versions, sealed registry digest and assembly substitution guards",
+      "structured typed envelopes, prompt template and context-window simulator behaviors, explicit value-scope taxonomy",
+      "authoring project workspaces with snapshots, bundles and strict authoring/runtime store separation",
+      "module, registry and harness session operations plus visual workbench module encapsulation and occurrence highlighting"
+    ],
+    "new_vs_workspace0012": [
+      "declarative orchestration document (orchestration.rs): agent nodes, typed task/sequence/router/supervise/fan_out steps, typed edges with budget owner and failure policy, content digest, static validation (identity, references, types, recursion, edge coverage, self-delegation)",
+      "runtime binding with digest-pinned instance identities and pre-execution verify that rejects post-compile substitution (orchestration_substitution_detected)",
+      "shared structural BudgetLedger reserving delegations/depth/tasks before any run is prepared, so exhaustion refuses the next call with no new model/tool invocation; observed model/tool counts reconciled from committed run facts",
+      "explicit same-run resume (resume_waiting_task/agent.task.resume) versus new-run follow-up (submit_followup_task/agent.task.followup) with immutable digest-bound TaskInputSnapshot and cross-session reference rejection",
+      "OrchestrationEngine over AgentRuntime legal ops with CooperativeScheduler fan-out interleaving; no second state machine, no opcode/journal/hash/runtime-command change",
+      "six new SessionManager ops (orchestration validate/bind/execute, task.resume, task.followup, management.view), af-compose orchestration CLI, AuthoringProject orchestrations asset tree",
+      "zero-dependency editor orchestration.js collaboration canvas with source-mapped status highlights, continue/follow-up controls and unified management view; headless VM and real-bridge checks",
+      "scenarios A-H plus handler-free replay and edge failure-policy tests over the real compile-admission-reducer path"
+    ],
+    "new_vs_workspace0013": [
+      "clippy-only test correction (orchestration_e2e.rs): len() >= 1 replaced by !is_empty(); no production source, behavior, opcode, journal event, hash domain or runtime command changed",
+      "current-generation id advance to eev-gen-workspace0014 via the existing EvidencePublisher path; historical generations final0001 and workspace0002..0013 byte-preserved",
+      "acceptance rerun: fmt clean, workspace clippy -D warnings clean, full workspace test with 0 failures as the sole runner, release build exit 0, 272/272 oracle, 288/288 probes, spec sweep green"
+    ],
+    "new_vs_workspace0016": [
+      "final-acceptance process-evidence refresh: regenerated bound process-evidence artifacts (7 OS process launches, 7 HTTP exchanges, 30 assertions, 0 failures) against the release and debug binaries",
+      "generation id advance to eev-gen-workspace0017 through the existing EvidencePublisher path; workspace0002..0016 remain byte-preserved and independently validatable",
+      "final acceptance recorded: fmt clean, workspace clippy -D warnings clean, workspace tests 3216 passed / 0 failed / 4 ignored as sole runner, release build exit 0, 25 spec-check gates green, oracle 272/272, probes 288/288, editor headless green"
+    ]
+  },
+  "extensions": [
+    {
+      "path": "Cargo.lock",
+      "historical_sha256": "5568b37d835cff1263c592dbc408d3ab812f03d618f78cb61be3749687362b09",
+      "archive": "archives/eev-gen-final0001/Cargo.lock",
+      "kind": "path-package-admission",
+      "reason": "live lock adds only the af-composition path package; no registry package was added, removed, or changed"
+    },
+    {
+      "path": "crates/af-spec/src/runtime_evidence_epoch_publication/mod.rs",
+      "historical_sha256": "fd760dfa761487b59aaca32c31a03759f893b171b82b33787f233895592c38ad",
+      "archive": "archives/eev-gen-final0001/runtime_evidence_epoch_publication-mod.rs",
+      "kind": "gate-resolution",
+      "reason": "gate resolution of historical bytes; live file belongs to the current generation"
+    },
+    {
+      "path": "tools/evidence-epoch-publication-oracle.py",
+      "historical_sha256": "4fbec68441af07443f4431ebc27119eb4c87c9cba3dcd05dbedf486bc96487dc",
+      "archive": "archives/eev-gen-final0001/evidence-epoch-publication-oracle.py",
+      "kind": "gate-resolution",
+      "reason": "oracle hashes admitted historical pins from archives; expected hashes are unchanged"
+    }
+  ],
+  "structural_changes": [
+    {
+      "kind": "add-path-package",
+      "name": "af-composition",
+      "registry_dependencies_added": []
+    }
+  ]
+}
