@@ -46,9 +46,7 @@ fn slugify(text: &str) -> String {
 /// AFIDL anchor existence: the anchor must be a declared type name in the
 /// compiled module.
 pub fn afidl_anchor_exists(source: &str, anchor: &str) -> bool {
-    af_idl::compile(source)
-        .map(|compiled| compiled.by_name(anchor).is_some())
-        .unwrap_or(false)
+    af_idl::compile(source).is_ok_and(|compiled| compiled.by_name(anchor).is_some())
 }
 
 /// Detects a provisional status marker in a (would-be) frozen source.

@@ -148,7 +148,7 @@ pub(crate) fn canonicalize_observed(
             canonical_atom(&binding.identity.forward_effect, context)?;
         binding.identity.action_effect = canonical_atom(&binding.identity.action_effect, context)?;
     }
-    actions.sort_by(|a, b| action_key(&a.identity).cmp(&action_key(&b.identity)));
+    actions.sort_by_key(|action| action_key(&action.identity));
     if actions
         .windows(2)
         .any(|pair| action_key(&pair[0].identity) == action_key(&pair[1].identity))
@@ -184,7 +184,7 @@ pub(crate) fn canonicalize_observed(
                 )
             })?;
     }
-    usage_bindings.sort_by(|a, b| action_key(&a.action).cmp(&action_key(&b.action)));
+    usage_bindings.sort_by_key(|binding| action_key(&binding.action));
     if usage_bindings
         .windows(2)
         .any(|pair| action_key(&pair[0].action) == action_key(&pair[1].action))

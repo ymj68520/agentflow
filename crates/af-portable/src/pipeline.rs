@@ -602,7 +602,7 @@ fn reconstruct_with_context(
     } else {
         None
     };
-    contract_refs.sort_by(|left, right| digest_key(&left.digest).cmp(&digest_key(&right.digest)));
+    contract_refs.sort_by_key(|reference| digest_key(&reference.digest));
     let mut unique_contract_refs = Vec::with_capacity(contract_refs.len());
     for reference in contract_refs {
         if let Some(previous) = unique_contract_refs.last() {
@@ -1436,7 +1436,7 @@ fn load_ir_assets(
             refs.push(target_ir.clone());
         }
     }
-    refs.sort_by(|a, b| digest_key(&a.digest).cmp(&digest_key(&b.digest)));
+    refs.sort_by_key(|reference| digest_key(&reference.digest));
     refs.dedup_by(|a, b| a.digest == b.digest);
     if refs.len() > MAX_RECONSTRUCTED_ITEMS {
         return Err(resource_limit("$.resolver", "IR asset set limit exceeded"));
@@ -1727,8 +1727,7 @@ fn compare_target_facts(
             transitive_dependencies: Vec::new(),
         });
     }
-    output
-        .sort_by(|a, b| digest_key(&a.semantic_ir_digest).cmp(&digest_key(&b.semantic_ir_digest)));
+    output.sort_by_key(|item| digest_key(&item.semantic_ir_digest));
 
     // Derive every closure under one shared budget before comparing any
     // submitted transitive list. Keep only integer node indices until the

@@ -119,8 +119,8 @@ pub fn canonicalize_information_flow_contract(
         }
         constraints.push(constraint.clone());
     }
-    constraints
-        .sort_by(|a, b| (a.kind, sink_sort_key(&a.sink)).cmp(&(b.kind, sink_sort_key(&b.sink))));
+    // clippy 1.96 prefers `sort_by_key`; semantically identical tuple order.
+    constraints.sort_by_key(|constraint| (constraint.kind, sink_sort_key(&constraint.sink)));
     Ok(InformationFlowContract {
         confidentiality_restrictions: restrictions
             .into_iter()

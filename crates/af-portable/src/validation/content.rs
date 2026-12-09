@@ -231,8 +231,7 @@ fn cache_contains(cache: &OnceLock<Mutex<HashSet<[u8; 32]>>>, key: &[u8; 32]) ->
     cache
         .get_or_init(|| Mutex::new(HashSet::new()))
         .lock()
-        .map(|entries| entries.contains(key))
-        .unwrap_or(false)
+        .is_ok_and(|entries| entries.contains(key))
 }
 
 fn cache_insert(cache: &OnceLock<Mutex<HashSet<[u8; 32]>>>, key: [u8; 32]) {

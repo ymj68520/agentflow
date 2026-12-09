@@ -240,8 +240,7 @@ impl RecoveryUsageCoverageCatalog {
             rule.action.forward_effect = normalize_atom(&rule.action.forward_effect)?;
             rule.action.action_effect = normalize_atom(&rule.action.action_effect)?;
         }
-        self.rules
-            .sort_by(|a, b| action_key(&a.action).cmp(&action_key(&b.action)));
+        self.rules.sort_by_key(|rule| action_key(&rule.action));
         self.validate()?;
         Ok(self)
     }
@@ -440,7 +439,7 @@ impl InformationFlowExecutionCatalog {
             }
         }
         self.sink_rules
-            .sort_by(|a, b| (a.kind, sink_key(&a.sink)).cmp(&(b.kind, sink_key(&b.sink))));
+            .sort_by_key(|rule| (rule.kind, sink_key(&rule.sink)));
         self.validate()?;
         Ok(self)
     }
