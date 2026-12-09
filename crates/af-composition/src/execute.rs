@@ -1855,10 +1855,13 @@ impl<H: InvocationHandler> RunDriver<H> {
             .collect()
     }
 
-    /// Live budget counts derived from committed state.
+    /// Settled call consumption derived from committed state: an invocation
+    /// counts only once it obtained execution admission (scheduled at least
+    /// one attempt). Pre-dispatch refusals never consumed a call, so a real
+    /// handler overrun is still reported without counting unexecuted nodes.
     #[must_use]
     pub fn observation(&self) -> BudgetObservation {
-        BudgetObservation::of(self, self.admission.lowered())
+        BudgetObservation::consumed(self, self.admission.lowered())
     }
 
     /// Drives at most `max_turns` reducer turns (non-durable mode).

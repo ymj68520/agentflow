@@ -344,16 +344,43 @@ pub struct BudgetObservation {
     pub tool_calls: usize,
     /// Total invocations past preparation.
     pub invocations: usize,
-    /// Distinct iteration indices materialized so far.
+    /// Exact loop body entries already entered.
     pub loop_iterations: usize,
     /// Distinct extra retry occurrences materialized so far.
     pub retry_occurrences: usize,
 }
 
 impl BudgetObservation {
-    /// Counts every committed invoke occurrence. Preparing occurrences have
-    /// not consumed a call budget.
+    /// Gate-side counts: every committed invoke occurrence past preparation.
+    ///
+    /// A `Ready` occurrence is deliberately counted here even though no
+    /// attempt is scheduled yet. The preparation gate is evaluated while
+    /// sibling occurrences may sit in that window, and counting them keeps
+    /// two interleaved preparations from both taking the last admitted slot.
+    /// Settlement must not use this counter: a pre-dispatch refusal latches
+    /// an occurrence terminal in this same shape without ever executing.
     pub(crate) fn of<T: DriverState + ?Sized>(driver: &T, lowered: &LoweredWorkflow) -> Self {
+        Self::count(driver, lowered, false)
+    }
+
+    /// Settlement-grade consumption: only invoke occurrences that obtained
+    /// execution admission, i.e. that scheduled at least one attempt.
+    ///
+    /// The frozen reducer answers `InvocationPreparationOutcome { ready:
+    /// false }` by latching the occurrence `Terminal(Failed)` *without* a
+    /// `TaskAttemptStarted` and without an attempt record. Such an occurrence
+    /// never entered a handler and consumes no call budget. A scheduled
+    /// attempt keeps its consumption whatever the attempt outcome — a real
+    /// failure still occupied the dimension.
+    pub(crate) fn consumed<T: DriverState + ?Sized>(driver: &T, lowered: &LoweredWorkflow) -> Self {
+        Self::count(driver, lowered, true)
+    }
+
+    fn count<T: DriverState + ?Sized>(
+        driver: &T,
+        lowered: &LoweredWorkflow,
+        admitted_only: bool,
+    ) -> Self {
         let mut model_calls = 0usize;
         let mut tool_calls = 0usize;
         for instance in driver.state().instances.values() {
@@ -361,6 +388,11 @@ impl BudgetObservation {
                 continue;
             };
             if invocation.phase == InvocationPhase::Preparing {
+                continue;
+            }
+            if admitted_only && invocation.attempts.is_empty() {
+                // Pre-dispatch refusal (or cancellation before admission):
+                // no executor was ever entered for this occurrence.
                 continue;
             }
             match role_of(lowered, &instance.occurrence) {
