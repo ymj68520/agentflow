@@ -1,0 +1,36 @@
+{
+  "format": "agentflow.workflow.experimental",
+  "format_version": 1,
+  "name": "parallel-control-join",
+  "root": "both",
+  "nodes": [
+    {"id": "topic", "kind": "input", "name": "topic"},
+    {"id": "both", "kind": "parallel", "branches": ["left", "right"]},
+    {"id": "left", "kind": "tool", "component": "left-tool"},
+    {"id": "right", "kind": "agent", "component": "right-agent"}
+  ],
+  "edges": [
+    {"from": "topic", "from_port": "out", "to": "left", "to_port": "in"},
+    {"from": "topic", "from_port": "out", "to": "right", "to_port": "in"}
+  ],
+  "components": [
+    {
+      "name": "left-tool",
+      "version": "sim-1",
+      "role": "tool",
+      "behavior": "prefix",
+      "prefix": "left",
+      "assembly_pin": "experimental-sim/left-tool@sim-1",
+      "support": "simulated"
+    },
+    {
+      "name": "right-agent",
+      "version": "sim-1",
+      "role": "agent",
+      "behavior": "prefix",
+      "prefix": "right",
+      "assembly_pin": "experimental-sim/right-agent@sim-1",
+      "support": "simulated"
+    }
+  ]
+}

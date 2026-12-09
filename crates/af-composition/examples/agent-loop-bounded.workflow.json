@@ -1,0 +1,44 @@
+{
+  "format": "agentflow.workflow.experimental",
+  "format_version": 1,
+  "name": "agent-loop-bounded",
+  "lowering": "COMPILE_TIME_BOUNDED_UNROLLING",
+  "root": "scan",
+  "nodes": [
+    {"id": "topic", "kind": "input", "name": "topic", "value_type": "string", "default": "tide"},
+    {"id": "route", "kind": "input", "name": "route", "value_type": "int64", "default": "1"},
+    {"id": "scan", "kind": "loop", "items": ["alpha", "beta"], "body": "turn"},
+    {"id": "turn", "kind": "sequence", "children": ["think", "parse", "decide"]},
+    {"id": "think", "kind": "agent", "component": "think-agent"},
+    {"id": "parse", "kind": "tool", "component": "parse-tool"},
+    {"id": "decide", "kind": "branch", "selector": 0, "cases": [
+      {"ordinal": 1, "child": "act"},
+      {"ordinal": 2, "child": "stop"}
+    ]},
+    {"id": "act", "kind": "sequence", "children": ["lookup", "assemble", "respond"]},
+    {"id": "lookup", "kind": "tool", "component": "lookup-tool"},
+    {"id": "assemble", "kind": "tool", "component": "assemble-tool"},
+    {"id": "respond", "kind": "agent", "component": "respond-agent"},
+    {"id": "stop", "kind": "agent", "component": "stop-agent"}
+  ],
+  "edges": [
+    {"from": "scan", "from_port": "item", "to": "think", "to_port": "in"},
+    {"from": "think", "from_port": "out", "to": "parse", "to_port": "in"},
+    {"from": "route", "from_port": "out", "to": "parse", "to_port": "code"},
+    {"from": "parse", "from_port": "code", "to": "decide", "to_port": "selector"},
+    {"from": "think", "from_port": "out", "to": "lookup", "to_port": "in"},
+    {"from": "lookup", "from_port": "out", "to": "assemble", "to_port": "in"},
+    {"from": "think", "from_port": "out", "to": "assemble", "to_port": "context"},
+    {"from": "assemble", "from_port": "out", "to": "respond", "to_port": "in"},
+    {"from": "think", "from_port": "out", "to": "respond", "to_port": "context"},
+    {"from": "think", "from_port": "out", "to": "stop", "to_port": "in"}
+  ],
+  "components": [
+    {"name": "think-agent", "version": "sim-1", "role": "agent", "behavior": "prefix", "prefix": "thought", "assembly_pin": "experimental-sim/think-agent@sim-1", "support": "simulated"},
+    {"name": "parse-tool", "version": "sim-1", "role": "tool", "behavior": "echo", "assembly_pin": "experimental-sim/parse-tool@sim-1", "support": "simulated"},
+    {"name": "lookup-tool", "version": "sim-1", "role": "tool", "behavior": "prefix", "prefix": "found", "assembly_pin": "experimental-sim/lookup-tool@sim-1", "support": "simulated"},
+    {"name": "assemble-tool", "version": "sim-1", "role": "tool", "behavior": "pair", "assembly_pin": "experimental-sim/assemble-tool@sim-1", "support": "simulated"},
+    {"name": "respond-agent", "version": "sim-1", "role": "agent", "behavior": "join", "prefix": "answer", "assembly_pin": "experimental-sim/respond-agent@sim-1", "support": "simulated"},
+    {"name": "stop-agent", "version": "sim-1", "role": "agent", "behavior": "prefix", "prefix": "stopped", "assembly_pin": "experimental-sim/stop-agent@sim-1", "support": "simulated"}
+  ]
+}

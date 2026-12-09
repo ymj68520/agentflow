@@ -1,0 +1,46 @@
+{
+  "format": "agentflow.workflow.experimental",
+  "format_version": 1,
+  "name": "workflow-output-unwired",
+  "root": "decision",
+  "nodes": [
+    {"id": "topic", "kind": "input", "name": "topic"},
+    {
+      "id": "decision",
+      "kind": "branch",
+      "selector": 1,
+      "cases": [
+        {"ordinal": 1, "child": "chosen"},
+        {"ordinal": 2, "child": "hidden"}
+      ]
+    },
+    {"id": "chosen", "kind": "tool", "component": "chosen-tool"},
+    {"id": "hidden", "kind": "tool", "component": "hidden-tool"},
+    {"id": "summary", "kind": "output", "name": "summary"}
+  ],
+  "edges": [
+    {"from": "topic", "from_port": "out", "to": "chosen", "to_port": "in"},
+    {"from": "topic", "from_port": "out", "to": "hidden", "to_port": "in"},
+    {"from": "hidden", "from_port": "out", "to": "summary", "to_port": "in"}
+  ],
+  "components": [
+    {
+      "name": "chosen-tool",
+      "version": "sim-1",
+      "role": "tool",
+      "behavior": "prefix",
+      "prefix": "chosen",
+      "assembly_pin": "experimental-sim/chosen-tool@sim-1",
+      "support": "simulated"
+    },
+    {
+      "name": "hidden-tool",
+      "version": "sim-1",
+      "role": "tool",
+      "behavior": "prefix",
+      "prefix": "hidden",
+      "assembly_pin": "experimental-sim/hidden-tool@sim-1",
+      "support": "simulated"
+    }
+  ]
+}

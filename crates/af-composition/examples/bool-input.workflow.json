@@ -1,0 +1,25 @@
+{
+  "format": "agentflow.workflow.experimental",
+  "format_version": 1,
+  "name": "bool-input",
+  "root": "echo",
+  "nodes": [
+    {"id": "topic", "kind": "input", "name": "topic", "value_type": "string", "default": "tide"},
+    {"id": "flag", "kind": "input", "name": "flag", "value_type": "bool", "default": "true"},
+    {"id": "echo", "kind": "tool", "component": "echo-tool"}
+  ],
+  "edges": [
+    {"from": "topic", "from_port": "out", "to": "echo", "to_port": "in"},
+    {"from": "flag", "from_port": "out", "to": "echo", "to_port": "flag"}
+  ],
+  "components": [
+    {
+      "name": "echo-tool",
+      "version": "sim-1",
+      "role": "tool",
+      "behavior": "echo",
+      "assembly_pin": "experimental-sim/echo-tool@sim-1",
+      "support": "simulated"
+    }
+  ]
+}

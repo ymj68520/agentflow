@@ -1,0 +1,70 @@
+{
+  "format": "agentflow.orchestration.experimental",
+  "format_version": 1,
+  "id": "round26-skill-collaboration",
+  "version": "1.0.0",
+  "entry_task": "answer the harbor log",
+  "agents": [
+    {
+      "node": "first",
+      "definition": "round26-note-agent",
+      "version": "1.0.0",
+      "instance_name": "primary",
+      "capabilities": []
+    },
+    {
+      "node": "second",
+      "definition": "round26-note-agent",
+      "version": "1.0.0",
+      "instance_name": "secondary",
+      "capabilities": []
+    }
+  ],
+  "steps": [
+    {
+      "id": "t1",
+      "kind": "task",
+      "agent": "first",
+      "input": "answer the harbor log",
+      "max_turns": 8
+    },
+    {
+      "id": "t2",
+      "kind": "task",
+      "agent": "second",
+      "input": {
+        "from": "t1",
+        "port": "result"
+      },
+      "max_turns": 8
+    },
+    {
+      "id": "seq",
+      "kind": "sequence",
+      "chain": [
+        "t1",
+        "t2"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from_step": "t1",
+      "from_port": "result",
+      "to_step": "t2",
+      "to_port": "task",
+      "output_type": "string",
+      "input_type": "string",
+      "budget_owner": "root",
+      "on_failure": "abort"
+    }
+  ],
+  "budget": {
+    "max_delegations": 4,
+    "max_depth": 2,
+    "max_tasks": 4,
+    "max_turns_per_run": 8,
+    "model_calls": 8,
+    "tool_calls": 8
+  }
+}

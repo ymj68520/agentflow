@@ -1,0 +1,24 @@
+{
+  "format": "agentflow.workflow.experimental",
+  "format_version": 1,
+  "name": "cancel-before-start",
+  "cancel": "before_start",
+  "root": "echo",
+  "nodes": [
+    {"id": "topic", "kind": "input", "name": "topic", "value_type": "string", "default": "tide"},
+    {"id": "echo", "kind": "tool", "component": "echo-tool"}
+  ],
+  "edges": [
+    {"from": "topic", "from_port": "out", "to": "echo", "to_port": "in"}
+  ],
+  "components": [
+    {
+      "name": "echo-tool",
+      "version": "sim-1",
+      "role": "tool",
+      "behavior": "echo",
+      "assembly_pin": "experimental-sim/echo-tool@sim-1",
+      "support": "simulated"
+    }
+  ]
+}

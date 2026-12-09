@@ -1,0 +1,67 @@
+{
+  "format": "agentflow.orchestration.experimental",
+  "format_version": 1,
+  "id": "research-team",
+  "version": "1.0.0",
+  "entry_task": "research tides and draft a summary",
+  "agents": [
+    {
+      "node": "researcher",
+      "definition": "researcher",
+      "version": "1.0.0",
+      "instance_name": "researcher-inst",
+      "capabilities": ["research"]
+    },
+    {
+      "node": "writer",
+      "definition": "writer",
+      "version": "1.0.0",
+      "instance_name": "writer-inst",
+      "capabilities": ["writing"]
+    },
+    {
+      "node": "reviewer",
+      "definition": "reviewer",
+      "version": "1.0.0",
+      "instance_name": "reviewer-inst",
+      "capabilities": ["review"]
+    }
+  ],
+  "steps": [
+    { "id": "t-research", "kind": "task", "agent": "researcher", "input": "research tides and draft a summary", "max_turns": 8 },
+    { "id": "t-write", "kind": "task", "agent": "writer", "input": { "from": "t-research", "port": "result" }, "max_turns": 8 },
+    { "id": "t-review", "kind": "task", "agent": "reviewer", "input": { "from": "t-write", "port": "result" }, "max_turns": 8 },
+    { "id": "seq-handoff", "kind": "sequence", "chain": ["t-research", "t-write"] },
+    { "id": "sup-review", "kind": "supervise", "worker": "t-write", "reviewer": "t-review", "max_recoveries": 1 }
+  ],
+  "edges": [
+    {
+      "from_step": "t-research",
+      "from_port": "result",
+      "to_step": "t-write",
+      "to_port": "task",
+      "output_type": "string",
+      "input_type": "string",
+      "budget_owner": "root",
+      "on_failure": "retry:1"
+    },
+    {
+      "from_step": "t-write",
+      "from_port": "result",
+      "to_step": "t-review",
+      "to_port": "task",
+      "output_type": "string",
+      "input_type": "string",
+      "budget_owner": "writer",
+      "on_failure": "abort"
+    }
+  ],
+  "budget": {
+    "max_delegations": 16,
+    "max_depth": 4,
+    "max_tasks": 32,
+    "max_turns_per_run": 8,
+    "model_calls": 64,
+    "tool_calls": 64
+  }
+}

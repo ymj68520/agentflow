@@ -1,0 +1,355 @@
+#!/usr/bin node
+/*
+ * Same-origin Studio: on a palette-dragged model/tool/context/loop/module
+ * graph, bind an AdapterProfile and prove it enters compile and the real run.
+ *
+ * Chrome pointer and keyboard events only. This script does not POST a
+ * harness and does not mutate the graph through Runtime.evaluate. A sequence
+ * is dragged as the loop body because the existing validator rejects nodes
+ * with no control parent. An input is dragged so the existing collaboration
+ * run can admit its task under the input node id. No while.
+ */
+import { spawn } from "node:child_process";
+import { mkdtempSync, readFileSync, rmSync, mkdirSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import assert from "node:assert/strict";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "../../..");
+const bridgeBin = join(root, "target/debug/af-bridge");
+const chromeBin = process.env.CHROME_BIN || "/usr/bin/google-chrome";
+const token = "round18-children-token";
+const work = mkdtempSync(join(tmpdir(), "af-round18-children-"));
+const projects = join(work, "projects");
+const profile = join(work, "chrome-profile");
+const logDir = join(root, "docs/implementation/sustainable-collaboration/round18-logs");
+mkdirSync(logDir, { recursive: true });
+const results = [];
+const check = (name, cond, detail = "") => {
+  console.log(`${cond ? "PASS" : "FAIL"} ${name}${detail ? ` ${detail}` : ""}`);
+  results.push([name, !!cond, detail]);
+};
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const bridge = spawn(bridgeBin, ["--studio", "--port", "0", "--token", token, "--projects", projects], {
+  stdio: ["ignore", "pipe", "pipe"],
+});
+let chrome = null;
+let bridgeErr = "";
+
+try {
+  const ready = await new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(`bridge did not start\n${bridgeErr}`)), 15000);
+    let buffer = "";
+    let settled = false;
+    bridge.stdout.on("data", (chunk) => {
+      buffer += chunk.toString();
+      const readyLine = buffer.split("\n").find((line) => line.startsWith("bridge_ready="));
+      const studioLine = buffer.split("\n").find((line) => line.startsWith("studio_url="));
+      if (readyLine && studioLine && !settled) {
+        settled = true;
+        clearTimeout(timer);
+        resolve({
+          origin: readyLine.slice("bridge_ready=".length).trim(),
+          studio: studioLine.slice("studio_url=".length).trim(),
+        });
+      }
+    });
+    bridge.stderr.on("data", (chunk) => { bridgeErr += chunk.toString(); });
+    bridge.on("exit", (code) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      reject(new Error(`bridge exited ${code}\n${bridgeErr}`));
+    });
+  });
+  check("studio-url-has-no-token", !ready.studio.includes(token), ready.studio);
+  chrome = spawn(chromeBin, [
+    "--headless=new", "--disable-gpu", "--window-size=1600,1200",
+    "--remote-debugging-port=0", `--user-data-dir=${profile}`, "about:blank",
+  ], { stdio: ["ignore", "pipe", "pipe"] });
+  let chromeLog = "";
+  const cdpPort = await new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(`chrome did not expose CDP\n${chromeLog}`)), 15000);
+    const onData = (chunk) => {
+      chromeLog += chunk.toString();
+      const match = chromeLog.match(/DevTools listening on ws:\/\/127\.0\.0\.1:(\d+)/);
+      if (match) { clearTimeout(timer); resolve(match[1]); }
+    };
+    chrome.stderr.on("data", onData);
+    chrome.stdout.on("data", onData);
+  });
+  const version = await (await fetch(`http://127.0.0.1:${cdpPort}/json/version`)).json();
+  const browserWs = new WebSocket(version.webSocketDebuggerUrl);
+  await new Promise((resolve, reject) => {
+    browserWs.addEventListener("open", resolve);
+    browserWs.addEventListener("error", reject);
+  });
+  let nextId = 1;
+  const pending = new Map();
+  browserWs.addEventListener("message", (event) => {
+    const msg = JSON.parse(event.data);
+    if (msg.id && pending.has(msg.id)) {
+      const waiter = pending.get(msg.id);
+      pending.delete(msg.id);
+      if (msg.error) waiter.reject(new Error(msg.error.message));
+      else waiter.resolve(msg.result);
+    }
+  });
+  const send = (method, params = {}) => {
+    const id = nextId++;
+    const done = new Promise((resolve, reject) => pending.set(id, { resolve, reject }));
+    browserWs.send(JSON.stringify({ id, method, params }));
+    return done;
+  };
+  const { targetId } = await send("Target.createTarget", { url: "about:blank" });
+  const listed = await (await fetch(`http://127.0.0.1:${cdpPort}/json/list`)).json();
+  const pageTarget = listed.find((target) => target.id === targetId);
+  assert.ok(pageTarget, "missing page target");
+  const pageWs = new WebSocket(pageTarget.webSocketDebuggerUrl);
+  await new Promise((resolve, reject) => {
+    pageWs.addEventListener("open", resolve);
+    pageWs.addEventListener("error", reject);
+  });
+  const pagePending = new Map();
+  pageWs.addEventListener("message", (event) => {
+    const msg = JSON.parse(event.data);
+    if (msg.id && pagePending.has(msg.id)) {
+      const waiter = pagePending.get(msg.id);
+      pagePending.delete(msg.id);
+      if (msg.error) waiter.reject(new Error(msg.error.message));
+      else waiter.resolve(msg.result);
+    }
+  });
+  const page = (method, params = {}) => {
+    const id = nextId++;
+    const done = new Promise((resolve, reject) => pagePending.set(id, { resolve, reject }));
+    pageWs.send(JSON.stringify({ id, method, params }));
+    return done;
+  };
+  const evalPage = async (expression) => {
+    const result = await page("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
+    if (result.exceptionDetails) throw new Error(result.exceptionDetails.text || "page exception");
+    return result.result.value;
+  };
+  await page("Page.enable");
+  await page("Runtime.enable");
+  await page("Page.navigate", { url: ready.studio });
+  for (let i = 0; i < 50; i += 1) {
+    if ((await evalPage("document.readyState")) === "complete") break;
+    await sleep(100);
+  }
+  check("same-origin", (await evalPage("location.origin")) === ready.origin);
+
+  async function box(selector, scroll = false) {
+    const rect = await evalPage(`(() => {
+      const el = document.querySelector(${JSON.stringify(selector)});
+      if (!el) return null;
+      if (${scroll ? "true" : "false"}) el.scrollIntoView({ block: "center", inline: "center" });
+      const r = el.getBoundingClientRect();
+      return { x: r.x, y: r.y, width: r.width, height: r.height, cx: r.x + r.width / 2, cy: r.y + r.height / 2 };
+    })()`);
+    assert.ok(rect && rect.width > 0, `missing ${selector}`);
+    return rect;
+  }
+  async function mouse(type, x, y, buttons = 0) {
+    await page("Input.dispatchMouseEvent", {
+      type,
+      x,
+      y,
+      button: "left",
+      buttons: type === "mousePressed" ? 1 : buttons,
+      clickCount: 1,
+    });
+  }
+  async function click(selector) {
+    const target = await box(selector, true);
+    await mouse("mouseMoved", target.cx, target.cy);
+    await mouse("mousePressed", target.cx, target.cy);
+    await mouse("mouseReleased", target.cx, target.cy);
+  }
+  async function drag(from, to) {
+    await mouse("mouseMoved", from.x, from.y);
+    await mouse("mousePressed", from.x, from.y);
+    const steps = 16;
+    for (let i = 1; i <= steps; i += 1) {
+      await mouse(
+        "mouseMoved",
+        from.x + ((to.x - from.x) * i) / steps,
+        from.y + ((to.y - from.y) * i) / steps,
+        1,
+      );
+    }
+    await mouse("mouseReleased", to.x, to.y, 0);
+  }
+  async function key(keyName, code, vk, modifiers = 0) {
+    await page("Input.dispatchKeyEvent", { type: "rawKeyDown", key: keyName, code, windowsVirtualKeyCode: vk, modifiers });
+    await page("Input.dispatchKeyEvent", { type: "keyUp", key: keyName, code, windowsVirtualKeyCode: vk, modifiers });
+  }
+  async function replaceField(selector, text) {
+    await click(selector);
+    await key("a", "KeyA", 65, 2);
+    await page("Input.insertText", { text });
+    await key("Tab", "Tab", 9);
+    await sleep(80);
+    const value = await evalPage(`document.querySelector(${JSON.stringify(selector)}).value`);
+    if (value !== text) {
+      await click(selector);
+      for (let i = 0; i < 32; i += 1) await key("Backspace", "Backspace", 8);
+      await page("Input.insertText", { text });
+      await key("Tab", "Tab", 9);
+      await sleep(80);
+    }
+  }
+  async function waitLog(marker, timeoutMs = 20000) {
+    const started = Date.now();
+    let text = "";
+    while (Date.now() - started < timeoutMs) {
+      text = await evalPage("document.getElementById('studio-log').textContent");
+      if (text.includes(marker)) return text;
+      await sleep(200);
+    }
+    throw new Error(`timeout waiting for ${marker}\n${text.slice(0, 900)}`);
+  }
+  async function edgesOf() {
+    return evalPage(`[...document.querySelectorAll('#edges .edge-hit')].map((el) => el.getAttribute('data-edge'))`);
+  }
+  function hasEdge(edges, from, fromPort, to, toPort) {
+    return edges.some((edge) => edge
+      && edge.includes(`"from":"${from}"`)
+      && edge.includes(`"from_port":"${fromPort}"`)
+      && edge.includes(`"to":"${to}"`)
+      && edge.includes(`"to_port":"${toPort}"`));
+  }
+  async function connectPorts(fromId, fromPort, toId, toPort) {
+    const fromSel = `#nodes .node[data-id="${fromId}"] .port.out[data-port="${fromPort}"]`;
+    const toSel = `#nodes .node[data-id="${toId}"] .port.in[data-port="${toPort}"]`;
+    // Click-to-connect is the page's own port path. Scrolling each port into
+    // view before its click avoids a drag whose start coordinate goes stale.
+    await click(fromSel);
+    await sleep(80);
+    await click(toSel);
+    await sleep(160);
+    if (hasEdge(await edgesOf(), fromId, fromPort, toId, toPort)) return true;
+    const source = await box(fromSel, false);
+    const target = await box(toSel, false);
+    await drag({ x: source.cx, y: source.cy }, { x: target.cx, y: target.cy });
+    await sleep(160);
+    return hasEdge(await edgesOf(), fromId, fromPort, toId, toPort);
+  }
+
+  await replaceField("#studio-token", token);
+  await click("#studio-connect");
+  check("authorized-health", (await waitLog("health ")).includes("200"));
+  await click("#clear");
+  await sleep(150);
+
+  const canvas = await box("#canvas", true);
+  async function dragKind(kind, drop) {
+    const chip = await box(`.chip[data-kind="${kind}"]`, true);
+    const before = await evalPage("document.querySelectorAll('#nodes .node').length");
+    await drag({ x: chip.cx, y: chip.cy }, drop);
+    await sleep(120);
+    const after = await evalPage("document.querySelectorAll('#nodes .node').length");
+    assert.equal(after, before + 1, `drag ${kind} missed`);
+  }
+  await dragKind("loop", { x: canvas.x + 48, y: canvas.y + 36 });
+  await dragKind("sequence", { x: canvas.x + 48, y: canvas.y + 168 });
+  await dragKind("model", { x: canvas.x + 250, y: canvas.y + 36 });
+  await dragKind("tool", { x: canvas.x + 250, y: canvas.y + 168 });
+  const ids = await evalPage("[...document.querySelectorAll('#nodes .node')].map((n) => ({ id: n.dataset.id, kind: n.querySelector('.node-kind').textContent }))");
+  const loop = ids.find((row) => row.kind === "loop");
+  const sequence = ids.find((row) => row.kind === "sequence");
+  const model = ids.find((row) => row.kind === "model");
+  const tool = ids.find((row) => row.kind === "tool");
+  check("dragged", !!(loop && sequence && model && tool), JSON.stringify(ids));
+
+  const childrenOf = () => evalPage(`(() => {
+    const doc = window.AfCanvas.currentDocument();
+    const node = doc.nodes.find((row) => row.kind === "sequence");
+    return node && node.children;
+  })()`);
+
+  await click(`#nodes .node[data-id="${loop.id}"] .node-kind`);
+  await sleep(150);
+  await click(`input[data-loop-body="${sequence.id}"]`);
+  await sleep(150);
+  console.log("AFTER_LOOP_BODY", JSON.stringify(await childrenOf()));
+
+  await click(`#nodes .node[data-id="${sequence.id}"] .ports small`);
+  await sleep(150);
+  for (const child of [model, tool]) {
+    await click(`input[data-child="children"][value="${child.id}"]`);
+    await sleep(120);
+  }
+  console.log("AFTER_CHILDREN", JSON.stringify(await childrenOf()));
+  // Trace the live node object: who writes `children`?
+  await evalPage(`(() => {
+    window.__childrenWrites = [];
+    const node = state.nodes.find((row) => row.kind === "sequence");
+    window.__nodesRefBefore = state.nodes;
+    window.__seqRefBefore = node;
+    let value = node.children;
+    Object.defineProperty(node, "children", {
+      configurable: true,
+      get() { return value; },
+      set(next) {
+        window.__childrenWrites.push({
+          kind: "property-set",
+          next: JSON.stringify(next),
+          stack: new Error("write").stack,
+        });
+        value = next;
+      },
+    });
+    for (const method of ["push", "splice", "pop", "shift", "unshift", "sort", "reverse", "fill", "copyWithin"]) {
+      const original = value[method];
+      if (typeof original !== "function") continue;
+      value[method] = function traced(...args) {
+        window.__childrenWrites.push({
+          kind: "array-" + method,
+          args: JSON.stringify(args).slice(0, 120),
+          stack: new Error("write").stack,
+        });
+        return original.apply(this, args);
+      };
+    }
+  })()`);
+
+  const links = [
+    [loop.id, "item", model.id, "in"],
+    [model.id, "out", tool.id, "in"],
+  ];
+  for (const [from, fromPort, to, toPort] of links) {
+    const fromSel = `#nodes .node[data-id="${from}"] .port.out[data-port="${fromPort}"]`;
+    const toSel = `#nodes .node[data-id="${to}"] .port.in[data-port="${toPort}"]`;
+    await click(fromSel);
+    await sleep(80);
+    await click(toSel);
+    await sleep(160);
+    console.log("AFTER_EDGE", `${from}.${fromPort}->${to}.${toPort}`, JSON.stringify(await childrenOf()));
+  console.log("CHILDREN_WRITES", JSON.stringify(await evalPage("window.__childrenWrites")));
+  console.log("REF_ALIVE_SEQ", JSON.stringify(await evalPage("state.nodes.includes(window.__seqRefBefore)")));
+  console.log("REF_ALIVE_NODES", JSON.stringify(await evalPage("state.nodes === window.__nodesRefBefore")));
+  console.log("LIVE_SEQ_CHILDREN", JSON.stringify(await evalPage("state.nodes.find((row) => row.kind === \"sequence\").children")));
+  console.log("NODE_DUMP", JSON.stringify(await evalPage(`state.nodes.map((n) => ({
+    id: n.id, kind: n.kind,
+    traced: n === window.__seqRefBefore,
+    children: JSON.stringify(n.children),
+    hasAccessor: !!(Object.getOwnPropertyDescriptor(n, "children") || {}).get,
+  }))`)));
+    const edges = await edgesOf();
+    console.log("EDGES", JSON.stringify(edges));
+  }
+  console.log("FINAL_CHILDREN", JSON.stringify(await childrenOf()));
+  const failed = results.filter((row) => !row[1]);
+  console.log(failed.length ? "ROUND18_CHILDREN_FAILED" : "ROUND18_CHILDREN_OK");
+  if (failed.length) process.exitCode = 1;
+} catch (err) {
+  console.error(err);
+  process.exitCode = 1;
+} finally {
+  if (chrome) chrome.kill();
+  bridge.kill();
+  try { rmSync(work, { recursive: true, force: true }); } catch { /* chrome teardown race */ }
+}

@@ -1,0 +1,54 @@
+{
+  "format": "agentflow.workflow.experimental",
+  "format_version": 1,
+  "name": "dynamic-select",
+  "root": "flow",
+  "nodes": [
+    {"id": "topic", "kind": "input", "name": "topic"},
+    {"id": "flow", "kind": "sequence", "children": ["chooser", "branch"]},
+    {"id": "chooser", "kind": "tool", "component": "chooser"},
+    {
+      "id": "branch",
+      "kind": "branch",
+      "selector": 0,
+      "cases": [
+        {"ordinal": 1, "child": "left"},
+        {"ordinal": 2, "child": "right"}
+      ]
+    },
+    {"id": "left", "kind": "tool", "component": "left-tool"},
+    {"id": "right", "kind": "tool", "component": "right-tool"}
+  ],
+  "edges": [
+    {"from": "topic", "from_port": "out", "to": "chooser", "to_port": "in"},
+    {"from": "chooser", "from_port": "code", "to": "branch", "to_port": "selector"},
+    {"from": "topic", "from_port": "out", "to": "left", "to_port": "in"},
+    {"from": "topic", "from_port": "out", "to": "right", "to_port": "in"}
+  ],
+  "components": [
+    {
+      "name": "chooser",
+      "version": "sim-1",
+      "role": "tool",
+      "behavior": "echo",
+      "assembly_pin": "experimental-sim/chooser@sim-1",
+      "support": "simulated"
+    },
+    {
+      "name": "left-tool",
+      "version": "sim-1",
+      "role": "tool",
+      "behavior": "echo",
+      "assembly_pin": "experimental-sim/left-tool@sim-1",
+      "support": "simulated"
+    },
+    {
+      "name": "right-tool",
+      "version": "sim-1",
+      "role": "tool",
+      "behavior": "echo",
+      "assembly_pin": "experimental-sim/right-tool@sim-1",
+      "support": "simulated"
+    }
+  ]
+}

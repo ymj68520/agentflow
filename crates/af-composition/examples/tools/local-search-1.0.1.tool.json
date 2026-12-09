@@ -1,0 +1,50 @@
+{
+  "format": "agentflow.tool-definition.experimental",
+  "tool_id": "local-search",
+  "version": "1.0.1",
+  "implementation_id": "local-search",
+  "implementation_version": "1.0.0",
+  "params": [
+    {
+      "name": "text",
+      "value_type": "string",
+      "required": true,
+      "max_bytes": 60000
+    },
+    {
+      "name": "query",
+      "value_type": "string",
+      "required": true,
+      "max_bytes": 1024
+    },
+    {
+      "name": "ignore_case",
+      "value_type": "bool",
+      "required": false,
+      "max_bytes": 8
+    },
+    {
+      "name": "max_results",
+      "value_type": "int64",
+      "required": false,
+      "max_bytes": 8
+    }
+  ],
+  "returns": {
+    "value_type": "string",
+    "max_bytes": 60000
+  },
+  "capabilities": [
+    "local_data_read"
+  ],
+  "side_effect": "pure",
+  "max_request_bytes": 60000,
+  "host_binding": "in-process-worker",
+  "failure_types": [
+    "adapter_bad_parameters",
+    "adapter_output_limit",
+    "adapter_timeout",
+    "adapter_cancelled"
+  ],
+  "max_execution_ms": 1000
+}

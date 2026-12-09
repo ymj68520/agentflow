@@ -1,0 +1,36 @@
+{
+  "format": "agentflow.workflow.experimental",
+  "format_version": 1,
+  "name": "dynamic-foreach",
+  "root": "flow",
+  "nodes": [
+    {"id": "topic", "kind": "input", "name": "topic"},
+    {"id": "flow", "kind": "sequence", "children": ["splitter", "scan"]},
+    {"id": "splitter", "kind": "tool", "component": "splitter"},
+    {"id": "scan", "kind": "loop", "items": [], "body": "echo"},
+    {"id": "echo", "kind": "tool", "component": "echo-tool"}
+  ],
+  "edges": [
+    {"from": "topic", "from_port": "out", "to": "splitter", "to_port": "in"},
+    {"from": "splitter", "from_port": "items", "to": "scan", "to_port": "source"},
+    {"from": "scan", "from_port": "item", "to": "echo", "to_port": "in"}
+  ],
+  "components": [
+    {
+      "name": "splitter",
+      "version": "sim-1",
+      "role": "tool",
+      "behavior": "echo",
+      "assembly_pin": "experimental-sim/splitter@sim-1",
+      "support": "simulated"
+    },
+    {
+      "name": "echo-tool",
+      "version": "sim-1",
+      "role": "tool",
+      "behavior": "echo",
+      "assembly_pin": "experimental-sim/echo-tool@sim-1",
+      "support": "simulated"
+    }
+  ]
+}

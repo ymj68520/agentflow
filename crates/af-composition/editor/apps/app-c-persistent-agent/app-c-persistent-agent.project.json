@@ -1,0 +1,961 @@
+{
+  "assets": [
+    {
+      "document": {
+        "budgets": {
+          "advance_turns": 64,
+          "invocations": 8,
+          "model_calls": 2,
+          "tool_calls": 8
+        },
+        "components": [
+          {
+            "assembly_pin": "experimental-sim/appc-prop-model@1.0.0",
+            "behavior": "prefix",
+            "name": "appc-prop-model",
+            "prefix": "decision",
+            "role": "agent",
+            "support": "simulated",
+            "version": "1.0.0"
+          },
+          {
+            "assembly_pin": "experimental-sim/appc-propose@1.0.0",
+            "behavior": "memory_propose",
+            "name": "appc-propose",
+            "prefix": "key=topic;scope=session:app-c-persistent-agent;identity=347f3a4c0909d8edb5cb565bb86e64ee4e6b45d57cfc479e7cd8a3e1f7b07148;next_version=2",
+            "role": "tool",
+            "support": "simulated",
+            "version": "1.0.0"
+          },
+          {
+            "assembly_pin": "experimental-sim/appc-read@1.0.0",
+            "behavior": "memory_read",
+            "name": "appc-read",
+            "prefix": "key=topic;scope=session:app-c-persistent-agent;identity=347f3a4c0909d8edb5cb565bb86e64ee4e6b45d57cfc479e7cd8a3e1f7b07148",
+            "role": "tool",
+            "support": "simulated",
+            "version": "1.0.0"
+          }
+        ],
+        "edges": [
+          {
+            "from": "snap",
+            "from_port": "out",
+            "to": "read",
+            "to_port": "in"
+          },
+          {
+            "from": "read",
+            "from_port": "out",
+            "to": "model",
+            "to_port": "in"
+          },
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "proposal",
+            "to_port": "in"
+          },
+          {
+            "from": "snap",
+            "from_port": "out",
+            "to": "proposal",
+            "to_port": "context"
+          }
+        ],
+        "format": "agentflow.workflow.experimental",
+        "format_version": 1,
+        "name": "app-c-memory-proposal-harness",
+        "nodes": [
+          {
+            "id": "task",
+            "kind": "input",
+            "name": "task",
+            "value_type": "string"
+          },
+          {
+            "id": "snap",
+            "kind": "input",
+            "name": "snap",
+            "value_type": "string"
+          },
+          {
+            "component": "appc-read",
+            "id": "read",
+            "kind": "tool"
+          },
+          {
+            "component": "appc-prop-model",
+            "id": "model",
+            "kind": "agent"
+          },
+          {
+            "component": "appc-propose",
+            "id": "proposal",
+            "kind": "tool"
+          },
+          {
+            "children": [
+              "read",
+              "model",
+              "proposal"
+            ],
+            "id": "main",
+            "kind": "sequence"
+          }
+        ],
+        "root": "main"
+      },
+      "kind": "workflow",
+      "name": "app-c-memory-proposal-harness.workflow.json"
+    },
+    {
+      "document": {
+        "budgets": {
+          "advance_turns": 64,
+          "invocations": 2,
+          "model_calls": 2,
+          "tool_calls": 0
+        },
+        "components": [
+          {
+            "assembly_pin": "experimental-sim/appc-model@1.0.0",
+            "behavior": "react_model",
+            "name": "appc-model",
+            "prefix": "",
+            "role": "agent",
+            "support": "simulated",
+            "version": "1.0.0"
+          }
+        ],
+        "edges": [
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "m1",
+            "to_port": "in"
+          }
+        ],
+        "format": "agentflow.workflow.experimental",
+        "format_version": 1,
+        "invocation_policies": [
+          {
+            "adapter_id": null,
+            "allowed_failures": [],
+            "cancel_timeout_ms": null,
+            "cancellation": "cooperative",
+            "completion_timeout_ms": 5000,
+            "dispatch_timeout_ms": null,
+            "logical_deadline_turns": null,
+            "max_attempts": 1,
+            "max_pending": 2,
+            "max_request_bytes": null,
+            "max_response_bytes": null,
+            "node_id": "m1",
+            "policy_digest": "e7dd57ef3d0ae314d5f0f16b02800f4a750371dbe082f2b38f059743bde21c02",
+            "profile_id": null,
+            "profile_version": null,
+            "queue_timeout_ms": null,
+            "retry_unknown": false,
+            "side_effect": "pure"
+          }
+        ],
+        "name": "app-c-task-agent-harness",
+        "nodes": [
+          {
+            "id": "task",
+            "kind": "input",
+            "name": "task",
+            "value_type": "string"
+          },
+          {
+            "component": "appc-model",
+            "id": "m1",
+            "kind": "agent"
+          },
+          {
+            "children": [
+              "m1"
+            ],
+            "id": "main",
+            "kind": "sequence"
+          }
+        ],
+        "root": "main"
+      },
+      "kind": "workflow",
+      "name": "app-c-task-agent-harness.workflow.json"
+    },
+    {
+      "document": {
+        "agents": [
+          {
+            "capabilities": [],
+            "definition": "app-c-task-agent",
+            "instance_name": "persistent-task-agent",
+            "node": "persistent-task",
+            "version": "1.0.0"
+          }
+        ],
+        "budget": {
+          "max_delegations": 4,
+          "max_depth": 2,
+          "max_tasks": 4,
+          "max_turns_per_run": 64,
+          "model_calls": 4,
+          "tool_calls": 2
+        },
+        "edges": [],
+        "entry_task": "obs=task-one-marker",
+        "format": "agentflow.orchestration.experimental",
+        "format_version": 1,
+        "id": "app-c-persistent-orchestration",
+        "steps": [
+          {
+            "agent": "persistent-task",
+            "id": "task-step",
+            "input": "obs=task-one-marker",
+            "kind": "task",
+            "max_turns": 64
+          }
+        ],
+        "version": "1.0.0"
+      },
+      "kind": "orchestration",
+      "name": "app-c-persistent-orchestration.orchestration.json"
+    },
+    {
+      "document": {
+        "budgets": {
+          "advance_turns": 64,
+          "invocations": 8,
+          "model_calls": 2,
+          "tool_calls": 8
+        },
+        "edges": [
+          {
+            "from": "snap",
+            "from_port": "out",
+            "to": "read",
+            "to_port": "in"
+          },
+          {
+            "from": "read",
+            "from_port": "out",
+            "to": "model",
+            "to_port": "in"
+          },
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "proposal",
+            "to_port": "in"
+          },
+          {
+            "from": "snap",
+            "from_port": "out",
+            "to": "proposal",
+            "to_port": "context"
+          }
+        ],
+        "format": "agentflow.user-harness.experimental",
+        "id": "app-c-memory-proposal-harness",
+        "nodes": [
+          {
+            "id": "task",
+            "kind": "input",
+            "name": "task",
+            "value_type": "string"
+          },
+          {
+            "id": "snap",
+            "kind": "input",
+            "name": "snap",
+            "value_type": "string"
+          },
+          {
+            "behavior": "memory_read",
+            "component": "appc-read",
+            "id": "read",
+            "kind": "context",
+            "prefix": "key=topic;scope=session:app-c-persistent-agent;identity=347f3a4c0909d8edb5cb565bb86e64ee4e6b45d57cfc479e7cd8a3e1f7b07148",
+            "version": "1.0.0"
+          },
+          {
+            "behavior": "prefix",
+            "component": "appc-prop-model",
+            "id": "model",
+            "kind": "model",
+            "prefix": "decision",
+            "version": "1.0.0"
+          },
+          {
+            "behavior": "memory_propose",
+            "component": "appc-propose",
+            "id": "proposal",
+            "kind": "context",
+            "prefix": "key=topic;scope=session:app-c-persistent-agent;identity=347f3a4c0909d8edb5cb565bb86e64ee4e6b45d57cfc479e7cd8a3e1f7b07148;next_version=2",
+            "version": "1.0.0"
+          },
+          {
+            "children": [
+              "read",
+              "model",
+              "proposal"
+            ],
+            "id": "main",
+            "kind": "sequence"
+          }
+        ],
+        "root": "main",
+        "version": "1.0.0"
+      },
+      "kind": "harness",
+      "name": "app-c-memory-proposal-harness.harness.json"
+    },
+    {
+      "document": {
+        "budgets": {
+          "advance_turns": 64,
+          "invocations": 2,
+          "model_calls": 2,
+          "tool_calls": 0
+        },
+        "edges": [
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "m1",
+            "to_port": "in"
+          }
+        ],
+        "format": "agentflow.user-harness.experimental",
+        "id": "app-c-task-agent-harness",
+        "nodes": [
+          {
+            "id": "task",
+            "kind": "input",
+            "name": "task",
+            "value_type": "string"
+          },
+          {
+            "behavior": "react_model",
+            "component": "appc-model",
+            "id": "m1",
+            "implementation": "react-model",
+            "kind": "model",
+            "policy": {
+              "completion_timeout_ms": 5000,
+              "max_pending": 2,
+              "side_effect": "pure"
+            },
+            "version": "1.0.0"
+          },
+          {
+            "children": [
+              "m1"
+            ],
+            "id": "main",
+            "kind": "sequence"
+          }
+        ],
+        "root": "main",
+        "version": "1.0.0"
+      },
+      "kind": "harness",
+      "name": "app-c-task-agent-harness.harness.json"
+    },
+    {
+      "document": {
+        "bindings": [
+          {
+            "adapter_id": "final-task-model",
+            "component": "appc-model",
+            "role": "agent"
+          }
+        ],
+        "capabilities": [
+          "local-deterministic"
+        ],
+        "definition_digest": "329db43a137ab8d8dce46b11ea1e5544c5c2d315b742a9d5e4a872eb63207459",
+        "format": "agentflow.agent-asset.experimental",
+        "harness": "app-c-task-agent-harness",
+        "harness_version": "1.0.0",
+        "id": "app-c-task-agent",
+        "instance_name": "persistent-task-agent",
+        "invocation_policy_digest": "ca8f7d3878a6962cb22e610f386b7c92b5f3d457b4509467cb1883136dae5cc3",
+        "profile_digest": "1f0ce3086ff9de1838e7b8ec2ddc6b1197e51ff3d3f0361533691050f5c60192",
+        "profiles": [
+          {
+            "component": "appc-model",
+            "profile_id": "app-c-task-profile",
+            "profile_version": "1.0.0"
+          }
+        ],
+        "required_capabilities": [],
+        "result_output": "answer",
+        "skill_catalog": [],
+        "task_input": "task",
+        "tool_pins": {},
+        "version": "1.0.0",
+        "workflow": {
+          "budgets": {
+            "advance_turns": 64,
+            "invocations": 2,
+            "model_calls": 2,
+            "tool_calls": 0
+          },
+          "components": [
+            {
+              "assembly_pin": "experimental-sim/appc-model@1.0.0",
+              "behavior": "react_model",
+              "name": "appc-model",
+              "prefix": "",
+              "role": "agent",
+              "support": "simulated",
+              "version": "1.0.0"
+            }
+          ],
+          "edges": [
+            {
+              "from": "task",
+              "from_port": "out",
+              "to": "m1",
+              "to_port": "in"
+            }
+          ],
+          "format": "agentflow.workflow.experimental",
+          "format_version": 1,
+          "invocation_policies": [
+            {
+              "adapter_id": null,
+              "allowed_failures": [],
+              "cancel_timeout_ms": null,
+              "cancellation": "cooperative",
+              "completion_timeout_ms": 5000,
+              "dispatch_timeout_ms": null,
+              "logical_deadline_turns": null,
+              "max_attempts": 1,
+              "max_pending": 2,
+              "max_request_bytes": null,
+              "max_response_bytes": null,
+              "node_id": "m1",
+              "policy_digest": "e7dd57ef3d0ae314d5f0f16b02800f4a750371dbe082f2b38f059743bde21c02",
+              "profile_id": null,
+              "profile_version": null,
+              "queue_timeout_ms": null,
+              "retry_unknown": false,
+              "side_effect": "pure"
+            }
+          ],
+          "name": "app-c-task-agent-harness",
+          "nodes": [
+            {
+              "id": "task",
+              "kind": "input",
+              "name": "task",
+              "value_type": "string"
+            },
+            {
+              "component": "appc-model",
+              "id": "m1",
+              "kind": "agent"
+            },
+            {
+              "children": [
+                "m1"
+              ],
+              "id": "main",
+              "kind": "sequence"
+            }
+          ],
+          "root": "main"
+        }
+      },
+      "kind": "agent",
+      "name": "app-c-task-agent.agent.json"
+    },
+    {
+      "document": {
+        "constraints": {
+          "effects": "read",
+          "max_tool_calls": 2
+        },
+        "dependencies": {
+          "context": [],
+          "memory": [],
+          "prompt": []
+        },
+        "description": "Searches bounded imported text through the capability-bound local tool.",
+        "digest": "7510348ceea40f3a2527c3d7b0fbc9eacfeae0762f64197f8c220e1a864c6293",
+        "failure_outputs": [],
+        "format": "agentflow.skill.experimental",
+        "format_version": 1,
+        "id": "round27-local-skill",
+        "module": {
+          "body": {
+            "edges": [
+              {
+                "from": "boundary-in-1",
+                "from_port": "out",
+                "to": "work",
+                "to_port": "in"
+              }
+            ],
+            "nodes": [
+              {
+                "component": "tool-a",
+                "id": "work",
+                "implementation": "local-search",
+                "kind": "tool"
+              },
+              {
+                "id": "boundary-in-1",
+                "kind": "input",
+                "name": "in-1",
+                "value_type": "string"
+              }
+            ],
+            "root": "work"
+          },
+          "capabilities": [
+            "local_data_read",
+            "tool-a"
+          ],
+          "digest": "7a39a3456569dffd2704eb45625b9ec521740d902723bb16577e8cc1a7bbd21a",
+          "format": "agentflow.module.experimental",
+          "format_version": 1,
+          "id": "round27-local-skill",
+          "inputs": [
+            {
+              "default": null,
+              "name": "in-1",
+              "required": true,
+              "value_type": "string"
+            }
+          ],
+          "outputs": [],
+          "params": [],
+          "version": "1.0.0"
+        },
+        "name": "Round27 local text search",
+        "origin": {
+          "document": null,
+          "nodes": [
+            "work"
+          ]
+        },
+        "purpose": "bounded-local-data",
+        "requirements": {
+          "capabilities": [
+            "local_data_read",
+            "tool-a"
+          ],
+          "models": [],
+          "tools": [
+            "tool-a"
+          ]
+        },
+        "version": "1.0.0"
+      },
+      "kind": "skill",
+      "name": "round27-local-skill-1.0.0.skill.json"
+    },
+    {
+      "document": {
+        "format": "agentflow.provider-definition.experimental",
+        "kind": "local-deterministic",
+        "models": [
+          {
+            "context_fields": [
+              "task",
+              "observation"
+            ],
+            "failure_policy": "fail-closed",
+            "failure_types": [],
+            "implementation_digest": "dae34d87a5d23cc50240f25669d60603b4b912638cc1807581fb7105e13310cc",
+            "implementation_id": "final-task-model",
+            "implementation_pin": "experimental-adapter/final-task-model@1.0.0",
+            "implementation_version": "1.0.0",
+            "max_input_bytes": 65536,
+            "max_output_bytes": 16384,
+            "model_budget": 4,
+            "model_id": "final-task-model",
+            "params": [],
+            "prompt_template": "task={task}\nobs={observation}",
+            "response_type": "task-final",
+            "tool_budget": 2,
+            "tool_catalog": [
+              "local-search"
+            ],
+            "version": "1.0.0"
+          }
+        ],
+        "provider_id": "app-c-final-provider",
+        "version": "1.0.0"
+      },
+      "kind": "profile",
+      "name": "app-c-final-provider-413ae32ede46.profile.json"
+    },
+    {
+      "document": {
+        "config": {
+          "default_tool": "local-search",
+          "final_on_observation": "true"
+        },
+        "context_fields": [
+          "task",
+          "observation"
+        ],
+        "failure_types": [
+          "capability"
+        ],
+        "format": "agentflow.adapter-profile.experimental",
+        "implementation_digest": "dae34d87a5d23cc50240f25669d60603b4b912638cc1807581fb7105e13310cc",
+        "implementation_id": "final-task-model",
+        "implementation_pin": "experimental-adapter/final-task-model@1.0.0",
+        "implementation_version": "1.0.0",
+        "input_type": "string",
+        "kind": "model",
+        "model_budget": 4,
+        "output_type": "string",
+        "profile_id": "app-c-task-profile",
+        "profile_version": "1.0.0",
+        "prompt_template": "task={task}\nobs={observation}",
+        "tool_budget": 2,
+        "tool_call_limit": 2,
+        "tool_catalog": [
+          "local-search"
+        ]
+      },
+      "kind": "profile",
+      "name": "app-c-task-profile-eedee7b07f72.profile.json"
+    },
+    {
+      "document": {
+        "capabilities": [
+          "local_data_read"
+        ],
+        "failure_types": [
+          "adapter_bad_parameters",
+          "adapter_output_limit"
+        ],
+        "format": "agentflow.tool-definition.experimental",
+        "host_binding": "in-process-worker",
+        "implementation_digest": "ec9b7b5683bcb39e197a7ae3194e15b72afbb4228625a5cfc27d0a9da8721216",
+        "implementation_id": "local-json",
+        "implementation_pin": "experimental-adapter/local-json@1.0.0",
+        "implementation_version": "1.0.0",
+        "max_execution_ms": 1000,
+        "max_request_bytes": 60000,
+        "params": [
+          {
+            "max_bytes": 60000,
+            "name": "document",
+            "required": true,
+            "value_type": "string"
+          },
+          {
+            "max_bytes": 256,
+            "name": "path",
+            "required": false,
+            "value_type": "string"
+          },
+          {
+            "max_bytes": 1024,
+            "name": "where",
+            "required": false,
+            "value_type": "string"
+          },
+          {
+            "max_bytes": 1024,
+            "name": "select",
+            "required": false,
+            "value_type": "string"
+          },
+          {
+            "max_bytes": 8,
+            "name": "max_results",
+            "required": false,
+            "value_type": "int64"
+          }
+        ],
+        "returns": {
+          "max_bytes": 60000,
+          "value_type": "string"
+        },
+        "side_effect": "pure",
+        "tool_id": "local-json",
+        "version": "1.0.0"
+      },
+      "kind": "profile",
+      "name": "local-json-a5186528c231.profile.json"
+    },
+    {
+      "document": {
+        "capabilities": [
+          "local_data_read"
+        ],
+        "failure_types": [
+          "adapter_bad_parameters",
+          "adapter_output_limit",
+          "adapter_timeout",
+          "adapter_cancelled"
+        ],
+        "format": "agentflow.tool-definition.experimental",
+        "host_binding": "in-process-worker",
+        "implementation_digest": "8def12233edc4873d7c32c01a6205bbf10129326e3f58be695f0f9c714e592b2",
+        "implementation_id": "local-search",
+        "implementation_pin": "experimental-adapter/local-search@1.0.0",
+        "implementation_version": "1.0.0",
+        "max_execution_ms": 1000,
+        "max_request_bytes": 60000,
+        "params": [
+          {
+            "max_bytes": 60000,
+            "name": "text",
+            "required": true,
+            "value_type": "string"
+          },
+          {
+            "max_bytes": 1024,
+            "name": "query",
+            "required": true,
+            "value_type": "string"
+          },
+          {
+            "max_bytes": 8,
+            "name": "ignore_case",
+            "required": false,
+            "value_type": "bool"
+          },
+          {
+            "max_bytes": 8,
+            "name": "max_results",
+            "required": false,
+            "value_type": "int64"
+          }
+        ],
+        "returns": {
+          "max_bytes": 60000,
+          "value_type": "string"
+        },
+        "side_effect": "pure",
+        "tool_id": "local-search",
+        "version": "1.0.0"
+      },
+      "kind": "profile",
+      "name": "local-search-4c91f22c3bf8.profile.json"
+    },
+    {
+      "document": {
+        "capabilities": [
+          "local_data_read"
+        ],
+        "failure_types": [
+          "adapter_bad_parameters",
+          "adapter_output_limit"
+        ],
+        "format": "agentflow.tool-definition.experimental",
+        "host_binding": "in-process-worker",
+        "implementation_digest": "8fa218831f4706ce38d821464ac06ef673c4973b5ab16298841d316aa487352f",
+        "implementation_id": "local-validate",
+        "implementation_pin": "experimental-adapter/local-validate@1.0.0",
+        "implementation_version": "1.0.0",
+        "max_execution_ms": 1000,
+        "max_request_bytes": 60000,
+        "params": [
+          {
+            "max_bytes": 30000,
+            "name": "left",
+            "required": true,
+            "value_type": "string"
+          },
+          {
+            "max_bytes": 30000,
+            "name": "right",
+            "required": true,
+            "value_type": "string"
+          },
+          {
+            "max_bytes": 8,
+            "name": "parse_json",
+            "required": false,
+            "value_type": "bool"
+          },
+          {
+            "max_bytes": 2048,
+            "name": "required",
+            "required": false,
+            "value_type": "string"
+          },
+          {
+            "max_bytes": 8,
+            "name": "expect_equal",
+            "required": false,
+            "value_type": "bool"
+          }
+        ],
+        "returns": {
+          "max_bytes": 60000,
+          "value_type": "string"
+        },
+        "side_effect": "pure",
+        "tool_id": "local-validate",
+        "version": "1.0.0"
+      },
+      "kind": "profile",
+      "name": "local-validate-f1b9f157733c.profile.json"
+    },
+    {
+      "document": {
+        "entry_input": "obs=task-one-marker",
+        "format": "agentflow.run-configuration.experimental",
+        "harnesses": [
+          {
+            "digest": "9baec5cbaec96e8b7622297d586858dd57941b3c95ac77a4890e0597b6f833e3",
+            "id": "app-c-task-agent-harness",
+            "version": "1.0.0"
+          },
+          {
+            "digest": "c2a62ead856fe49c9ea52320b5dd646da51a8797e0d3327ff932473f35e2351a",
+            "id": "app-c-memory-proposal-harness",
+            "version": "1.0.0"
+          }
+        ],
+        "id": "app-c-persistent-agent-run",
+        "instructions": {
+          "edit": "publish new Harness/agent/Profile versions after edits and refresh the orchestration and run pins",
+          "open": "restore in a fresh session, open app-c-task-agent with persistent=true, then use task submit/advance",
+          "proposal": "seal the declared base snapshot, prepare the compiled proposal workflow with memory_proposal.inputs, and explicitly resolve its bound proposal",
+          "re_admit": "restore with local_tool_declarations before opening a persistent session or preparing a proposal run",
+          "reopen": "hibernate only at a committed safe point and reopen the same named persistent session",
+          "save": "use studio.project.save for authoring assets and studio.project.save_runtime for canonical registry assets"
+        },
+        "io": {
+          "followup": "agent.task.followup creates a new run; it never mutates a prior run",
+          "input": {
+            "encoding": "obs=<bounded task text> for deterministic finalization",
+            "example": "obs=task-one-marker",
+            "name": "task",
+            "value_type": "string"
+          },
+          "output": {
+            "encoding": "action=final&answer=<task text>",
+            "name": "result",
+            "value_type": "string"
+          }
+        },
+        "local_tool_declarations": [
+          {
+            "adapter_id": "local-search",
+            "operation": "local-text-search@1",
+            "result_cap": 128,
+            "version": "1.0.0"
+          },
+          {
+            "adapter_id": "local-json",
+            "operation": "local-json-transform@1",
+            "result_cap": 128,
+            "version": "1.0.0"
+          },
+          {
+            "adapter_id": "local-validate",
+            "operation": "local-validate-compare@1",
+            "result_cap": 128,
+            "version": "1.0.0"
+          }
+        ],
+        "memory_proposal": {
+          "base_asset": "app-c-task-memory",
+          "base_snapshot_declaration": {
+            "capacity": 4,
+            "entries": {
+              "topic": "alpha-first"
+            },
+            "source": "run_input",
+            "version": "1"
+          },
+          "harness": "app-c-memory-proposal-harness",
+          "identity_digest": "347f3a4c0909d8edb5cb565bb86e64ee4e6b45d57cfc479e7cd8a3e1f7b07148",
+          "inputs": {
+            "snap": "AFMEM1\n{\"capacity\":4,\"content_digest\":\"6f27179c18e5eae8d14e98ee2fb5577319d39657d712ca46ef083fc6a1c9719a\",\"encoding_version\":\"AFMEM1\",\"entries\":[{\"key\":\"topic\",\"value\":\"alpha-first\"}],\"identity_digest\":\"347f3a4c0909d8edb5cb565bb86e64ee4e6b45d57cfc479e7cd8a3e1f7b07148\",\"scope\":\"session:app-c-persistent-agent\",\"snapshot_id\":\"30b71fcc588eca991ddac52b4d47636fbfc76f50deb872f90899df9d584b8f83\",\"source\":\"run_input\",\"version\":\"1\"}",
+            "task": "propose topic"
+          },
+          "outputs": {
+            "contract": "bind with memory.proposal.bind then explicitly accept or reject with memory.proposal.resolve",
+            "node": "proposal"
+          },
+          "scope": "session:app-c-persistent-agent",
+          "workflow": "app-c-memory-proposal-harness"
+        },
+        "orchestration": "app-c-persistent-orchestration",
+        "orchestration_binding_digest": "12bf6226826bb1e72d9839a174f0710490aa6f15632903d30d9523aa29c35d1d",
+        "orchestration_digest": "6f30479cb02f46b116513b2c2147bb938dabff823413e43b2dc1c36b394d82e7",
+        "portability": {
+          "absolute_paths": false,
+          "asset_paths": "project-relative",
+          "external_services": false,
+          "redeclare_local_implementations": true,
+          "runtime_runs_included": false
+        },
+        "profile_digest": "eedee7b07f7274ac0acfd1839ea483f675241c4f7071b865f94fde467290ff34",
+        "profile_id": "app-c-task-profile",
+        "profile_seals": [
+          {
+            "agent": "app-c-task-agent",
+            "definition_digest": "329db43a137ab8d8dce46b11ea1e5544c5c2d315b742a9d5e4a872eb63207459",
+            "instance_id": "agent-inst-159f744810bbf0c9601c5f23f36a95b6c6afa620975db76c4368979143b0a884",
+            "profile_seal_digest": "1f0ce3086ff9de1838e7b8ec2ddc6b1197e51ff3d3f0361533691050f5c60192"
+          }
+        ],
+        "project": "app-c-persistent-agent",
+        "session": {
+          "instance_name": "persistent-task-agent",
+          "name": "app-c-long-lived",
+          "persistent": true
+        },
+        "version": "1.0.0"
+      },
+      "kind": "run_config",
+      "name": "app-c-persistent-agent-run.runconfig.json"
+    }
+  ],
+  "format": "agentflow.authoring-project-bundle.experimental",
+  "format_version": 1,
+  "manifest": {
+    "agents": [
+      "app-c-task-agent.agent.json"
+    ],
+    "format": "agentflow.authoring-project.experimental",
+    "format_version": 1,
+    "harnesses": [
+      "app-c-memory-proposal-harness.harness.json",
+      "app-c-task-agent-harness.harness.json"
+    ],
+    "modules": [],
+    "name": "app-c-persistent-agent",
+    "orchestrations": [
+      "app-c-persistent-orchestration.orchestration.json"
+    ],
+    "profiles": [
+      "app-c-final-provider-413ae32ede46.profile.json",
+      "app-c-task-profile-eedee7b07f72.profile.json",
+      "local-json-a5186528c231.profile.json",
+      "local-search-4c91f22c3bf8.profile.json",
+      "local-validate-f1b9f157733c.profile.json"
+    ],
+    "run_configs": [
+      "app-c-persistent-agent-run.runconfig.json"
+    ],
+    "skills": [
+      "round27-local-skill-1.0.0.skill.json"
+    ],
+    "snapshots": [],
+    "templates": [],
+    "workflows": [
+      "app-c-memory-proposal-harness.workflow.json",
+      "app-c-task-agent-harness.workflow.json"
+    ]
+  }
+}

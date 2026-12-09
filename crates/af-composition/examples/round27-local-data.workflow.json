@@ -1,0 +1,132 @@
+{
+  "budgets": {
+    "advance_turns": 128,
+    "model_calls": 10,
+    "tool_calls": 10
+  },
+  "components": [
+    {
+      "assembly_pin": "experimental-sim/tool-a@sim-1",
+      "behavior": "echo",
+      "name": "tool-a",
+      "prefix": "local",
+      "role": "tool",
+      "support": "simulated",
+      "version": "sim-1"
+    }
+  ],
+  "edges": [
+    {
+      "from": "task",
+      "from_port": "out",
+      "to": "skill-step",
+      "to_port": "in-1"
+    }
+  ],
+  "format": "agentflow.workflow.experimental",
+  "format_version": 1,
+  "modules": [],
+  "name": "round27-agent",
+  "nodes": [
+    {
+      "id": "task",
+      "kind": "input",
+      "name": "task",
+      "value_type": "string"
+    },
+    {
+      "bindings": {},
+      "digest": "7a39a3456569dffd2704eb45625b9ec521740d902723bb16577e8cc1a7bbd21a",
+      "id": "skill-step",
+      "kind": "module",
+      "module": "round27-local-skill",
+      "version": "1.0.0",
+      "skill_digest": "7510348ceea40f3a2527c3d7b0fbc9eacfeae0762f64197f8c220e1a864c6293"
+    }
+  ],
+  "root": "skill-step",
+  "skills": [
+    {
+      "format": "agentflow.skill.experimental",
+      "format_version": 1,
+      "id": "round27-local-skill",
+      "version": "1.0.0",
+      "name": "Round27 local text search",
+      "description": "Searches bounded imported text through the capability-bound local tool.",
+      "purpose": "bounded-local-data",
+      "module": {
+        "format": "agentflow.module.experimental",
+        "format_version": 1,
+        "id": "round27-local-skill",
+        "version": "1.0.0",
+        "inputs": [
+          {
+            "name": "in-1",
+            "value_type": "string",
+            "required": true,
+            "default": null
+          }
+        ],
+        "outputs": [],
+        "params": [],
+        "capabilities": [
+          "local_data_read",
+          "tool-a"
+        ],
+        "body": {
+          "root": "work",
+          "nodes": [
+            {
+              "id": "work",
+              "kind": "tool",
+              "component": "tool-a",
+              "implementation": "local-search"
+            },
+            {
+              "id": "boundary-in-1",
+              "kind": "input",
+              "name": "in-1",
+              "value_type": "string"
+            }
+          ],
+          "edges": [
+            {
+              "from": "boundary-in-1",
+              "from_port": "out",
+              "to": "work",
+              "to_port": "in"
+            }
+          ]
+        },
+        "digest": "7a39a3456569dffd2704eb45625b9ec521740d902723bb16577e8cc1a7bbd21a"
+      },
+      "requirements": {
+        "models": [],
+        "tools": [
+          "tool-a"
+        ],
+        "capabilities": [
+          "local_data_read",
+          "tool-a"
+        ]
+      },
+      "dependencies": {
+        "prompt": [],
+        "context": [],
+        "memory": []
+      },
+      "constraints": {
+        "max_tool_calls": 2,
+        "effects": "read"
+      },
+      "failure_outputs": [],
+      "origin": {
+        "document": null,
+        "nodes": [
+          "work"
+        ]
+      },
+      "digest": "7510348ceea40f3a2527c3d7b0fbc9eacfeae0762f64197f8c220e1a864c6293"
+    }
+  ]
+}

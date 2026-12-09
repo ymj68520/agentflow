@@ -1,0 +1,23 @@
+{
+  "format": "agentflow.workflow.experimental",
+  "format_version": 1,
+  "name": "round32-resume",
+  "root": "flow",
+  "nodes": [
+    {"id": "topic", "kind": "input", "name": "topic", "value_type": "string"},
+    {"id": "flow", "kind": "sequence", "children": ["first", "second", "final"]},
+    {"id": "first", "kind": "tool", "component": "first-tool", "side_effect": "pure", "max_attempts": 2, "retry_unknown": true},
+    {"id": "second", "kind": "tool", "component": "second-tool"},
+    {"id": "final", "kind": "agent", "component": "final-agent"}
+  ],
+  "edges": [
+    {"from": "topic", "from_port": "out", "to": "first", "to_port": "in"},
+    {"from": "first", "from_port": "out", "to": "second", "to_port": "in"},
+    {"from": "second", "from_port": "out", "to": "final", "to_port": "in"}
+  ],
+  "components": [
+    {"name": "first-tool", "version": "sim-1", "role": "tool", "behavior": "prefix", "prefix": "first", "assembly_pin": "experimental-sim/first-tool@sim-1", "support": "simulated"},
+    {"name": "second-tool", "version": "sim-1", "role": "tool", "behavior": "prefix", "prefix": "second", "assembly_pin": "experimental-sim/second-tool@sim-1", "support": "simulated"},
+    {"name": "final-agent", "version": "sim-1", "role": "agent", "behavior": "prefix", "prefix": "final", "assembly_pin": "experimental-sim/final-agent@sim-1", "support": "simulated"}
+  ]
+}

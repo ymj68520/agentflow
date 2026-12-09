@@ -1,0 +1,25 @@
+{
+  "format": "agentflow.workflow.experimental",
+  "format_version": 1,
+  "name": "workflow-output",
+  "root": "echo",
+  "nodes": [
+    {"id": "topic", "kind": "input", "name": "topic"},
+    {"id": "echo", "kind": "tool", "component": "echo-tool"},
+    {"id": "summary", "kind": "output", "name": "summary"}
+  ],
+  "edges": [
+    {"from": "topic", "from_port": "out", "to": "echo", "to_port": "in"},
+    {"from": "echo", "from_port": "out", "to": "summary", "to_port": "in"}
+  ],
+  "components": [
+    {
+      "name": "echo-tool",
+      "version": "sim-1",
+      "role": "tool",
+      "behavior": "echo",
+      "assembly_pin": "experimental-sim/echo-tool@sim-1",
+      "support": "simulated"
+    }
+  ]
+}

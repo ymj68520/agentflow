@@ -1,0 +1,47 @@
+{
+  "format": "agentflow.workflow.experimental",
+  "format_version": 1,
+  "name": "loop-local-escape",
+  "root": "flow",
+  "nodes": [
+    {"id": "topic", "kind": "input", "name": "topic", "value_type": "string", "default": "tide"},
+    {"id": "marker", "kind": "tool", "component": "marker-tool"},
+    {"id": "scan", "kind": "loop", "items": ["alpha", "beta"], "body": "pair"},
+    {"id": "pair", "kind": "tool", "component": "pair-tool"},
+    {"id": "outside", "kind": "tool", "component": "outside-tool"},
+    {"id": "flow", "kind": "sequence", "children": ["marker", "scan", "outside"]}
+  ],
+  "edges": [
+    {"from": "topic", "from_port": "out", "to": "marker", "to_port": "in"},
+    {"from": "marker", "from_port": "out", "to": "scan", "to_port": "local"},
+    {"from": "scan", "from_port": "item", "to": "pair", "to_port": "in"},
+    {"from": "scan", "from_port": "local", "to": "pair", "to_port": "context"},
+    {"from": "scan", "from_port": "local", "to": "outside", "to_port": "in"}
+  ],
+  "components": [
+    {
+      "name": "marker-tool",
+      "version": "sim-1",
+      "role": "tool",
+      "behavior": "echo",
+      "assembly_pin": "experimental-sim/marker-tool@sim-1",
+      "support": "simulated"
+    },
+    {
+      "name": "pair-tool",
+      "version": "sim-1",
+      "role": "tool",
+      "behavior": "pair",
+      "assembly_pin": "experimental-sim/pair-tool@sim-1",
+      "support": "simulated"
+    },
+    {
+      "name": "outside-tool",
+      "version": "sim-1",
+      "role": "tool",
+      "behavior": "echo",
+      "assembly_pin": "experimental-sim/outside-tool@sim-1",
+      "support": "simulated"
+    }
+  ]
+}

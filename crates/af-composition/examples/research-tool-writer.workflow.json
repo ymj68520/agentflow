@@ -1,0 +1,50 @@
+{
+  "format": "agentflow.workflow.experimental",
+  "format_version": 1,
+  "name": "research-tool-writer",
+  "root": "flow",
+  "nodes": [
+    {"id": "topic", "kind": "input", "name": "topic"},
+    {"id": "brief", "kind": "input", "name": "brief"},
+    {"id": "research", "kind": "agent", "component": "research-agent"},
+    {"id": "lookup", "kind": "tool", "component": "source-lookup"},
+    {"id": "writer", "kind": "agent", "component": "writer-agent"},
+    {"id": "flow", "kind": "sequence", "children": ["research", "lookup", "writer"]}
+  ],
+  "edges": [
+    {"from": "topic", "from_port": "out", "to": "research", "to_port": "in"},
+    {"from": "brief", "from_port": "out", "to": "research", "to_port": "context"},
+    {"from": "research", "from_port": "out", "to": "lookup", "to_port": "in"},
+    {"from": "lookup", "from_port": "out", "to": "writer", "to_port": "in"},
+    {"from": "research", "from_port": "out", "to": "writer", "to_port": "context"}
+  ],
+  "components": [
+    {
+      "name": "research-agent",
+      "version": "sim-1",
+      "role": "agent",
+      "behavior": "prefix",
+      "prefix": "notes",
+      "assembly_pin": "experimental-sim/research-agent@sim-1",
+      "support": "simulated"
+    },
+    {
+      "name": "source-lookup",
+      "version": "sim-1",
+      "role": "tool",
+      "behavior": "prefix",
+      "prefix": "sources",
+      "assembly_pin": "experimental-sim/source-lookup@sim-1",
+      "support": "simulated"
+    },
+    {
+      "name": "writer-agent",
+      "version": "sim-1",
+      "role": "agent",
+      "behavior": "join",
+      "prefix": "summary",
+      "assembly_pin": "experimental-sim/writer-agent@sim-1",
+      "support": "simulated"
+    }
+  ]
+}

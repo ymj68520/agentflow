@@ -1,0 +1,150 @@
+{
+  "format": "agentflow.skill.experimental",
+  "format_version": 1,
+  "id": "organize-note",
+  "version": "1.0.0",
+  "name": "Organize Note",
+  "description": "Organizes free text through one bounded model step and verifies the committed result.",
+  "purpose": "information-organizing",
+  "module": {
+    "format": "agentflow.module.experimental",
+    "format_version": 1,
+    "id": "organize-note",
+    "version": "1.0.0",
+    "digest": "b2664297539e2e44691111ff683f1c00cdcffa62633a689ea51b1cf51e623f4f",
+    "inputs": [
+      {
+        "name": "task",
+        "value_type": "string",
+        "required": true,
+        "default": null
+      }
+    ],
+    "outputs": [
+      {
+        "name": "result",
+        "value_type": "string",
+        "required": true,
+        "default": null
+      }
+    ],
+    "params": [
+      {
+        "name": "tone",
+        "value_type": "string",
+        "default": "concise"
+      }
+    ],
+    "capabilities": [
+      "note-model",
+      "note-verify"
+    ],
+    "body": {
+      "root": "seq",
+      "nodes": [
+        {
+          "id": "in-task",
+          "kind": "input",
+          "name": "task",
+          "value_type": "string"
+        },
+        {
+          "id": "in-tone",
+          "kind": "input",
+          "name": "tone",
+          "value_type": "string"
+        },
+        {
+          "id": "model",
+          "kind": "agent",
+          "component": "note-model",
+          "prefix": "thought"
+        },
+        {
+          "id": "verify",
+          "kind": "tool",
+          "component": "note-verify",
+          "prefix": "verify"
+        },
+        {
+          "id": "seq",
+          "kind": "sequence",
+          "children": [
+            "model",
+            "verify"
+          ]
+        },
+        {
+          "id": "out-result",
+          "kind": "output",
+          "name": "result"
+        }
+      ],
+      "edges": [
+        {
+          "from": "in-task",
+          "from_port": "out",
+          "to": "model",
+          "to_port": "in"
+        },
+        {
+          "from": "in-tone",
+          "from_port": "out",
+          "to": "model",
+          "to_port": "context"
+        },
+        {
+          "from": "model",
+          "from_port": "out",
+          "to": "verify",
+          "to_port": "in"
+        },
+        {
+          "from": "verify",
+          "from_port": "out",
+          "to": "out-result",
+          "to_port": "in"
+        }
+      ]
+    }
+  },
+  "requirements": {
+    "models": [
+      "note-model"
+    ],
+    "tools": [
+      "note-model",
+      "note-verify"
+    ],
+    "capabilities": [
+      "note-model",
+      "note-verify"
+    ]
+  },
+  "dependencies": {
+    "prompt": [
+      "note-template"
+    ],
+    "context": [
+      "task"
+    ],
+    "memory": []
+  },
+  "constraints": {
+    "max_turns": 8,
+    "max_model_calls": 2,
+    "max_tool_calls": 2,
+    "effects": "read"
+  },
+  "failure_outputs": [
+    "result"
+  ],
+  "origin": {
+    "document": null,
+    "nodes": [
+      "model",
+      "verify"
+    ]
+  },
+  "digest": "e09dc301768d6df65ea22c9da9125c786e84330b57cdba87c1dbb35e0586b2ca"
+}

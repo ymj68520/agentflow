@@ -1,0 +1,82 @@
+[package]
+name = "af-composition"
+description = "User workflow composition over the frozen opcode set: validate a component graph, lower it to Canonical Semantic IR, compile through af-compiler, and execute through the existing durability journal and reference reducer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+af-compiler = { path = "../af-compiler" }
+af-computation = { path = "../af-computation" }
+af-contract = { path = "../af-contract" }
+af-core = { path = "../af-core" }
+af-durability = { path = "../af-durability" }
+af-effect = { path = "../af-effect" }
+af-execution = { path = "../af-execution" }
+af-failure = { path = "../af-failure" }
+af-flow = { path = "../af-flow" }
+af-idl = { path = "../af-idl" }
+af-ir = { path = "../af-ir" }
+# Round29: the durable run store mirrors committed turn facts through the
+# already-admitted P33-P46 restricted local durable prototype and the P43
+# sealed local store authority. Workspace-internal reuse; no new external
+# dependency (af-spec already depends on this crate the same way).
+af-audit-runtime = { path = "../af-audit-runtime" }
+af-recovery = { path = "../af-recovery" }
+af-reference-interpreter = { path = "../af-reference-interpreter" }
+af-resource = { path = "../af-resource" }
+af-semantic = { path = "../af-semantic" }
+af-spec = { path = "../af-spec" }
+af-usage = { path = "../af-usage" }
+serde_json = "1"
+# AF-R24-LIVE-GRANT-001: the Round24 live-provider transport is the only
+# consumer. Exact-pinned pure-Rust TLS 1.3 client stack (ring backend, no
+# aws-lc-rs, no tokio/async); every version is a local-cache hit and the
+# offline `--locked` build is verified. See
+# engineering/policies/round24-live-provider-grant.md §四.
+rustls = { version = "=0.23.43", default-features = false, features = [
+    "ring",
+    "std",
+    "logging",
+    "tls12",
+] }
+webpki-roots = "=1.0.9"
+
+[dev-dependencies]
+af-worker-protocol = { path = "../af-worker-protocol" }
+
+[[bin]]
+name = "af-compose"
+path = "src/bin/af-compose.rs"
+
+[[bin]]
+name = "af-session"
+path = "src/bin/af-session.rs"
+
+[[bin]]
+name = "af-bridge"
+path = "src/bin/af-bridge.rs"
+
+# Round38 user launcher: foreground supervisor of the installed package's
+# single af-bridge child. Owner-approved minimal scope (2026-12-04): no
+# daemon, no autostart, no restart-on-failure, installed-package mode only.
+[[bin]]
+name = "af-launch"
+path = "src/bin/af-launch.rs"
+
+[[bin]]
+name = "af-mcp-local-round28"
+path = "src/bin/af-mcp-local-round28.rs"
+
+[[bin]]
+name = "af-replay-r31"
+path = "src/bin/af-replay-r31.rs"
+
+[[bin]]
+name = "af-resume-r32"
+path = "src/bin/af-resume-r32.rs"
+
+[lints]
+workspace = true

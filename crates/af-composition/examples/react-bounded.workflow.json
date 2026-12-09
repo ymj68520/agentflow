@@ -1,0 +1,102 @@
+{
+  "format": "agentflow.workflow.experimental",
+  "format_version": 1,
+  "name": "react-bounded",
+  "lowering": "COMPILE_TIME_BOUNDED_UNROLLING",
+  "root": "start1",
+  "nodes": [
+    {"id": "task", "kind": "input", "name": "task", "value_type": "string", "default": "research tides"},
+    {"id": "start1", "kind": "sequence", "children": ["model1", "parse1", "decide1"]},
+    {"id": "model1", "kind": "agent", "component": "react-model"},
+    {"id": "parse1", "kind": "tool", "component": "react-parser"},
+    {
+      "id": "decide1",
+      "kind": "branch",
+      "selector": 0,
+      "cases": [
+        {"ordinal": 1, "child": "toolpath1"},
+        {"ordinal": 2, "child": "finish1"},
+        {"ordinal": 3, "child": "unknown1"}
+      ]
+    },
+    {"id": "toolpath1", "kind": "sequence", "children": ["react1", "assemble1", "model2", "parse2", "decide2"]},
+    {"id": "react1", "kind": "tool", "component": "react-tool"},
+    {"id": "assemble1", "kind": "tool", "component": "ctx-assembler"},
+    {"id": "model2", "kind": "agent", "component": "react-model"},
+    {"id": "parse2", "kind": "tool", "component": "react-parser"},
+    {
+      "id": "decide2",
+      "kind": "branch",
+      "selector": 0,
+      "cases": [
+        {"ordinal": 1, "child": "limit2"},
+        {"ordinal": 2, "child": "finish2"},
+        {"ordinal": 3, "child": "unknown2"}
+      ]
+    },
+    {"id": "finish1", "kind": "tool", "component": "stop-echo"},
+    {"id": "finish2", "kind": "tool", "component": "stop-echo"},
+    {"id": "unknown1", "kind": "tool", "component": "fail-unknown"},
+    {"id": "unknown2", "kind": "tool", "component": "fail-unknown"},
+    {"id": "limit2", "kind": "tool", "component": "fail-limit"}
+  ],
+  "edges": [
+    {"from": "task", "from_port": "out", "to": "model1", "to_port": "in"},
+    {"from": "model1", "from_port": "out", "to": "parse1", "to_port": "in"},
+    {"from": "parse1", "from_port": "code", "to": "decide1", "to_port": "selector"},
+    {"from": "model1", "from_port": "out", "to": "react1", "to_port": "in"},
+    {"from": "react1", "from_port": "out", "to": "assemble1", "to_port": "in"},
+    {"from": "model1", "from_port": "out", "to": "assemble1", "to_port": "context"},
+    {"from": "task", "from_port": "out", "to": "model2", "to_port": "in"},
+    {"from": "assemble1", "from_port": "out", "to": "model2", "to_port": "context"},
+    {"from": "model2", "from_port": "out", "to": "parse2", "to_port": "in"},
+    {"from": "parse2", "from_port": "code", "to": "decide2", "to_port": "selector"},
+    {"from": "model1", "from_port": "out", "to": "finish1", "to_port": "in"},
+    {"from": "model2", "from_port": "out", "to": "finish2", "to_port": "in"},
+    {"from": "task", "from_port": "out", "to": "unknown1", "to_port": "in"},
+    {"from": "task", "from_port": "out", "to": "unknown2", "to_port": "in"},
+    {"from": "task", "from_port": "out", "to": "limit2", "to_port": "in"}
+  ],
+  "components": [
+    {
+      "name": "react-model", "version": "sim-1", "role": "agent",
+      "behavior": "react_model", "prefix": "search",
+      "assembly_pin": "experimental-sim/react-model@sim-1", "support": "simulated"
+    },
+    {
+      "name": "react-parser", "version": "sim-1", "role": "tool",
+      "behavior": "react_parser",
+      "assembly_pin": "experimental-sim/react-parser@sim-1", "support": "simulated"
+    },
+    {
+      "name": "react-tool", "version": "sim-1", "role": "tool",
+      "behavior": "react_tool",
+      "tool_catalog": ["search"],
+      "failure": "agentflow.test.semantic@1/UnknownTool",
+      "assembly_pin": "experimental-sim/react-tool@sim-1", "support": "simulated"
+    },
+    {
+      "name": "ctx-assembler", "version": "sim-1", "role": "tool",
+      "behavior": "join", "prefix": "ctx",
+      "assembly_pin": "experimental-sim/ctx-assembler@sim-1", "support": "simulated"
+    },
+    {
+      "name": "stop-echo", "version": "sim-1", "role": "tool",
+      "behavior": "echo",
+      "assembly_pin": "experimental-sim/stop-echo@sim-1", "support": "simulated"
+    },
+    {
+      "name": "fail-unknown", "version": "sim-1", "role": "tool",
+      "behavior": "fail",
+      "failure": "agentflow.test.semantic@1/UnknownTool",
+      "assembly_pin": "experimental-sim/fail-unknown@sim-1", "support": "simulated"
+    },
+    {
+      "name": "fail-limit", "version": "sim-1", "role": "tool",
+      "behavior": "fail",
+      "failure": "agentflow.test.semantic@1/StepBudget",
+      "assembly_pin": "experimental-sim/fail-limit@sim-1", "support": "simulated"
+    }
+  ],
+  "budgets": {"model_calls": 4, "tool_calls": 6, "invocations": 10}
+}

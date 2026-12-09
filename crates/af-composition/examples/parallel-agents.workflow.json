@@ -1,0 +1,23 @@
+{
+  "format": "agentflow.workflow.experimental",
+  "format_version": 1,
+  "name": "parallel-agents",
+  "root": "crew",
+  "nodes": [
+    {"id": "topic", "kind": "input", "name": "topic", "value_type": "string", "default": "tide"},
+    {"id": "crew", "kind": "parallel", "branches": ["agent-one", "agent-two", "scout"]},
+    {"id": "agent-one", "kind": "agent", "component": "agent-one"},
+    {"id": "agent-two", "kind": "agent", "component": "agent-two"},
+    {"id": "scout", "kind": "tool", "component": "scout-tool"}
+  ],
+  "edges": [
+    {"from": "topic", "from_port": "out", "to": "agent-one", "to_port": "in"},
+    {"from": "topic", "from_port": "out", "to": "agent-two", "to_port": "in"},
+    {"from": "topic", "from_port": "out", "to": "scout", "to_port": "in"}
+  ],
+  "components": [
+    {"name": "agent-one", "version": "sim-1", "role": "agent", "behavior": "prefix", "prefix": "one", "assembly_pin": "experimental-sim/agent-one@sim-1", "support": "simulated"},
+    {"name": "agent-two", "version": "sim-1", "role": "agent", "behavior": "prefix", "prefix": "two", "assembly_pin": "experimental-sim/agent-two@sim-1", "support": "simulated"},
+    {"name": "scout-tool", "version": "sim-1", "role": "tool", "behavior": "prefix", "prefix": "scout", "assembly_pin": "experimental-sim/scout-tool@sim-1", "support": "simulated"}
+  ]
+}

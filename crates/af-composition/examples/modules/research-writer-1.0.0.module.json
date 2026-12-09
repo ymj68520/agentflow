@@ -1,0 +1,99 @@
+{
+  "format": "agentflow.module.experimental",
+  "format_version": 1,
+  "id": "research-writer",
+  "version": "1.0.0",
+  "inputs": [
+    {
+      "name": "topic",
+      "value_type": "string",
+      "required": true,
+      "default": null
+    }
+  ],
+  "outputs": [
+    {
+      "name": "result",
+      "value_type": "string",
+      "required": true,
+      "default": null
+    }
+  ],
+  "params": [
+    {
+      "name": "style",
+      "value_type": "string",
+      "default": "brief"
+    }
+  ],
+  "capabilities": [
+    "research-agent",
+    "writer-agent"
+  ],
+  "body": {
+    "root": "seq",
+    "nodes": [
+      {
+        "id": "in-topic",
+        "kind": "input",
+        "name": "topic",
+        "value_type": "string"
+      },
+      {
+        "id": "in-style",
+        "kind": "input",
+        "name": "style",
+        "value_type": "string"
+      },
+      {
+        "id": "research",
+        "kind": "agent",
+        "component": "research-agent"
+      },
+      {
+        "id": "writer",
+        "kind": "agent",
+        "component": "writer-agent"
+      },
+      {
+        "id": "seq",
+        "kind": "sequence",
+        "children": [
+          "research",
+          "writer"
+        ]
+      },
+      {
+        "id": "out-result",
+        "kind": "output",
+        "name": "result"
+      }
+    ],
+    "edges": [
+      {
+        "from": "in-topic",
+        "from_port": "out",
+        "to": "research",
+        "to_port": "in"
+      },
+      {
+        "from": "research",
+        "from_port": "out",
+        "to": "writer",
+        "to_port": "in"
+      },
+      {
+        "from": "in-style",
+        "from_port": "out",
+        "to": "writer",
+        "to_port": "context"
+      },
+      {
+        "from": "writer",
+        "from_port": "out",
+        "to": "out-result",
+        "to_port": "in"
+      }
+    ]
+  }
+}

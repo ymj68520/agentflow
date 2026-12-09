@@ -1,0 +1,79 @@
+{
+  "format": "agentflow.workflow.experimental",
+  "format_version": 1,
+  "name": "nested-select-retry-handle",
+  "root": "decision",
+  "nodes": [
+    {"id": "topic", "kind": "input", "name": "topic"},
+    {
+      "id": "decision",
+      "kind": "branch",
+      "selector": 1,
+      "cases": [
+        {"ordinal": 1, "child": "guarded"},
+        {"ordinal": 2, "child": "other"}
+      ]
+    },
+    {
+      "id": "guarded",
+      "kind": "handle",
+      "child": "again",
+      "handler": "recovery",
+      "failure": {
+        "specification_id": "agentflow.test.semantic@1",
+        "type_name": "User",
+        "digest_hex": "4db8cdf6ac53afcb0b011496db71d941304ebe57e2a6c1529bc27af754b40e5c"
+      }
+    },
+    {"id": "again", "kind": "retry", "child": "flaky"},
+    {"id": "flaky", "kind": "tool", "component": "flaky-tool"},
+    {"id": "recovery", "kind": "agent", "component": "recovery-agent"},
+    {"id": "other", "kind": "sequence", "children": ["scan", "decoy"]},
+    {"id": "scan", "kind": "loop", "items": ["hidden"], "body": "echo"},
+    {"id": "echo", "kind": "tool", "component": "echo-tool"},
+    {"id": "decoy", "kind": "tool", "component": "decoy-tool"}
+  ],
+  "edges": [
+    {"from": "topic", "from_port": "out", "to": "flaky", "to_port": "in"},
+    {"from": "topic", "from_port": "out", "to": "recovery", "to_port": "in"},
+    {"from": "topic", "from_port": "out", "to": "recovery", "to_port": "context"},
+    {"from": "scan", "from_port": "item", "to": "echo", "to_port": "in"},
+    {"from": "topic", "from_port": "out", "to": "decoy", "to_port": "in"}
+  ],
+  "components": [
+    {
+      "name": "flaky-tool",
+      "version": "sim-1",
+      "role": "tool",
+      "behavior": "fail",
+      "failure": "agentflow.test.semantic@1/User",
+      "assembly_pin": "experimental-sim/flaky-tool@sim-1",
+      "support": "simulated"
+    },
+    {
+      "name": "recovery-agent",
+      "version": "sim-1",
+      "role": "agent",
+      "behavior": "prefix",
+      "prefix": "recovered",
+      "assembly_pin": "experimental-sim/recovery-agent@sim-1",
+      "support": "simulated"
+    },
+    {
+      "name": "echo-tool",
+      "version": "sim-1",
+      "role": "tool",
+      "behavior": "echo",
+      "assembly_pin": "experimental-sim/echo-tool@sim-1",
+      "support": "simulated"
+    },
+    {
+      "name": "decoy-tool",
+      "version": "sim-1",
+      "role": "tool",
+      "behavior": "echo",
+      "assembly_pin": "experimental-sim/decoy-tool@sim-1",
+      "support": "simulated"
+    }
+  ]
+}

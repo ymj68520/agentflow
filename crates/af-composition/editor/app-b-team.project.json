@@ -1,0 +1,3462 @@
+{
+  "assets": [
+    {
+      "document": {
+        "budgets": {
+          "advance_turns": 64,
+          "invocations": 6,
+          "model_calls": 2,
+          "tool_calls": 2
+        },
+        "components": [
+          {
+            "assembly_pin": "experimental-sim/appb-analyst-model@1.0.0",
+            "behavior": "react_model",
+            "name": "appb-analyst-model",
+            "prefix": "",
+            "role": "agent",
+            "support": "simulated",
+            "version": "1.0.0"
+          },
+          {
+            "assembly_pin": "experimental-sim/appb-analyst-prompt@1.0.0",
+            "behavior": "prompt",
+            "name": "appb-analyst-prompt",
+            "prefix": "document={in};path=/matches",
+            "role": "tool",
+            "support": "simulated",
+            "version": "1.0.0"
+          },
+          {
+            "assembly_pin": "experimental-sim/appb-analyst-tool@1.0.0",
+            "behavior": "echo",
+            "name": "appb-analyst-tool",
+            "prefix": "",
+            "role": "tool",
+            "support": "simulated",
+            "version": "1.0.0"
+          }
+        ],
+        "edges": [
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "p1",
+            "to_port": "in"
+          },
+          {
+            "from": "p1",
+            "from_port": "out",
+            "to": "t1",
+            "to_port": "in"
+          },
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "m1",
+            "to_port": "in"
+          },
+          {
+            "from": "t1",
+            "from_port": "out",
+            "to": "m1",
+            "to_port": "context"
+          }
+        ],
+        "format": "agentflow.workflow.experimental",
+        "format_version": 1,
+        "invocation_policies": [
+          {
+            "adapter_id": null,
+            "allowed_failures": [],
+            "cancel_timeout_ms": null,
+            "cancellation": "cooperative",
+            "completion_timeout_ms": 5000,
+            "dispatch_timeout_ms": null,
+            "logical_deadline_turns": null,
+            "max_attempts": 1,
+            "max_pending": 2,
+            "max_request_bytes": null,
+            "max_response_bytes": null,
+            "node_id": "m1",
+            "policy_digest": "e7dd57ef3d0ae314d5f0f16b02800f4a750371dbe082f2b38f059743bde21c02",
+            "profile_id": null,
+            "profile_version": null,
+            "queue_timeout_ms": null,
+            "retry_unknown": false,
+            "side_effect": "pure"
+          },
+          {
+            "adapter_id": null,
+            "allowed_failures": [],
+            "cancel_timeout_ms": null,
+            "cancellation": "cooperative",
+            "completion_timeout_ms": 5000,
+            "dispatch_timeout_ms": null,
+            "logical_deadline_turns": null,
+            "max_attempts": 1,
+            "max_pending": 2,
+            "max_request_bytes": null,
+            "max_response_bytes": null,
+            "node_id": "t1",
+            "policy_digest": "e664101c2291b398d0f6f5a8c95fe6eaddca27237bb8e77ccbc9d64a68d4af89",
+            "profile_id": null,
+            "profile_version": null,
+            "queue_timeout_ms": null,
+            "retry_unknown": false,
+            "side_effect": "pure"
+          }
+        ],
+        "name": "app-b-analyst-harness",
+        "nodes": [
+          {
+            "id": "task",
+            "kind": "input",
+            "name": "task",
+            "value_type": "string"
+          },
+          {
+            "component": "appb-analyst-prompt",
+            "id": "p1",
+            "kind": "tool"
+          },
+          {
+            "component": "appb-analyst-tool",
+            "id": "t1",
+            "kind": "tool"
+          },
+          {
+            "component": "appb-analyst-model",
+            "id": "m1",
+            "kind": "agent"
+          },
+          {
+            "children": [
+              "p1",
+              "t1",
+              "m1"
+            ],
+            "id": "main",
+            "kind": "sequence"
+          }
+        ],
+        "root": "main"
+      },
+      "kind": "workflow",
+      "name": "app-b-analyst-harness.workflow.json"
+    },
+    {
+      "document": {
+        "budgets": {
+          "advance_turns": 128,
+          "invocations": 8,
+          "model_calls": 4,
+          "tool_calls": 4
+        },
+        "components": [
+          {
+            "assembly_pin": "experimental-sim/appbd-analyst-model@1.0.0",
+            "behavior": "react_model",
+            "name": "appbd-analyst-model",
+            "prefix": "",
+            "role": "agent",
+            "support": "simulated",
+            "version": "1.0.0"
+          },
+          {
+            "assembly_pin": "experimental-sim/appbd-analyst-tool@1.0.0",
+            "behavior": "echo",
+            "name": "appbd-analyst-tool",
+            "prefix": "",
+            "role": "tool",
+            "support": "simulated",
+            "version": "1.0.0"
+          }
+        ],
+        "edges": [
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "m1",
+            "to_port": "in"
+          },
+          {
+            "from": "m1",
+            "from_port": "out",
+            "to": "t1",
+            "to_port": "in"
+          },
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "m2",
+            "to_port": "in"
+          },
+          {
+            "from": "t1",
+            "from_port": "out",
+            "to": "m2",
+            "to_port": "context"
+          }
+        ],
+        "format": "agentflow.workflow.experimental",
+        "format_version": 1,
+        "invocation_policies": [
+          {
+            "adapter_id": null,
+            "allowed_failures": [],
+            "cancel_timeout_ms": null,
+            "cancellation": "cooperative",
+            "completion_timeout_ms": 5000,
+            "dispatch_timeout_ms": null,
+            "logical_deadline_turns": null,
+            "max_attempts": 1,
+            "max_pending": 2,
+            "max_request_bytes": null,
+            "max_response_bytes": null,
+            "node_id": "m1",
+            "policy_digest": "e7dd57ef3d0ae314d5f0f16b02800f4a750371dbe082f2b38f059743bde21c02",
+            "profile_id": null,
+            "profile_version": null,
+            "queue_timeout_ms": null,
+            "retry_unknown": false,
+            "side_effect": "pure"
+          },
+          {
+            "adapter_id": null,
+            "allowed_failures": [],
+            "cancel_timeout_ms": null,
+            "cancellation": "cooperative",
+            "completion_timeout_ms": 5000,
+            "dispatch_timeout_ms": null,
+            "logical_deadline_turns": null,
+            "max_attempts": 1,
+            "max_pending": 2,
+            "max_request_bytes": null,
+            "max_response_bytes": null,
+            "node_id": "m2",
+            "policy_digest": "35af86ec1427f2d965debea67b22c2e9e2c152ff6fee62d63e758fd865ed7c3a",
+            "profile_id": null,
+            "profile_version": null,
+            "queue_timeout_ms": null,
+            "retry_unknown": false,
+            "side_effect": "pure"
+          },
+          {
+            "adapter_id": null,
+            "allowed_failures": [],
+            "cancel_timeout_ms": null,
+            "cancellation": "cooperative",
+            "completion_timeout_ms": 5000,
+            "dispatch_timeout_ms": null,
+            "logical_deadline_turns": null,
+            "max_attempts": 1,
+            "max_pending": 2,
+            "max_request_bytes": null,
+            "max_response_bytes": null,
+            "node_id": "t1",
+            "policy_digest": "e664101c2291b398d0f6f5a8c95fe6eaddca27237bb8e77ccbc9d64a68d4af89",
+            "profile_id": null,
+            "profile_version": null,
+            "queue_timeout_ms": null,
+            "retry_unknown": false,
+            "side_effect": "pure"
+          }
+        ],
+        "name": "app-b-durable-analyst-harness",
+        "nodes": [
+          {
+            "id": "task",
+            "kind": "input",
+            "name": "task",
+            "value_type": "string"
+          },
+          {
+            "component": "appbd-analyst-model",
+            "id": "m1",
+            "kind": "agent"
+          },
+          {
+            "component": "appbd-analyst-tool",
+            "id": "t1",
+            "kind": "tool"
+          },
+          {
+            "component": "appbd-analyst-model",
+            "id": "m2",
+            "kind": "agent"
+          },
+          {
+            "children": [
+              "m1",
+              "t1",
+              "m2"
+            ],
+            "id": "main",
+            "kind": "sequence"
+          }
+        ],
+        "root": "main"
+      },
+      "kind": "workflow",
+      "name": "app-b-durable-analyst-harness.workflow.json"
+    },
+    {
+      "document": {
+        "budgets": {
+          "advance_turns": 128,
+          "invocations": 8,
+          "model_calls": 4,
+          "tool_calls": 4
+        },
+        "components": [
+          {
+            "assembly_pin": "experimental-sim/appbd-searcher-model@1.0.0",
+            "behavior": "react_model",
+            "name": "appbd-searcher-model",
+            "prefix": "",
+            "role": "agent",
+            "support": "simulated",
+            "version": "1.0.0"
+          },
+          {
+            "assembly_pin": "experimental-sim/appbd-searcher-tool@1.0.0",
+            "behavior": "echo",
+            "name": "appbd-searcher-tool",
+            "prefix": "",
+            "role": "tool",
+            "support": "simulated",
+            "version": "1.0.0"
+          }
+        ],
+        "edges": [
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "m1",
+            "to_port": "in"
+          },
+          {
+            "from": "m1",
+            "from_port": "out",
+            "to": "t1",
+            "to_port": "in"
+          },
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "m2",
+            "to_port": "in"
+          },
+          {
+            "from": "t1",
+            "from_port": "out",
+            "to": "m2",
+            "to_port": "context"
+          }
+        ],
+        "format": "agentflow.workflow.experimental",
+        "format_version": 1,
+        "invocation_policies": [
+          {
+            "adapter_id": null,
+            "allowed_failures": [],
+            "cancel_timeout_ms": null,
+            "cancellation": "cooperative",
+            "completion_timeout_ms": 5000,
+            "dispatch_timeout_ms": null,
+            "logical_deadline_turns": null,
+            "max_attempts": 1,
+            "max_pending": 2,
+            "max_request_bytes": null,
+            "max_response_bytes": null,
+            "node_id": "m1",
+            "policy_digest": "e7dd57ef3d0ae314d5f0f16b02800f4a750371dbe082f2b38f059743bde21c02",
+            "profile_id": null,
+            "profile_version": null,
+            "queue_timeout_ms": null,
+            "retry_unknown": false,
+            "side_effect": "pure"
+          },
+          {
+            "adapter_id": null,
+            "allowed_failures": [],
+            "cancel_timeout_ms": null,
+            "cancellation": "cooperative",
+            "completion_timeout_ms": 5000,
+            "dispatch_timeout_ms": null,
+            "logical_deadline_turns": null,
+            "max_attempts": 1,
+            "max_pending": 2,
+            "max_request_bytes": null,
+            "max_response_bytes": null,
+            "node_id": "m2",
+            "policy_digest": "35af86ec1427f2d965debea67b22c2e9e2c152ff6fee62d63e758fd865ed7c3a",
+            "profile_id": null,
+            "profile_version": null,
+            "queue_timeout_ms": null,
+            "retry_unknown": false,
+            "side_effect": "pure"
+          },
+          {
+            "adapter_id": null,
+            "allowed_failures": [],
+            "cancel_timeout_ms": null,
+            "cancellation": "cooperative",
+            "completion_timeout_ms": 5000,
+            "dispatch_timeout_ms": null,
+            "logical_deadline_turns": null,
+            "max_attempts": 1,
+            "max_pending": 2,
+            "max_request_bytes": null,
+            "max_response_bytes": null,
+            "node_id": "t1",
+            "policy_digest": "e664101c2291b398d0f6f5a8c95fe6eaddca27237bb8e77ccbc9d64a68d4af89",
+            "profile_id": null,
+            "profile_version": null,
+            "queue_timeout_ms": null,
+            "retry_unknown": false,
+            "side_effect": "pure"
+          }
+        ],
+        "name": "app-b-durable-searcher-harness",
+        "nodes": [
+          {
+            "id": "task",
+            "kind": "input",
+            "name": "task",
+            "value_type": "string"
+          },
+          {
+            "component": "appbd-searcher-model",
+            "id": "m1",
+            "kind": "agent"
+          },
+          {
+            "component": "appbd-searcher-tool",
+            "id": "t1",
+            "kind": "tool"
+          },
+          {
+            "component": "appbd-searcher-model",
+            "id": "m2",
+            "kind": "agent"
+          },
+          {
+            "children": [
+              "m1",
+              "t1",
+              "m2"
+            ],
+            "id": "main",
+            "kind": "sequence"
+          }
+        ],
+        "root": "main"
+      },
+      "kind": "workflow",
+      "name": "app-b-durable-searcher-harness.workflow.json"
+    },
+    {
+      "document": {
+        "budgets": {
+          "advance_turns": 128,
+          "invocations": 8,
+          "model_calls": 4,
+          "tool_calls": 4
+        },
+        "components": [
+          {
+            "assembly_pin": "experimental-sim/appbd-verifier-model@1.0.0",
+            "behavior": "react_model",
+            "name": "appbd-verifier-model",
+            "prefix": "",
+            "role": "agent",
+            "support": "simulated",
+            "version": "1.0.0"
+          },
+          {
+            "assembly_pin": "experimental-sim/appbd-verifier-tool@1.0.0",
+            "behavior": "echo",
+            "name": "appbd-verifier-tool",
+            "prefix": "",
+            "role": "tool",
+            "support": "simulated",
+            "version": "1.0.0"
+          }
+        ],
+        "edges": [
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "m1",
+            "to_port": "in"
+          },
+          {
+            "from": "m1",
+            "from_port": "out",
+            "to": "t1",
+            "to_port": "in"
+          },
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "m2",
+            "to_port": "in"
+          },
+          {
+            "from": "t1",
+            "from_port": "out",
+            "to": "m2",
+            "to_port": "context"
+          }
+        ],
+        "format": "agentflow.workflow.experimental",
+        "format_version": 1,
+        "invocation_policies": [
+          {
+            "adapter_id": null,
+            "allowed_failures": [],
+            "cancel_timeout_ms": null,
+            "cancellation": "cooperative",
+            "completion_timeout_ms": 5000,
+            "dispatch_timeout_ms": null,
+            "logical_deadline_turns": null,
+            "max_attempts": 1,
+            "max_pending": 2,
+            "max_request_bytes": null,
+            "max_response_bytes": null,
+            "node_id": "m1",
+            "policy_digest": "e7dd57ef3d0ae314d5f0f16b02800f4a750371dbe082f2b38f059743bde21c02",
+            "profile_id": null,
+            "profile_version": null,
+            "queue_timeout_ms": null,
+            "retry_unknown": false,
+            "side_effect": "pure"
+          },
+          {
+            "adapter_id": null,
+            "allowed_failures": [],
+            "cancel_timeout_ms": null,
+            "cancellation": "cooperative",
+            "completion_timeout_ms": 5000,
+            "dispatch_timeout_ms": null,
+            "logical_deadline_turns": null,
+            "max_attempts": 1,
+            "max_pending": 2,
+            "max_request_bytes": null,
+            "max_response_bytes": null,
+            "node_id": "m2",
+            "policy_digest": "35af86ec1427f2d965debea67b22c2e9e2c152ff6fee62d63e758fd865ed7c3a",
+            "profile_id": null,
+            "profile_version": null,
+            "queue_timeout_ms": null,
+            "retry_unknown": false,
+            "side_effect": "pure"
+          },
+          {
+            "adapter_id": null,
+            "allowed_failures": [],
+            "cancel_timeout_ms": null,
+            "cancellation": "cooperative",
+            "completion_timeout_ms": 5000,
+            "dispatch_timeout_ms": null,
+            "logical_deadline_turns": null,
+            "max_attempts": 1,
+            "max_pending": 2,
+            "max_request_bytes": null,
+            "max_response_bytes": null,
+            "node_id": "t1",
+            "policy_digest": "e664101c2291b398d0f6f5a8c95fe6eaddca27237bb8e77ccbc9d64a68d4af89",
+            "profile_id": null,
+            "profile_version": null,
+            "queue_timeout_ms": null,
+            "retry_unknown": false,
+            "side_effect": "pure"
+          }
+        ],
+        "name": "app-b-durable-verifier-harness",
+        "nodes": [
+          {
+            "id": "task",
+            "kind": "input",
+            "name": "task",
+            "value_type": "string"
+          },
+          {
+            "component": "appbd-verifier-model",
+            "id": "m1",
+            "kind": "agent"
+          },
+          {
+            "component": "appbd-verifier-tool",
+            "id": "t1",
+            "kind": "tool"
+          },
+          {
+            "component": "appbd-verifier-model",
+            "id": "m2",
+            "kind": "agent"
+          },
+          {
+            "children": [
+              "m1",
+              "t1",
+              "m2"
+            ],
+            "id": "main",
+            "kind": "sequence"
+          }
+        ],
+        "root": "main"
+      },
+      "kind": "workflow",
+      "name": "app-b-durable-verifier-harness.workflow.json"
+    },
+    {
+      "document": {
+        "budgets": {
+          "advance_turns": 64,
+          "invocations": 6,
+          "model_calls": 2,
+          "tool_calls": 2
+        },
+        "components": [
+          {
+            "assembly_pin": "experimental-sim/appb-searcher-model@1.0.0",
+            "behavior": "react_model",
+            "name": "appb-searcher-model",
+            "prefix": "",
+            "role": "agent",
+            "support": "simulated",
+            "version": "1.0.0"
+          },
+          {
+            "assembly_pin": "experimental-sim/appb-searcher-prompt@1.0.0",
+            "behavior": "prompt",
+            "name": "appb-searcher-prompt",
+            "prefix": "text={in};query=ERROR;ignore_case=true",
+            "role": "tool",
+            "support": "simulated",
+            "version": "1.0.0"
+          },
+          {
+            "assembly_pin": "experimental-sim/appb-searcher-tool@1.0.0",
+            "behavior": "echo",
+            "name": "appb-searcher-tool",
+            "prefix": "",
+            "role": "tool",
+            "support": "simulated",
+            "version": "1.0.0"
+          }
+        ],
+        "edges": [
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "p1",
+            "to_port": "in"
+          },
+          {
+            "from": "p1",
+            "from_port": "out",
+            "to": "t1",
+            "to_port": "in"
+          },
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "m1",
+            "to_port": "in"
+          },
+          {
+            "from": "t1",
+            "from_port": "out",
+            "to": "m1",
+            "to_port": "context"
+          }
+        ],
+        "format": "agentflow.workflow.experimental",
+        "format_version": 1,
+        "invocation_policies": [
+          {
+            "adapter_id": null,
+            "allowed_failures": [],
+            "cancel_timeout_ms": null,
+            "cancellation": "cooperative",
+            "completion_timeout_ms": 5000,
+            "dispatch_timeout_ms": null,
+            "logical_deadline_turns": null,
+            "max_attempts": 1,
+            "max_pending": 2,
+            "max_request_bytes": null,
+            "max_response_bytes": null,
+            "node_id": "m1",
+            "policy_digest": "e7dd57ef3d0ae314d5f0f16b02800f4a750371dbe082f2b38f059743bde21c02",
+            "profile_id": null,
+            "profile_version": null,
+            "queue_timeout_ms": null,
+            "retry_unknown": false,
+            "side_effect": "pure"
+          },
+          {
+            "adapter_id": null,
+            "allowed_failures": [],
+            "cancel_timeout_ms": null,
+            "cancellation": "cooperative",
+            "completion_timeout_ms": 5000,
+            "dispatch_timeout_ms": null,
+            "logical_deadline_turns": null,
+            "max_attempts": 1,
+            "max_pending": 2,
+            "max_request_bytes": null,
+            "max_response_bytes": null,
+            "node_id": "t1",
+            "policy_digest": "e664101c2291b398d0f6f5a8c95fe6eaddca27237bb8e77ccbc9d64a68d4af89",
+            "profile_id": null,
+            "profile_version": null,
+            "queue_timeout_ms": null,
+            "retry_unknown": false,
+            "side_effect": "pure"
+          }
+        ],
+        "name": "app-b-searcher-harness",
+        "nodes": [
+          {
+            "id": "task",
+            "kind": "input",
+            "name": "task",
+            "value_type": "string"
+          },
+          {
+            "component": "appb-searcher-prompt",
+            "id": "p1",
+            "kind": "tool"
+          },
+          {
+            "component": "appb-searcher-tool",
+            "id": "t1",
+            "kind": "tool"
+          },
+          {
+            "component": "appb-searcher-model",
+            "id": "m1",
+            "kind": "agent"
+          },
+          {
+            "children": [
+              "p1",
+              "t1",
+              "m1"
+            ],
+            "id": "main",
+            "kind": "sequence"
+          }
+        ],
+        "root": "main"
+      },
+      "kind": "workflow",
+      "name": "app-b-searcher-harness.workflow.json"
+    },
+    {
+      "document": {
+        "budgets": {
+          "advance_turns": 64,
+          "invocations": 6,
+          "model_calls": 2,
+          "tool_calls": 2
+        },
+        "components": [
+          {
+            "assembly_pin": "experimental-sim/appb-verifier-model@1.0.0",
+            "behavior": "react_model",
+            "name": "appb-verifier-model",
+            "prefix": "",
+            "role": "agent",
+            "support": "simulated",
+            "version": "1.0.0"
+          },
+          {
+            "assembly_pin": "experimental-sim/appb-verifier-prompt@1.0.0",
+            "behavior": "prompt",
+            "name": "appb-verifier-prompt",
+            "prefix": "left={in};right=json:%7B%7D;parse_json=true;required=json:[%7B\"path\":\"/count\",\"type\":\"number\"%7D,%7B\"path\":\"/items\",\"type\":\"array\"%7D,%7B\"path\":\"/items/0/line\",\"type\":\"number\"%7D,%7B\"path\":\"/items/0/text\",\"type\":\"string\"%7D,%7B\"path\":\"/truncated\",\"type\":\"boolean\"%7D];expect_equal=false",
+            "role": "tool",
+            "support": "simulated",
+            "version": "1.0.0"
+          },
+          {
+            "assembly_pin": "experimental-sim/appb-verifier-tool@1.0.0",
+            "behavior": "echo",
+            "name": "appb-verifier-tool",
+            "prefix": "",
+            "role": "tool",
+            "support": "simulated",
+            "version": "1.0.0"
+          }
+        ],
+        "edges": [
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "p1",
+            "to_port": "in"
+          },
+          {
+            "from": "p1",
+            "from_port": "out",
+            "to": "t1",
+            "to_port": "in"
+          },
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "m1",
+            "to_port": "in"
+          },
+          {
+            "from": "t1",
+            "from_port": "out",
+            "to": "m1",
+            "to_port": "context"
+          }
+        ],
+        "format": "agentflow.workflow.experimental",
+        "format_version": 1,
+        "invocation_policies": [
+          {
+            "adapter_id": null,
+            "allowed_failures": [],
+            "cancel_timeout_ms": null,
+            "cancellation": "cooperative",
+            "completion_timeout_ms": 5000,
+            "dispatch_timeout_ms": null,
+            "logical_deadline_turns": null,
+            "max_attempts": 1,
+            "max_pending": 2,
+            "max_request_bytes": null,
+            "max_response_bytes": null,
+            "node_id": "m1",
+            "policy_digest": "e7dd57ef3d0ae314d5f0f16b02800f4a750371dbe082f2b38f059743bde21c02",
+            "profile_id": null,
+            "profile_version": null,
+            "queue_timeout_ms": null,
+            "retry_unknown": false,
+            "side_effect": "pure"
+          },
+          {
+            "adapter_id": null,
+            "allowed_failures": [],
+            "cancel_timeout_ms": null,
+            "cancellation": "cooperative",
+            "completion_timeout_ms": 5000,
+            "dispatch_timeout_ms": null,
+            "logical_deadline_turns": null,
+            "max_attempts": 1,
+            "max_pending": 2,
+            "max_request_bytes": null,
+            "max_response_bytes": null,
+            "node_id": "t1",
+            "policy_digest": "e664101c2291b398d0f6f5a8c95fe6eaddca27237bb8e77ccbc9d64a68d4af89",
+            "profile_id": null,
+            "profile_version": null,
+            "queue_timeout_ms": null,
+            "retry_unknown": false,
+            "side_effect": "pure"
+          }
+        ],
+        "name": "app-b-verifier-harness",
+        "nodes": [
+          {
+            "id": "task",
+            "kind": "input",
+            "name": "task",
+            "value_type": "string"
+          },
+          {
+            "component": "appb-verifier-prompt",
+            "id": "p1",
+            "kind": "tool"
+          },
+          {
+            "component": "appb-verifier-tool",
+            "id": "t1",
+            "kind": "tool"
+          },
+          {
+            "component": "appb-verifier-model",
+            "id": "m1",
+            "kind": "agent"
+          },
+          {
+            "children": [
+              "p1",
+              "t1",
+              "m1"
+            ],
+            "id": "main",
+            "kind": "sequence"
+          }
+        ],
+        "root": "main"
+      },
+      "kind": "workflow",
+      "name": "app-b-verifier-harness.workflow.json"
+    },
+    {
+      "document": {
+        "agents": [
+          {
+            "capabilities": [],
+            "definition": "app-b-durable-searcher-agent",
+            "instance_name": "durable-searcher-inst",
+            "node": "searcher",
+            "version": "1.0.0"
+          },
+          {
+            "capabilities": [],
+            "definition": "app-b-durable-analyst-agent",
+            "instance_name": "durable-analyst-inst",
+            "node": "analyst",
+            "version": "1.0.0"
+          },
+          {
+            "capabilities": [],
+            "definition": "app-b-durable-verifier-agent",
+            "instance_name": "durable-verifier-inst",
+            "node": "verifier",
+            "version": "1.0.0"
+          }
+        ],
+        "budget": {
+          "max_delegations": 8,
+          "max_depth": 4,
+          "max_tasks": 8,
+          "max_turns_per_run": 64,
+          "model_calls": 16,
+          "tool_calls": 16
+        },
+        "edges": [
+          {
+            "budget_owner": "root",
+            "from_port": "result",
+            "from_step": "step_a",
+            "input_type": "string",
+            "on_failure": "abort",
+            "output_type": "string",
+            "to_port": "task",
+            "to_step": "step_b"
+          },
+          {
+            "budget_owner": "root",
+            "from_port": "result",
+            "from_step": "step_b",
+            "input_type": "string",
+            "on_failure": "abort",
+            "output_type": "string",
+            "to_port": "task",
+            "to_step": "step_c"
+          }
+        ],
+        "entry_task": "text=ERROR disk full on node7\nERROR timeout on node9;query=ERROR;ignore_case=true",
+        "format": "agentflow.orchestration.experimental",
+        "format_version": 1,
+        "id": "app-b-durable-team",
+        "steps": [
+          {
+            "agent": "searcher",
+            "id": "step_a",
+            "input": "text=ERROR disk full on node7\nERROR timeout on node9;query=ERROR;ignore_case=true",
+            "kind": "task",
+            "max_turns": 64
+          },
+          {
+            "agent": "analyst",
+            "id": "step_b",
+            "input": {
+              "from": "step_a",
+              "port": "result"
+            },
+            "kind": "task",
+            "max_turns": 64
+          },
+          {
+            "agent": "verifier",
+            "id": "step_c",
+            "input": {
+              "from": "step_b",
+              "port": "result"
+            },
+            "kind": "task",
+            "max_turns": 64
+          },
+          {
+            "chain": [
+              "step_a",
+              "step_b",
+              "step_c"
+            ],
+            "id": "pipeline",
+            "kind": "sequence"
+          }
+        ],
+        "version": "1.0.0"
+      },
+      "kind": "orchestration",
+      "name": "app-b-durable-team.orchestration.json"
+    },
+    {
+      "document": {
+        "agents": [
+          {
+            "capabilities": [],
+            "definition": "app-b-searcher-agent",
+            "instance_name": "searcher-inst",
+            "node": "searcher",
+            "version": "1.0.0"
+          },
+          {
+            "capabilities": [],
+            "definition": "app-b-analyst-agent",
+            "instance_name": "analyst-inst",
+            "node": "analyst",
+            "version": "1.0.0"
+          },
+          {
+            "capabilities": [],
+            "definition": "app-b-verifier-agent",
+            "instance_name": "verifier-inst",
+            "node": "verifier",
+            "version": "1.0.0"
+          }
+        ],
+        "budget": {
+          "max_delegations": 8,
+          "max_depth": 4,
+          "max_tasks": 8,
+          "max_turns_per_run": 64,
+          "model_calls": 16,
+          "tool_calls": 16
+        },
+        "edges": [
+          {
+            "budget_owner": "root",
+            "from_port": "result",
+            "from_step": "step_a",
+            "input_type": "string",
+            "on_failure": "abort",
+            "output_type": "string",
+            "to_port": "task",
+            "to_step": "step_b"
+          },
+          {
+            "budget_owner": "root",
+            "from_port": "result",
+            "from_step": "step_b",
+            "input_type": "string",
+            "on_failure": "abort",
+            "output_type": "string",
+            "to_port": "task",
+            "to_step": "step_c"
+          }
+        ],
+        "entry_task": "INFO boot ok\nERROR disk full on node7\nINFO retry\nERROR timeout on node9",
+        "format": "agentflow.orchestration.experimental",
+        "format_version": 1,
+        "id": "app-b-team",
+        "steps": [
+          {
+            "agent": "searcher",
+            "id": "step_a",
+            "input": "INFO boot ok\nERROR disk full on node7\nINFO retry\nERROR timeout on node9",
+            "kind": "task",
+            "max_turns": 64
+          },
+          {
+            "agent": "analyst",
+            "id": "step_b",
+            "input": {
+              "from": "step_a",
+              "port": "result"
+            },
+            "kind": "task",
+            "max_turns": 64
+          },
+          {
+            "agent": "verifier",
+            "id": "step_c",
+            "input": {
+              "from": "step_b",
+              "port": "result"
+            },
+            "kind": "task",
+            "max_turns": 64
+          },
+          {
+            "chain": [
+              "step_a",
+              "step_b",
+              "step_c"
+            ],
+            "id": "pipeline",
+            "kind": "sequence"
+          }
+        ],
+        "version": "1.0.0"
+      },
+      "kind": "orchestration",
+      "name": "app-b-team.orchestration.json"
+    },
+    {
+      "document": {
+        "budgets": {
+          "advance_turns": 64,
+          "invocations": 6,
+          "model_calls": 2,
+          "tool_calls": 2
+        },
+        "edges": [
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "p1",
+            "to_port": "in"
+          },
+          {
+            "from": "p1",
+            "from_port": "out",
+            "to": "t1",
+            "to_port": "in"
+          },
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "m1",
+            "to_port": "in"
+          },
+          {
+            "from": "t1",
+            "from_port": "out",
+            "to": "m1",
+            "to_port": "context"
+          }
+        ],
+        "format": "agentflow.user-harness.experimental",
+        "id": "app-b-analyst-harness",
+        "nodes": [
+          {
+            "id": "task",
+            "kind": "input",
+            "name": "task",
+            "value_type": "string"
+          },
+          {
+            "behavior": "prompt",
+            "component": "appb-analyst-prompt",
+            "id": "p1",
+            "kind": "prompt",
+            "prefix": "document={in};path=/matches",
+            "version": "1.0.0"
+          },
+          {
+            "behavior": "echo",
+            "component": "appb-analyst-tool",
+            "id": "t1",
+            "implementation": "local-json",
+            "kind": "tool",
+            "policy": {
+              "completion_timeout_ms": 5000,
+              "max_pending": 2,
+              "side_effect": "pure"
+            },
+            "version": "1.0.0"
+          },
+          {
+            "behavior": "react_model",
+            "component": "appb-analyst-model",
+            "id": "m1",
+            "implementation": "react-model",
+            "kind": "model",
+            "policy": {
+              "completion_timeout_ms": 5000,
+              "max_pending": 2,
+              "side_effect": "pure"
+            },
+            "version": "1.0.0"
+          },
+          {
+            "children": [
+              "p1",
+              "t1",
+              "m1"
+            ],
+            "id": "main",
+            "kind": "sequence"
+          }
+        ],
+        "root": "main",
+        "version": "1.0.0"
+      },
+      "kind": "harness",
+      "name": "app-b-analyst-harness.harness.json"
+    },
+    {
+      "document": {
+        "budgets": {
+          "advance_turns": 128,
+          "invocations": 8,
+          "model_calls": 4,
+          "tool_calls": 4
+        },
+        "edges": [
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "m1",
+            "to_port": "in"
+          },
+          {
+            "from": "m1",
+            "from_port": "out",
+            "to": "t1",
+            "to_port": "in"
+          },
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "m2",
+            "to_port": "in"
+          },
+          {
+            "from": "t1",
+            "from_port": "out",
+            "to": "m2",
+            "to_port": "context"
+          }
+        ],
+        "format": "agentflow.user-harness.experimental",
+        "id": "app-b-durable-analyst-harness",
+        "nodes": [
+          {
+            "id": "task",
+            "kind": "input",
+            "name": "task",
+            "value_type": "string"
+          },
+          {
+            "behavior": "react_model",
+            "component": "appbd-analyst-model",
+            "id": "m1",
+            "implementation": "react-model",
+            "kind": "model",
+            "policy": {
+              "completion_timeout_ms": 5000,
+              "max_pending": 2,
+              "side_effect": "pure"
+            },
+            "version": "1.0.0"
+          },
+          {
+            "behavior": "echo",
+            "component": "appbd-analyst-tool",
+            "id": "t1",
+            "implementation": "local-json",
+            "kind": "tool",
+            "policy": {
+              "completion_timeout_ms": 5000,
+              "max_pending": 2,
+              "side_effect": "pure"
+            },
+            "version": "1.0.0"
+          },
+          {
+            "behavior": "react_model",
+            "component": "appbd-analyst-model",
+            "id": "m2",
+            "implementation": "react-model",
+            "kind": "model",
+            "policy": {
+              "completion_timeout_ms": 5000,
+              "max_pending": 2,
+              "side_effect": "pure"
+            },
+            "version": "1.0.0"
+          },
+          {
+            "children": [
+              "m1",
+              "t1",
+              "m2"
+            ],
+            "id": "main",
+            "kind": "sequence"
+          }
+        ],
+        "root": "main",
+        "version": "1.0.0"
+      },
+      "kind": "harness",
+      "name": "app-b-durable-analyst-harness.harness.json"
+    },
+    {
+      "document": {
+        "budgets": {
+          "advance_turns": 128,
+          "invocations": 8,
+          "model_calls": 4,
+          "tool_calls": 4
+        },
+        "edges": [
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "m1",
+            "to_port": "in"
+          },
+          {
+            "from": "m1",
+            "from_port": "out",
+            "to": "t1",
+            "to_port": "in"
+          },
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "m2",
+            "to_port": "in"
+          },
+          {
+            "from": "t1",
+            "from_port": "out",
+            "to": "m2",
+            "to_port": "context"
+          }
+        ],
+        "format": "agentflow.user-harness.experimental",
+        "id": "app-b-durable-searcher-harness",
+        "nodes": [
+          {
+            "id": "task",
+            "kind": "input",
+            "name": "task",
+            "value_type": "string"
+          },
+          {
+            "behavior": "react_model",
+            "component": "appbd-searcher-model",
+            "id": "m1",
+            "implementation": "react-model",
+            "kind": "model",
+            "policy": {
+              "completion_timeout_ms": 5000,
+              "max_pending": 2,
+              "side_effect": "pure"
+            },
+            "version": "1.0.0"
+          },
+          {
+            "behavior": "echo",
+            "component": "appbd-searcher-tool",
+            "id": "t1",
+            "implementation": "local-search",
+            "kind": "tool",
+            "policy": {
+              "completion_timeout_ms": 5000,
+              "max_pending": 2,
+              "side_effect": "pure"
+            },
+            "version": "1.0.0"
+          },
+          {
+            "behavior": "react_model",
+            "component": "appbd-searcher-model",
+            "id": "m2",
+            "implementation": "react-model",
+            "kind": "model",
+            "policy": {
+              "completion_timeout_ms": 5000,
+              "max_pending": 2,
+              "side_effect": "pure"
+            },
+            "version": "1.0.0"
+          },
+          {
+            "children": [
+              "m1",
+              "t1",
+              "m2"
+            ],
+            "id": "main",
+            "kind": "sequence"
+          }
+        ],
+        "root": "main",
+        "version": "1.0.0"
+      },
+      "kind": "harness",
+      "name": "app-b-durable-searcher-harness.harness.json"
+    },
+    {
+      "document": {
+        "budgets": {
+          "advance_turns": 128,
+          "invocations": 8,
+          "model_calls": 4,
+          "tool_calls": 4
+        },
+        "edges": [
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "m1",
+            "to_port": "in"
+          },
+          {
+            "from": "m1",
+            "from_port": "out",
+            "to": "t1",
+            "to_port": "in"
+          },
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "m2",
+            "to_port": "in"
+          },
+          {
+            "from": "t1",
+            "from_port": "out",
+            "to": "m2",
+            "to_port": "context"
+          }
+        ],
+        "format": "agentflow.user-harness.experimental",
+        "id": "app-b-durable-verifier-harness",
+        "nodes": [
+          {
+            "id": "task",
+            "kind": "input",
+            "name": "task",
+            "value_type": "string"
+          },
+          {
+            "behavior": "react_model",
+            "component": "appbd-verifier-model",
+            "id": "m1",
+            "implementation": "react-model",
+            "kind": "model",
+            "policy": {
+              "completion_timeout_ms": 5000,
+              "max_pending": 2,
+              "side_effect": "pure"
+            },
+            "version": "1.0.0"
+          },
+          {
+            "behavior": "echo",
+            "component": "appbd-verifier-tool",
+            "id": "t1",
+            "implementation": "local-validate",
+            "kind": "tool",
+            "policy": {
+              "completion_timeout_ms": 5000,
+              "max_pending": 2,
+              "side_effect": "pure"
+            },
+            "version": "1.0.0"
+          },
+          {
+            "behavior": "react_model",
+            "component": "appbd-verifier-model",
+            "id": "m2",
+            "implementation": "react-model",
+            "kind": "model",
+            "policy": {
+              "completion_timeout_ms": 5000,
+              "max_pending": 2,
+              "side_effect": "pure"
+            },
+            "version": "1.0.0"
+          },
+          {
+            "children": [
+              "m1",
+              "t1",
+              "m2"
+            ],
+            "id": "main",
+            "kind": "sequence"
+          }
+        ],
+        "root": "main",
+        "version": "1.0.0"
+      },
+      "kind": "harness",
+      "name": "app-b-durable-verifier-harness.harness.json"
+    },
+    {
+      "document": {
+        "budgets": {
+          "advance_turns": 64,
+          "invocations": 6,
+          "model_calls": 2,
+          "tool_calls": 2
+        },
+        "edges": [
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "p1",
+            "to_port": "in"
+          },
+          {
+            "from": "p1",
+            "from_port": "out",
+            "to": "t1",
+            "to_port": "in"
+          },
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "m1",
+            "to_port": "in"
+          },
+          {
+            "from": "t1",
+            "from_port": "out",
+            "to": "m1",
+            "to_port": "context"
+          }
+        ],
+        "format": "agentflow.user-harness.experimental",
+        "id": "app-b-searcher-harness",
+        "nodes": [
+          {
+            "id": "task",
+            "kind": "input",
+            "name": "task",
+            "value_type": "string"
+          },
+          {
+            "behavior": "prompt",
+            "component": "appb-searcher-prompt",
+            "id": "p1",
+            "kind": "prompt",
+            "prefix": "text={in};query=ERROR;ignore_case=true",
+            "version": "1.0.0"
+          },
+          {
+            "behavior": "echo",
+            "component": "appb-searcher-tool",
+            "id": "t1",
+            "implementation": "local-search",
+            "kind": "tool",
+            "policy": {
+              "completion_timeout_ms": 5000,
+              "max_pending": 2,
+              "side_effect": "pure"
+            },
+            "version": "1.0.0"
+          },
+          {
+            "behavior": "react_model",
+            "component": "appb-searcher-model",
+            "id": "m1",
+            "implementation": "react-model",
+            "kind": "model",
+            "policy": {
+              "completion_timeout_ms": 5000,
+              "max_pending": 2,
+              "side_effect": "pure"
+            },
+            "version": "1.0.0"
+          },
+          {
+            "children": [
+              "p1",
+              "t1",
+              "m1"
+            ],
+            "id": "main",
+            "kind": "sequence"
+          }
+        ],
+        "root": "main",
+        "version": "1.0.0"
+      },
+      "kind": "harness",
+      "name": "app-b-searcher-harness.harness.json"
+    },
+    {
+      "document": {
+        "budgets": {
+          "advance_turns": 64,
+          "invocations": 6,
+          "model_calls": 2,
+          "tool_calls": 2
+        },
+        "edges": [
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "p1",
+            "to_port": "in"
+          },
+          {
+            "from": "p1",
+            "from_port": "out",
+            "to": "t1",
+            "to_port": "in"
+          },
+          {
+            "from": "task",
+            "from_port": "out",
+            "to": "m1",
+            "to_port": "in"
+          },
+          {
+            "from": "t1",
+            "from_port": "out",
+            "to": "m1",
+            "to_port": "context"
+          }
+        ],
+        "format": "agentflow.user-harness.experimental",
+        "id": "app-b-verifier-harness",
+        "nodes": [
+          {
+            "id": "task",
+            "kind": "input",
+            "name": "task",
+            "value_type": "string"
+          },
+          {
+            "behavior": "prompt",
+            "component": "appb-verifier-prompt",
+            "id": "p1",
+            "kind": "prompt",
+            "prefix": "left={in};right=json:%7B%7D;parse_json=true;required=json:[%7B\"path\":\"/count\",\"type\":\"number\"%7D,%7B\"path\":\"/items\",\"type\":\"array\"%7D,%7B\"path\":\"/items/0/line\",\"type\":\"number\"%7D,%7B\"path\":\"/items/0/text\",\"type\":\"string\"%7D,%7B\"path\":\"/truncated\",\"type\":\"boolean\"%7D];expect_equal=false",
+            "version": "1.0.0"
+          },
+          {
+            "behavior": "echo",
+            "component": "appb-verifier-tool",
+            "id": "t1",
+            "implementation": "local-validate",
+            "kind": "tool",
+            "policy": {
+              "completion_timeout_ms": 5000,
+              "max_pending": 2,
+              "side_effect": "pure"
+            },
+            "version": "1.0.0"
+          },
+          {
+            "behavior": "react_model",
+            "component": "appb-verifier-model",
+            "id": "m1",
+            "implementation": "react-model",
+            "kind": "model",
+            "policy": {
+              "completion_timeout_ms": 5000,
+              "max_pending": 2,
+              "side_effect": "pure"
+            },
+            "version": "1.0.0"
+          },
+          {
+            "children": [
+              "p1",
+              "t1",
+              "m1"
+            ],
+            "id": "main",
+            "kind": "sequence"
+          }
+        ],
+        "root": "main",
+        "version": "1.0.0"
+      },
+      "kind": "harness",
+      "name": "app-b-verifier-harness.harness.json"
+    },
+    {
+      "document": {
+        "bindings": [
+          {
+            "adapter_id": "react-model",
+            "component": "appb-analyst-model",
+            "role": "agent"
+          },
+          {
+            "adapter_id": "local-json",
+            "component": "appb-analyst-tool",
+            "role": "tool"
+          }
+        ],
+        "capabilities": [
+          "local-deterministic",
+          "local_data_read"
+        ],
+        "definition_digest": "22b8c7c72e910a403a04a089e56c5f3acd119b83405bef24dae3166a71f65b20",
+        "format": "agentflow.agent-asset.experimental",
+        "harness": "app-b-analyst-harness",
+        "harness_version": "1.0.0",
+        "id": "app-b-analyst-agent",
+        "instance_name": "analyst-inst",
+        "invocation_policy_digest": "2edaf57aa349004543007cae3c6da33430ca413a6e01b19da37825798ff909b0",
+        "profile_digest": "53d49f76507cbd188afbe5c36fe8a83922f435d4c10a7b40b110b14aa0a0c5c9",
+        "profiles": [
+          {
+            "component": "appb-analyst-model",
+            "profile_id": "app-b-team-profile",
+            "profile_version": "1.0.0"
+          }
+        ],
+        "required_capabilities": [
+          "local_data_read"
+        ],
+        "result_output": "answer",
+        "skill_catalog": [],
+        "task_input": "task",
+        "tool_pins": {
+          "appb-analyst-tool": {
+            "definition_digest": "a5186528c2319d1328e8217fc46107f192a5d49778f9545facc785feba256f3d",
+            "tool_id": "local-json",
+            "version": "1.0.0"
+          }
+        },
+        "version": "1.0.0",
+        "workflow": {
+          "budgets": {
+            "advance_turns": 64,
+            "invocations": 6,
+            "model_calls": 2,
+            "tool_calls": 2
+          },
+          "components": [
+            {
+              "assembly_pin": "experimental-sim/appb-analyst-model@1.0.0",
+              "behavior": "react_model",
+              "name": "appb-analyst-model",
+              "prefix": "",
+              "role": "agent",
+              "support": "simulated",
+              "version": "1.0.0"
+            },
+            {
+              "assembly_pin": "experimental-sim/appb-analyst-prompt@1.0.0",
+              "behavior": "prompt",
+              "name": "appb-analyst-prompt",
+              "prefix": "document={in};path=/matches",
+              "role": "tool",
+              "support": "simulated",
+              "version": "1.0.0"
+            },
+            {
+              "assembly_pin": "experimental-sim/appb-analyst-tool@1.0.0",
+              "behavior": "echo",
+              "name": "appb-analyst-tool",
+              "prefix": "",
+              "role": "tool",
+              "support": "simulated",
+              "version": "1.0.0"
+            }
+          ],
+          "edges": [
+            {
+              "from": "task",
+              "from_port": "out",
+              "to": "p1",
+              "to_port": "in"
+            },
+            {
+              "from": "p1",
+              "from_port": "out",
+              "to": "t1",
+              "to_port": "in"
+            },
+            {
+              "from": "task",
+              "from_port": "out",
+              "to": "m1",
+              "to_port": "in"
+            },
+            {
+              "from": "t1",
+              "from_port": "out",
+              "to": "m1",
+              "to_port": "context"
+            }
+          ],
+          "format": "agentflow.workflow.experimental",
+          "format_version": 1,
+          "invocation_policies": [
+            {
+              "adapter_id": null,
+              "allowed_failures": [],
+              "cancel_timeout_ms": null,
+              "cancellation": "cooperative",
+              "completion_timeout_ms": 5000,
+              "dispatch_timeout_ms": null,
+              "logical_deadline_turns": null,
+              "max_attempts": 1,
+              "max_pending": 2,
+              "max_request_bytes": null,
+              "max_response_bytes": null,
+              "node_id": "m1",
+              "policy_digest": "e7dd57ef3d0ae314d5f0f16b02800f4a750371dbe082f2b38f059743bde21c02",
+              "profile_id": null,
+              "profile_version": null,
+              "queue_timeout_ms": null,
+              "retry_unknown": false,
+              "side_effect": "pure"
+            },
+            {
+              "adapter_id": null,
+              "allowed_failures": [],
+              "cancel_timeout_ms": null,
+              "cancellation": "cooperative",
+              "completion_timeout_ms": 5000,
+              "dispatch_timeout_ms": null,
+              "logical_deadline_turns": null,
+              "max_attempts": 1,
+              "max_pending": 2,
+              "max_request_bytes": null,
+              "max_response_bytes": null,
+              "node_id": "t1",
+              "policy_digest": "e664101c2291b398d0f6f5a8c95fe6eaddca27237bb8e77ccbc9d64a68d4af89",
+              "profile_id": null,
+              "profile_version": null,
+              "queue_timeout_ms": null,
+              "retry_unknown": false,
+              "side_effect": "pure"
+            }
+          ],
+          "name": "app-b-analyst-harness",
+          "nodes": [
+            {
+              "id": "task",
+              "kind": "input",
+              "name": "task",
+              "value_type": "string"
+            },
+            {
+              "component": "appb-analyst-prompt",
+              "id": "p1",
+              "kind": "tool"
+            },
+            {
+              "component": "appb-analyst-tool",
+              "id": "t1",
+              "kind": "tool"
+            },
+            {
+              "component": "appb-analyst-model",
+              "id": "m1",
+              "kind": "agent"
+            },
+            {
+              "children": [
+                "p1",
+                "t1",
+                "m1"
+              ],
+              "id": "main",
+              "kind": "sequence"
+            }
+          ],
+          "root": "main"
+        }
+      },
+      "kind": "agent",
+      "name": "app-b-analyst-agent.agent.json"
+    },
+    {
+      "document": {
+        "bindings": [
+          {
+            "adapter_id": "react-model",
+            "component": "appbd-analyst-model",
+            "role": "agent"
+          },
+          {
+            "adapter_id": "local-json",
+            "component": "appbd-analyst-tool",
+            "role": "tool"
+          }
+        ],
+        "capabilities": [
+          "local-deterministic",
+          "local_data_read"
+        ],
+        "definition_digest": "5f337603c5dccbf4b1a72e969c8908313fc17a96a0532d76ecc48e2674622164",
+        "format": "agentflow.agent-asset.experimental",
+        "harness": "app-b-durable-analyst-harness",
+        "harness_version": "1.0.0",
+        "id": "app-b-durable-analyst-agent",
+        "instance_name": "durable-analyst-inst",
+        "invocation_policy_digest": "f223249df4406b9babd0731a54fd1d4b5cd5d3001f2daf2ee10c0a64db069251",
+        "profile_digest": "c32e40f838209355626a4ca4c896633b2d9f3dc4802d7a867411e76f932b3df4",
+        "profiles": [
+          {
+            "component": "appbd-analyst-model",
+            "profile_id": "app-b-durable-analyst-profile",
+            "profile_version": "1.0.0"
+          }
+        ],
+        "required_capabilities": [
+          "local_data_read"
+        ],
+        "result_output": "answer",
+        "skill_catalog": [],
+        "task_input": "task",
+        "tool_pins": {
+          "appbd-analyst-tool": {
+            "definition_digest": "a5186528c2319d1328e8217fc46107f192a5d49778f9545facc785feba256f3d",
+            "tool_id": "local-json",
+            "version": "1.0.0"
+          }
+        },
+        "version": "1.0.0",
+        "workflow": {
+          "budgets": {
+            "advance_turns": 128,
+            "invocations": 8,
+            "model_calls": 4,
+            "tool_calls": 4
+          },
+          "components": [
+            {
+              "assembly_pin": "experimental-sim/appbd-analyst-model@1.0.0",
+              "behavior": "react_model",
+              "name": "appbd-analyst-model",
+              "prefix": "",
+              "role": "agent",
+              "support": "simulated",
+              "version": "1.0.0"
+            },
+            {
+              "assembly_pin": "experimental-sim/appbd-analyst-tool@1.0.0",
+              "behavior": "echo",
+              "name": "appbd-analyst-tool",
+              "prefix": "",
+              "role": "tool",
+              "support": "simulated",
+              "version": "1.0.0"
+            }
+          ],
+          "edges": [
+            {
+              "from": "task",
+              "from_port": "out",
+              "to": "m1",
+              "to_port": "in"
+            },
+            {
+              "from": "m1",
+              "from_port": "out",
+              "to": "t1",
+              "to_port": "in"
+            },
+            {
+              "from": "task",
+              "from_port": "out",
+              "to": "m2",
+              "to_port": "in"
+            },
+            {
+              "from": "t1",
+              "from_port": "out",
+              "to": "m2",
+              "to_port": "context"
+            }
+          ],
+          "format": "agentflow.workflow.experimental",
+          "format_version": 1,
+          "invocation_policies": [
+            {
+              "adapter_id": null,
+              "allowed_failures": [],
+              "cancel_timeout_ms": null,
+              "cancellation": "cooperative",
+              "completion_timeout_ms": 5000,
+              "dispatch_timeout_ms": null,
+              "logical_deadline_turns": null,
+              "max_attempts": 1,
+              "max_pending": 2,
+              "max_request_bytes": null,
+              "max_response_bytes": null,
+              "node_id": "m1",
+              "policy_digest": "e7dd57ef3d0ae314d5f0f16b02800f4a750371dbe082f2b38f059743bde21c02",
+              "profile_id": null,
+              "profile_version": null,
+              "queue_timeout_ms": null,
+              "retry_unknown": false,
+              "side_effect": "pure"
+            },
+            {
+              "adapter_id": null,
+              "allowed_failures": [],
+              "cancel_timeout_ms": null,
+              "cancellation": "cooperative",
+              "completion_timeout_ms": 5000,
+              "dispatch_timeout_ms": null,
+              "logical_deadline_turns": null,
+              "max_attempts": 1,
+              "max_pending": 2,
+              "max_request_bytes": null,
+              "max_response_bytes": null,
+              "node_id": "m2",
+              "policy_digest": "35af86ec1427f2d965debea67b22c2e9e2c152ff6fee62d63e758fd865ed7c3a",
+              "profile_id": null,
+              "profile_version": null,
+              "queue_timeout_ms": null,
+              "retry_unknown": false,
+              "side_effect": "pure"
+            },
+            {
+              "adapter_id": null,
+              "allowed_failures": [],
+              "cancel_timeout_ms": null,
+              "cancellation": "cooperative",
+              "completion_timeout_ms": 5000,
+              "dispatch_timeout_ms": null,
+              "logical_deadline_turns": null,
+              "max_attempts": 1,
+              "max_pending": 2,
+              "max_request_bytes": null,
+              "max_response_bytes": null,
+              "node_id": "t1",
+              "policy_digest": "e664101c2291b398d0f6f5a8c95fe6eaddca27237bb8e77ccbc9d64a68d4af89",
+              "profile_id": null,
+              "profile_version": null,
+              "queue_timeout_ms": null,
+              "retry_unknown": false,
+              "side_effect": "pure"
+            }
+          ],
+          "name": "app-b-durable-analyst-harness",
+          "nodes": [
+            {
+              "id": "task",
+              "kind": "input",
+              "name": "task",
+              "value_type": "string"
+            },
+            {
+              "component": "appbd-analyst-model",
+              "id": "m1",
+              "kind": "agent"
+            },
+            {
+              "component": "appbd-analyst-tool",
+              "id": "t1",
+              "kind": "tool"
+            },
+            {
+              "component": "appbd-analyst-model",
+              "id": "m2",
+              "kind": "agent"
+            },
+            {
+              "children": [
+                "m1",
+                "t1",
+                "m2"
+              ],
+              "id": "main",
+              "kind": "sequence"
+            }
+          ],
+          "root": "main"
+        }
+      },
+      "kind": "agent",
+      "name": "app-b-durable-analyst-agent.agent.json"
+    },
+    {
+      "document": {
+        "bindings": [
+          {
+            "adapter_id": "react-model",
+            "component": "appbd-searcher-model",
+            "role": "agent"
+          },
+          {
+            "adapter_id": "local-search",
+            "component": "appbd-searcher-tool",
+            "role": "tool"
+          }
+        ],
+        "capabilities": [
+          "local-deterministic",
+          "local_data_read"
+        ],
+        "definition_digest": "4945c71c00e9dcfe230a0b355df3f904773d8235d45158701a1b27abc098d371",
+        "format": "agentflow.agent-asset.experimental",
+        "harness": "app-b-durable-searcher-harness",
+        "harness_version": "1.0.0",
+        "id": "app-b-durable-searcher-agent",
+        "instance_name": "durable-searcher-inst",
+        "invocation_policy_digest": "f223249df4406b9babd0731a54fd1d4b5cd5d3001f2daf2ee10c0a64db069251",
+        "profile_digest": "4506d27fe1c5ea6bc42237e06e5d27f9ff47d6669794a49b2bb66ab465926120",
+        "profiles": [
+          {
+            "component": "appbd-searcher-model",
+            "profile_id": "app-b-durable-searcher-profile",
+            "profile_version": "1.0.0"
+          }
+        ],
+        "required_capabilities": [
+          "local_data_read"
+        ],
+        "result_output": "answer",
+        "skill_catalog": [],
+        "task_input": "task",
+        "tool_pins": {
+          "appbd-searcher-tool": {
+            "definition_digest": "4c91f22c3bf8d1853386746c1215abee0853b69add556333c799dfa0d86172e5",
+            "tool_id": "local-search",
+            "version": "1.0.0"
+          }
+        },
+        "version": "1.0.0",
+        "workflow": {
+          "budgets": {
+            "advance_turns": 128,
+            "invocations": 8,
+            "model_calls": 4,
+            "tool_calls": 4
+          },
+          "components": [
+            {
+              "assembly_pin": "experimental-sim/appbd-searcher-model@1.0.0",
+              "behavior": "react_model",
+              "name": "appbd-searcher-model",
+              "prefix": "",
+              "role": "agent",
+              "support": "simulated",
+              "version": "1.0.0"
+            },
+            {
+              "assembly_pin": "experimental-sim/appbd-searcher-tool@1.0.0",
+              "behavior": "echo",
+              "name": "appbd-searcher-tool",
+              "prefix": "",
+              "role": "tool",
+              "support": "simulated",
+              "version": "1.0.0"
+            }
+          ],
+          "edges": [
+            {
+              "from": "task",
+              "from_port": "out",
+              "to": "m1",
+              "to_port": "in"
+            },
+            {
+              "from": "m1",
+              "from_port": "out",
+              "to": "t1",
+              "to_port": "in"
+            },
+            {
+              "from": "task",
+              "from_port": "out",
+              "to": "m2",
+              "to_port": "in"
+            },
+            {
+              "from": "t1",
+              "from_port": "out",
+              "to": "m2",
+              "to_port": "context"
+            }
+          ],
+          "format": "agentflow.workflow.experimental",
+          "format_version": 1,
+          "invocation_policies": [
+            {
+              "adapter_id": null,
+              "allowed_failures": [],
+              "cancel_timeout_ms": null,
+              "cancellation": "cooperative",
+              "completion_timeout_ms": 5000,
+              "dispatch_timeout_ms": null,
+              "logical_deadline_turns": null,
+              "max_attempts": 1,
+              "max_pending": 2,
+              "max_request_bytes": null,
+              "max_response_bytes": null,
+              "node_id": "m1",
+              "policy_digest": "e7dd57ef3d0ae314d5f0f16b02800f4a750371dbe082f2b38f059743bde21c02",
+              "profile_id": null,
+              "profile_version": null,
+              "queue_timeout_ms": null,
+              "retry_unknown": false,
+              "side_effect": "pure"
+            },
+            {
+              "adapter_id": null,
+              "allowed_failures": [],
+              "cancel_timeout_ms": null,
+              "cancellation": "cooperative",
+              "completion_timeout_ms": 5000,
+              "dispatch_timeout_ms": null,
+              "logical_deadline_turns": null,
+              "max_attempts": 1,
+              "max_pending": 2,
+              "max_request_bytes": null,
+              "max_response_bytes": null,
+              "node_id": "m2",
+              "policy_digest": "35af86ec1427f2d965debea67b22c2e9e2c152ff6fee62d63e758fd865ed7c3a",
+              "profile_id": null,
+              "profile_version": null,
+              "queue_timeout_ms": null,
+              "retry_unknown": false,
+              "side_effect": "pure"
+            },
+            {
+              "adapter_id": null,
+              "allowed_failures": [],
+              "cancel_timeout_ms": null,
+              "cancellation": "cooperative",
+              "completion_timeout_ms": 5000,
+              "dispatch_timeout_ms": null,
+              "logical_deadline_turns": null,
+              "max_attempts": 1,
+              "max_pending": 2,
+              "max_request_bytes": null,
+              "max_response_bytes": null,
+              "node_id": "t1",
+              "policy_digest": "e664101c2291b398d0f6f5a8c95fe6eaddca27237bb8e77ccbc9d64a68d4af89",
+              "profile_id": null,
+              "profile_version": null,
+              "queue_timeout_ms": null,
+              "retry_unknown": false,
+              "side_effect": "pure"
+            }
+          ],
+          "name": "app-b-durable-searcher-harness",
+          "nodes": [
+            {
+              "id": "task",
+              "kind": "input",
+              "name": "task",
+              "value_type": "string"
+            },
+            {
+              "component": "appbd-searcher-model",
+              "id": "m1",
+              "kind": "agent"
+            },
+            {
+              "component": "appbd-searcher-tool",
+              "id": "t1",
+              "kind": "tool"
+            },
+            {
+              "component": "appbd-searcher-model",
+              "id": "m2",
+              "kind": "agent"
+            },
+            {
+              "children": [
+                "m1",
+                "t1",
+                "m2"
+              ],
+              "id": "main",
+              "kind": "sequence"
+            }
+          ],
+          "root": "main"
+        }
+      },
+      "kind": "agent",
+      "name": "app-b-durable-searcher-agent.agent.json"
+    },
+    {
+      "document": {
+        "bindings": [
+          {
+            "adapter_id": "react-model",
+            "component": "appbd-verifier-model",
+            "role": "agent"
+          },
+          {
+            "adapter_id": "local-validate",
+            "component": "appbd-verifier-tool",
+            "role": "tool"
+          }
+        ],
+        "capabilities": [
+          "local-deterministic",
+          "local_data_read"
+        ],
+        "definition_digest": "32f8297ea3c7c52e868705e4f68bbcff4a19ff702b155498f75bfcb49c9b8dbd",
+        "format": "agentflow.agent-asset.experimental",
+        "harness": "app-b-durable-verifier-harness",
+        "harness_version": "1.0.0",
+        "id": "app-b-durable-verifier-agent",
+        "instance_name": "durable-verifier-inst",
+        "invocation_policy_digest": "f223249df4406b9babd0731a54fd1d4b5cd5d3001f2daf2ee10c0a64db069251",
+        "profile_digest": "80558a781cada3658edf46a29dfb06757d38bd85cc6a745ea177b4b8951608ed",
+        "profiles": [
+          {
+            "component": "appbd-verifier-model",
+            "profile_id": "app-b-durable-verifier-profile",
+            "profile_version": "1.0.0"
+          }
+        ],
+        "required_capabilities": [
+          "local_data_read"
+        ],
+        "result_output": "answer",
+        "skill_catalog": [],
+        "task_input": "task",
+        "tool_pins": {
+          "appbd-verifier-tool": {
+            "definition_digest": "f1b9f157733cf693712391b19db06d0a7b70da63607c1613e34158a74022cb35",
+            "tool_id": "local-validate",
+            "version": "1.0.0"
+          }
+        },
+        "version": "1.0.0",
+        "workflow": {
+          "budgets": {
+            "advance_turns": 128,
+            "invocations": 8,
+            "model_calls": 4,
+            "tool_calls": 4
+          },
+          "components": [
+            {
+              "assembly_pin": "experimental-sim/appbd-verifier-model@1.0.0",
+              "behavior": "react_model",
+              "name": "appbd-verifier-model",
+              "prefix": "",
+              "role": "agent",
+              "support": "simulated",
+              "version": "1.0.0"
+            },
+            {
+              "assembly_pin": "experimental-sim/appbd-verifier-tool@1.0.0",
+              "behavior": "echo",
+              "name": "appbd-verifier-tool",
+              "prefix": "",
+              "role": "tool",
+              "support": "simulated",
+              "version": "1.0.0"
+            }
+          ],
+          "edges": [
+            {
+              "from": "task",
+              "from_port": "out",
+              "to": "m1",
+              "to_port": "in"
+            },
+            {
+              "from": "m1",
+              "from_port": "out",
+              "to": "t1",
+              "to_port": "in"
+            },
+            {
+              "from": "task",
+              "from_port": "out",
+              "to": "m2",
+              "to_port": "in"
+            },
+            {
+              "from": "t1",
+              "from_port": "out",
+              "to": "m2",
+              "to_port": "context"
+            }
+          ],
+          "format": "agentflow.workflow.experimental",
+          "format_version": 1,
+          "invocation_policies": [
+            {
+              "adapter_id": null,
+              "allowed_failures": [],
+              "cancel_timeout_ms": null,
+              "cancellation": "cooperative",
+              "completion_timeout_ms": 5000,
+              "dispatch_timeout_ms": null,
+              "logical_deadline_turns": null,
+              "max_attempts": 1,
+              "max_pending": 2,
+              "max_request_bytes": null,
+              "max_response_bytes": null,
+              "node_id": "m1",
+              "policy_digest": "e7dd57ef3d0ae314d5f0f16b02800f4a750371dbe082f2b38f059743bde21c02",
+              "profile_id": null,
+              "profile_version": null,
+              "queue_timeout_ms": null,
+              "retry_unknown": false,
+              "side_effect": "pure"
+            },
+            {
+              "adapter_id": null,
+              "allowed_failures": [],
+              "cancel_timeout_ms": null,
+              "cancellation": "cooperative",
+              "completion_timeout_ms": 5000,
+              "dispatch_timeout_ms": null,
+              "logical_deadline_turns": null,
+              "max_attempts": 1,
+              "max_pending": 2,
+              "max_request_bytes": null,
+              "max_response_bytes": null,
+              "node_id": "m2",
+              "policy_digest": "35af86ec1427f2d965debea67b22c2e9e2c152ff6fee62d63e758fd865ed7c3a",
+              "profile_id": null,
+              "profile_version": null,
+              "queue_timeout_ms": null,
+              "retry_unknown": false,
+              "side_effect": "pure"
+            },
+            {
+              "adapter_id": null,
+              "allowed_failures": [],
+              "cancel_timeout_ms": null,
+              "cancellation": "cooperative",
+              "completion_timeout_ms": 5000,
+              "dispatch_timeout_ms": null,
+              "logical_deadline_turns": null,
+              "max_attempts": 1,
+              "max_pending": 2,
+              "max_request_bytes": null,
+              "max_response_bytes": null,
+              "node_id": "t1",
+              "policy_digest": "e664101c2291b398d0f6f5a8c95fe6eaddca27237bb8e77ccbc9d64a68d4af89",
+              "profile_id": null,
+              "profile_version": null,
+              "queue_timeout_ms": null,
+              "retry_unknown": false,
+              "side_effect": "pure"
+            }
+          ],
+          "name": "app-b-durable-verifier-harness",
+          "nodes": [
+            {
+              "id": "task",
+              "kind": "input",
+              "name": "task",
+              "value_type": "string"
+            },
+            {
+              "component": "appbd-verifier-model",
+              "id": "m1",
+              "kind": "agent"
+            },
+            {
+              "component": "appbd-verifier-tool",
+              "id": "t1",
+              "kind": "tool"
+            },
+            {
+              "component": "appbd-verifier-model",
+              "id": "m2",
+              "kind": "agent"
+            },
+            {
+              "children": [
+                "m1",
+                "t1",
+                "m2"
+              ],
+              "id": "main",
+              "kind": "sequence"
+            }
+          ],
+          "root": "main"
+        }
+      },
+      "kind": "agent",
+      "name": "app-b-durable-verifier-agent.agent.json"
+    },
+    {
+      "document": {
+        "bindings": [
+          {
+            "adapter_id": "react-model",
+            "component": "appb-searcher-model",
+            "role": "agent"
+          },
+          {
+            "adapter_id": "local-search",
+            "component": "appb-searcher-tool",
+            "role": "tool"
+          }
+        ],
+        "capabilities": [
+          "local-deterministic",
+          "local_data_read"
+        ],
+        "definition_digest": "aecdf819b322448ed53dfdc62f5e8b48ec8ee87bd539eca4d822c256decd96d8",
+        "format": "agentflow.agent-asset.experimental",
+        "harness": "app-b-searcher-harness",
+        "harness_version": "1.0.0",
+        "id": "app-b-searcher-agent",
+        "instance_name": "searcher-inst",
+        "invocation_policy_digest": "2edaf57aa349004543007cae3c6da33430ca413a6e01b19da37825798ff909b0",
+        "profile_digest": "97ca4c7be30033327a196b39c43bb2af0457ea0b4345b53ec6c42ec56a2de449",
+        "profiles": [
+          {
+            "component": "appb-searcher-model",
+            "profile_id": "app-b-team-profile",
+            "profile_version": "1.0.0"
+          }
+        ],
+        "required_capabilities": [
+          "local_data_read"
+        ],
+        "result_output": "answer",
+        "skill_catalog": [],
+        "task_input": "task",
+        "tool_pins": {
+          "appb-searcher-tool": {
+            "definition_digest": "4c91f22c3bf8d1853386746c1215abee0853b69add556333c799dfa0d86172e5",
+            "tool_id": "local-search",
+            "version": "1.0.0"
+          }
+        },
+        "version": "1.0.0",
+        "workflow": {
+          "budgets": {
+            "advance_turns": 64,
+            "invocations": 6,
+            "model_calls": 2,
+            "tool_calls": 2
+          },
+          "components": [
+            {
+              "assembly_pin": "experimental-sim/appb-searcher-model@1.0.0",
+              "behavior": "react_model",
+              "name": "appb-searcher-model",
+              "prefix": "",
+              "role": "agent",
+              "support": "simulated",
+              "version": "1.0.0"
+            },
+            {
+              "assembly_pin": "experimental-sim/appb-searcher-prompt@1.0.0",
+              "behavior": "prompt",
+              "name": "appb-searcher-prompt",
+              "prefix": "text={in};query=ERROR;ignore_case=true",
+              "role": "tool",
+              "support": "simulated",
+              "version": "1.0.0"
+            },
+            {
+              "assembly_pin": "experimental-sim/appb-searcher-tool@1.0.0",
+              "behavior": "echo",
+              "name": "appb-searcher-tool",
+              "prefix": "",
+              "role": "tool",
+              "support": "simulated",
+              "version": "1.0.0"
+            }
+          ],
+          "edges": [
+            {
+              "from": "task",
+              "from_port": "out",
+              "to": "p1",
+              "to_port": "in"
+            },
+            {
+              "from": "p1",
+              "from_port": "out",
+              "to": "t1",
+              "to_port": "in"
+            },
+            {
+              "from": "task",
+              "from_port": "out",
+              "to": "m1",
+              "to_port": "in"
+            },
+            {
+              "from": "t1",
+              "from_port": "out",
+              "to": "m1",
+              "to_port": "context"
+            }
+          ],
+          "format": "agentflow.workflow.experimental",
+          "format_version": 1,
+          "invocation_policies": [
+            {
+              "adapter_id": null,
+              "allowed_failures": [],
+              "cancel_timeout_ms": null,
+              "cancellation": "cooperative",
+              "completion_timeout_ms": 5000,
+              "dispatch_timeout_ms": null,
+              "logical_deadline_turns": null,
+              "max_attempts": 1,
+              "max_pending": 2,
+              "max_request_bytes": null,
+              "max_response_bytes": null,
+              "node_id": "m1",
+              "policy_digest": "e7dd57ef3d0ae314d5f0f16b02800f4a750371dbe082f2b38f059743bde21c02",
+              "profile_id": null,
+              "profile_version": null,
+              "queue_timeout_ms": null,
+              "retry_unknown": false,
+              "side_effect": "pure"
+            },
+            {
+              "adapter_id": null,
+              "allowed_failures": [],
+              "cancel_timeout_ms": null,
+              "cancellation": "cooperative",
+              "completion_timeout_ms": 5000,
+              "dispatch_timeout_ms": null,
+              "logical_deadline_turns": null,
+              "max_attempts": 1,
+              "max_pending": 2,
+              "max_request_bytes": null,
+              "max_response_bytes": null,
+              "node_id": "t1",
+              "policy_digest": "e664101c2291b398d0f6f5a8c95fe6eaddca27237bb8e77ccbc9d64a68d4af89",
+              "profile_id": null,
+              "profile_version": null,
+              "queue_timeout_ms": null,
+              "retry_unknown": false,
+              "side_effect": "pure"
+            }
+          ],
+          "name": "app-b-searcher-harness",
+          "nodes": [
+            {
+              "id": "task",
+              "kind": "input",
+              "name": "task",
+              "value_type": "string"
+            },
+            {
+              "component": "appb-searcher-prompt",
+              "id": "p1",
+              "kind": "tool"
+            },
+            {
+              "component": "appb-searcher-tool",
+              "id": "t1",
+              "kind": "tool"
+            },
+            {
+              "component": "appb-searcher-model",
+              "id": "m1",
+              "kind": "agent"
+            },
+            {
+              "children": [
+                "p1",
+                "t1",
+                "m1"
+              ],
+              "id": "main",
+              "kind": "sequence"
+            }
+          ],
+          "root": "main"
+        }
+      },
+      "kind": "agent",
+      "name": "app-b-searcher-agent.agent.json"
+    },
+    {
+      "document": {
+        "bindings": [
+          {
+            "adapter_id": "react-model",
+            "component": "appb-verifier-model",
+            "role": "agent"
+          },
+          {
+            "adapter_id": "local-validate",
+            "component": "appb-verifier-tool",
+            "role": "tool"
+          }
+        ],
+        "capabilities": [
+          "local-deterministic",
+          "local_data_read"
+        ],
+        "definition_digest": "d0941e206845270ac5dc9323d69a3dd75952a45c0918a3461da1d47333c5e27c",
+        "format": "agentflow.agent-asset.experimental",
+        "harness": "app-b-verifier-harness",
+        "harness_version": "1.0.0",
+        "id": "app-b-verifier-agent",
+        "instance_name": "verifier-inst",
+        "invocation_policy_digest": "2edaf57aa349004543007cae3c6da33430ca413a6e01b19da37825798ff909b0",
+        "profile_digest": "07a0e397a35eceff4b43e9ae8e0a6ae7489dce397eba0f88440f2fc257cb0848",
+        "profiles": [
+          {
+            "component": "appb-verifier-model",
+            "profile_id": "app-b-team-profile",
+            "profile_version": "1.0.0"
+          }
+        ],
+        "required_capabilities": [
+          "local_data_read"
+        ],
+        "result_output": "answer",
+        "skill_catalog": [],
+        "task_input": "task",
+        "tool_pins": {
+          "appb-verifier-tool": {
+            "definition_digest": "f1b9f157733cf693712391b19db06d0a7b70da63607c1613e34158a74022cb35",
+            "tool_id": "local-validate",
+            "version": "1.0.0"
+          }
+        },
+        "version": "1.0.0",
+        "workflow": {
+          "budgets": {
+            "advance_turns": 64,
+            "invocations": 6,
+            "model_calls": 2,
+            "tool_calls": 2
+          },
+          "components": [
+            {
+              "assembly_pin": "experimental-sim/appb-verifier-model@1.0.0",
+              "behavior": "react_model",
+              "name": "appb-verifier-model",
+              "prefix": "",
+              "role": "agent",
+              "support": "simulated",
+              "version": "1.0.0"
+            },
+            {
+              "assembly_pin": "experimental-sim/appb-verifier-prompt@1.0.0",
+              "behavior": "prompt",
+              "name": "appb-verifier-prompt",
+              "prefix": "left={in};right=json:%7B%7D;parse_json=true;required=json:[%7B\"path\":\"/count\",\"type\":\"number\"%7D,%7B\"path\":\"/items\",\"type\":\"array\"%7D,%7B\"path\":\"/items/0/line\",\"type\":\"number\"%7D,%7B\"path\":\"/items/0/text\",\"type\":\"string\"%7D,%7B\"path\":\"/truncated\",\"type\":\"boolean\"%7D];expect_equal=false",
+              "role": "tool",
+              "support": "simulated",
+              "version": "1.0.0"
+            },
+            {
+              "assembly_pin": "experimental-sim/appb-verifier-tool@1.0.0",
+              "behavior": "echo",
+              "name": "appb-verifier-tool",
+              "prefix": "",
+              "role": "tool",
+              "support": "simulated",
+              "version": "1.0.0"
+            }
+          ],
+          "edges": [
+            {
+              "from": "task",
+              "from_port": "out",
+              "to": "p1",
+              "to_port": "in"
+            },
+            {
+              "from": "p1",
+              "from_port": "out",
+              "to": "t1",
+              "to_port": "in"
+            },
+            {
+              "from": "task",
+              "from_port": "out",
+              "to": "m1",
+              "to_port": "in"
+            },
+            {
+              "from": "t1",
+              "from_port": "out",
+              "to": "m1",
+              "to_port": "context"
+            }
+          ],
+          "format": "agentflow.workflow.experimental",
+          "format_version": 1,
+          "invocation_policies": [
+            {
+              "adapter_id": null,
+              "allowed_failures": [],
+              "cancel_timeout_ms": null,
+              "cancellation": "cooperative",
+              "completion_timeout_ms": 5000,
+              "dispatch_timeout_ms": null,
+              "logical_deadline_turns": null,
+              "max_attempts": 1,
+              "max_pending": 2,
+              "max_request_bytes": null,
+              "max_response_bytes": null,
+              "node_id": "m1",
+              "policy_digest": "e7dd57ef3d0ae314d5f0f16b02800f4a750371dbe082f2b38f059743bde21c02",
+              "profile_id": null,
+              "profile_version": null,
+              "queue_timeout_ms": null,
+              "retry_unknown": false,
+              "side_effect": "pure"
+            },
+            {
+              "adapter_id": null,
+              "allowed_failures": [],
+              "cancel_timeout_ms": null,
+              "cancellation": "cooperative",
+              "completion_timeout_ms": 5000,
+              "dispatch_timeout_ms": null,
+              "logical_deadline_turns": null,
+              "max_attempts": 1,
+              "max_pending": 2,
+              "max_request_bytes": null,
+              "max_response_bytes": null,
+              "node_id": "t1",
+              "policy_digest": "e664101c2291b398d0f6f5a8c95fe6eaddca27237bb8e77ccbc9d64a68d4af89",
+              "profile_id": null,
+              "profile_version": null,
+              "queue_timeout_ms": null,
+              "retry_unknown": false,
+              "side_effect": "pure"
+            }
+          ],
+          "name": "app-b-verifier-harness",
+          "nodes": [
+            {
+              "id": "task",
+              "kind": "input",
+              "name": "task",
+              "value_type": "string"
+            },
+            {
+              "component": "appb-verifier-prompt",
+              "id": "p1",
+              "kind": "tool"
+            },
+            {
+              "component": "appb-verifier-tool",
+              "id": "t1",
+              "kind": "tool"
+            },
+            {
+              "component": "appb-verifier-model",
+              "id": "m1",
+              "kind": "agent"
+            },
+            {
+              "children": [
+                "p1",
+                "t1",
+                "m1"
+              ],
+              "id": "main",
+              "kind": "sequence"
+            }
+          ],
+          "root": "main"
+        }
+      },
+      "kind": "agent",
+      "name": "app-b-verifier-agent.agent.json"
+    },
+    {
+      "document": {
+        "constraints": {
+          "effects": "read",
+          "max_tool_calls": 2
+        },
+        "dependencies": {
+          "context": [],
+          "memory": [],
+          "prompt": []
+        },
+        "description": "Searches bounded imported text through the capability-bound local tool.",
+        "digest": "7510348ceea40f3a2527c3d7b0fbc9eacfeae0762f64197f8c220e1a864c6293",
+        "failure_outputs": [],
+        "format": "agentflow.skill.experimental",
+        "format_version": 1,
+        "id": "round27-local-skill",
+        "module": {
+          "body": {
+            "edges": [
+              {
+                "from": "boundary-in-1",
+                "from_port": "out",
+                "to": "work",
+                "to_port": "in"
+              }
+            ],
+            "nodes": [
+              {
+                "component": "tool-a",
+                "id": "work",
+                "implementation": "local-search",
+                "kind": "tool"
+              },
+              {
+                "id": "boundary-in-1",
+                "kind": "input",
+                "name": "in-1",
+                "value_type": "string"
+              }
+            ],
+            "root": "work"
+          },
+          "capabilities": [
+            "local_data_read",
+            "tool-a"
+          ],
+          "digest": "7a39a3456569dffd2704eb45625b9ec521740d902723bb16577e8cc1a7bbd21a",
+          "format": "agentflow.module.experimental",
+          "format_version": 1,
+          "id": "round27-local-skill",
+          "inputs": [
+            {
+              "default": null,
+              "name": "in-1",
+              "required": true,
+              "value_type": "string"
+            }
+          ],
+          "outputs": [],
+          "params": [],
+          "version": "1.0.0"
+        },
+        "name": "Round27 local text search",
+        "origin": {
+          "document": null,
+          "nodes": [
+            "work"
+          ]
+        },
+        "purpose": "bounded-local-data",
+        "requirements": {
+          "capabilities": [
+            "local_data_read",
+            "tool-a"
+          ],
+          "models": [],
+          "tools": [
+            "tool-a"
+          ]
+        },
+        "version": "1.0.0"
+      },
+      "kind": "skill",
+      "name": "round27-local-skill-1.0.0.skill.json"
+    },
+    {
+      "document": {
+        "config": {
+          "args_template": "document={task};path=/matches",
+          "default_tool": "local-json",
+          "final_on_observation": "true"
+        },
+        "context_fields": [
+          "task",
+          "observation"
+        ],
+        "failure_types": [
+          "capability"
+        ],
+        "format": "agentflow.adapter-profile.experimental",
+        "implementation_digest": "4e982bfb09c2f50bb7a67417dda83b61a7033ae32aa9b238304e9783d44e6fae",
+        "implementation_id": "react-model",
+        "implementation_pin": "experimental-adapter/react-model@1.0.0",
+        "implementation_version": "1.0.0",
+        "input_type": "string",
+        "kind": "model",
+        "model_budget": 12,
+        "output_type": "string",
+        "profile_id": "app-b-durable-analyst-profile",
+        "profile_version": "1.0.0",
+        "prompt_template": "task={task}\nobs={observation}",
+        "tool_budget": 12,
+        "tool_call_limit": 12,
+        "tool_catalog": [
+          "local-json"
+        ]
+      },
+      "kind": "profile",
+      "name": "app-b-durable-analyst-profile-0dda8b5345f3.profile.json"
+    },
+    {
+      "document": {
+        "config": {
+          "default_tool": "local-search",
+          "final_on_observation": "true"
+        },
+        "context_fields": [
+          "task",
+          "observation"
+        ],
+        "failure_types": [
+          "capability"
+        ],
+        "format": "agentflow.adapter-profile.experimental",
+        "implementation_digest": "4e982bfb09c2f50bb7a67417dda83b61a7033ae32aa9b238304e9783d44e6fae",
+        "implementation_id": "react-model",
+        "implementation_pin": "experimental-adapter/react-model@1.0.0",
+        "implementation_version": "1.0.0",
+        "input_type": "string",
+        "kind": "model",
+        "model_budget": 12,
+        "output_type": "string",
+        "profile_id": "app-b-durable-searcher-profile",
+        "profile_version": "1.0.0",
+        "prompt_template": "task={task}\nobs={observation}",
+        "tool_budget": 12,
+        "tool_call_limit": 12,
+        "tool_catalog": [
+          "local-search"
+        ]
+      },
+      "kind": "profile",
+      "name": "app-b-durable-searcher-profile-809be88151c6.profile.json"
+    },
+    {
+      "document": {
+        "config": {
+          "args_template": "left={task};right=json:%7B%7D;parse_json=true;required=json:[%7B\"path\":\"/count\",\"type\":\"number\"%7D,%7B\"path\":\"/items\",\"type\":\"array\"%7D,%7B\"path\":\"/items/0/line\",\"type\":\"number\"%7D,%7B\"path\":\"/items/0/text\",\"type\":\"string\"%7D,%7B\"path\":\"/truncated\",\"type\":\"boolean\"%7D];expect_equal=false",
+          "default_tool": "local-validate",
+          "final_on_observation": "true"
+        },
+        "context_fields": [
+          "task",
+          "observation"
+        ],
+        "failure_types": [
+          "capability"
+        ],
+        "format": "agentflow.adapter-profile.experimental",
+        "implementation_digest": "4e982bfb09c2f50bb7a67417dda83b61a7033ae32aa9b238304e9783d44e6fae",
+        "implementation_id": "react-model",
+        "implementation_pin": "experimental-adapter/react-model@1.0.0",
+        "implementation_version": "1.0.0",
+        "input_type": "string",
+        "kind": "model",
+        "model_budget": 12,
+        "output_type": "string",
+        "profile_id": "app-b-durable-verifier-profile",
+        "profile_version": "1.0.0",
+        "prompt_template": "task={task}\nobs={observation}",
+        "tool_budget": 12,
+        "tool_call_limit": 12,
+        "tool_catalog": [
+          "local-validate"
+        ]
+      },
+      "kind": "profile",
+      "name": "app-b-durable-verifier-profile-a0485b5136e8.profile.json"
+    },
+    {
+      "document": {
+        "config": {
+          "default_tool": "local-search",
+          "final_on_observation": "true"
+        },
+        "context_fields": [
+          "task",
+          "observation"
+        ],
+        "failure_types": [
+          "capability"
+        ],
+        "format": "agentflow.adapter-profile.experimental",
+        "implementation_digest": "4e982bfb09c2f50bb7a67417dda83b61a7033ae32aa9b238304e9783d44e6fae",
+        "implementation_id": "react-model",
+        "implementation_pin": "experimental-adapter/react-model@1.0.0",
+        "implementation_version": "1.0.0",
+        "input_type": "string",
+        "kind": "model",
+        "model_budget": 12,
+        "output_type": "string",
+        "profile_id": "app-b-team-profile",
+        "profile_version": "1.0.0",
+        "prompt_template": "task={task}\nobs={observation}",
+        "tool_budget": 12,
+        "tool_call_limit": 12,
+        "tool_catalog": [
+          "local-search",
+          "local-json",
+          "local-validate"
+        ]
+      },
+      "kind": "profile",
+      "name": "app-b-team-profile-ad1620a031b5.profile.json"
+    },
+    {
+      "document": {
+        "capabilities": [
+          "local_data_read"
+        ],
+        "failure_types": [
+          "adapter_bad_parameters",
+          "adapter_output_limit"
+        ],
+        "format": "agentflow.tool-definition.experimental",
+        "host_binding": "in-process-worker",
+        "implementation_digest": "ec9b7b5683bcb39e197a7ae3194e15b72afbb4228625a5cfc27d0a9da8721216",
+        "implementation_id": "local-json",
+        "implementation_pin": "experimental-adapter/local-json@1.0.0",
+        "implementation_version": "1.0.0",
+        "max_execution_ms": 1000,
+        "max_request_bytes": 60000,
+        "params": [
+          {
+            "max_bytes": 60000,
+            "name": "document",
+            "required": true,
+            "value_type": "string"
+          },
+          {
+            "max_bytes": 256,
+            "name": "path",
+            "required": false,
+            "value_type": "string"
+          },
+          {
+            "max_bytes": 1024,
+            "name": "where",
+            "required": false,
+            "value_type": "string"
+          },
+          {
+            "max_bytes": 1024,
+            "name": "select",
+            "required": false,
+            "value_type": "string"
+          },
+          {
+            "max_bytes": 8,
+            "name": "max_results",
+            "required": false,
+            "value_type": "int64"
+          }
+        ],
+        "returns": {
+          "max_bytes": 60000,
+          "value_type": "string"
+        },
+        "side_effect": "pure",
+        "tool_id": "local-json",
+        "version": "1.0.0"
+      },
+      "kind": "profile",
+      "name": "local-json-a5186528c231.profile.json"
+    },
+    {
+      "document": {
+        "capabilities": [
+          "local_data_read"
+        ],
+        "failure_types": [
+          "adapter_bad_parameters",
+          "adapter_output_limit",
+          "adapter_timeout",
+          "adapter_cancelled"
+        ],
+        "format": "agentflow.tool-definition.experimental",
+        "host_binding": "in-process-worker",
+        "implementation_digest": "8def12233edc4873d7c32c01a6205bbf10129326e3f58be695f0f9c714e592b2",
+        "implementation_id": "local-search",
+        "implementation_pin": "experimental-adapter/local-search@1.0.0",
+        "implementation_version": "1.0.0",
+        "max_execution_ms": 1000,
+        "max_request_bytes": 60000,
+        "params": [
+          {
+            "max_bytes": 60000,
+            "name": "text",
+            "required": true,
+            "value_type": "string"
+          },
+          {
+            "max_bytes": 1024,
+            "name": "query",
+            "required": true,
+            "value_type": "string"
+          },
+          {
+            "max_bytes": 8,
+            "name": "ignore_case",
+            "required": false,
+            "value_type": "bool"
+          },
+          {
+            "max_bytes": 8,
+            "name": "max_results",
+            "required": false,
+            "value_type": "int64"
+          }
+        ],
+        "returns": {
+          "max_bytes": 60000,
+          "value_type": "string"
+        },
+        "side_effect": "pure",
+        "tool_id": "local-search",
+        "version": "1.0.0"
+      },
+      "kind": "profile",
+      "name": "local-search-4c91f22c3bf8.profile.json"
+    },
+    {
+      "document": {
+        "capabilities": [
+          "local_data_read"
+        ],
+        "failure_types": [
+          "adapter_bad_parameters",
+          "adapter_output_limit"
+        ],
+        "format": "agentflow.tool-definition.experimental",
+        "host_binding": "in-process-worker",
+        "implementation_digest": "8fa218831f4706ce38d821464ac06ef673c4973b5ab16298841d316aa487352f",
+        "implementation_id": "local-validate",
+        "implementation_pin": "experimental-adapter/local-validate@1.0.0",
+        "implementation_version": "1.0.0",
+        "max_execution_ms": 1000,
+        "max_request_bytes": 60000,
+        "params": [
+          {
+            "max_bytes": 30000,
+            "name": "left",
+            "required": true,
+            "value_type": "string"
+          },
+          {
+            "max_bytes": 30000,
+            "name": "right",
+            "required": true,
+            "value_type": "string"
+          },
+          {
+            "max_bytes": 8,
+            "name": "parse_json",
+            "required": false,
+            "value_type": "bool"
+          },
+          {
+            "max_bytes": 2048,
+            "name": "required",
+            "required": false,
+            "value_type": "string"
+          },
+          {
+            "max_bytes": 8,
+            "name": "expect_equal",
+            "required": false,
+            "value_type": "bool"
+          }
+        ],
+        "returns": {
+          "max_bytes": 60000,
+          "value_type": "string"
+        },
+        "side_effect": "pure",
+        "tool_id": "local-validate",
+        "version": "1.0.0"
+      },
+      "kind": "profile",
+      "name": "local-validate-f1b9f157733c.profile.json"
+    },
+    {
+      "document": {
+        "entry_input": "INFO boot ok\nERROR disk full on node7\nINFO retry\nERROR timeout on node9",
+        "format": "agentflow.run-configuration.experimental",
+        "harnesses": [
+          {
+            "digest": "27e89f014bf9c8953e4c3620a3aeedae32d366597c673d35b38aded02fcfd6ff",
+            "id": "app-b-searcher-harness",
+            "version": "1.0.0"
+          },
+          {
+            "digest": "1dc7cb32acd486fc614e5de0240381d0ec91723b8fe948cde17411202234f281",
+            "id": "app-b-analyst-harness",
+            "version": "1.0.0"
+          },
+          {
+            "digest": "dd488cdd00b8750d2bd1723daa5d4d585b855ae74007a5bf92ef96667953a7b7",
+            "id": "app-b-verifier-harness",
+            "version": "1.0.0"
+          },
+          {
+            "digest": "c80f4c0d5c189e07da0b316aa8f755aaddc0ea858065a95e34c8c1a4072e1cc6",
+            "id": "app-b-durable-searcher-harness",
+            "version": "1.0.0"
+          },
+          {
+            "digest": "2704868c84de2cd36d78303d9bc7d9c7aa67db56b9ae55972dcc8b84c5d858f1",
+            "id": "app-b-durable-analyst-harness",
+            "version": "1.0.0"
+          },
+          {
+            "digest": "6cbc6604cd0d83b8233a18b61586dc58f582fad3e1b9bb714e3d49f1f17dd5c6",
+            "id": "app-b-durable-verifier-harness",
+            "version": "1.0.0"
+          }
+        ],
+        "id": "app-b-team-run",
+        "instructions": {
+          "edit": "edit Harness drafts, not sealed agent/Profile/ToolDefinition version 1.0.0 documents",
+          "open": "restore all three agent assets in a fresh session, bind app-b-team, then submit entry_input",
+          "parameter_edit_example": "change app-b-analyst-harness prompt path from /matches to /matches/0 and publish new sealed versions",
+          "re_admit": "restore into a fresh session with local_tool_declarations and bind the edited orchestration before execution",
+          "save": "save every changed asset, save_runtime, and refresh orchestration and run configuration digests"
+        },
+        "io": {
+          "input": {
+            "encoding": "raw bounded lines; the searcher Harness supplies text/query/ignore_case",
+            "example": "INFO boot ok\nERROR disk full on node7\nINFO retry\nERROR timeout on node9",
+            "name": "task",
+            "value_type": "string"
+          },
+          "intermediate": {
+            "step_a": "search JSON with matches",
+            "step_b": "analysis JSON projected from /matches"
+          },
+          "output": {
+            "encoding": "action=final&answer=local-validate:json:{valid,equal,errors}",
+            "independent_reference": "right={} and expect_equal=false",
+            "name": "step_c.result",
+            "value_type": "string"
+          }
+        },
+        "local_tool_declarations": [
+          {
+            "adapter_id": "local-search",
+            "operation": "local-text-search@1",
+            "result_cap": 128,
+            "version": "1.0.0"
+          },
+          {
+            "adapter_id": "local-json",
+            "operation": "local-json-transform@1",
+            "result_cap": 128,
+            "version": "1.0.0"
+          },
+          {
+            "adapter_id": "local-validate",
+            "operation": "local-validate-compare@1",
+            "result_cap": 128,
+            "version": "1.0.0"
+          }
+        ],
+        "orchestration": "app-b-team",
+        "orchestration_binding_digest": "dd98189e08dd40b31c0b01ac7215b7f3769bdb1770222be98cf09b03e3a0ccb5",
+        "orchestration_digest": "4d5351bad3df7325b65a07c2a1cd4eefa0ebfa6442f5739a8b116a8d44136066",
+        "portability": {
+          "absolute_paths": false,
+          "asset_paths": "project-relative",
+          "external_services": false,
+          "redeclare_local_implementations": true,
+          "runtime_runs_included": false
+        },
+        "profile_digest": "ad1620a031b5ad0596ab5217d501ad80c4223dcd0d8ee475dbbcbd9b544ea73d",
+        "profile_id": "app-b-team-profile",
+        "profile_seals": [
+          {
+            "agent": "app-b-searcher-agent",
+            "definition_digest": "aecdf819b322448ed53dfdc62f5e8b48ec8ee87bd539eca4d822c256decd96d8",
+            "instance_id": "agent-inst-36ea0d333e9935a0bc439f9131e8574a331618c1478842a1e8ce2ff46d1fb222",
+            "profile_seal_digest": "97ca4c7be30033327a196b39c43bb2af0457ea0b4345b53ec6c42ec56a2de449"
+          },
+          {
+            "agent": "app-b-analyst-agent",
+            "definition_digest": "22b8c7c72e910a403a04a089e56c5f3acd119b83405bef24dae3166a71f65b20",
+            "instance_id": "agent-inst-05003663c1b3bae2299c003d89008c41994d20f60aa58933d597b5db28b93aef",
+            "profile_seal_digest": "53d49f76507cbd188afbe5c36fe8a83922f435d4c10a7b40b110b14aa0a0c5c9"
+          },
+          {
+            "agent": "app-b-verifier-agent",
+            "definition_digest": "d0941e206845270ac5dc9323d69a3dd75952a45c0918a3461da1d47333c5e27c",
+            "instance_id": "agent-inst-d40c29f113f601e2ffc2b11bacbb6f06c16ad54173f442f127b53db82d36a935",
+            "profile_seal_digest": "07a0e397a35eceff4b43e9ae8e0a6ae7489dce397eba0f88440f2fc257cb0848"
+          },
+          {
+            "agent": "app-b-durable-searcher-agent",
+            "definition_digest": "4945c71c00e9dcfe230a0b355df3f904773d8235d45158701a1b27abc098d371",
+            "instance_id": "agent-inst-b4d18245a443e364ba3e88fa8e8c053b36fafc11193320975a294136e1f3712d",
+            "profile_seal_digest": "4506d27fe1c5ea6bc42237e06e5d27f9ff47d6669794a49b2bb66ab465926120"
+          },
+          {
+            "agent": "app-b-durable-analyst-agent",
+            "definition_digest": "5f337603c5dccbf4b1a72e969c8908313fc17a96a0532d76ecc48e2674622164",
+            "instance_id": "agent-inst-73be6d3feb4b8d0647a665deb03e40418f63ad05ff9e411de7f2a29fabad4ac1",
+            "profile_seal_digest": "c32e40f838209355626a4ca4c896633b2d9f3dc4802d7a867411e76f932b3df4"
+          },
+          {
+            "agent": "app-b-durable-verifier-agent",
+            "definition_digest": "32f8297ea3c7c52e868705e4f68bbcff4a19ff702b155498f75bfcb49c9b8dbd",
+            "instance_id": "agent-inst-14ff48311a753cb23d7d426613ce9789d941e0438e0dbfc136dac503246b2bd5",
+            "profile_seal_digest": "80558a781cada3658edf46a29dfb06757d38bd85cc6a745ea177b4b8951608ed"
+          }
+        ],
+        "project": "app-b-team",
+        "version": "1.0.0"
+      },
+      "kind": "run_config",
+      "name": "app-b-team-run.runconfig.json"
+    }
+  ],
+  "format": "agentflow.authoring-project-bundle.experimental",
+  "format_version": 1,
+  "manifest": {
+    "agents": [
+      "app-b-analyst-agent.agent.json",
+      "app-b-durable-analyst-agent.agent.json",
+      "app-b-durable-searcher-agent.agent.json",
+      "app-b-durable-verifier-agent.agent.json",
+      "app-b-searcher-agent.agent.json",
+      "app-b-verifier-agent.agent.json"
+    ],
+    "format": "agentflow.authoring-project.experimental",
+    "format_version": 1,
+    "harnesses": [
+      "app-b-analyst-harness.harness.json",
+      "app-b-durable-analyst-harness.harness.json",
+      "app-b-durable-searcher-harness.harness.json",
+      "app-b-durable-verifier-harness.harness.json",
+      "app-b-searcher-harness.harness.json",
+      "app-b-verifier-harness.harness.json"
+    ],
+    "modules": [],
+    "name": "app-b-team",
+    "orchestrations": [
+      "app-b-durable-team.orchestration.json",
+      "app-b-team.orchestration.json"
+    ],
+    "profiles": [
+      "app-b-durable-analyst-profile-0dda8b5345f3.profile.json",
+      "app-b-durable-searcher-profile-809be88151c6.profile.json",
+      "app-b-durable-verifier-profile-a0485b5136e8.profile.json",
+      "app-b-team-profile-ad1620a031b5.profile.json",
+      "local-json-a5186528c231.profile.json",
+      "local-search-4c91f22c3bf8.profile.json",
+      "local-validate-f1b9f157733c.profile.json"
+    ],
+    "run_configs": [
+      "app-b-team-run.runconfig.json"
+    ],
+    "skills": [
+      "round27-local-skill-1.0.0.skill.json"
+    ],
+    "snapshots": [],
+    "templates": [],
+    "workflows": [
+      "app-b-analyst-harness.workflow.json",
+      "app-b-durable-analyst-harness.workflow.json",
+      "app-b-durable-searcher-harness.workflow.json",
+      "app-b-durable-verifier-harness.workflow.json",
+      "app-b-searcher-harness.workflow.json",
+      "app-b-verifier-harness.workflow.json"
+    ]
+  }
+}

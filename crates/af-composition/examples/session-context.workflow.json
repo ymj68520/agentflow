@@ -1,0 +1,29 @@
+{
+  "format": "agentflow.workflow.experimental",
+  "format_version": 1,
+  "name": "session-context",
+  "root": "flow",
+  "nodes": [
+    {"id": "brief", "kind": "input", "name": "brief", "value_type": "string", "default": "field-notes"},
+    {"id": "flow", "kind": "sequence", "children": ["first", "second"]},
+    {"id": "first", "kind": "agent", "component": "first-agent"},
+    {"id": "second", "kind": "agent", "component": "second-agent"}
+  ],
+  "edges": [
+    {"from": "brief", "from_port": "out", "to": "first", "to_port": "in"},
+    {"from": "first", "from_port": "out", "to": "second", "to_port": "in"},
+    {"from": "first", "from_port": "out", "to": "second", "to_port": "context"}
+  ],
+  "components": [
+    {
+      "name": "first-agent", "version": "sim-1", "role": "agent",
+      "behavior": "prefix", "prefix": "scouted",
+      "assembly_pin": "experimental-sim/first-agent@sim-1", "support": "simulated"
+    },
+    {
+      "name": "second-agent", "version": "sim-1", "role": "agent",
+      "behavior": "pair",
+      "assembly_pin": "experimental-sim/second-agent@sim-1", "support": "simulated"
+    }
+  ]
+}

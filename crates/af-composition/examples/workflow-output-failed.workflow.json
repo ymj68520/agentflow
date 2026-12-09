@@ -1,0 +1,25 @@
+{
+  "format": "agentflow.workflow.experimental",
+  "format_version": 1,
+  "name": "workflow-output-failed",
+  "root": "echo",
+  "nodes": [
+    {"id": "topic", "kind": "input", "name": "topic"},
+    {"id": "echo", "kind": "tool", "component": "failing-echo"},
+    {"id": "summary", "kind": "output", "name": "summary"}
+  ],
+  "edges": [
+    {"from": "topic", "from_port": "out", "to": "echo", "to_port": "in"},
+    {"from": "echo", "from_port": "out", "to": "summary", "to_port": "in"}
+  ],
+  "components": [
+    {
+      "name": "failing-echo",
+      "version": "sim-1",
+      "role": "tool",
+      "behavior": "fail",
+      "assembly_pin": "experimental-sim/failing-echo@sim-1",
+      "support": "simulated"
+    }
+  ]
+}
