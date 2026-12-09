@@ -1,0 +1,114 @@
+[package]
+name = "af-audit-runtime"
+description = "AgentFlow P18 internal Audit / Incident / Security Evidence plane: PrimaryEvidenceRef inventory, per-stream AuditSeq append-only AuditStream, tamper-evident draft SHA-256 hash chain (non-HashV1), segment seal/Merkle candidates, primary-evidence-sufficient vs pre-action-durable recorder gates, repair/backfill/correction, independent Legal Hold authority, six-plane Runtime Incident taxonomy. INTERNAL / NON-WIRE / NOT PRODUCTION PUBLISHED: in-memory deterministic model, no durable backend, no signing service, no external anchor, no registered digest domain."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+# P35: this crate uses the std advisory file-lock API (File::try_lock/lock/
+# unlock) stabilized in Rust 1.89, so its floor is raised above the workspace
+# 1.85. The pinned build toolchain is rustc/cargo 1.96.1; no new dependency.
+# Scoped clippy allows are intentionally NOT used: the real MSRV is declared.
+rust-version = "1.89"
+
+[dependencies]
+af-core = { path = "../af-core" }
+sha2 = "0.10"
+hex = "0.4"
+
+[[bin]]
+# P34 dedicated supervised crash-test child. Test-only role; it contains no
+# production surface and the release probes confirm the private crash module
+# stays unreachable by external crates.
+name = "p34-crash-child"
+path = "src/bin/p34-crash-child.rs"
+
+[[bin]]
+# P35 dedicated kernel-lock competition child. Std-only independent process
+# for the cross-process flock KL tests; no production surface.
+name = "p35-lock-child"
+path = "src/bin/p35_lock_child.rs"
+
+[[bin]]
+# P36 dedicated durable-transaction child. Independent process for
+# cross-process disk-head CAS, replay and controlled termination tests.
+name = "p36-tx-child"
+path = "src/bin/p36_tx_child.rs"
+
+[[bin]]
+# P37 dedicated history-maintenance child. Independent process for
+# cross-process generation reclamation, recovery and rollback evidence tests.
+name = "p37-gc-child"
+path = "src/bin/p37_gc_child.rs"
+
+[[bin]]
+# P38 dedicated reader/writer/GC coordination child. Independent process for
+# cross-process shared/exclusive flock, protected read session and controlled
+# reader termination tests. Test-only role; no production surface.
+name = "p38-reader-child"
+path = "src/bin/p38_reader_child.rs"
+
+[[bin]]
+# P39 dedicated bootstrap/current-head consistency child. Independent process
+# for cross-process bootstrap/writer/GC races, read-only lock admission and
+# stale-handle CAS tests. Test-only role; no production surface.
+name = "p39-bootstrap-child"
+path = "src/bin/p39_bootstrap_child.rs"
+
+[[bin]]
+# P41 dedicated store-genesis child. Independent process for cross-process
+# first-creation exclusion, deterministic genesis fault barriers and
+# controlled-termination recovery. Test-only role; no production surface.
+name = "p41-genesis-child"
+path = "src/bin/p41_genesis_child.rs"
+
+[[bin]]
+# P42 dedicated genesis-handoff child. Independent process for the
+# genesis -> commit -> recovery -> GC -> replay continuity chain. Test-only
+# role; no new general process framework.
+name = "p42-handoff-child"
+path = "src/bin/p42_handoff_child.rs"
+
+[[bin]]
+# P45 dedicated cleanup-provenance child. Independent process for
+# cross-process classification and fail-closed cleanup observations; emits
+# deterministic P45_* lines and never mutates a path outside the handed
+# sandbox. Test-only role; no new general process framework.
+name = "p45-cleanup-child"
+path = "src/bin/p45_cleanup_child.rs"
+
+[[bin]]
+# P46 dedicated mutation-race child. Independent process for deterministic
+# cleanup/commit exclusion and phase-barrier observations; emits P46_* lines
+# over fixed roles only (writer-hold, cleanup-hold, cleanup-once) and never
+# provides a general shell or command executor. Test-only role.
+name = "p46-mutation-race-child"
+path = "src/bin/p46_mutation_race_child.rs"
+
+[[bin]]
+# P47 dedicated authority-boundary child. Independent process for real
+# same-UID filesystem attack observations and cooperative control roles;
+# emits P47_* lines over fixed roles only and never provides a general shell
+# or command executor. Test-only role; no production surface.
+name = "p47-authority-attack-child"
+path = "src/bin/p47_authority_attack_child.rs"
+
+[[bin]]
+# Evidence-epoch observation child. Fixed `observe` role only; test evidence
+# for the development-acceptance publisher. Not a production surface and not a
+# general command executor.
+name = "eev-observation-child"
+path = "src/bin/eev_observation_child.rs"
+
+[dev-dependencies]
+af-durability = { path = "../af-durability" }
+af-effect-runtime = { path = "../af-effect-runtime" }
+af-coordination-runtime = { path = "../af-coordination-runtime" }
+# P44: historical V0/V1 fixture writers live only in the unpublishable
+# testkit crate, reachable from integration tests but never from a release
+# dependent of af-audit-runtime.
+af-audit-runtime-testkit = { path = "../af-audit-runtime-testkit" }
+serde_json = "1"
+
+[lints]
+workspace = true

@@ -1,0 +1,20 @@
+[package]
+name = "af-audit-runtime-testkit"
+description = "P44 isolated test-only fixture builders for legacy V0/V1 local store frames. Not published, not re-exported by af-audit-runtime, never a release dependency."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version = "1.89"
+# The testkit exists solely for in-repository integration tests and the
+# af-spec verification harness. It is deliberately unpublishable so an
+# ordinary release dependent can never resolve it from a registry, and
+# af-audit-runtime never depends on or re-exports it (the dependency
+# direction is strictly one-way: testkit -> af-audit-runtime).
+publish = false
+
+[dependencies]
+af-audit-runtime = { path = "../af-audit-runtime" }
+
+[lints]
+workspace = true
