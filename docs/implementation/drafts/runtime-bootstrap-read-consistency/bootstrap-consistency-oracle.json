@@ -1,0 +1,184 @@
+[
+  {
+    "case_id": "Q-01-unprotected-bootstrap-rejected",
+    "passed": true,
+    "detail": "code=BOV-002",
+    "experiment": "bootstrap_consistency_engine",
+    "verification_type": "RUNTIME"
+  },
+  {
+    "case_id": "Q-02-lock-before-pointer",
+    "passed": true,
+    "detail": "phases=AFTER_BOOTSTRAP_LOCK,BEFORE_POINTER_READ,AFTER_POINTER_READ,BEFORE_GENERATION_OPEN,AFTER_GENERATION_OPEN,BEFORE_SNAPSHOT_DECODE,AFTER_SNAPSHOT_DECODE,AFTER_SNAPSHOT_DECODE,BEFORE_GUARD_RELEASE",
+    "experiment": "bootstrap_consistency_engine",
+    "verification_type": "RUNTIME"
+  },
+  {
+    "case_id": "Q-03-full-decode-under-guard",
+    "passed": true,
+    "detail": "gen=2 tx=2",
+    "experiment": "bootstrap_consistency_engine",
+    "verification_type": "RUNTIME"
+  },
+  {
+    "case_id": "Q-04-unified-lock-identity",
+    "passed": true,
+    "detail": "reader_ino=25570569 writer_ino=25570569",
+    "experiment": "bootstrap_consistency_engine",
+    "verification_type": "RUNTIME"
+  },
+  {
+    "case_id": "Q-05-lock-domain-split-rejected",
+    "passed": true,
+    "detail": "code=BOV-040",
+    "experiment": "bootstrap_consistency_engine",
+    "verification_type": "RUNTIME"
+  },
+  {
+    "case_id": "Q-06-missing-lock-fails-closed",
+    "passed": true,
+    "detail": "code=BOV-009",
+    "experiment": "bootstrap_consistency_engine",
+    "verification_type": "RUNTIME"
+  },
+  {
+    "case_id": "Q-07-reader-never-creates-lock",
+    "passed": true,
+    "detail": "lock_absent_after_denial=true",
+    "experiment": "bootstrap_consistency_engine",
+    "verification_type": "RUNTIME"
+  },
+  {
+    "case_id": "Q-08-readonly-existing-admission",
+    "passed": true,
+    "detail": "mode=BOOTSTRAP_LOCK_READONLY_EXISTING",
+    "experiment": "bootstrap_consistency_engine",
+    "verification_type": "RUNTIME"
+  },
+  {
+    "case_id": "Q-09-permission-denial-no-fallback",
+    "passed": true,
+    "detail": "code=BOV-026",
+    "experiment": "bootstrap_consistency_engine",
+    "verification_type": "RUNTIME"
+  },
+  {
+    "case_id": "Q-10-v1-observation",
+    "passed": true,
+    "detail": "gen=Some(2) rev=Some(2)",
+    "experiment": "bootstrap_consistency_engine",
+    "verification_type": "RUNTIME"
+  },
+  {
+    "case_id": "Q-11-v0-legacy-observation",
+    "passed": true,
+    "detail": "DURABLE_LEGACY_V0_WITHOUT_INDEX",
+    "experiment": "bootstrap_consistency_engine",
+    "verification_type": "RUNTIME"
+  },
+  {
+    "case_id": "Q-12-version-mismatch-rejected",
+    "passed": true,
+    "detail": "code=BOV-043",
+    "experiment": "bootstrap_consistency_engine",
+    "verification_type": "RUNTIME"
+  },
+  {
+    "case_id": "Q-13-pointer-validation",
+    "passed": true,
+    "detail": "code=BOV-019",
+    "experiment": "bootstrap_consistency_engine",
+    "verification_type": "RUNTIME"
+  },
+  {
+    "case_id": "Q-14-damaged-snapshot-fail-closed",
+    "passed": true,
+    "detail": "code=BOV-022",
+    "experiment": "bootstrap_consistency_engine",
+    "verification_type": "RUNTIME"
+  },
+  {
+    "case_id": "Q-15-stale-handle-cas-rejected",
+    "passed": true,
+    "detail": "code=DTI-017 mapped_class=BOV-041",
+    "experiment": "bootstrap_consistency_engine",
+    "verification_type": "RUNTIME"
+  },
+  {
+    "case_id": "Q-16-released-session-inert",
+    "passed": true,
+    "detail": "code=BOV-007",
+    "experiment": "bootstrap_consistency_engine",
+    "verification_type": "RUNTIME"
+  },
+  {
+    "case_id": "Q-17-independent-process-bootstrap",
+    "passed": true,
+    "detail": "P39_BOOTSTRAP verdict=DURABLE_COMMITTED_V1 version=BOOTSTRAP_VERSION_V1 gen=1 rev=1 tx=1 lock_ino=25570666 snap_ino=25570667 handle=true mode=BOOTSTRAP_LOCK_READONLY_EXISTING",
+    "experiment": "p39_bootstrap_child_process",
+    "verification_type": "RUNTIME_PROCESS"
+  },
+  {
+    "case_id": "Q-18-process-writer-exclusion",
+    "passed": true,
+    "detail": "code=BOV-014",
+    "experiment": "p39_bootstrap_child_process",
+    "verification_type": "RUNTIME_PROCESS"
+  },
+  {
+    "case_id": "Q-19-gc-race-never-succeeds",
+    "passed": true,
+    "detail": "UNSAFE_RACE=0 all_generations_retained=true",
+    "experiment": "bootstrap_consistency_engine",
+    "verification_type": "RUNTIME"
+  },
+  {
+    "case_id": "Q-20-bounded-nonblocking-classification",
+    "passed": true,
+    "detail": "ready=BOOTSTRAP_ACCESS_READY coexist=BOOTSTRAP_READER_COEXIST",
+    "experiment": "bootstrap_consistency_engine",
+    "verification_type": "RUNTIME"
+  },
+  {
+    "case_id": "Q-21-replay-no-duplicate-fact",
+    "passed": true,
+    "detail": "DUPLICATE_FACT=0 outcome=IDEMPOTENT_REPLAY_EXISTING_COMMIT",
+    "experiment": "bootstrap_consistency_engine",
+    "verification_type": "RUNTIME"
+  },
+  {
+    "case_id": "Q-22-ack-unknown-stays-unknown",
+    "passed": true,
+    "detail": "query=HISTORY_UNKNOWN inference=NOT_APPLIED never produced",
+    "experiment": "bootstrap_consistency_engine",
+    "verification_type": "RUNTIME"
+  },
+  {
+    "case_id": "Q-23-no-upgrade-deadlock-path",
+    "passed": true,
+    "detail": "code=BOV-039 no_upgrade_method=true",
+    "experiment": "structural",
+    "verification_type": "STRUCTURAL"
+  },
+  {
+    "case_id": "Q-24-bov-registry-contiguous",
+    "passed": true,
+    "detail": "codes=56 unique=56",
+    "experiment": "structural",
+    "verification_type": "STRUCTURAL"
+  },
+  {
+    "case_id": "Q-25-matrix-dimensions",
+    "passed": true,
+    "detail": "faults=56 threats=32",
+    "experiment": "structural",
+    "verification_type": "STRUCTURAL"
+  },
+  {
+    "case_id": "Q-26-governance-non-claims",
+    "passed": true,
+    "detail": "release=RELEASE_BLOCKED forbidden_claims=3",
+    "experiment": "independent_artifact",
+    "verification_type": "EVIDENCE"
+  }
+]

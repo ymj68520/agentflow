@@ -1,0 +1,40 @@
+{
+  "conformance_frozen": 0,
+  "field_closed": 0,
+  "forbidden_production_claims": [
+    "POWER_LOSS_DURABILITY_VERIFIED",
+    "REAL_CRASH_ATOMICITY_VERIFIED",
+    "PRODUCTION_RECOVERY_VERIFIED",
+    "DURABLE_BACKEND_APPROVED",
+    "RUNTIME_WIRE_FROZEN"
+  ],
+  "machine_registered": 0,
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive DLV-001..048; all earlier diagnostic families retained; no new external dependency and Cargo.lock byte-identical",
+    "directory": "docs/implementation/drafts/runtime-legacy-state-ownership-closure",
+    "draft_version": "P33 local durable prototype over P32 legacy state ownership",
+    "evidence_level": "LOCAL_FILE_IO_OBSERVED",
+    "phase": "P32",
+    "security_rationale": "all writes confined to an admitted sandbox; ACK follows the full sync sequence; corruption fails closed; local observation is never power-loss or production durability",
+    "semantic_difference": "adds the first sandbox-confined real file-I/O durable prototype with versioned snapshots, atomic commit pointers, deterministic I/O faults and explicit recovery verdicts",
+    "test_reference": "local_durable_prototype / p33_matrix / gate25"
+  },
+  "prototype_verdict": "P33_RESTRICTED_LOCAL_PROTOTYPE_VERIFIED (model+local I/O scope)",
+  "ratified": false,
+  "ratified_decisions": 0,
+  "release_readiness": "RELEASE_BLOCKED",
+  "schema": "agentflow.internal.local-durable-prototype/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Approval readiness and governance",
+  "vocabulary_range": {
+    "first": "DLV-001",
+    "last": "DLV-048",
+    "retained": "AUV/AHV/PBV/MGV/CPC/SAV/AEV/FTV/ECV/TBV/PAV/PCV/TIV/LIV/LSV/OCV"
+  }
+}

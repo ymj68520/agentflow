@@ -1,0 +1,39 @@
+{
+  "actual_test": "D-01/E-05/FI-01..FI-20",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "ack_before_sync_rejected": "GNV-032",
+    "ack_stages": [
+      "GENESIS_CANDIDATE_PREPARED",
+      "GENESIS_GENERATION_PUBLISHED",
+      "GENESIS_POINTER_PUBLISHED",
+      "GENESIS_REQUIRED_SYNC_COMPLETED",
+      "GENESIS_ACK_RETURNED",
+      "GENESIS_ACK_UNKNOWN"
+    ],
+    "bound_identity_material": [
+      "store_identity",
+      "genesis_identity",
+      "owner_epoch",
+      "gen1_snapshot",
+      "empty_index",
+      "commit_pointer"
+    ],
+    "fault_barriers": 20,
+    "genesis_generation": 1,
+    "publication_sequence": "tmp-write/sync -> generation rename/dir-sync -> pointer candidate/sync -> disk-head re-read -> pointer rename -> root dir-sync -> ACK"
+  },
+  "evidence_level": "LOCAL_GENESIS_ACK_ORDERING_VERIFIED",
+  "evidence_type": "RUNTIME",
+  "previous_draft": null,
+  "projection": "publication-and-ack",
+  "residual_blocker": "no block-device/power-loss genesis experiment authorized",
+  "source_rule": "INV-P41-04 one coherent generation-1 transaction, ACK after sync",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

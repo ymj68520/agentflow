@@ -1,0 +1,2321 @@
+{
+  "schema": "agentflow.internal.legacy-state-ownership-oracle/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "generator_implementation": "legacy-state-ownership-oracle.py",
+  "generator_version": "python3-stdlib/1",
+  "case_count": 152,
+  "runtime_case_count": 24,
+  "structural_case_count": 128,
+  "group_targets": {
+    "A": 16,
+    "B": 18,
+    "C": 18,
+    "D": 16,
+    "E": 16,
+    "F": 14,
+    "G": 14,
+    "H": 14,
+    "I": 14,
+    "J": 12
+  },
+  "tamper_negative_coverage": {
+    "expected_tampered": "any flipped expected code fails",
+    "provenance_replaced": "generator identity mismatch rejected",
+    "golden_impersonation": "GOLDEN_FROZEN marker rejected",
+    "dual_owner_claimed_closed": "legacy dual-owner success pinned to zero",
+    "triple_loss_as_general": "UNKNOWN fallback rejected",
+    "unknown_witness_allowed": "UNKNOWN witness rejected",
+    "unwind_as_crash_durability": "crash claims stay unverified",
+    "contract_conflict_deleted": "historical conflict inventory retained",
+    "verification_type_relabel": "runtime/structural labels asserted",
+    "readiness_opened": "release readiness stays blocked"
+  },
+  "freeze_eligibility_default": "BLOCKED",
+  "cases": [
+    {
+      "case_id": "A-01",
+      "experiment": "A",
+      "title": "legacy consume and append refuses protected write",
+      "input": {
+        "check": "legacy_consume_and_append_refuses_protected_write"
+      },
+      "expected": {
+        "expected_code": "LSV-001"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "A-02",
+      "experiment": "A",
+      "title": "legacy two mut dual owner success entries zero",
+      "input": {
+        "check": "legacy_two_mut_dual_owner_success_entries_zero"
+      },
+      "expected": {
+        "expected_code": "LSV-001"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A-03",
+      "experiment": "A",
+      "title": "legacy correction uses single aggregate",
+      "input": {
+        "check": "legacy_correction_uses_single_aggregate"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A-04",
+      "experiment": "A",
+      "title": "legacy pre action uses single aggregate",
+      "input": {
+        "check": "legacy_pre_action_uses_single_aggregate"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A-05",
+      "experiment": "A",
+      "title": "shim functions removed from source",
+      "input": {
+        "check": "shim_functions_removed_from_source"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A-06",
+      "experiment": "A",
+      "title": "general audit append remains available",
+      "input": {
+        "check": "general_audit_append_remains_available"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "A-07",
+      "experiment": "A",
+      "title": "repair transaction ledger keeps single swap",
+      "input": {
+        "check": "repair_transaction_ledger_keeps_single_swap"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A-08",
+      "experiment": "A",
+      "title": "protected append mechanical entry not release visible",
+      "input": {
+        "check": "protected_append_mechanical_entry_not_release_visible"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A-09",
+      "experiment": "A",
+      "title": "external caller cannot name internal driver",
+      "input": {
+        "check": "external_caller_cannot_name_internal_driver"
+      },
+      "expected": {
+        "expected_code": "E0603"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A-10",
+      "experiment": "A",
+      "title": "legacy read only recovery helpers preserved",
+      "input": {
+        "check": "legacy_read_only_recovery_helpers_preserved"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A-11",
+      "experiment": "A",
+      "title": "no unexplained protected success entry",
+      "input": {
+        "check": "no_unexplained_protected_success_entry"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A-12",
+      "experiment": "A",
+      "title": "all protected entries share one validator",
+      "input": {
+        "check": "all_protected_entries_share_one_validator"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A-13",
+      "experiment": "A",
+      "title": "recorder no longer owns separate ledger",
+      "input": {
+        "check": "recorder_no_longer_owns_separate_ledger"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A-14",
+      "experiment": "A",
+      "title": "correction binding strength not weakened",
+      "input": {
+        "check": "correction_binding_strength_not_weakened"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A-15",
+      "experiment": "A",
+      "title": "pre action aggregate commit one publication",
+      "input": {
+        "check": "pre_action_aggregate_commit_one_publication"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "A-16",
+      "experiment": "A",
+      "title": "entry inventory machine pinned",
+      "input": {
+        "check": "entry_inventory_machine_pinned"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B-01",
+      "experiment": "B",
+      "title": "aggregate owns stream ledger indexes",
+      "input": {
+        "check": "aggregate_owns_stream_ledger_indexes"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B-02",
+      "experiment": "B",
+      "title": "aggregate commit is single swap",
+      "input": {
+        "check": "aggregate_commit_is_single_swap"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B-03",
+      "experiment": "B",
+      "title": "candidate clone before mutation",
+      "input": {
+        "check": "candidate_clone_before_mutation"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B-04",
+      "experiment": "B",
+      "title": "seven pre publication faults zero mutation",
+      "input": {
+        "check": "seven_pre_publication_faults_zero_mutation"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "B-05",
+      "experiment": "B",
+      "title": "return ack retains commit",
+      "input": {
+        "check": "return_ack_retains_commit"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "B-06",
+      "experiment": "B",
+      "title": "split republish attempt rejected",
+      "input": {
+        "check": "split_republish_attempt_rejected"
+      },
+      "expected": {
+        "expected_code": "LSV-002"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B-07",
+      "experiment": "B",
+      "title": "aggregate rebuild from parts rejected",
+      "input": {
+        "check": "aggregate_rebuild_from_parts_rejected"
+      },
+      "expected": {
+        "expected_code": "LSV-010"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B-08",
+      "experiment": "B",
+      "title": "external permit index mutation blocked",
+      "input": {
+        "check": "external_permit_index_mutation_blocked"
+      },
+      "expected": {
+        "expected_code": "LSV-009"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B-09",
+      "experiment": "B",
+      "title": "no second ledger or validator",
+      "input": {
+        "check": "no_second_ledger_or_validator"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B-10",
+      "experiment": "B",
+      "title": "single owner protected success count positive",
+      "input": {
+        "check": "single_owner_protected_success_count_positive"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B-11",
+      "experiment": "B",
+      "title": "dual owner success count zero",
+      "input": {
+        "check": "dual_owner_success_count_zero"
+      },
+      "expected": {
+        "expected_code": "LSV-001"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B-12",
+      "experiment": "B",
+      "title": "unexplained success count zero",
+      "input": {
+        "check": "unexplained_success_count_zero"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B-13",
+      "experiment": "B",
+      "title": "forged migration result rejected",
+      "input": {
+        "check": "forged_migration_result_rejected"
+      },
+      "expected": {
+        "expected_code": "LSV-005"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B-14",
+      "experiment": "B",
+      "title": "non aggregate protected append rejected",
+      "input": {
+        "check": "non_aggregate_protected_append_rejected"
+      },
+      "expected": {
+        "expected_code": "LSV-008"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B-15",
+      "experiment": "B",
+      "title": "post migration legacy use rejected",
+      "input": {
+        "check": "post_migration_legacy_use_rejected"
+      },
+      "expected": {
+        "expected_code": "LSV-011"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B-16",
+      "experiment": "B",
+      "title": "single publication boundary enforced",
+      "input": {
+        "check": "single_publication_boundary_enforced"
+      },
+      "expected": {
+        "expected_code": "LSV-012"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B-17",
+      "experiment": "B",
+      "title": "coordinator delegates to aggregate",
+      "input": {
+        "check": "coordinator_delegates_to_aggregate"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B-18",
+      "experiment": "B",
+      "title": "full model ownership closure eligible",
+      "input": {
+        "check": "full_model_ownership_closure_eligible"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "C-01",
+      "experiment": "C",
+      "title": "fault validate request rejected",
+      "input": {
+        "check": "fault_validate_request_rejected"
+      },
+      "expected": {
+        "expected_code": "TIV-003"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "C-02",
+      "experiment": "C",
+      "title": "fault resolve authority rejected",
+      "input": {
+        "check": "fault_resolve_authority_rejected"
+      },
+      "expected": {
+        "expected_code": "TIV-003"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "C-03",
+      "experiment": "C",
+      "title": "fault verify permit rejected",
+      "input": {
+        "check": "fault_verify_permit_rejected"
+      },
+      "expected": {
+        "expected_code": "TIV-003"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "C-04",
+      "experiment": "C",
+      "title": "fault prepare candidate rejected",
+      "input": {
+        "check": "fault_prepare_candidate_rejected"
+      },
+      "expected": {
+        "expected_code": "TIV-004"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "C-05",
+      "experiment": "C",
+      "title": "fault record consumption rejected",
+      "input": {
+        "check": "fault_record_consumption_rejected"
+      },
+      "expected": {
+        "expected_code": "TIV-004"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "C-06",
+      "experiment": "C",
+      "title": "fault append record rejected",
+      "input": {
+        "check": "fault_append_record_rejected"
+      },
+      "expected": {
+        "expected_code": "TIV-005"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "C-07",
+      "experiment": "C",
+      "title": "fault publish model state rejected",
+      "input": {
+        "check": "fault_publish_model_state_rejected"
+      },
+      "expected": {
+        "expected_code": "TIV-004"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "C-08",
+      "experiment": "C",
+      "title": "healthy aggregate commit publishes once",
+      "input": {
+        "check": "healthy_aggregate_commit_publishes_once"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C-09",
+      "experiment": "C",
+      "title": "identical redelivery no second record",
+      "input": {
+        "check": "identical_redelivery_no_second_record"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C-10",
+      "experiment": "C",
+      "title": "conflicting material rejected",
+      "input": {
+        "check": "conflicting_material_rejected"
+      },
+      "expected": {
+        "expected_code": "TIV-006"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C-11",
+      "experiment": "C",
+      "title": "permit reuse across transaction rejected",
+      "input": {
+        "check": "permit_reuse_across_transaction_rejected"
+      },
+      "expected": {
+        "expected_code": "TIV-007"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "C-12",
+      "experiment": "C",
+      "title": "head cas conflict rejected",
+      "input": {
+        "check": "head_cas_conflict_rejected"
+      },
+      "expected": {
+        "expected_code": "PCV-020"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C-13",
+      "experiment": "C",
+      "title": "ack lost commit query only",
+      "input": {
+        "check": "ack_lost_commit_query_only"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C-14",
+      "experiment": "C",
+      "title": "candidate cross plane validation",
+      "input": {
+        "check": "candidate_cross_plane_validation"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "C-15",
+      "experiment": "C",
+      "title": "indexes inside aggregate",
+      "input": {
+        "check": "indexes_inside_aggregate"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "C-16",
+      "experiment": "C",
+      "title": "no sequential two owner substitution",
+      "input": {
+        "check": "no_sequential_two_owner_substitution"
+      },
+      "expected": {
+        "expected_code": "LSV-007"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "C-17",
+      "experiment": "C",
+      "title": "publication point unique",
+      "input": {
+        "check": "publication_point_unique"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "C-18",
+      "experiment": "C",
+      "title": "pre publication state byte identical on error",
+      "input": {
+        "check": "pre_publication_state_byte_identical_on_error"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D-01",
+      "experiment": "D",
+      "title": "protected fact class protected",
+      "input": {
+        "check": "protected_fact_class_protected"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D-02",
+      "experiment": "D",
+      "title": "general fact class general",
+      "input": {
+        "check": "general_fact_class_general"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D-03",
+      "experiment": "D",
+      "title": "unknown generation class unknown",
+      "input": {
+        "check": "unknown_generation_class_unknown"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D-04",
+      "experiment": "D",
+      "title": "class committed with fact in one candidate",
+      "input": {
+        "check": "class_committed_with_fact_in_one_candidate"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D-05",
+      "experiment": "D",
+      "title": "unknown class witness rejected",
+      "input": {
+        "check": "unknown_class_witness_rejected"
+      },
+      "expected": {
+        "expected_code": "PBV-022"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "D-06",
+      "experiment": "D",
+      "title": "domain missing protected witness rejected",
+      "input": {
+        "check": "domain_missing_protected_witness_rejected"
+      },
+      "expected": {
+        "expected_code": "PBV-022"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "D-07",
+      "experiment": "D",
+      "title": "triple index loss still classifies authoritatively",
+      "input": {
+        "check": "triple_index_loss_still_classifies_authoritatively"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D-08",
+      "experiment": "D",
+      "title": "triple loss with class loss fails closed",
+      "input": {
+        "check": "triple_loss_with_class_loss_fails_closed"
+      },
+      "expected": {
+        "expected_code": "PBV-022"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "D-09",
+      "experiment": "D",
+      "title": "general fact with protected metadata rejected",
+      "input": {
+        "check": "general_fact_with_protected_metadata_rejected"
+      },
+      "expected": {
+        "expected_code": "LSV-015"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D-10",
+      "experiment": "D",
+      "title": "protected fact masquerading general rejected",
+      "input": {
+        "check": "protected_fact_masquerading_general_rejected"
+      },
+      "expected": {
+        "expected_code": "LSV-016"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D-11",
+      "experiment": "D",
+      "title": "missing class field is unknown",
+      "input": {
+        "check": "missing_class_field_is_unknown"
+      },
+      "expected": {
+        "expected_code": "LSV-017"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D-12",
+      "experiment": "D",
+      "title": "fact category contradiction rejected",
+      "input": {
+        "check": "fact_category_contradiction_rejected"
+      },
+      "expected": {
+        "expected_code": "LSV-018"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D-13",
+      "experiment": "D",
+      "title": "no split class commit",
+      "input": {
+        "check": "no_split_class_commit"
+      },
+      "expected": {
+        "expected_code": "LSV-019"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D-14",
+      "experiment": "D",
+      "title": "healthy historical general witness preserved",
+      "input": {
+        "check": "healthy_historical_general_witness_preserved"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "D-15",
+      "experiment": "D",
+      "title": "test only fact never elevates",
+      "input": {
+        "check": "test_only_fact_never_elevates"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D-16",
+      "experiment": "D",
+      "title": "classification unknown never defaults general",
+      "input": {
+        "check": "classification_unknown_never_defaults_general"
+      },
+      "expected": {
+        "expected_code": "LSV-013"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E-01",
+      "experiment": "E",
+      "title": "issue test witness guarded",
+      "input": {
+        "check": "issue_test_witness_guarded"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E-02",
+      "experiment": "E",
+      "title": "issue protected test witness guarded",
+      "input": {
+        "check": "issue_protected_test_witness_guarded"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E-03",
+      "experiment": "E",
+      "title": "issue bound witness delegates guard",
+      "input": {
+        "check": "issue_bound_witness_delegates_guard"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E-04",
+      "experiment": "E",
+      "title": "production durable witness always blocked",
+      "input": {
+        "check": "production_durable_witness_always_blocked"
+      },
+      "expected": {
+        "expected_code": "PBV-013"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "E-05",
+      "experiment": "E",
+      "title": "legacy issuer enforces domain",
+      "input": {
+        "check": "legacy_issuer_enforces_domain"
+      },
+      "expected": {
+        "expected_code": "PBV-022"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E-06",
+      "experiment": "E",
+      "title": "three signal fail closed classifier",
+      "input": {
+        "check": "three_signal_fail_closed_classifier"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E-07",
+      "experiment": "E",
+      "title": "witness failure grows no admission",
+      "input": {
+        "check": "witness_failure_grows_no_admission"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E-08",
+      "experiment": "E",
+      "title": "protected index removal no fail open",
+      "input": {
+        "check": "protected_index_removal_no_fail_open"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E-09",
+      "experiment": "E",
+      "title": "domain removal rejected pbv022",
+      "input": {
+        "check": "domain_removal_rejected_pbv022"
+      },
+      "expected": {
+        "expected_code": "PBV-022"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E-10",
+      "experiment": "E",
+      "title": "all witness entries share guard",
+      "input": {
+        "check": "all_witness_entries_share_guard"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E-11",
+      "experiment": "E",
+      "title": "foreign handle freshness rejected",
+      "input": {
+        "check": "foreign_handle_freshness_rejected"
+      },
+      "expected": {
+        "expected_code": "TIV-018"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E-12",
+      "experiment": "E",
+      "title": "final fence detects moved revision",
+      "input": {
+        "check": "final_fence_detects_moved_revision"
+      },
+      "expected": {
+        "expected_code": "TIV-017"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "E-13",
+      "experiment": "E",
+      "title": "same registry identity two resolves",
+      "input": {
+        "check": "same_registry_identity_two_resolves"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E-14",
+      "experiment": "E",
+      "title": "no uncontrolled writer between resolves",
+      "input": {
+        "check": "no_uncontrolled_writer_between_resolves"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E-15",
+      "experiment": "E",
+      "title": "single process linearization only",
+      "input": {
+        "check": "single_process_linearization_only"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E-16",
+      "experiment": "E",
+      "title": "cross process linearization blocked",
+      "input": {
+        "check": "cross_process_linearization_blocked"
+      },
+      "expected": {
+        "expected_code": "LSV-023"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F-01",
+      "experiment": "F",
+      "title": "result err distinct from unwind",
+      "input": {
+        "check": "result_err_distinct_from_unwind"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F-02",
+      "experiment": "F",
+      "title": "catch unwind pre swap zero mutation",
+      "input": {
+        "check": "catch_unwind_pre_swap_zero_mutation"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "F-03",
+      "experiment": "F",
+      "title": "post unwind owner remains usable",
+      "input": {
+        "check": "post_unwind_owner_remains_usable"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "F-04",
+      "experiment": "F",
+      "title": "post swap ack failure keeps commit",
+      "input": {
+        "check": "post_swap_ack_failure_keeps_commit"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "F-05",
+      "experiment": "F",
+      "title": "no custom drop impl",
+      "input": {
+        "check": "no_custom_drop_impl"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F-06",
+      "experiment": "F",
+      "title": "no interior mutability in state modules",
+      "input": {
+        "check": "no_interior_mutability_in_state_modules"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F-07",
+      "experiment": "F",
+      "title": "no unsafe in state modules",
+      "input": {
+        "check": "no_unsafe_in_state_modules"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F-08",
+      "experiment": "F",
+      "title": "default unwind panic strategy",
+      "input": {
+        "check": "default_unwind_panic_strategy"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F-09",
+      "experiment": "F",
+      "title": "process abort atomicity unverified",
+      "input": {
+        "check": "process_abort_atomicity_unverified"
+      },
+      "expected": {
+        "expected_code": "LSV-023"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F-10",
+      "experiment": "F",
+      "title": "real crash durability unverified",
+      "input": {
+        "check": "real_crash_durability_unverified"
+      },
+      "expected": {
+        "expected_code": "LSV-024"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F-11",
+      "experiment": "F",
+      "title": "filesystem recovery unverified",
+      "input": {
+        "check": "filesystem_recovery_unverified"
+      },
+      "expected": {
+        "expected_code": "LSV-027"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F-12",
+      "experiment": "F",
+      "title": "panic not equivalent to abort",
+      "input": {
+        "check": "panic_not_equivalent_to_abort"
+      },
+      "expected": {
+        "expected_code": "LSV-022"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F-13",
+      "experiment": "F",
+      "title": "uncontrolled fault not used",
+      "input": {
+        "check": "uncontrolled_fault_not_used"
+      },
+      "expected": {
+        "expected_code": "LSV-026"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F-14",
+      "experiment": "F",
+      "title": "pre publication unwind model verified claim",
+      "input": {
+        "check": "pre_publication_unwind_model_verified_claim"
+      },
+      "expected": {
+        "expected_code": "LSV-021"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "G-01",
+      "experiment": "G",
+      "title": "eight recovery states preserved",
+      "input": {
+        "check": "eight_recovery_states_preserved"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "G-02",
+      "experiment": "G",
+      "title": "forbidden ack implies not applied",
+      "input": {
+        "check": "forbidden_ack_implies_not_applied"
+      },
+      "expected": {
+        "expected_code": "LSV-028"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "G-03",
+      "experiment": "G",
+      "title": "unknown provider not auto retried",
+      "input": {
+        "check": "unknown_provider_not_auto_retried"
+      },
+      "expected": {
+        "expected_code": "LSV-029"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "G-04",
+      "experiment": "G",
+      "title": "missing recovery index verdict",
+      "input": {
+        "check": "missing_recovery_index_verdict"
+      },
+      "expected": {
+        "expected_code": "LSV-030"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "G-05",
+      "experiment": "G",
+      "title": "volatile loss not durable",
+      "input": {
+        "check": "volatile_loss_not_durable"
+      },
+      "expected": {
+        "expected_code": "LSV-031"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "G-06",
+      "experiment": "G",
+      "title": "redelivery never creates second fact",
+      "input": {
+        "check": "redelivery_never_creates_second_fact"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "G-07",
+      "experiment": "G",
+      "title": "lineage planes not silently rebuilt",
+      "input": {
+        "check": "lineage_planes_not_silently_rebuilt"
+      },
+      "expected": {
+        "expected_code": "LSV-033"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "G-08",
+      "experiment": "G",
+      "title": "commit query normal",
+      "input": {
+        "check": "commit_query_normal"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "G-09",
+      "experiment": "G",
+      "title": "ack unknown classified",
+      "input": {
+        "check": "ack_unknown_classified"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "G-10",
+      "experiment": "G",
+      "title": "transaction conflict classified",
+      "input": {
+        "check": "transaction_conflict_classified"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "G-11",
+      "experiment": "G",
+      "title": "volatile state lost classified",
+      "input": {
+        "check": "volatile_state_lost_classified"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "G-12",
+      "experiment": "G",
+      "title": "outcome unknown never inferred success",
+      "input": {
+        "check": "outcome_unknown_never_inferred_success"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "G-13",
+      "experiment": "G",
+      "title": "rb partial commit semantics preserved",
+      "input": {
+        "check": "rb_partial_commit_semantics_preserved"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "G-14",
+      "experiment": "G",
+      "title": "dc provider unknown preserved",
+      "input": {
+        "check": "dc_provider_unknown_preserved"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "H-01",
+      "experiment": "H",
+      "title": "two in process classes implemented",
+      "input": {
+        "check": "two_in_process_classes_implemented"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "H-02",
+      "experiment": "H",
+      "title": "three durable classes blocked",
+      "input": {
+        "check": "three_durable_classes_blocked"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "H-03",
+      "experiment": "H",
+      "title": "fsync claim rejected",
+      "input": {
+        "check": "fsync_claim_rejected"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H-04",
+      "experiment": "H",
+      "title": "durable ack claim rejected",
+      "input": {
+        "check": "durable_ack_claim_rejected"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H-05",
+      "experiment": "H",
+      "title": "restart claim rejected",
+      "input": {
+        "check": "restart_claim_rejected"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H-06",
+      "experiment": "H",
+      "title": "linearization claim rejected",
+      "input": {
+        "check": "linearization_claim_rejected"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H-07",
+      "experiment": "H",
+      "title": "no second state machine",
+      "input": {
+        "check": "no_second_state_machine"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "H-08",
+      "experiment": "H",
+      "title": "durable overclaim ftv020",
+      "input": {
+        "check": "durable_overclaim_ftv020"
+      },
+      "expected": {
+        "expected_code": "FTV-020"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H-09",
+      "experiment": "H",
+      "title": "in memory not promoted",
+      "input": {
+        "check": "in_memory_not_promoted"
+      },
+      "expected": {
+        "expected_code": "LSV-038"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "H-10",
+      "experiment": "H",
+      "title": "backend needs separate authorization",
+      "input": {
+        "check": "backend_needs_separate_authorization"
+      },
+      "expected": {
+        "expected_code": "LSV-039"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "H-11",
+      "experiment": "H",
+      "title": "prototype still partial",
+      "input": {
+        "check": "prototype_still_partial"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "H-12",
+      "experiment": "H",
+      "title": "no backend implemented",
+      "input": {
+        "check": "no_backend_implemented"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "H-13",
+      "experiment": "H",
+      "title": "cas fence contract preserved",
+      "input": {
+        "check": "cas_fence_contract_preserved"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "H-14",
+      "experiment": "H",
+      "title": "durable admission reviewed only",
+      "input": {
+        "check": "durable_admission_reviewed_only"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I-01",
+      "experiment": "I",
+      "title": "historical oracles byte unchanged",
+      "input": {
+        "check": "historical_oracles_byte_unchanged"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I-02",
+      "experiment": "I",
+      "title": "historical projections byte unchanged",
+      "input": {
+        "check": "historical_projections_byte_unchanged"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I-03",
+      "experiment": "I",
+      "title": "symbol name not a frozen contract",
+      "input": {
+        "check": "symbol_name_not_a_frozen_contract"
+      },
+      "expected": {
+        "expected_code": "LSV-035"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I-04",
+      "experiment": "I",
+      "title": "rust api migrated under authorization",
+      "input": {
+        "check": "rust_api_migrated_under_authorization"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I-05",
+      "experiment": "I",
+      "title": "no normative public contract source found",
+      "input": {
+        "check": "no_normative_public_contract_source_found"
+      },
+      "expected": {
+        "expected_code": "LSV-037"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I-06",
+      "experiment": "I",
+      "title": "frozen machine artifact distinct from api",
+      "input": {
+        "check": "frozen_machine_artifact_distinct_from_api"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I-07",
+      "experiment": "I",
+      "title": "historical test expectation distinct",
+      "input": {
+        "check": "historical_test_expectation_distinct"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I-08",
+      "experiment": "I",
+      "title": "runtime case never relabeled",
+      "input": {
+        "check": "runtime_case_never_relabeled"
+      },
+      "expected": {
+        "expected_code": "LSV-036"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I-09",
+      "experiment": "I",
+      "title": "historical evidence read only",
+      "input": {
+        "check": "historical_evidence_read_only"
+      },
+      "expected": {
+        "expected_code": "LSV-034"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I-10",
+      "experiment": "I",
+      "title": "diagnostic families never renumbered",
+      "input": {
+        "check": "diagnostic_families_never_renumbered"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I-11",
+      "experiment": "I",
+      "title": "lsv family additive 001 040",
+      "input": {
+        "check": "lsv_family_additive_001_040"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I-12",
+      "experiment": "I",
+      "title": "pcv001 032 retained",
+      "input": {
+        "check": "pcv001_032_retained"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I-13",
+      "experiment": "I",
+      "title": "pbv022 additive",
+      "input": {
+        "check": "pbv022_additive"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I-14",
+      "experiment": "I",
+      "title": "full corpus inventory not five subset",
+      "input": {
+        "check": "full_corpus_inventory_not_five_subset"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J-01",
+      "experiment": "J",
+      "title": "ratified decisions zero",
+      "input": {
+        "check": "ratified_decisions_zero"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J-02",
+      "experiment": "J",
+      "title": "field closed zero",
+      "input": {
+        "check": "field_closed_zero"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J-03",
+      "experiment": "J",
+      "title": "machine registered zero",
+      "input": {
+        "check": "machine_registered_zero"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J-04",
+      "experiment": "J",
+      "title": "conformance frozen zero",
+      "input": {
+        "check": "conformance_frozen_zero"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J-05",
+      "experiment": "J",
+      "title": "release readiness blocked",
+      "input": {
+        "check": "release_readiness_blocked"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J-06",
+      "experiment": "J",
+      "title": "frozen 22 11 13 5 unchanged",
+      "input": {
+        "check": "frozen_22_11_13_5_unchanged"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J-07",
+      "experiment": "J",
+      "title": "hashv1 domains 14 unchanged",
+      "input": {
+        "check": "hashv1_domains_14_unchanged"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J-08",
+      "experiment": "J",
+      "title": "abi 775 unchanged",
+      "input": {
+        "check": "abi_775_unchanged"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J-09",
+      "experiment": "J",
+      "title": "spec 74 rules 531 unchanged",
+      "input": {
+        "check": "spec_74_rules_531_unchanged"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J-10",
+      "experiment": "J",
+      "title": "p17 patch not applied",
+      "input": {
+        "check": "p17_patch_not_applied"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J-11",
+      "experiment": "J",
+      "title": "readiness incorrectly opened rejected",
+      "input": {
+        "check": "readiness_incorrectly_opened_rejected"
+      },
+      "expected": {
+        "expected_code": "LSV-040"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J-12",
+      "experiment": "J",
+      "title": "no commit push merge",
+      "input": {
+        "check": "no_commit_push_merge"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "legacy-state-ownership-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    }
+  ]
+}

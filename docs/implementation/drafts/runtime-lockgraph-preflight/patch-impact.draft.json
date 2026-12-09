@@ -1,0 +1,204 @@
+{
+  "admission_conditions": [
+    {
+      "condition_id": "AC1",
+      "evidence": "three components remain BLOCKED_MISSING_SOURCE (dependency_kind, resolution_constraints, semantic_qualifiers)",
+      "requirement": "edge identity prerequisites are explicit",
+      "satisfied": false
+    },
+    {
+      "condition_id": "AC2",
+      "evidence": "v6 §24.2 acyclic/fail-closed rules plus the DESIGN_DIRECTION_AUTHORIZED NORMALIZE direction",
+      "requirement": "conflict rules have a normative basis",
+      "satisfied": true
+    },
+    {
+      "condition_id": "AC3",
+      "evidence": "LOCKGRAPH_ENTRY_SURFACES E1-E10 with per-entry reachability classes",
+      "requirement": "real entry reachability has been audited",
+      "satisfied": true
+    },
+    {
+      "condition_id": "AC4",
+      "evidence": "PATCH_IMPACT_MATRIX rows carry SAFETY_PROTECTIVE / IDENTITY_SEMANTIC / API_BEHAVIOR classes",
+      "requirement": "public legal-input behavior differences are classified",
+      "satisfied": true
+    },
+    {
+      "condition_id": "AC5",
+      "evidence": "ISOLATED_DIGEST_CAUSALITY_UNVERIFIED: same-root-IR/multiplicity-only inputs are not constructible",
+      "requirement": "real digest change risk has been analyzed",
+      "satisfied": false
+    },
+    {
+      "condition_id": "AC6",
+      "evidence": "D10 + P16 locked-rebuild observations; the patch does not touch verify_locked_rebuild",
+      "requirement": "locked rebuild behavior has been analyzed",
+      "satisfied": true
+    },
+    {
+      "condition_id": "AC7",
+      "evidence": "a future compatibility edge is required prose; no CompatibilityManifest AFIDL exists",
+      "requirement": "versioned compatibility strategy is explicit",
+      "satisfied": false
+    },
+    {
+      "condition_id": "AC8",
+      "evidence": "git diff shows test-only af-compiler changes; PROPOSED_COMPILER_ALIGNMENT_PATCH.applied stays false",
+      "requirement": "P3 production implementation has not been modified early",
+      "satisfied": true
+    }
+  ],
+  "admission_status": "PATCH_PARTIAL",
+  "change_classes": [
+    "SAFETY_PROTECTIVE",
+    "IDENTITY_SEMANTIC",
+    "API_BEHAVIOR"
+  ],
+  "identity_semantic_change_on_public_input": false,
+  "impact_matrix": [
+    {
+      "approval_required": "none for this row; gate still needs the package decision",
+      "breaking_change_class": "SAFETY_PROTECTIVE",
+      "compatibility_impact": "no edges means no material difference",
+      "current_digest_relation": "BASELINE",
+      "current_verdict": "ACCEPTED_EMPTY",
+      "fixture": "D1",
+      "proposed_digest_relation": "EQUAL",
+      "proposed_verdict": "ACCEPTED_EMPTY",
+      "public_reachability": "PUBLIC_REACHABLE"
+    },
+    {
+      "approval_required": "none observable",
+      "breaking_change_class": "SAFETY_PROTECTIVE",
+      "compatibility_impact": "single distinct dependency is already normalized",
+      "current_digest_relation": "BASELINE",
+      "current_verdict": "ACCEPTED_EDGE_SORTED",
+      "fixture": "D2",
+      "proposed_digest_relation": "EQUAL",
+      "proposed_verdict": "ACCEPTED_EDGE_SORTED",
+      "public_reachability": "PUBLIC_REACHABLE"
+    },
+    {
+      "approval_required": "patch package approval; no legal-input digest change is possible",
+      "breaking_change_class": "SAFETY_PROTECTIVE",
+      "compatibility_impact": "defense in depth at LockGraph::build; no public input reaches the new branch",
+      "current_digest_relation": "UNREACHABLE_RAW_DUPLICATE",
+      "current_verdict": "DEDUPED_AT_UNIVERSE_INSERT",
+      "fixture": "D3",
+      "proposed_digest_relation": "UNREACHABLE_RAW_DUPLICATE",
+      "proposed_verdict": "DEDUP_CONFIRMED_AT_BUILD_BOUNDARY",
+      "public_reachability": "STRUCTURALLY_UNREACHABLE"
+    },
+    {
+      "approval_required": "none observable",
+      "breaking_change_class": "SAFETY_PROTECTIVE",
+      "compatibility_impact": "distinct pins never collapse under either semantics",
+      "current_digest_relation": "BASELINE",
+      "current_verdict": "TWO_DISTINCT_DEPENDENCIES_RETAINED",
+      "fixture": "D4",
+      "proposed_digest_relation": "EQUAL",
+      "proposed_verdict": "TWO_DISTINCT_DEPENDENCIES_RETAINED",
+      "public_reachability": "PUBLIC_REACHABLE"
+    },
+    {
+      "approval_required": "edge-record AFIDL decision before any field exists",
+      "breaking_change_class": "API_BEHAVIOR",
+      "compatibility_impact": "constraint fields do not exist; the patch must not invent them",
+      "current_digest_relation": "NOT_EXPRESSIBLE",
+      "current_verdict": "BLOCKED_MISSING_EDGE_CONTRACT",
+      "fixture": "D5",
+      "proposed_digest_relation": "NOT_EXPRESSIBLE",
+      "proposed_verdict": "BLOCKED_MISSING_EDGE_CONTRACT",
+      "public_reachability": "STRUCTURALLY_UNREACHABLE"
+    },
+    {
+      "approval_required": "none observable",
+      "breaking_change_class": "SAFETY_PROTECTIVE",
+      "compatibility_impact": "sorting already guarantees order independence",
+      "current_digest_relation": "BASELINE",
+      "current_verdict": "DETERMINISTIC_SORTED_MATERIAL",
+      "fixture": "D6",
+      "proposed_digest_relation": "EQUAL",
+      "proposed_verdict": "DETERMINISTIC_SORTED_MATERIAL",
+      "public_reachability": "PUBLIC_REACHABLE"
+    },
+    {
+      "approval_required": "diagnostic-category review if the route ever becomes reachable",
+      "breaking_change_class": "API_BEHAVIOR",
+      "compatibility_impact": "earlier, more precise error category on an unreachable shape; no legal-input change",
+      "current_digest_relation": "NOT_EXPRESSIBLE",
+      "current_verdict": "NOT_CLOSED_OBSERVED",
+      "fixture": "D7",
+      "proposed_digest_relation": "NOT_EXPRESSIBLE",
+      "proposed_verdict": "CONFLICT_INVALID_GRAPH_EARLIER",
+      "public_reachability": "STRUCTURALLY_UNREACHABLE"
+    },
+    {
+      "approval_required": "diagnostic-category review if the route ever becomes reachable",
+      "breaking_change_class": "API_BEHAVIOR",
+      "compatibility_impact": "same as D7; the cycle DFS stays as backstop",
+      "current_digest_relation": "NOT_EXPRESSIBLE",
+      "current_verdict": "NOT_CLOSED_OBSERVED",
+      "fixture": "D8",
+      "proposed_digest_relation": "NOT_EXPRESSIBLE",
+      "proposed_verdict": "CONFLICT_INVALID_GRAPH_EARLIER",
+      "public_reachability": "STRUCTURALLY_UNREACHABLE"
+    },
+    {
+      "approval_required": "none observable",
+      "breaking_change_class": "SAFETY_PROTECTIVE",
+      "compatibility_impact": "identical fail-closed behavior",
+      "current_digest_relation": "NO_GRAPH_PRODUCED",
+      "current_verdict": "NOT_CLOSED_FAIL_CLOSED",
+      "fixture": "D9",
+      "proposed_digest_relation": "NO_GRAPH_PRODUCED",
+      "proposed_verdict": "NOT_CLOSED_FAIL_CLOSED",
+      "public_reachability": "PUBLIC_REACHABLE"
+    },
+    {
+      "approval_required": "none observable",
+      "breaking_change_class": "SAFETY_PROTECTIVE",
+      "compatibility_impact": "locked rebuild comparison is untouched by the patch scope",
+      "current_digest_relation": "MISMATCH_DETECTED",
+      "current_verdict": "SUBSTITUTION_REFUSED",
+      "fixture": "D10",
+      "proposed_digest_relation": "MISMATCH_DETECTED",
+      "proposed_verdict": "SUBSTITUTION_REFUSED",
+      "public_reachability": "PUBLIC_REACHABLE"
+    },
+    {
+      "approval_required": "isolated causality must be resolved before any identity claim",
+      "breaking_change_class": "SAFETY_PROTECTIVE",
+      "compatibility_impact": "root IR documents differ by construction; see isolated-causality caveat",
+      "current_digest_relation": "EDGE_MATERIAL_EQUAL",
+      "current_verdict": "EDGE_MATERIAL_EQUAL_WHOLE_DIGEST_DIFFERENT",
+      "fixture": "G-A/G-B",
+      "proposed_digest_relation": "EDGE_MATERIAL_EQUAL",
+      "proposed_verdict": "SAME (dedup is already upstream)",
+      "public_reachability": "PUBLIC_REACHABLE"
+    },
+    {
+      "approval_required": "none observable",
+      "breaking_change_class": "SAFETY_PROTECTIVE",
+      "compatibility_impact": "no merge of distinct identities under either semantics",
+      "current_digest_relation": "DIFFERENT",
+      "current_verdict": "DISTINCT_PINS_RETAINED",
+      "fixture": "G-C",
+      "proposed_digest_relation": "DIFFERENT",
+      "proposed_verdict": "DISTINCT_PINS_RETAINED",
+      "public_reachability": "PUBLIC_REACHABLE"
+    }
+  ],
+  "isolated_digest_causality": "ISOLATED_DIGEST_CAUSALITY_UNVERIFIED",
+  "patch_applied": false,
+  "patch_target": "af_compiler::lockgraph::LockGraph::build",
+  "production_identity_algorithms_modified": false,
+  "ratified": false,
+  "schema": "agentflow.internal.compiler-alignment-preflight/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ]
+}

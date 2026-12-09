@@ -1,0 +1,29 @@
+{
+  "commit_ack": "AEV-019 stays the ACK-loss model code",
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive FTV vocabulary; unvalidated String binding constructor retained for migration",
+    "directory": "docs/implementation/drafts/runtime-authority-enforcement-transaction",
+    "draft_version": "P25 freshness over P24 enforcement",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P24",
+    "security_rationale": "prepare evidence cannot authorize a later commit; repair consumption and append commit together; model never implies durability",
+    "semantic_difference": "commit-time revalidation, transactional repair, producer-validated commitment keys, durable prototype contract"
+  },
+  "ratified": false,
+  "schema": "agentflow.internal.authority-freshness-repair-transaction/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "three_recovery_classes": [
+    "PROCESS_LOCAL_MODEL_RECOVERY",
+    "TEST_SNAPSHOT_RECOVERY",
+    "PRODUCTION_DURABLE_RECOVERY (unreachable in P25)"
+  ],
+  "title": "D-A transaction recovery boundaries",
+  "unknown_rule": "missing receipts never imply not-executed",
+  "volatile_marker": "VOLATILE_STATE_LOST"
+}

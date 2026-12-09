@@ -1,0 +1,29 @@
+{
+  "actual_test": "LE-01..LE-16, gate Q-01/Q-02, p39 child legacy-open",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "empty_pointer_behavior": "observational-only-no-handle-no-state",
+    "legacy_unguarded_protected_success_entries": 0,
+    "static_classifier": [
+      "classify_v0_static",
+      "classify_v1_static"
+    ],
+    "v0_committed_head_diagnostic": "EBV-002",
+    "v0_legacy_entry": "LocalFileTransactionStorePrototype::open",
+    "v1_committed_head_diagnostic": "EBV-001",
+    "v1_legacy_entry": "LocalDurableTransactionStore::open"
+  },
+  "evidence_level": "LEGACY_ENTRY_RUNTIME_REJECTION_VERIFIED",
+  "evidence_type": "legacy_surface_audit",
+  "previous_draft": null,
+  "projection": "legacy-entry-inventory",
+  "residual_blocker": "none-within-local-cooperative-scope",
+  "source_rule": "INV-P40-01 legacy open symbols stay nameable but return no protected head",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

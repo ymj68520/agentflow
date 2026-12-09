@@ -1,0 +1,25 @@
+{
+  "actual_test": "XP-01..XP-16, RD-03/RD-04/RD-05, gate Q-17",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "duplicated_descriptor": "RQV-035",
+    "exclusive_refused_under_shared": true,
+    "hostile_isolation_overclaim": "RQV-053",
+    "process_child": "p38-reader-child",
+    "shared_shared_coexist": true,
+    "sigkill_releases_lock": "CONTROLLED_READER_TERMINATION_OBSERVED under AF_P34_ENABLE_CRASH_EXPERIMENT"
+  },
+  "evidence_level": "LOCAL_CROSS_PROCESS_READER_OBSERVED",
+  "evidence_type": "cross_process_flock_observation",
+  "previous_draft": null,
+  "projection": "reader-writer-exclusion",
+  "residual_blocker": "hostile same-UID code that ignores the protocol is not contained",
+  "source_rule": "shared readers coexist; exclusive writer/maintenance is refused while any reader is held",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

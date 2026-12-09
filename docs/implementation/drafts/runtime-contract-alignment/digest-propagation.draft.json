@@ -1,0 +1,63 @@
+{
+  "evidence_classes": [
+    "SIMULATED_CLOSURE_IDENTITY",
+    "ACTUAL_LOCK_GRAPH_DIGEST",
+    "ACTUAL_PLAN_CORE_DIGEST"
+  ],
+  "expected_relations": [
+    {
+      "evidence_class": "ACTUAL_LOCK_GRAPH_DIGEST",
+      "fixture": "G-A",
+      "note": "baseline graph with no duplicate dependencies; defines the reference identities",
+      "observed_relation": "BASELINE"
+    },
+    {
+      "evidence_class": "ACTUAL_LOCK_GRAPH_DIGEST",
+      "fixture": "G-B",
+      "note": "the root-edge dependency material is identical (universe dedups identical CALL_SUBFLOW leaves); the whole-graph digest still differs because G-A/G-B are distinct root IR documents",
+      "observed_relation": "EDGE_MATERIAL_EQUAL"
+    },
+    {
+      "evidence_class": "ACTUAL_PLAN_CORE_DIGEST",
+      "fixture": "G-B",
+      "note": "PlanCoreDigest includes the distinct root semantic IR; identical edge material does not make different documents the same plan",
+      "observed_relation": "DIFFERENT"
+    },
+    {
+      "evidence_class": "ACTUAL_LOCK_GRAPH_DIGEST",
+      "fixture": "G-C",
+      "note": "distinct pinned digests are different edge identities; dedup must not merge them (ACV-004)",
+      "observed_relation": "DIFFERENT"
+    },
+    {
+      "evidence_class": "ACTUAL_PLAN_CORE_DIGEST",
+      "fixture": "G-C",
+      "note": "the changed lock_graph_digest enters PlanCore payload, so PlanCoreDigest differs and locked rebuild fails",
+      "observed_relation": "DIFFERENT"
+    }
+  ],
+  "no_normative_digest_golden_claimed": true,
+  "proposed_alignment_patch": {
+    "affected_digests": [
+      "LockGraphDigest (only inputs that bypass SubflowIrUniverse dedup would change)",
+      "PlanCoreDigest (transitively via lock_graph_digest)"
+    ],
+    "affected_tests": [
+      "af-compiler integration tests G-A/G-B/G-C (new in P16)",
+      "the_subflow_dependency_closure_is_content_addressed_and_detects_substitution"
+    ],
+    "applied": false,
+    "approval_dependency": "AFIDL_NUMBERING for the edge record + separate NORMALIZE ratification",
+    "compatibility_impact": "no observable change through the current public pipeline (universe already dedups identical edges); closes the latent preserve-path gap; needs a versioned compatibility edge before any real digest switch",
+    "required_behavior_change": "explicitly dedup identical-identity dependency edges after the existing sort, with a conflict precondition rejecting same-target/different-digest declarations",
+    "target_function": "af_compiler::lockgraph::LockGraph::build"
+  },
+  "ratified": false,
+  "schema": "agentflow.internal.digest-propagation/1-draft",
+  "simulated_masquerade_guard": "ACV-007",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ]
+}

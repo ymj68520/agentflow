@@ -1,0 +1,34 @@
+{
+  "guard_order": [
+    "verify_source (TBV provenance)",
+    "CommitAuthorityGuard::check (ECV freshness/grant)",
+    "single clone-and-swap commit"
+  ],
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive TBV vocabulary; historical snapshot/flat APIs retained as untrusted material or delegating shims",
+    "directory": "docs/implementation/drafts/runtime-execution-security-closure",
+    "draft_version": "P27 trusted provenance over P26 mandatory closure",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P26",
+    "security_rationale": "self-attestation, repair identity divergence and post-commit-only canonical checks can no longer succeed",
+    "semantic_difference": "snapshots require registry handles, repair has one identity/index, canonical verification precedes the model commit fact",
+    "test_reference": "trusted_authority / repair_identity / canonical_precommit"
+  },
+  "ratified": false,
+  "rejection_codes": {
+    "missing_machine_contract": "TBV-012",
+    "proof_without_source": "TBV-011",
+    "revision_advanced": "TBV-008",
+    "source_identity_changed": "TBV-009",
+    "store_source_mismatch": "TBV-010"
+  },
+  "schema": "agentflow.internal.trusted-boundary-transaction/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Commit-time authority boundary"
+}

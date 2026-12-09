@@ -1,0 +1,29 @@
+{
+  "actual_test": "gap08/rc01..rc06/G-01/G-02",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "ack_unknown_causes_duplicate_genesis": false,
+    "business_receipt_first_generation": 2,
+    "business_receipt_type": "DurableTransactionReceipt",
+    "forbidden_inference_count": 5,
+    "genesis_ack_implies_business_applied": false,
+    "genesis_receipt_generation": 1,
+    "genesis_receipt_type": "LocalGenesisReceipt",
+    "genesis_replay_appends_fact": false,
+    "genesis_replay_consumes_permit": false,
+    "transaction_committed_issues_new_genesis": false
+  },
+  "evidence_level": "IN_MEMORY_RUNTIME_VERIFIED",
+  "evidence_type": "RUNTIME",
+  "previous_draft": null,
+  "projection": "replay-ack-receipt",
+  "residual_blocker": "none-within-local-cooperative-scope",
+  "source_rule": "INV-P42-07 genesis and business receipts are distinct identity domains",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

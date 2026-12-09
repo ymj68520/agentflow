@@ -1,0 +1,27 @@
+{
+  "external_anchor_status": "EXTERNAL_ANCHOR_NOT_AVAILABLE",
+  "merkle_rules": {
+    "empty_segment": "dedicated empty root",
+    "internal_node_material": "framed left+right digests",
+    "leaf_material": "framed record digest",
+    "odd_leaf": "promoted unchanged, no duplication",
+    "ordering": "ascending index, left then right"
+  },
+  "ratified": false,
+  "schema": "agentflow.internal.audit-segment-seal/1-draft",
+  "seal_fields": [
+    "seq range",
+    "Merkle root",
+    "previous segment",
+    "signature",
+    "external anchor"
+  ],
+  "sha256_is_not_a_signature": true,
+  "signature_status": "SIGNATURE_NOT_IMPLEMENTED",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ],
+  "test_only_anchor": "TEST_ONLY_TRUST_ANCHOR"
+}

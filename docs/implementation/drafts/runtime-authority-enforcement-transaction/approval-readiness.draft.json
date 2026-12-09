@@ -1,0 +1,50 @@
+{
+  "allowed_claims": [
+    "STORE_AUTHORITY_ENFORCEMENT_MODEL_VERIFIED",
+    "LEDGER_OWNER_INTEGRATION_VERIFIED",
+    "REPAIR_ISSUER_PROVENANCE_MODEL_VERIFIED",
+    "COMMITMENT_COMPATIBILITY_VERIFIED",
+    "ORACLE_INDEPENDENCE_REVIEWED",
+    "DA_SINGLE_AUTHORITY_TRANSACTION_MODEL_VERIFIED",
+    "DA_CRASH_RECOVERY_INVARIANTS_VERIFIED",
+    "RELEASE_SECURITY_SURFACE_TESTED"
+  ],
+  "conformance_frozen": 0,
+  "field_closed": 0,
+  "forbidden_claims": [
+    "PRODUCTION_STORE_AUTHORITY_VERIFIED",
+    "PRODUCTION_DURABLE_LEDGER_VERIFIED",
+    "DISTRIBUTED_SINGLE_USE_PERMIT_VERIFIED",
+    "PRODUCTION_DURABLE_ATOMICITY_VERIFIED",
+    "PRODUCTION_AUTHORITY_LINEARIZATION_VERIFIED",
+    "EXTERNAL_EXACTLY_ONCE_VERIFIED",
+    "DURABLE_BACKEND_APPROVED",
+    "RUNTIME_WIRE_FROZEN"
+  ],
+  "machine_registered": 0,
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "issue_proof closed behind resolver; unbound transition stores reject CAS; parser splits at the last colon",
+    "directory": "docs/implementation/drafts/runtime-store-authority-durable-preflight",
+    "draft_version": "P24 enforcement over P23 provenance",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P23",
+    "security_rationale": "identity digest is not ownership; self-supplied repair context is not authority; model transaction is not durable production",
+    "semantic_difference": "mandatory registry ownership, resolver-backed repair issuer, commitment colon compatibility, D-A model transaction"
+  },
+  "ratified": false,
+  "ratified_decisions": 0,
+  "release_readiness": "RELEASE_BLOCKED",
+  "schema": "agentflow.internal.authority-enforcement-transaction/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "P24 approval readiness",
+  "vocabulary_range": {
+    "first": "AEV-001",
+    "last": "AEV-026"
+  }
+}

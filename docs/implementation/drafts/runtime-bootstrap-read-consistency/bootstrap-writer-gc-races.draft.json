@@ -1,0 +1,26 @@
+{
+  "actual_test": "BR-01..BR-16, LV-01..LV-08, gate Q-17/Q-18/Q-19/Q-20",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "gc_window_code": "BOV-036",
+    "maintenance_contention_code": "BOV-034",
+    "process_barrier": "stdin/stdout line protocol, no sleeps",
+    "stale_handle_cas_class": "BOV-041",
+    "unsafe_race_successes": 0,
+    "upgrade_deadlock_code": "BOV-039",
+    "writer_contention_code": "BOV-033"
+  },
+  "evidence_level": "LOCAL_BOOTSTRAP_GC_EXCLUSION_VERIFIED",
+  "evidence_type": "cross_process_race_observation",
+  "previous_draft": null,
+  "projection": "bootstrap-writer-gc-races",
+  "residual_blocker": "hostile protocol bypass needs OS mandatory access control",
+  "source_rule": "INV-P39-07 contention is bounded and never degrades to unlocked reads",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

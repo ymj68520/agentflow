@@ -1,0 +1,42 @@
+{
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive PAV vocabulary; PAV/TBV/ECV and all earlier families retained; test fixtures route through registry handles",
+    "directory": "docs/implementation/drafts/runtime-trusted-boundary-transaction",
+    "draft_version": "P28 protected permit and full-binding closure over P27 trusted boundary",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P27",
+    "security_rationale": "self-authorization, cross-category permits and encoding-only protected commits can no longer succeed",
+    "semantic_difference": "string-only permit factory removed; protected model commits require target-bound full binding verification",
+    "test_reference": "protected_permit / full_binding_commit / protected_identity_matrix"
+  },
+  "provenance_levels": [
+    "AuthorityIssued",
+    "TestOnlyHandle"
+  ],
+  "ratified": false,
+  "rejection_codes": {
+    "arbitrary_reference": "PAV-001",
+    "literal_forgery": "PAV-003",
+    "missing_operation_binding": "PAV-007",
+    "missing_provenance": "PAV-005",
+    "provenance_conflation": "PAV-006",
+    "test_only_elevation": "PAV-002",
+    "unrecognized_issuer": "PAV-004"
+  },
+  "removed_factory": "ProtectedAppendPermit::explicit (PAV-001 self-authorization)",
+  "schema": "agentflow.internal.protected-append-binding-closure/1-draft",
+  "sealed_binding": [
+    "operation_id",
+    "authority_reference",
+    "stream_identity",
+    "authority_revision"
+  ],
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Protected permit provenance"
+}

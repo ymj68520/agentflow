@@ -1,0 +1,31 @@
+{
+  "actual_test": "HO-01..HO-16/C-01/C-02",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "constructor_visibility": "pub(crate)",
+    "genesis_identity_regenerated": false,
+    "live_handle_reused": true,
+    "lock_object_recreated": false,
+    "no_second_commit_pointer": true,
+    "no_second_transaction_index": true,
+    "reader_lock_released_before_writer_guard": true,
+    "reopen_boundary": "P39 protected bootstrap under shared reader guard",
+    "stale_handle_overwrite_rejection": "GHV-016",
+    "store_identity_regenerated": false,
+    "verified_handoff_provenance": "TEST_ONLY_VERIFIED_GENESIS_HANDOFF",
+    "wrong_request_rejection": "GHV-015"
+  },
+  "evidence_level": "LOCAL_GENESIS_HANDOFF_VERIFIED",
+  "evidence_type": "RUNTIME",
+  "previous_draft": null,
+  "projection": "genesis-handoff",
+  "residual_blocker": "none-within-local-cooperative-scope",
+  "source_rule": "INV-P42-03 handoff preserves store, lock and genesis identity",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

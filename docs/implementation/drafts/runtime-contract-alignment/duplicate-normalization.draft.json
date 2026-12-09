@@ -1,0 +1,75 @@
+{
+  "decision_id": "ND-02",
+  "direction": "NORMALIZE",
+  "direction_authorization": "DESIGN_DIRECTION_AUTHORIZED (not RATIFIED)",
+  "edge_identity_components": [
+    {
+      "component": "source_component/package_identity",
+      "participation": "EXCLUDED",
+      "source_or_blocker": "v6 §24.2 resolver identity is target/dependency based; package identity has no machine edge field"
+    },
+    {
+      "component": "dependency_target_identity",
+      "participation": "INCLUDED",
+      "source_or_blocker": "DigestRefValue (algorithm/domain/hex) key in LockGraph::build"
+    },
+    {
+      "component": "pinned_dependency_version/digest",
+      "participation": "INCLUDED",
+      "source_or_blocker": "exact pin; different digest means a different edge (G3/G3')"
+    },
+    {
+      "component": "dependency_kind",
+      "participation": "UNDECIDED",
+      "source_or_blocker": "no dependency-kind vocabulary is machine-defined"
+    },
+    {
+      "component": "resolution_constraints",
+      "participation": "UNDECIDED",
+      "source_or_blocker": "resolver-semantics@1 constraints are not materialized here"
+    },
+    {
+      "component": "semantic_qualifiers",
+      "participation": "UNDECIDED",
+      "source_or_blocker": "qualifier vocabulary missing; default completion is forbidden"
+    },
+    {
+      "component": "provenance",
+      "participation": "EXCLUDED",
+      "source_or_blocker": "same content from different source records shares identity (P15 taxonomy)"
+    },
+    {
+      "component": "source_declaration",
+      "participation": "UNDECIDED",
+      "source_or_blocker": "declaration site is not part of the current edge record"
+    }
+  ],
+  "edge_identity_formally_complete": false,
+  "normalization_properties": {
+    "conflict_never_masked": true,
+    "idempotent": true,
+    "multiplicity_invariant": true,
+    "non_identical_same_target_refused": true,
+    "permutation_invariant": true
+  },
+  "p3_behavior_modified": false,
+  "ratified": false,
+  "relationship_classes": [
+    "IDENTICAL_DUPLICATE",
+    "COMPATIBLE_DISTINCT",
+    "CONFLICTING",
+    "INVALID_GRAPH"
+  ],
+  "schema": "agentflow.internal.duplicate-normalization/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ],
+  "undecided_components": [
+    "dependency_kind",
+    "resolution_constraints",
+    "semantic_qualifiers",
+    "source_declaration"
+  ]
+}

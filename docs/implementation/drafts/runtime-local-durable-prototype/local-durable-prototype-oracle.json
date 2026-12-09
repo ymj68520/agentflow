@@ -1,0 +1,2453 @@
+{
+  "schema": "agentflow.internal.local-durable-prototype-oracle/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "generator_implementation": "local-durable-prototype-oracle.py",
+  "generator_version": "python3-stdlib/1",
+  "case_count": 160,
+  "runtime_case_count": 77,
+  "structural_case_count": 83,
+  "group_targets": {
+    "A": 16,
+    "B": 16,
+    "C": 20,
+    "D": 20,
+    "E": 20,
+    "F": 18,
+    "G": 16,
+    "H": 14,
+    "I": 10,
+    "J": 10
+  },
+  "tamper_negative_coverage": {
+    "expected_tampered": "flipped expected code fails",
+    "provenance_replaced": "generator identity mismatch rejected",
+    "golden_impersonation": "GOLDEN_FROZEN marker rejected",
+    "unapproved_directory_admitted": "sandbox admission cannot be forged",
+    "ack_without_sync": "ACK-before-sync rejected",
+    "corrupt_pointer_as_committed": "corrupt pointer verdict fails closed",
+    "ack_lost_as_not_applied": "ACK loss never means not applied",
+    "replay_conflict_accepted": "conflicting replay rejected",
+    "path_escape_accepted": "path containment enforced",
+    "prototype_as_production": "LOCAL_PROTOTYPE cannot become production",
+    "restart_as_power_loss": "graceful restart is not power-loss verification",
+    "readiness_opened": "release readiness stays blocked"
+  },
+  "evidence_levels": [
+    "STRUCTURAL_VERIFIED",
+    "IN_MEMORY_RUNTIME_VERIFIED",
+    "LOCAL_FILE_IO_OBSERVED",
+    "LOCAL_SYNC_SEQUENCE_OBSERVED",
+    "LOCAL_GRACEFUL_RESTART_RECOVERY_OBSERVED",
+    "DETERMINISTIC_IO_FAULT_VERIFIED",
+    "REAL_CRASH_RECOVERY_UNVERIFIED",
+    "POWER_LOSS_DURABILITY_UNVERIFIED"
+  ],
+  "freeze_eligibility_default": "BLOCKED",
+  "cases": [
+    {
+      "case_id": "A-01",
+      "experiment": "A",
+      "title": "uname and workspace confirmed",
+      "input": {
+        "check": "uname_and_workspace_confirmed"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A-02",
+      "experiment": "A",
+      "title": "filesystem type recorded",
+      "input": {
+        "check": "filesystem_type_recorded"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A-03",
+      "experiment": "A",
+      "title": "mount rw confirmed",
+      "input": {
+        "check": "mount_rw_confirmed"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A-04",
+      "experiment": "A",
+      "title": "free space above contract",
+      "input": {
+        "check": "free_space_above_contract"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A-05",
+      "experiment": "A",
+      "title": "inode budget above contract",
+      "input": {
+        "check": "inode_budget_above_contract"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A-06",
+      "experiment": "A",
+      "title": "sandbox under target experiment area",
+      "input": {
+        "check": "sandbox_under_target_experiment_area"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A-07",
+      "experiment": "A",
+      "title": "sandbox root canonicalized",
+      "input": {
+        "check": "sandbox_root_canonicalized"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A-08",
+      "experiment": "A",
+      "title": "unapproved root rejected",
+      "input": {
+        "check": "unapproved_root_rejected"
+      },
+      "expected": {
+        "expected_code": "DLV-001"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A-09",
+      "experiment": "A",
+      "title": "path traversal rejected",
+      "input": {
+        "check": "path_traversal_rejected"
+      },
+      "expected": {
+        "expected_code": "DLV-002"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A-10",
+      "experiment": "A",
+      "title": "symlink escape rejected",
+      "input": {
+        "check": "symlink_escape_rejected"
+      },
+      "expected": {
+        "expected_code": "DLV-003"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A-11",
+      "experiment": "A",
+      "title": "foreign owner marker rejected",
+      "input": {
+        "check": "foreign_owner_marker_rejected"
+      },
+      "expected": {
+        "expected_code": "DLV-004"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "A-12",
+      "experiment": "A",
+      "title": "single writer contract pinned",
+      "input": {
+        "check": "single_writer_contract_pinned"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A-13",
+      "experiment": "A",
+      "title": "cleanup confined to owned files",
+      "input": {
+        "check": "cleanup_confined_to_owned_files"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A-14",
+      "experiment": "A",
+      "title": "broad recursive delete absent",
+      "input": {
+        "check": "broad_recursive_delete_absent"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A-15",
+      "experiment": "A",
+      "title": "sandbox byte budget 64mib",
+      "input": {
+        "check": "sandbox_byte_budget_64mib"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A-16",
+      "experiment": "A",
+      "title": "admission verdict local sandbox admitted",
+      "input": {
+        "check": "admission_verdict_local_sandbox_admitted"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B-01",
+      "experiment": "B",
+      "title": "snapshot magic constant",
+      "input": {
+        "check": "snapshot_magic_constant"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B-02",
+      "experiment": "B",
+      "title": "snapshot version zero pinned",
+      "input": {
+        "check": "snapshot_version_zero_pinned"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B-03",
+      "experiment": "B",
+      "title": "deterministic length prefixed encoding",
+      "input": {
+        "check": "deterministic_length_prefixed_encoding"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B-04",
+      "experiment": "B",
+      "title": "bounded payload parsing",
+      "input": {
+        "check": "bounded_payload_parsing"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B-05",
+      "experiment": "B",
+      "title": "no unsafe no transmute",
+      "input": {
+        "check": "no_unsafe_no_transmute"
+      },
+      "expected": {
+        "expected_code": "REAL_CRASH_RECOVERY_UNVERIFIED"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B-06",
+      "experiment": "B",
+      "title": "empty state roundtrip",
+      "input": {
+        "check": "empty_state_roundtrip"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "B-07",
+      "experiment": "B",
+      "title": "single record roundtrip",
+      "input": {
+        "check": "single_record_roundtrip"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "B-08",
+      "experiment": "B",
+      "title": "multiple generation roundtrip",
+      "input": {
+        "check": "multiple_generation_roundtrip"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "B-09",
+      "experiment": "B",
+      "title": "magic mismatch rejected",
+      "input": {
+        "check": "magic_mismatch_rejected"
+      },
+      "expected": {
+        "expected_code": "DLV-007"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "B-10",
+      "experiment": "B",
+      "title": "unsupported version rejected",
+      "input": {
+        "check": "unsupported_version_rejected"
+      },
+      "expected": {
+        "expected_code": "DLV-008"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "B-11",
+      "experiment": "B",
+      "title": "foreign store identity rejected",
+      "input": {
+        "check": "foreign_store_identity_rejected"
+      },
+      "expected": {
+        "expected_code": "DLV-009"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "B-12",
+      "experiment": "B",
+      "title": "generation regression rejected",
+      "input": {
+        "check": "generation_regression_rejected"
+      },
+      "expected": {
+        "expected_code": "DLV-010"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "B-13",
+      "experiment": "B",
+      "title": "payload length mismatch rejected",
+      "input": {
+        "check": "payload_length_mismatch_rejected"
+      },
+      "expected": {
+        "expected_code": "DLV-011"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "B-14",
+      "experiment": "B",
+      "title": "digest mismatch rejected",
+      "input": {
+        "check": "digest_mismatch_rejected"
+      },
+      "expected": {
+        "expected_code": "DLV-012"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B-15",
+      "experiment": "B",
+      "title": "truncated snapshot rejected",
+      "input": {
+        "check": "truncated_snapshot_rejected"
+      },
+      "expected": {
+        "expected_code": "DLV-013"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "B-16",
+      "experiment": "B",
+      "title": "unknown trailing field rejected",
+      "input": {
+        "check": "unknown_trailing_field_rejected"
+      },
+      "expected": {
+        "expected_code": "DLV-014"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C-01",
+      "experiment": "C",
+      "title": "normal local commit writes generation",
+      "input": {
+        "check": "normal_local_commit_writes_generation"
+      },
+      "expected": {
+        "expected_code": "LOCAL_FILE_IO_OBSERVED"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C-02",
+      "experiment": "C",
+      "title": "candidate temp file private",
+      "input": {
+        "check": "candidate_temp_file_private"
+      },
+      "expected": {
+        "expected_code": "LOCAL_FILE_IO_OBSERVED"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C-03",
+      "experiment": "C",
+      "title": "candidate file sync observed",
+      "input": {
+        "check": "candidate_file_sync_observed"
+      },
+      "expected": {
+        "expected_code": "LOCAL_SYNC_SEQUENCE_OBSERVED"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C-04",
+      "experiment": "C",
+      "title": "generation rename observed",
+      "input": {
+        "check": "generation_rename_observed"
+      },
+      "expected": {
+        "expected_code": "LOCAL_FILE_IO_OBSERVED"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C-05",
+      "experiment": "C",
+      "title": "generation directory sync observed",
+      "input": {
+        "check": "generation_directory_sync_observed"
+      },
+      "expected": {
+        "expected_code": "LOCAL_SYNC_SEQUENCE_OBSERVED"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C-06",
+      "experiment": "C",
+      "title": "pointer write observed",
+      "input": {
+        "check": "pointer_write_observed"
+      },
+      "expected": {
+        "expected_code": "LOCAL_FILE_IO_OBSERVED"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C-07",
+      "experiment": "C",
+      "title": "pointer sync observed",
+      "input": {
+        "check": "pointer_sync_observed"
+      },
+      "expected": {
+        "expected_code": "LOCAL_SYNC_SEQUENCE_OBSERVED"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C-08",
+      "experiment": "C",
+      "title": "pointer atomic replace observed",
+      "input": {
+        "check": "pointer_atomic_replace_observed"
+      },
+      "expected": {
+        "expected_code": "LOCAL_FILE_IO_OBSERVED"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C-09",
+      "experiment": "C",
+      "title": "final directory sync observed",
+      "input": {
+        "check": "final_directory_sync_observed"
+      },
+      "expected": {
+        "expected_code": "LOCAL_SYNC_SEQUENCE_OBSERVED"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C-10",
+      "experiment": "C",
+      "title": "temp create fault classified",
+      "input": {
+        "check": "temp_create_fault_classified"
+      },
+      "expected": {
+        "expected_code": "DLV-015"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "C-11",
+      "experiment": "C",
+      "title": "temp write fault classified",
+      "input": {
+        "check": "temp_write_fault_classified"
+      },
+      "expected": {
+        "expected_code": "DLV-016"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "C-12",
+      "experiment": "C",
+      "title": "file sync fault classified",
+      "input": {
+        "check": "file_sync_fault_classified"
+      },
+      "expected": {
+        "expected_code": "DLV-017"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "C-13",
+      "experiment": "C",
+      "title": "generation rename fault classified",
+      "input": {
+        "check": "generation_rename_fault_classified"
+      },
+      "expected": {
+        "expected_code": "DLV-018"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C-14",
+      "experiment": "C",
+      "title": "generation dir sync fault classified",
+      "input": {
+        "check": "generation_dir_sync_fault_classified"
+      },
+      "expected": {
+        "expected_code": "DLV-019"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C-15",
+      "experiment": "C",
+      "title": "pointer write fault classified",
+      "input": {
+        "check": "pointer_write_fault_classified"
+      },
+      "expected": {
+        "expected_code": "DLV-020"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C-16",
+      "experiment": "C",
+      "title": "pointer sync fault classified",
+      "input": {
+        "check": "pointer_sync_fault_classified"
+      },
+      "expected": {
+        "expected_code": "DLV-021"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C-17",
+      "experiment": "C",
+      "title": "pointer rename fault classified",
+      "input": {
+        "check": "pointer_rename_fault_classified"
+      },
+      "expected": {
+        "expected_code": "DLV-022"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C-18",
+      "experiment": "C",
+      "title": "final dir sync fault classified",
+      "input": {
+        "check": "final_dir_sync_fault_classified"
+      },
+      "expected": {
+        "expected_code": "DLV-023"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C-19",
+      "experiment": "C",
+      "title": "early fault leaves no pointer",
+      "input": {
+        "check": "early_fault_leaves_no_pointer"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C-20",
+      "experiment": "C",
+      "title": "overwrite existing generation rejected",
+      "input": {
+        "check": "overwrite_existing_generation_rejected"
+      },
+      "expected": {
+        "expected_code": "DLV-036"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "D-01",
+      "experiment": "D",
+      "title": "ack after full sync sequence",
+      "input": {
+        "check": "ack_after_full_sync_sequence"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "D-02",
+      "experiment": "D",
+      "title": "ack never precedes sync",
+      "input": {
+        "check": "ack_never_precedes_sync"
+      },
+      "expected": {
+        "expected_code": "DLV-024"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "D-03",
+      "experiment": "D",
+      "title": "candidate prepared stage distinct",
+      "input": {
+        "check": "candidate_prepared_stage_distinct"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "D-04",
+      "experiment": "D",
+      "title": "pointer published stage distinct",
+      "input": {
+        "check": "pointer_published_stage_distinct"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "D-05",
+      "experiment": "D",
+      "title": "sync completed stage distinct",
+      "input": {
+        "check": "sync_completed_stage_distinct"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D-06",
+      "experiment": "D",
+      "title": "commit ack returned stage distinct",
+      "input": {
+        "check": "commit_ack_returned_stage_distinct"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D-07",
+      "experiment": "D",
+      "title": "ack lost keeps commit",
+      "input": {
+        "check": "ack_lost_keeps_commit"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "D-08",
+      "experiment": "D",
+      "title": "outcome unknown distinct from applied",
+      "input": {
+        "check": "outcome_unknown_distinct_from_applied"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D-09",
+      "experiment": "D",
+      "title": "commit pointer two line format",
+      "input": {
+        "check": "commit_pointer_two_line_format"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D-10",
+      "experiment": "D",
+      "title": "pointer never targets unverified snapshot",
+      "input": {
+        "check": "pointer_never_targets_unverified_snapshot"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "D-11",
+      "experiment": "D",
+      "title": "existing target file not default commit",
+      "input": {
+        "check": "existing_target_file_not_default_commit"
+      },
+      "expected": {
+        "expected_code": "DLV-036"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D-12",
+      "experiment": "D",
+      "title": "generation monotonic",
+      "input": {
+        "check": "generation_monotonic"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "D-13",
+      "experiment": "D",
+      "title": "state revision tracks generation",
+      "input": {
+        "check": "state_revision_tracks_generation"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D-14",
+      "experiment": "D",
+      "title": "receipt carries payload digest not signature",
+      "input": {
+        "check": "receipt_carries_payload_digest_not_signature"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D-15",
+      "experiment": "D",
+      "title": "receipt is local prototype only",
+      "input": {
+        "check": "receipt_is_local_prototype_only"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D-16",
+      "experiment": "D",
+      "title": "no production durable ack type",
+      "input": {
+        "check": "no_production_durable_ack_type"
+      },
+      "expected": {
+        "expected_code": "DLV-043"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D-17",
+      "experiment": "D",
+      "title": "pointer sync failure blocks ack",
+      "input": {
+        "check": "pointer_sync_failure_blocks_ack"
+      },
+      "expected": {
+        "expected_code": "DLV-021"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "D-18",
+      "experiment": "D",
+      "title": "pointer rename failure blocks ack",
+      "input": {
+        "check": "pointer_rename_failure_blocks_ack"
+      },
+      "expected": {
+        "expected_code": "DLV-022"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "D-19",
+      "experiment": "D",
+      "title": "final sync failure blocks ack",
+      "input": {
+        "check": "final_sync_failure_blocks_ack"
+      },
+      "expected": {
+        "expected_code": "DLV-023"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "D-20",
+      "experiment": "D",
+      "title": "sync ack ordering machine checked",
+      "input": {
+        "check": "sync_ack_ordering_machine_checked"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E-01",
+      "experiment": "E",
+      "title": "reopen does not use old process memory",
+      "input": {
+        "check": "reopen_does_not_use_old_process_memory"
+      },
+      "expected": {
+        "expected_code": "LOCAL_GRACEFUL_RESTART_RECOVERY_OBSERVED"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "E-02",
+      "experiment": "E",
+      "title": "graceful restart recovers state",
+      "input": {
+        "check": "graceful_restart_recovers_state"
+      },
+      "expected": {
+        "expected_code": "LOCAL_GRACEFUL_RESTART_RECOVERY_OBSERVED"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "E-03",
+      "experiment": "E",
+      "title": "committed verdict classified",
+      "input": {
+        "check": "committed_verdict_classified"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E-04",
+      "experiment": "E",
+      "title": "not committed with evidence verdict",
+      "input": {
+        "check": "not_committed_with_evidence_verdict"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E-05",
+      "experiment": "E",
+      "title": "prepared only verdict for orphan candidate",
+      "input": {
+        "check": "prepared_only_verdict_for_orphan_candidate"
+      },
+      "expected": {
+        "expected_code": "DLV-031"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E-06",
+      "experiment": "E",
+      "title": "ack unknown verdict distinct",
+      "input": {
+        "check": "ack_unknown_verdict_distinct"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "E-07",
+      "experiment": "E",
+      "title": "corrupted verdict on bad snapshot",
+      "input": {
+        "check": "corrupted_verdict_on_bad_snapshot"
+      },
+      "expected": {
+        "expected_code": "DLV-012"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E-08",
+      "experiment": "E",
+      "title": "required verdict kept distinct",
+      "input": {
+        "check": "required_verdict_kept_distinct"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E-09",
+      "experiment": "E",
+      "title": "unsupported version verdict",
+      "input": {
+        "check": "unsupported_version_verdict"
+      },
+      "expected": {
+        "expected_code": "DLV-008"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "E-10",
+      "experiment": "E",
+      "title": "volatile history unknown verdict",
+      "input": {
+        "check": "volatile_history_unknown_verdict"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E-11",
+      "experiment": "E",
+      "title": "missing pointer verdict",
+      "input": {
+        "check": "missing_pointer_verdict"
+      },
+      "expected": {
+        "expected_code": "DLV-025"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "E-12",
+      "experiment": "E",
+      "title": "corrupt pointer verdict",
+      "input": {
+        "check": "corrupt_pointer_verdict"
+      },
+      "expected": {
+        "expected_code": "DLV-026"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "E-13",
+      "experiment": "E",
+      "title": "missing snapshot verdict",
+      "input": {
+        "check": "missing_snapshot_verdict"
+      },
+      "expected": {
+        "expected_code": "DLV-027"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "E-14",
+      "experiment": "E",
+      "title": "stream chain revalidated on recovery",
+      "input": {
+        "check": "stream_chain_revalidated_on_recovery"
+      },
+      "expected": {
+        "expected_code": "LOCAL_GRACEFUL_RESTART_RECOVERY_OBSERVED"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "E-15",
+      "experiment": "E",
+      "title": "ledger index rebuilt not trusted",
+      "input": {
+        "check": "ledger_index_rebuilt_not_trusted"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E-16",
+      "experiment": "E",
+      "title": "owner fence checked",
+      "input": {
+        "check": "owner_fence_checked"
+      },
+      "expected": {
+        "expected_code": "DLV-028"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E-17",
+      "experiment": "E",
+      "title": "transaction index checked",
+      "input": {
+        "check": "transaction_index_checked"
+      },
+      "expected": {
+        "expected_code": "DLV-029"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E-18",
+      "experiment": "E",
+      "title": "orphan generation classified",
+      "input": {
+        "check": "orphan_generation_classified"
+      },
+      "expected": {
+        "expected_code": "DLV-030"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E-19",
+      "experiment": "E",
+      "title": "pointer snapshot consistency checked",
+      "input": {
+        "check": "pointer_snapshot_consistency_checked"
+      },
+      "expected": {
+        "expected_code": "DLV-032"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "E-20",
+      "experiment": "E",
+      "title": "recovery never infers not applied",
+      "input": {
+        "check": "recovery_never_infers_not_applied"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F-01",
+      "experiment": "F",
+      "title": "same material replay idempotent",
+      "input": {
+        "check": "same_material_replay_idempotent"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "F-02",
+      "experiment": "F",
+      "title": "replay creates no second record",
+      "input": {
+        "check": "replay_creates_no_second_record"
+      },
+      "expected": {
+        "expected_code": "DLV-033"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F-03",
+      "experiment": "F",
+      "title": "conflicting material rejected",
+      "input": {
+        "check": "conflicting_material_rejected"
+      },
+      "expected": {
+        "expected_code": "DLV-034"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F-04",
+      "experiment": "F",
+      "title": "permit single use survives recovery",
+      "input": {
+        "check": "permit_single_use_survives_recovery"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "F-05",
+      "experiment": "F",
+      "title": "foreign permit rejected",
+      "input": {
+        "check": "foreign_permit_rejected"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "F-06",
+      "experiment": "F",
+      "title": "foreign operation rejected",
+      "input": {
+        "check": "foreign_operation_rejected"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "F-07",
+      "experiment": "F",
+      "title": "foreign stream rejected",
+      "input": {
+        "check": "foreign_stream_rejected"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "F-08",
+      "experiment": "F",
+      "title": "stale authority revision rejected",
+      "input": {
+        "check": "stale_authority_revision_rejected"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F-09",
+      "experiment": "F",
+      "title": "unknown witness rejected",
+      "input": {
+        "check": "unknown_witness_rejected"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "F-10",
+      "experiment": "F",
+      "title": "no automatic admission on recovery",
+      "input": {
+        "check": "no_automatic_admission_on_recovery"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F-11",
+      "experiment": "F",
+      "title": "no provider invocation on recovery",
+      "input": {
+        "check": "no_provider_invocation_on_recovery"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F-12",
+      "experiment": "F",
+      "title": "no production upgrade on recovery",
+      "input": {
+        "check": "no_production_upgrade_on_recovery"
+      },
+      "expected": {
+        "expected_code": "DLV-044"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F-13",
+      "experiment": "F",
+      "title": "unknown provider not not applied",
+      "input": {
+        "check": "unknown_provider_not_not_applied"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "F-14",
+      "experiment": "F",
+      "title": "idempotency index rebuilt",
+      "input": {
+        "check": "idempotency_index_rebuilt"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F-15",
+      "experiment": "F",
+      "title": "consumption facts rebuilt",
+      "input": {
+        "check": "consumption_facts_rebuilt"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F-16",
+      "experiment": "F",
+      "title": "external effects not replayed",
+      "input": {
+        "check": "external_effects_not_replayed"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F-17",
+      "experiment": "F",
+      "title": "test only authority preserved",
+      "input": {
+        "check": "test_only_authority_preserved"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F-18",
+      "experiment": "F",
+      "title": "local prototype authority boundary",
+      "input": {
+        "check": "local_prototype_authority_boundary"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "G-01",
+      "experiment": "G",
+      "title": "corrupt payload digest detected",
+      "input": {
+        "check": "corrupt_payload_digest_detected"
+      },
+      "expected": {
+        "expected_code": "DLV-012"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "G-02",
+      "experiment": "G",
+      "title": "truncated header detected",
+      "input": {
+        "check": "truncated_header_detected"
+      },
+      "expected": {
+        "expected_code": "DLV-013"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "G-03",
+      "experiment": "G",
+      "title": "truncated payload detected",
+      "input": {
+        "check": "truncated_payload_detected"
+      },
+      "expected": {
+        "expected_code": "DLV-013"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "G-04",
+      "experiment": "G",
+      "title": "length mismatch detected",
+      "input": {
+        "check": "length_mismatch_detected"
+      },
+      "expected": {
+        "expected_code": "DLV-011"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "G-05",
+      "experiment": "G",
+      "title": "foreign store detected",
+      "input": {
+        "check": "foreign_store_detected"
+      },
+      "expected": {
+        "expected_code": "DLV-009"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "G-06",
+      "experiment": "G",
+      "title": "bad magic detected",
+      "input": {
+        "check": "bad_magic_detected"
+      },
+      "expected": {
+        "expected_code": "DLV-007"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "G-07",
+      "experiment": "G",
+      "title": "bad version detected",
+      "input": {
+        "check": "bad_version_detected"
+      },
+      "expected": {
+        "expected_code": "DLV-008"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "G-08",
+      "experiment": "G",
+      "title": "corrupt pointer detected",
+      "input": {
+        "check": "corrupt_pointer_detected"
+      },
+      "expected": {
+        "expected_code": "DLV-026"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "G-09",
+      "experiment": "G",
+      "title": "missing pointer detected",
+      "input": {
+        "check": "missing_pointer_detected"
+      },
+      "expected": {
+        "expected_code": "DLV-025"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "G-10",
+      "experiment": "G",
+      "title": "missing snapshot detected",
+      "input": {
+        "check": "missing_snapshot_detected"
+      },
+      "expected": {
+        "expected_code": "DLV-027"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "G-11",
+      "experiment": "G",
+      "title": "deterministic io fault observed",
+      "input": {
+        "check": "deterministic_io_fault_observed"
+      },
+      "expected": {
+        "expected_code": "DETERMINISTIC_IO_FAULT_VERIFIED"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "G-12",
+      "experiment": "G",
+      "title": "faults use controlled interface",
+      "input": {
+        "check": "faults_use_controlled_interface"
+      },
+      "expected": {
+        "expected_code": "DETERMINISTIC_IO_FAULT_VERIFIED"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "G-13",
+      "experiment": "G",
+      "title": "no real disk damage injected",
+      "input": {
+        "check": "no_real_disk_damage_injected"
+      },
+      "expected": {
+        "expected_code": "REAL_CRASH_RECOVERY_UNVERIFIED"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "G-14",
+      "experiment": "G",
+      "title": "corruption fails closed",
+      "input": {
+        "check": "corruption_fails_closed"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "G-15",
+      "experiment": "G",
+      "title": "no silent fallback to older version",
+      "input": {
+        "check": "no_silent_fallback_to_older_version"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "G-16",
+      "experiment": "G",
+      "title": "digest is integrity not signature",
+      "input": {
+        "check": "digest_is_integrity_not_signature"
+      },
+      "expected": {
+        "expected_code": "DLV-041"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "H-01",
+      "experiment": "H",
+      "title": "absolute path containment",
+      "input": {
+        "check": "absolute_path_containment"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H-02",
+      "experiment": "H",
+      "title": "parent traversal blocked",
+      "input": {
+        "check": "parent_traversal_blocked"
+      },
+      "expected": {
+        "expected_code": "DLV-035"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H-03",
+      "experiment": "H",
+      "title": "symlink target blocked",
+      "input": {
+        "check": "symlink_target_blocked"
+      },
+      "expected": {
+        "expected_code": "DLV-003"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H-04",
+      "experiment": "H",
+      "title": "unknown file overwrite blocked",
+      "input": {
+        "check": "unknown_file_overwrite_blocked"
+      },
+      "expected": {
+        "expected_code": "DLV-036"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H-05",
+      "experiment": "H",
+      "title": "unknown owner cleanup blocked",
+      "input": {
+        "check": "unknown_owner_cleanup_blocked"
+      },
+      "expected": {
+        "expected_code": "DLV-004"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H-06",
+      "experiment": "H",
+      "title": "foreign run id blocked",
+      "input": {
+        "check": "foreign_run_id_blocked"
+      },
+      "expected": {
+        "expected_code": "DLV-004"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H-07",
+      "experiment": "H",
+      "title": "snapshot size cap enforced",
+      "input": {
+        "check": "snapshot_size_cap_enforced"
+      },
+      "expected": {
+        "expected_code": "DLV-037"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H-08",
+      "experiment": "H",
+      "title": "sandbox byte cap enforced",
+      "input": {
+        "check": "sandbox_byte_cap_enforced"
+      },
+      "expected": {
+        "expected_code": "DLV-038"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H-09",
+      "experiment": "H",
+      "title": "file count cap enforced",
+      "input": {
+        "check": "file_count_cap_enforced"
+      },
+      "expected": {
+        "expected_code": "DLV-039"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H-10",
+      "experiment": "H",
+      "title": "transaction budget enforced",
+      "input": {
+        "check": "transaction_budget_enforced"
+      },
+      "expected": {
+        "expected_code": "DLV-040"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H-11",
+      "experiment": "H",
+      "title": "read only sandbox fails writes",
+      "input": {
+        "check": "read_only_sandbox_fails_writes"
+      },
+      "expected": {
+        "expected_code": "DLV-015"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H-12",
+      "experiment": "H",
+      "title": "uninitialized store rejected",
+      "input": {
+        "check": "uninitialized_store_rejected"
+      },
+      "expected": {
+        "expected_code": "DLV-001"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H-13",
+      "experiment": "H",
+      "title": "tmp and target same filesystem",
+      "input": {
+        "check": "tmp_and_target_same_filesystem"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "H-14",
+      "experiment": "H",
+      "title": "rejections leave other files intact",
+      "input": {
+        "check": "rejections_leave_other_files_intact"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "I-01",
+      "experiment": "I",
+      "title": "historical corpora byte unchanged",
+      "input": {
+        "check": "historical_corpora_byte_unchanged"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I-02",
+      "experiment": "I",
+      "title": "historical projections byte unchanged",
+      "input": {
+        "check": "historical_projections_byte_unchanged"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I-03",
+      "experiment": "I",
+      "title": "diagnostic families never renumbered",
+      "input": {
+        "check": "diagnostic_families_never_renumbered"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I-04",
+      "experiment": "I",
+      "title": "dlv family additive 001 048",
+      "input": {
+        "check": "dlv_family_additive_001_048"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I-05",
+      "experiment": "I",
+      "title": "snapshot v0 not a wire format",
+      "input": {
+        "check": "snapshot_v0_not_a_wire_format"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I-06",
+      "experiment": "I",
+      "title": "no new hashv1 domain",
+      "input": {
+        "check": "no_new_hashv1_domain"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I-07",
+      "experiment": "I",
+      "title": "no new external dependency",
+      "input": {
+        "check": "no_new_external_dependency"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I-08",
+      "experiment": "I",
+      "title": "cargo lock byte identical",
+      "input": {
+        "check": "cargo_lock_byte_identical"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I-09",
+      "experiment": "I",
+      "title": "protected append state reused not rebuilt",
+      "input": {
+        "check": "protected_append_state_reused_not_rebuilt"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I-10",
+      "experiment": "I",
+      "title": "full corpus inventory maintained",
+      "input": {
+        "check": "full_corpus_inventory_maintained"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J-01",
+      "experiment": "J",
+      "title": "ratified decisions zero",
+      "input": {
+        "check": "ratified_decisions_zero"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J-02",
+      "experiment": "J",
+      "title": "field closed zero",
+      "input": {
+        "check": "field_closed_zero"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J-03",
+      "experiment": "J",
+      "title": "machine registered zero",
+      "input": {
+        "check": "machine_registered_zero"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J-04",
+      "experiment": "J",
+      "title": "conformance frozen zero",
+      "input": {
+        "check": "conformance_frozen_zero"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J-05",
+      "experiment": "J",
+      "title": "release readiness blocked",
+      "input": {
+        "check": "release_readiness_blocked"
+      },
+      "expected": {
+        "expected_code": "RELEASE_BLOCKED"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J-06",
+      "experiment": "J",
+      "title": "power loss durability unverified",
+      "input": {
+        "check": "power_loss_durability_unverified"
+      },
+      "expected": {
+        "expected_code": "REAL_CRASH_RECOVERY_UNVERIFIED"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J-07",
+      "experiment": "J",
+      "title": "process abort recovery unverified",
+      "input": {
+        "check": "process_abort_recovery_unverified"
+      },
+      "expected": {
+        "expected_code": "DLV-042"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J-08",
+      "experiment": "J",
+      "title": "multi process linearization blocked",
+      "input": {
+        "check": "multi_process_linearization_blocked"
+      },
+      "expected": {
+        "expected_code": "DLV-045"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J-09",
+      "experiment": "J",
+      "title": "production backend not approved",
+      "input": {
+        "check": "production_backend_not_approved"
+      },
+      "expected": {
+        "expected_code": "DLV-047"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J-10",
+      "experiment": "J",
+      "title": "readiness incorrectly opened rejected",
+      "input": {
+        "check": "readiness_incorrectly_opened_rejected"
+      },
+      "expected": {
+        "expected_code": "DLV-048"
+      },
+      "generator_implementation": "local-durable-prototype-oracle.py",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    }
+  ]
+}

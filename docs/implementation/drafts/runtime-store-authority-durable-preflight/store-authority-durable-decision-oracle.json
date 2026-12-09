@@ -1,0 +1,1570 @@
+{
+  "schema": "agentflow.internal.store-authority-durable-decision-oracle/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+  "generator_dependencies": [
+    "python3-stdlib"
+  ],
+  "case_count": 74,
+  "cases": [
+    {
+      "case_id": "SID-01",
+      "case_type": "store-identity",
+      "experiment": "A",
+      "title": "identical labels without registry resolution are not authority",
+      "source": "P23 task section 3-4",
+      "input": {
+        "check": "same_label_distinct_instances"
+      },
+      "expected": {
+        "expected_code": "SAV-002"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-002",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SID-02",
+      "case_type": "store-identity",
+      "experiment": "A",
+      "title": "the default in-process label cannot self-attest ownership",
+      "source": "P23 task section 3-4",
+      "input": {
+        "check": "default_store_identity_is_label_only"
+      },
+      "expected": {
+        "expected_code": "SAV-001"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-001",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SID-03",
+      "case_type": "store-identity",
+      "experiment": "A",
+      "title": "a caller-constructed identity reaches only label well-formed",
+      "source": "P23 task section 3-4",
+      "input": {
+        "check": "caller_supplied_identity_not_trusted"
+      },
+      "expected": {
+        "expected_code": "SAV-001"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-001",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SID-04",
+      "case_type": "store-identity",
+      "experiment": "A",
+      "title": "a new generation invalidates earlier permits",
+      "source": "P23 task section 3-4",
+      "input": {
+        "check": "rebuilt_store_does_not_inherit_permits"
+      },
+      "expected": {
+        "expected_code": "SAV-004"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-004",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SID-05",
+      "case_type": "store-identity",
+      "experiment": "A",
+      "title": "a snapshot clone is a distinct physical instance",
+      "source": "P23 task section 3-4",
+      "input": {
+        "check": "cloned_state_does_not_share_authority"
+      },
+      "expected": {
+        "expected_code": "SAV-003"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-003",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SID-06",
+      "case_type": "store-identity",
+      "experiment": "A",
+      "title": "matching action context never unifies two stores",
+      "source": "P23 task section 3-4",
+      "input": {
+        "check": "same_action_context_distinct_store"
+      },
+      "expected": {
+        "expected_code": "SAV-003"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-003",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SID-07",
+      "case_type": "store-identity",
+      "experiment": "A",
+      "title": "resolution without an ownership binding fails",
+      "source": "P23 task section 3-4",
+      "input": {
+        "check": "unregistered_instance_resolution"
+      },
+      "expected": {
+        "expected_code": "SAV-002"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-002",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SID-08",
+      "case_type": "store-identity",
+      "experiment": "A",
+      "title": "registering an older generation is rejected",
+      "source": "P23 task section 3-4",
+      "input": {
+        "check": "generation_regression_rejected"
+      },
+      "expected": {
+        "expected_code": "SAV-004"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-004",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SID-09",
+      "case_type": "store-identity",
+      "experiment": "A",
+      "title": "owner fence movement invalidates the permit via the store generation",
+      "source": "P23 task section 3-4",
+      "input": {
+        "check": "owner_generation_n_permit_at_n_plus_one"
+      },
+      "expected": {
+        "expected_code": "SAV-004"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-004",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SID-10",
+      "case_type": "store-identity",
+      "experiment": "A",
+      "title": "production store authority has no constructor",
+      "source": "P23 task section 3-4",
+      "input": {
+        "check": "test_registry_cannot_issue_production"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LED-01",
+      "case_type": "consumption-ledger",
+      "experiment": "B",
+      "title": "the first consumption on the owning store succeeds",
+      "source": "P23 task section 5-6",
+      "input": {
+        "check": "permit_consumed_once"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LED-02",
+      "case_type": "consumption-ledger",
+      "experiment": "B",
+      "title": "a second consumption of the same permit is rejected",
+      "source": "P23 task section 5-6",
+      "input": {
+        "check": "permit_double_consumption"
+      },
+      "expected": {
+        "expected_code": "CPC-007"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-007",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LED-03",
+      "case_type": "consumption-ledger",
+      "experiment": "B",
+      "title": "a permit presented to another store is rejected",
+      "source": "P23 task section 5-6",
+      "input": {
+        "check": "foreign_store_consumption"
+      },
+      "expected": {
+        "expected_code": "CPC-006"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-006",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LED-04",
+      "case_type": "consumption-ledger",
+      "experiment": "B",
+      "title": "a permit cannot be consumed at a newer generation",
+      "source": "P23 task section 5-6",
+      "input": {
+        "check": "cross_generation_consumption"
+      },
+      "expected": {
+        "expected_code": "SAV-004"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-004",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LED-05",
+      "case_type": "consumption-ledger",
+      "experiment": "B",
+      "title": "CAS admits exactly one competing consumer",
+      "source": "P23 task section 5-6",
+      "input": {
+        "check": "two_consumers_single_winner"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LED-06",
+      "case_type": "consumption-ledger",
+      "experiment": "B",
+      "title": "a stale expected version loses the compare",
+      "source": "P23 task section 5-6",
+      "input": {
+        "check": "stale_cas_version"
+      },
+      "expected": {
+        "expected_code": "MGV-009"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-009",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LED-07",
+      "case_type": "consumption-ledger",
+      "experiment": "B",
+      "title": "an advanced fence blocks the transition",
+      "source": "P23 task section 5-6",
+      "input": {
+        "check": "stale_owner_fence"
+      },
+      "expected": {
+        "expected_code": "SAV-007"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-007",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LED-08",
+      "case_type": "consumption-ledger",
+      "experiment": "B",
+      "title": "ledger and state owner must share the controlled context",
+      "source": "P23 task section 5-6",
+      "input": {
+        "check": "ledger_owner_mismatch"
+      },
+      "expected": {
+        "expected_code": "SAV-005"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-005",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LED-09",
+      "case_type": "consumption-ledger",
+      "experiment": "B",
+      "title": "a lost consumption ACK is resolved by querying the ledger",
+      "source": "P23 task section 5-6",
+      "input": {
+        "check": "ack_loss_no_second_logical_action"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LED-10",
+      "case_type": "consumption-ledger",
+      "experiment": "B",
+      "title": "only STORE_SCOPED consumption is verifiable",
+      "source": "P23 task section 5-6",
+      "input": {
+        "check": "distributed_single_use_not_claimed"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REP-01",
+      "case_type": "repair-authorization",
+      "experiment": "C",
+      "title": "an authority-sufficient verdict is not an operation proof",
+      "source": "P23 task section 7",
+      "input": {
+        "check": "generic_verdict_cannot_repair"
+      },
+      "expected": {
+        "expected_code": "SAV-010"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-010",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REP-02",
+      "case_type": "repair-authorization",
+      "experiment": "C",
+      "title": "a sealed RepairAuthorityProof drives an authorized backfill",
+      "source": "P23 task section 7",
+      "input": {
+        "check": "structured_repair_proof_succeeds"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REP-03",
+      "case_type": "repair-authorization",
+      "experiment": "C",
+      "title": "a proof for stream A cannot repair stream B",
+      "source": "P23 task section 7",
+      "input": {
+        "check": "repair_proof_cross_stream"
+      },
+      "expected": {
+        "expected_code": "SAV-012"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-012",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REP-04",
+      "case_type": "repair-authorization",
+      "experiment": "C",
+      "title": "a proof cannot authorize a different repair operation id",
+      "source": "P23 task section 7",
+      "input": {
+        "check": "repair_proof_cross_operation"
+      },
+      "expected": {
+        "expected_code": "SAV-011"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-011",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REP-05",
+      "case_type": "repair-authorization",
+      "experiment": "C",
+      "title": "evidence identity/digest must match the proof",
+      "source": "P23 task section 7",
+      "input": {
+        "check": "repair_evidence_mismatch"
+      },
+      "expected": {
+        "expected_code": "SAV-012"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-012",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REP-06",
+      "case_type": "repair-authorization",
+      "experiment": "C",
+      "title": "run/epoch context is part of the operation binding",
+      "source": "P23 task section 7",
+      "input": {
+        "check": "repair_run_epoch_mismatch"
+      },
+      "expected": {
+        "expected_code": "SAV-012"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-012",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REP-07",
+      "case_type": "repair-authorization",
+      "experiment": "C",
+      "title": "a zero or expired authority revision is rejected",
+      "source": "P23 task section 7",
+      "input": {
+        "check": "repair_stale_revision"
+      },
+      "expected": {
+        "expected_code": "SAV-013"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-013",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REP-08",
+      "case_type": "repair-authorization",
+      "experiment": "C",
+      "title": "repair appends history but never issues grant/policy facts",
+      "source": "P23 task section 7",
+      "input": {
+        "check": "repair_creates_no_grant"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REP-09",
+      "case_type": "repair-authorization",
+      "experiment": "C",
+      "title": "backfill never overwrites an existing audit record",
+      "source": "P23 task section 7",
+      "input": {
+        "check": "repair_keeps_append_only"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REP-10",
+      "case_type": "repair-authorization",
+      "experiment": "C",
+      "title": "STILL_UNKNOWN is never rewritten to NOT_APPLIED",
+      "source": "P23 task section 7",
+      "input": {
+        "check": "repair_unknown_stays_unknown"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "HOLD-01",
+      "case_type": "legal-hold",
+      "experiment": "D",
+      "title": "a caller registry cannot grant production hold authority",
+      "source": "P23 task section 8",
+      "input": {
+        "check": "self_registered_credential_test_only"
+      },
+      "expected": {
+        "expected_code": "SAV-014"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-014",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "HOLD-02",
+      "case_type": "legal-hold",
+      "experiment": "D",
+      "title": "place and release remain distinct operations",
+      "source": "P23 task section 8",
+      "input": {
+        "check": "place_proof_cannot_release"
+      },
+      "expected": {
+        "expected_code": "PBV-016"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "HOLD-03",
+      "case_type": "legal-hold",
+      "experiment": "D",
+      "title": "a proof is bound to one hold identity",
+      "source": "P23 task section 8",
+      "input": {
+        "check": "hold_a_proof_not_hold_b"
+      },
+      "expected": {
+        "expected_code": "PBV-016"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "HOLD-04",
+      "case_type": "legal-hold",
+      "experiment": "D",
+      "title": "holds cannot cross their security boundary",
+      "source": "P23 task section 8",
+      "input": {
+        "check": "cross_security_boundary"
+      },
+      "expected": {
+        "expected_code": "AUV-015"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AUV-015",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "HOLD-05",
+      "case_type": "legal-hold",
+      "experiment": "D",
+      "title": "an expired credential revision is rejected",
+      "source": "P23 task section 8",
+      "input": {
+        "check": "stale_hold_revision"
+      },
+      "expected": {
+        "expected_code": "PBV-006"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-006",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "HOLD-06",
+      "case_type": "legal-hold",
+      "experiment": "D",
+      "title": "projection rebuild never clears an active hold",
+      "source": "P23 task section 8",
+      "input": {
+        "check": "index_rebuild_keeps_holds"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CAN-01",
+      "case_type": "commitment-canonicalization",
+      "experiment": "E",
+      "title": "strict parsing reconstructs the identical key",
+      "source": "P23 task section 10",
+      "input": {
+        "check": "canonical_v2_round_trip"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CAN-02",
+      "case_type": "commitment-canonicalization",
+      "experiment": "E",
+      "title": "a truncated legacy key cannot authorize a new action",
+      "source": "P23 task section 10",
+      "input": {
+        "check": "legacy_key_under_v2_gate"
+      },
+      "expected": {
+        "expected_code": "SAV-018"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-018",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CAN-03",
+      "case_type": "commitment-canonicalization",
+      "experiment": "E",
+      "title": "an unrecognized prefix is rejected, not guessed",
+      "source": "P23 task section 10",
+      "input": {
+        "check": "unknown_version_fail_closed"
+      },
+      "expected": {
+        "expected_code": "SAV-017"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-017",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CAN-04",
+      "case_type": "commitment-canonicalization",
+      "experiment": "E",
+      "title": "only lowercase hex is canonical",
+      "source": "P23 task section 10",
+      "input": {
+        "check": "uppercase_hex_non_canonical"
+      },
+      "expected": {
+        "expected_code": "SAV-016"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CAN-05",
+      "case_type": "commitment-canonicalization",
+      "experiment": "E",
+      "title": "leading/trailing whitespace breaks canonicality",
+      "source": "P23 task section 10",
+      "input": {
+        "check": "whitespace_rejected"
+      },
+      "expected": {
+        "expected_code": "SAV-016"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CAN-06",
+      "case_type": "commitment-canonicalization",
+      "experiment": "E",
+      "title": "additional colon sections are ambiguous",
+      "source": "P23 task section 10",
+      "input": {
+        "check": "extra_separator_rejected"
+      },
+      "expected": {
+        "expected_code": "SAV-016"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CAN-07",
+      "case_type": "commitment-canonicalization",
+      "experiment": "E",
+      "title": "a digest shorter than 64 hex chars is truncated",
+      "source": "P23 task section 10",
+      "input": {
+        "check": "short_digest_rejected"
+      },
+      "expected": {
+        "expected_code": "SAV-016"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CAN-08",
+      "case_type": "commitment-canonicalization",
+      "experiment": "E",
+      "title": "a digest longer than 64 hex chars is malformed",
+      "source": "P23 task section 10",
+      "input": {
+        "check": "long_digest_rejected"
+      },
+      "expected": {
+        "expected_code": "SAV-016"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CAN-09",
+      "case_type": "commitment-canonicalization",
+      "experiment": "E",
+      "title": "characters outside 0-9a-f fail parsing",
+      "source": "P23 task section 10",
+      "input": {
+        "check": "non_hex_characters_rejected"
+      },
+      "expected": {
+        "expected_code": "SAV-016"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CAN-10",
+      "case_type": "commitment-canonicalization",
+      "experiment": "E",
+      "title": "duplicated version markers are non-canonical",
+      "source": "P23 task section 10",
+      "input": {
+        "check": "repeated_prefix_rejected"
+      },
+      "expected": {
+        "expected_code": "SAV-016"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DA-01",
+      "case_type": "durable-da",
+      "experiment": "F",
+      "title": "admission/consumption/start share one model transaction",
+      "source": "P23 task section 11.1",
+      "input": {
+        "check": "single_owner_transaction_model"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DA-02",
+      "case_type": "durable-da",
+      "experiment": "F",
+      "title": "an interrupted D-A transaction leaves no partial commit",
+      "source": "P23 task section 11.1",
+      "input": {
+        "check": "crash_before_commit_no_partial_state"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DA-03",
+      "case_type": "durable-da",
+      "experiment": "F",
+      "title": "committed state survives redelivery without a second start",
+      "source": "P23 task section 11.1",
+      "input": {
+        "check": "crash_after_commit_idempotent_redelivery"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DA-04",
+      "case_type": "durable-da",
+      "experiment": "F",
+      "title": "competing transitions resolve to one winner",
+      "source": "P23 task section 11.1",
+      "input": {
+        "check": "cas_single_winner"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DA-05",
+      "case_type": "durable-da",
+      "experiment": "F",
+      "title": "a stale owner fence cannot commit",
+      "source": "P23 task section 11.1",
+      "input": {
+        "check": "old_fence_rejected"
+      },
+      "expected": {
+        "expected_code": "SAV-007"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-007",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DA-06",
+      "case_type": "durable-da",
+      "experiment": "F",
+      "title": "provider effects stay outside the in-process transaction",
+      "source": "P23 task section 11.1",
+      "input": {
+        "check": "external_effect_not_atomic"
+      },
+      "expected": {
+        "expected_code": "SAV-020"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-020",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DB-01",
+      "case_type": "durable-db",
+      "experiment": "G",
+      "title": "split stores exhibit a real non-atomic window",
+      "source": "P23 task section 11.2",
+      "input": {
+        "check": "audit_commit_action_fail_window"
+      },
+      "expected": {
+        "expected_code": "SAV-019"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-019",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DB-02",
+      "case_type": "durable-db",
+      "experiment": "G",
+      "title": "independent ACKs cannot be assumed correlated",
+      "source": "P23 task section 11.2",
+      "input": {
+        "check": "action_commit_audit_ack_lost"
+      },
+      "expected": {
+        "expected_code": "SAV-019"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-019",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DB-03",
+      "case_type": "durable-db",
+      "experiment": "G",
+      "title": "a writer observing an old revision is fenced",
+      "source": "P23 task section 11.2",
+      "input": {
+        "check": "stale_writer_rejected"
+      },
+      "expected": {
+        "expected_code": "SAV-007"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-007",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DB-04",
+      "case_type": "durable-db",
+      "experiment": "G",
+      "title": "missing cross-store correlation fails closed in the split-store model",
+      "source": "P23 task section 11.2",
+      "input": {
+        "check": "recovery_without_correlation_blocked"
+      },
+      "expected": {
+        "expected_code": "SAV-019"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-019",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DB-05",
+      "case_type": "durable-db",
+      "experiment": "G",
+      "title": "partial success routes to reconciliation, not retry",
+      "source": "P23 task section 11.2",
+      "input": {
+        "check": "one_side_unknown_requires_reconciliation"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DB-06",
+      "case_type": "durable-db",
+      "experiment": "G",
+      "title": "backfill cannot bridge the split-store authority gap",
+      "source": "P23 task section 11.2",
+      "input": {
+        "check": "repair_is_not_new_authority"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DC-01",
+      "case_type": "durable-dc",
+      "experiment": "H",
+      "title": "intent write and external dispatch are distinct facts",
+      "source": "P23 task section 11.3",
+      "input": {
+        "check": "outbox_intent_dispatch_separation"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DC-02",
+      "case_type": "durable-dc",
+      "experiment": "H",
+      "title": "redelivery reuses the protected action identity",
+      "source": "P23 task section 11.3",
+      "input": {
+        "check": "redelivery_keeps_logical_action"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DC-03",
+      "case_type": "durable-dc",
+      "experiment": "H",
+      "title": "without an idempotency contract retry is blocked",
+      "source": "P23 task section 11.3",
+      "input": {
+        "check": "provider_unknown_blocks_blind_retry"
+      },
+      "expected": {
+        "expected_code": "SAV-020"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-020",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DC-04",
+      "case_type": "durable-dc",
+      "experiment": "H",
+      "title": "owner takeover never clears outbox UNKNOWN state",
+      "source": "P23 task section 11.3",
+      "input": {
+        "check": "takeover_preserves_unknown"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DC-05",
+      "case_type": "durable-dc",
+      "experiment": "H",
+      "title": "the candidate never becomes a canonical journal",
+      "source": "P23 task section 11.3",
+      "input": {
+        "check": "outbox_not_second_journal"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DC-06",
+      "case_type": "durable-dc",
+      "experiment": "H",
+      "title": "outbox entries do not issue grant or policy facts",
+      "source": "P23 task section 11.3",
+      "input": {
+        "check": "outbox_creates_no_grant_authority"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-01",
+      "case_type": "decision-governance",
+      "experiment": "I",
+      "title": "D-A has the clearest single-owner transaction boundary",
+      "source": "P23 task section 12-13",
+      "input": {
+        "check": "conditional_preference_is_d_a"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-02",
+      "case_type": "decision-governance",
+      "experiment": "I",
+      "title": "a preference without simulation evidence is invalid",
+      "source": "P23 task section 12-13",
+      "input": {
+        "check": "decision_requires_evidence"
+      },
+      "expected": {
+        "expected_code": "SAV-021"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-021",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-03",
+      "case_type": "decision-governance",
+      "experiment": "I",
+      "title": "the decision never ratifies a production backend",
+      "source": "P23 task section 12-13",
+      "input": {
+        "check": "no_durable_backend_approved"
+      },
+      "expected": {
+        "expected_code": "SAV-019"
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-019",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-04",
+      "case_type": "decision-governance",
+      "experiment": "I",
+      "title": "reconciliation reference remains a missing machine contract",
+      "source": "P23 task section 12-13",
+      "input": {
+        "check": "prototype_contract_has_blocked_fields"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-05",
+      "case_type": "decision-governance",
+      "experiment": "I",
+      "title": "22/11/13/5 protocol counts stay fixed",
+      "source": "P23 task section 12-13",
+      "input": {
+        "check": "frozen_vocabulary_unchanged"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-06",
+      "case_type": "decision-governance",
+      "experiment": "I",
+      "title": "no fifteenth HashV1 domain is registered",
+      "source": "P23 task section 12-13",
+      "input": {
+        "check": "fourteen_domains_unchanged"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-07",
+      "case_type": "decision-governance",
+      "experiment": "I",
+      "title": "the compiler alignment patch remains review-only",
+      "source": "P23 task section 12-13",
+      "input": {
+        "check": "p17_patch_still_unapplied"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-08",
+      "case_type": "decision-governance",
+      "experiment": "I",
+      "title": "RATIFIED decisions remain zero",
+      "source": "P23 task section 12-13",
+      "input": {
+        "check": "ratified_zero"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-09",
+      "case_type": "decision-governance",
+      "experiment": "I",
+      "title": "external exactly-once has no supporting contract",
+      "source": "P23 task section 12-13",
+      "input": {
+        "check": "external_exactly_once_unverified"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-10",
+      "case_type": "decision-governance",
+      "experiment": "I",
+      "title": "readiness remains RELEASE_BLOCKED",
+      "source": "P23 task section 12-13",
+      "input": {
+        "check": "release_gate_stays_blocked"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/store-authority-durable-decision-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P23 invariants and SAV vocabulary; canonicalization rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    }
+  ]
+}

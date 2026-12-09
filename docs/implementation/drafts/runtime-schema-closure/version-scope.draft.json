@@ -1,0 +1,91 @@
+{
+  "candidate_id": "ND-11/C-A",
+  "decision_id": "ND-11",
+  "direction_authorization": "DESIGN_DIRECTION_AUTHORIZED for u32 + fail-closed; SCOPE UNAPPROVED",
+  "draft_tokens": [
+    "0-draft",
+    "1-draft"
+  ],
+  "formal_versions_start_at": 1,
+  "ratified": false,
+  "replay_rules": [
+    {
+      "executable": true,
+      "requirement": "historical events are interpreted at the schema version written at acceptance",
+      "rule_id": "REPLAY-01"
+    },
+    {
+      "executable": true,
+      "requirement": "unknown journal payload versions fail closed",
+      "rule_id": "REPLAY-02"
+    },
+    {
+      "executable": true,
+      "requirement": "unknown checkpoint versions may reject the cache and fall back",
+      "rule_id": "REPLAY-03"
+    },
+    {
+      "executable": true,
+      "requirement": "checkpoint cache miss never authorizes ignoring an unknown journal event",
+      "rule_id": "REPLAY-04"
+    },
+    {
+      "executable": true,
+      "requirement": "runtime replay never reads mutable latest schema",
+      "rule_id": "REPLAY-05"
+    },
+    {
+      "executable": true,
+      "requirement": "draft /0-draft never becomes formal @1",
+      "rule_id": "REPLAY-06"
+    },
+    {
+      "executable": true,
+      "requirement": "without a registered upcaster, old events are never silently converted",
+      "rule_id": "REPLAY-07"
+    }
+  ],
+  "resolution_verdicts": [
+    "KNOWN_SCHEMA",
+    "UNSUPPORTED_VERSION",
+    "MISSING_SCHEMA",
+    "CONFLICT",
+    "UPCAST_REQUIRED"
+  ],
+  "schema": "agentflow.internal.version-scope/1-draft",
+  "scope_frozen_claimed": false,
+  "scope_matrix": [
+    {
+      "controls": "the 15-field envelope machine structure",
+      "independent_upgrade": false,
+      "replay_impact": "all historical envelopes need an envelope upcaster",
+      "scope": "ENVELOPE",
+      "unknown_rejection_layer": "journal ingress before acceptance",
+      "upcaster_requirement": "mandatory at every structure change"
+    },
+    {
+      "controls": "one event payload schema inside the closed 22-name family",
+      "independent_upgrade": true,
+      "replay_impact": "only events of that payload type are affected",
+      "scope": "PAYLOAD_TYPE",
+      "unknown_rejection_layer": "payload decode of the affected event",
+      "upcaster_requirement": "per payload type, registered deterministically"
+    },
+    {
+      "controls": "the journal specification family contract as a whole",
+      "independent_upgrade": false,
+      "replay_impact": "family-level compatibility rules change",
+      "scope": "SPECIFICATION_FAMILY",
+      "unknown_rejection_layer": "run admission / journal open",
+      "upcaster_requirement": "family migration manifest"
+    }
+  ],
+  "scopes_coexist": true,
+  "scopes_merged": false,
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ],
+  "version_primitive": "u32 canonical text"
+}

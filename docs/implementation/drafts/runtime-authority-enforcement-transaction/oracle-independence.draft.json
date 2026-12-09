@@ -1,0 +1,82 @@
+{
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "issue_proof closed behind resolver; unbound transition stores reject CAS; parser splits at the last colon",
+    "directory": "docs/implementation/drafts/runtime-store-authority-durable-preflight",
+    "draft_version": "P24 enforcement over P23 provenance",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P23",
+    "security_rationale": "identity digest is not ownership; self-supplied repair context is not authority; model transaction is not durable production",
+    "semantic_difference": "mandatory registry ownership, resolver-backed repair issuer, commitment colon compatibility, D-A model transaction"
+  },
+  "ratified": false,
+  "rejection_codes": {
+    "expectation_without_basis": "AEV-015",
+    "expected_backfit_actual": "AEV-016"
+  },
+  "review_entries": [
+    {
+      "case_id": "CMT-08",
+      "current_expected_code": "",
+      "evidence_status": "ORIGINAL_MISMATCH_EVIDENCE_UNAVAILABLE",
+      "independent_basis": "an empty optional field yields no code; the runner must not invent CPC-001",
+      "review_id": "P23-ORACLE-REVIEW-01",
+      "root_cause_class": "RUST_IMPLEMENTATION_DEFECT"
+    },
+    {
+      "case_id": "SID-02",
+      "current_expected_code": "SAV-001",
+      "evidence_status": "ORIGINAL_MISMATCH_EVIDENCE_UNAVAILABLE",
+      "independent_basis": "a label-only identity cannot reach ownership verification",
+      "review_id": "P23-ORACLE-REVIEW-02",
+      "root_cause_class": "TEST_RUNNER_MAPPING_DEFECT"
+    },
+    {
+      "case_id": "SID-03",
+      "current_expected_code": "SAV-001",
+      "evidence_status": "ORIGINAL_MISMATCH_EVIDENCE_UNAVAILABLE",
+      "independent_basis": "caller-supplied identity without registry binding is label impersonation",
+      "review_id": "P23-ORACLE-REVIEW-03",
+      "root_cause_class": "TEST_RUNNER_MAPPING_DEFECT"
+    },
+    {
+      "case_id": "SID-09",
+      "current_expected_code": "SAV-004",
+      "evidence_status": "ORIGINAL_MISMATCH_EVIDENCE_UNAVAILABLE",
+      "independent_basis": "a presented generation differing from the bound generation is stale",
+      "review_id": "P23-ORACLE-REVIEW-04",
+      "root_cause_class": "TEST_RUNNER_MAPPING_DEFECT"
+    },
+    {
+      "case_id": "LED-02",
+      "current_expected_code": "CPC-007",
+      "evidence_status": "ORIGINAL_MISMATCH_EVIDENCE_UNAVAILABLE",
+      "independent_basis": "a permit already consumed by any store is double consumption",
+      "review_id": "P23-ORACLE-REVIEW-05",
+      "root_cause_class": "RUST_IMPLEMENTATION_DEFECT"
+    },
+    {
+      "case_id": "DB-04",
+      "current_expected_code": "SAV-019",
+      "evidence_status": "ORIGINAL_MISMATCH_EVIDENCE_UNAVAILABLE",
+      "independent_basis": "a durable-candidate overclaim beyond model evidence is SAV-019, not success",
+      "review_id": "P23-ORACLE-REVIEW-06",
+      "root_cause_class": "DESIGN_RULE_AMBIGUITY"
+    }
+  ],
+  "root_cause_classes": [
+    "RUST_IMPLEMENTATION_DEFECT",
+    "ORACLE_EXPECTATION_DEFECT",
+    "TEST_RUNNER_MAPPING_DEFECT",
+    "DESIGN_RULE_AMBIGUITY",
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "schema": "agentflow.internal.authority-enforcement-transaction/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "P23 oracle independence review"
+}

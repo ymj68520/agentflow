@@ -1,0 +1,29 @@
+{
+  "actual_test": "GC-03..GC-07, MF-01..MF-20, gate R-12/R-21",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "ack_lost": "MAINTENANCE_ACK_LOST with idempotent completed state",
+    "cross_process": "child commit -> in-process GC -> child head V1",
+    "fault_points": 20,
+    "outcomes": [
+      "MAINTENANCE_NOT_STARTED",
+      "MAINTENANCE_PARTIAL",
+      "MAINTENANCE_COMPLETED",
+      "MAINTENANCE_OUTCOME_UNKNOWN"
+    ],
+    "partial_code": "HRV-038"
+  },
+  "evidence_level": "LOCAL_MAINTENANCE_RECOVERY_VERIFIED",
+  "evidence_type": "maintenance_fault_classification",
+  "previous_draft": null,
+  "projection": "maintenance-recovery",
+  "residual_blocker": "SIGKILL is process lifecycle, never power-loss evidence",
+  "source_rule": "INV-P37 partial maintenance is classified and converges on rerun",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

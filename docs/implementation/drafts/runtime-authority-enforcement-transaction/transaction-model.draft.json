@@ -1,0 +1,138 @@
+{
+  "atomic_state_set": [
+    "proof consumption record",
+    "permit consumption record",
+    "admission state",
+    "action start intent",
+    "CAS revision",
+    "owner fence"
+  ],
+  "evidence_level": "DA_SINGLE_AUTHORITY_TRANSACTION_MODEL_VERIFIED",
+  "fault_points": [
+    {
+      "expected_diagnostic": "AEV-001",
+      "fault": "TX01"
+    },
+    {
+      "expected_diagnostic": "AEV-018",
+      "fault": "TX02"
+    },
+    {
+      "expected_diagnostic": "AEV-018",
+      "fault": "TX03"
+    },
+    {
+      "expected_diagnostic": "AEV-017",
+      "fault": "TX04"
+    },
+    {
+      "expected_diagnostic": "AEV-018",
+      "fault": "TX05"
+    },
+    {
+      "expected_diagnostic": "AEV-019",
+      "fault": "TX06"
+    },
+    {
+      "expected_diagnostic": "AEV-019",
+      "fault": "TX07"
+    },
+    {
+      "expected_diagnostic": "",
+      "fault": "TX08"
+    },
+    {
+      "expected_diagnostic": "AEV-017",
+      "fault": "TX09"
+    },
+    {
+      "expected_diagnostic": "AEV-017",
+      "fault": "TX10"
+    },
+    {
+      "expected_diagnostic": "AEV-006",
+      "fault": "TX11"
+    },
+    {
+      "expected_diagnostic": "AEV-019",
+      "fault": "TX12"
+    },
+    {
+      "expected_diagnostic": "AEV-004",
+      "fault": "TX13"
+    },
+    {
+      "expected_diagnostic": "AEV-005",
+      "fault": "TX14"
+    },
+    {
+      "expected_diagnostic": "AEV-003",
+      "fault": "TX15"
+    },
+    {
+      "expected_diagnostic": "AEV-018",
+      "fault": "TX16"
+    },
+    {
+      "expected_diagnostic": "AEV-020",
+      "fault": "TX17"
+    },
+    {
+      "expected_diagnostic": "AEV-020",
+      "fault": "TX18"
+    },
+    {
+      "expected_diagnostic": "AEV-021",
+      "fault": "TX19"
+    },
+    {
+      "expected_diagnostic": "AEV-020",
+      "fault": "TX20"
+    },
+    {
+      "expected_diagnostic": "AEV-020",
+      "fault": "TX21"
+    },
+    {
+      "expected_diagnostic": "AEV-004",
+      "fault": "TX22"
+    },
+    {
+      "expected_diagnostic": "AEV-017",
+      "fault": "TX23"
+    },
+    {
+      "expected_diagnostic": "AEV-023",
+      "fault": "TX24"
+    }
+  ],
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "issue_proof closed behind resolver; unbound transition stores reject CAS; parser splits at the last colon",
+    "directory": "docs/implementation/drafts/runtime-store-authority-durable-preflight",
+    "draft_version": "P24 enforcement over P23 provenance",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P23",
+    "security_rationale": "identity digest is not ownership; self-supplied repair context is not authority; model transaction is not durable production",
+    "semantic_difference": "mandatory registry ownership, resolver-backed repair issuer, commitment colon compatibility, D-A model transaction"
+  },
+  "ratified": false,
+  "schema": "agentflow.internal.authority-enforcement-transaction/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "D-A single-authority model transaction",
+  "transaction_states": [
+    "TX_REQUEST_VALIDATED",
+    "TX_AUTHORITY_VERIFIED",
+    "TX_PREPARED",
+    "TX_COMMIT_ATTEMPTED",
+    "TX_COMMITTED_IN_MODEL",
+    "TX_COMMIT_ACK_UNKNOWN",
+    "TX_ABORTED",
+    "TX_RECOVERY_REQUIRED"
+  ]
+}

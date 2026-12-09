@@ -1,0 +1,34 @@
+{
+  "append_rules": [
+    "stream identity check",
+    "previous head compare-and-set",
+    "contiguous sequence",
+    "record core verification",
+    "previous digest linkage",
+    "evidence reference validation",
+    "atomic in-process commit",
+    "duplicate request idempotency",
+    "same key different material rejection",
+    "stale writer rejection"
+  ],
+  "idempotency": "same idempotency key + same material returns the existing record",
+  "ratified": false,
+  "schema": "agentflow.internal.audit-stream/1-draft",
+  "sequence_rules": {
+    "audit_seq_distinct_from_journal_seq": true,
+    "audit_seq_not_a_semantic_turn_input": true,
+    "no_cross_stream_total_order": true,
+    "no_global_audit_total_order": true,
+    "per_stream_contiguous_from_one": true
+  },
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ],
+  "stream_partition": [
+    "security_boundary",
+    "audit_category",
+    "retention_class"
+  ]
+}

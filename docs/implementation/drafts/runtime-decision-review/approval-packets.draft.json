@@ -1,0 +1,540 @@
+{
+  "compatibility_assessments": [
+    {
+      "candidate_id": "ND-01/C-A",
+      "formal_wire_encoding_change": false,
+      "golden_corpus_change": false,
+      "historical_recovery_change": false,
+      "internal_draft_artifact_change": true,
+      "note": "ratifies an internal layout; no deployed consumer, but freezes an unreviewed shape",
+      "published_abi_change": false,
+      "replay_semantics_change": false,
+      "semantic_identity_change": false,
+      "upcaster_need": "NOT_REQUIRED"
+    },
+    {
+      "candidate_id": "ND-01/C-B",
+      "formal_wire_encoding_change": false,
+      "golden_corpus_change": false,
+      "historical_recovery_change": false,
+      "internal_draft_artifact_change": true,
+      "note": "new canonical bytes at formalization; migration burden begins only when a consumer exists",
+      "published_abi_change": false,
+      "replay_semantics_change": true,
+      "semantic_identity_change": true,
+      "upcaster_need": "FUTURE_COMPATIBILITY_EDGE"
+    },
+    {
+      "candidate_id": "ND-02/C-A",
+      "formal_wire_encoding_change": false,
+      "golden_corpus_change": false,
+      "historical_recovery_change": false,
+      "internal_draft_artifact_change": true,
+      "note": "freezes observed duplicate-preservation semantics without a normative rule",
+      "published_abi_change": false,
+      "replay_semantics_change": false,
+      "semantic_identity_change": false,
+      "upcaster_need": "NOT_REQUIRED"
+    },
+    {
+      "candidate_id": "ND-02/C-B",
+      "formal_wire_encoding_change": false,
+      "golden_corpus_change": false,
+      "historical_recovery_change": false,
+      "internal_draft_artifact_change": true,
+      "note": "duplicate rejection changes observable outcomes; P3 stays unchanged until approval",
+      "published_abi_change": false,
+      "replay_semantics_change": true,
+      "semantic_identity_change": true,
+      "upcaster_need": "FUTURE_COMPATIBILITY_EDGE"
+    },
+    {
+      "candidate_id": "ND-03/C-A",
+      "formal_wire_encoding_change": false,
+      "golden_corpus_change": false,
+      "historical_recovery_change": false,
+      "internal_draft_artifact_change": true,
+      "note": "first envelope publication; internal struct already mirrors the 15 fields",
+      "published_abi_change": false,
+      "replay_semantics_change": true,
+      "semantic_identity_change": false,
+      "upcaster_need": "FUTURE_COMPATIBILITY_EDGE"
+    },
+    {
+      "candidate_id": "ND-03/C-B",
+      "formal_wire_encoding_change": false,
+      "golden_corpus_change": false,
+      "historical_recovery_change": false,
+      "internal_draft_artifact_change": true,
+      "note": "two-type boundary; candidate struct does not auto-become an AFIDL type",
+      "published_abi_change": false,
+      "replay_semantics_change": true,
+      "semantic_identity_change": true,
+      "upcaster_need": "FUTURE_COMPATIBILITY_EDGE"
+    },
+    {
+      "candidate_id": "ND-04/C-A",
+      "formal_wire_encoding_change": false,
+      "golden_corpus_change": false,
+      "historical_recovery_change": false,
+      "internal_draft_artifact_change": true,
+      "note": "largest numbering batch; failure-vocabulary gap blocks any freeze",
+      "published_abi_change": false,
+      "replay_semantics_change": true,
+      "semantic_identity_change": true,
+      "upcaster_need": "FUTURE_COMPATIBILITY_EDGE"
+    },
+    {
+      "candidate_id": "ND-05/C-A",
+      "formal_wire_encoding_change": false,
+      "golden_corpus_change": false,
+      "historical_recovery_change": false,
+      "internal_draft_artifact_change": true,
+      "note": "opaque internal String would migrate only once a consumer exists",
+      "published_abi_change": false,
+      "replay_semantics_change": true,
+      "semantic_identity_change": true,
+      "upcaster_need": "FUTURE_COMPATIBILITY_EDGE"
+    },
+    {
+      "candidate_id": "ND-05/C-B",
+      "formal_wire_encoding_change": false,
+      "golden_corpus_change": false,
+      "historical_recovery_change": false,
+      "internal_draft_artifact_change": true,
+      "note": "matches current internal shape; namespace rule still needs a source",
+      "published_abi_change": false,
+      "replay_semantics_change": false,
+      "semantic_identity_change": false,
+      "upcaster_need": "NOT_REQUIRED"
+    },
+    {
+      "candidate_id": "ND-06/C-A",
+      "formal_wire_encoding_change": false,
+      "golden_corpus_change": false,
+      "historical_recovery_change": false,
+      "internal_draft_artifact_change": true,
+      "note": "P5 DedupeInput migrates at formalization; listed in the migration inventory",
+      "published_abi_change": false,
+      "replay_semantics_change": true,
+      "semantic_identity_change": true,
+      "upcaster_need": "FUTURE_COMPATIBILITY_EDGE"
+    },
+    {
+      "candidate_id": "ND-06/C-B",
+      "formal_wire_encoding_change": false,
+      "golden_corpus_change": false,
+      "historical_recovery_change": false,
+      "internal_draft_artifact_change": true,
+      "note": "domain addition is a separate normative event beyond the key record",
+      "published_abi_change": false,
+      "replay_semantics_change": true,
+      "semantic_identity_change": true,
+      "upcaster_need": "FUTURE_COMPATIBILITY_EDGE"
+    },
+    {
+      "candidate_id": "ND-07/C-A",
+      "formal_wire_encoding_change": false,
+      "golden_corpus_change": false,
+      "historical_recovery_change": false,
+      "internal_draft_artifact_change": true,
+      "note": "encoding rule exists; clock semantics remain unselected",
+      "published_abi_change": false,
+      "replay_semantics_change": false,
+      "semantic_identity_change": false,
+      "upcaster_need": "NOT_REQUIRED"
+    },
+    {
+      "candidate_id": "ND-07/C-B",
+      "formal_wire_encoding_change": false,
+      "golden_corpus_change": false,
+      "historical_recovery_change": false,
+      "internal_draft_artifact_change": true,
+      "note": "counter scope and takeover rules are the open evidence gap",
+      "published_abi_change": false,
+      "replay_semantics_change": false,
+      "semantic_identity_change": false,
+      "upcaster_need": "NOT_REQUIRED"
+    },
+    {
+      "candidate_id": "ND-08/C-A",
+      "formal_wire_encoding_change": false,
+      "golden_corpus_change": false,
+      "historical_recovery_change": false,
+      "internal_draft_artifact_change": true,
+      "note": "explicit digest exclusion; field retained per v6",
+      "published_abi_change": false,
+      "replay_semantics_change": false,
+      "semantic_identity_change": false,
+      "upcaster_need": "NOT_REQUIRED"
+    },
+    {
+      "candidate_id": "ND-08/C-B",
+      "formal_wire_encoding_change": false,
+      "golden_corpus_change": false,
+      "historical_recovery_change": false,
+      "internal_draft_artifact_change": true,
+      "note": "time-coupled identity has no supporting source; kept as candidate only",
+      "published_abi_change": false,
+      "replay_semantics_change": true,
+      "semantic_identity_change": true,
+      "upcaster_need": "FUTURE_COMPATIBILITY_EDGE"
+    },
+    {
+      "candidate_id": "ND-09/C-A",
+      "formal_wire_encoding_change": false,
+      "golden_corpus_change": false,
+      "historical_recovery_change": false,
+      "internal_draft_artifact_change": true,
+      "note": "versioned migration replaces internal SHA-256 only after ND-04; silent replacement forbidden",
+      "published_abi_change": false,
+      "replay_semantics_change": true,
+      "semantic_identity_change": true,
+      "upcaster_need": "FUTURE_COMPATIBILITY_EDGE"
+    },
+    {
+      "candidate_id": "ND-10/C-A",
+      "formal_wire_encoding_change": false,
+      "golden_corpus_change": false,
+      "historical_recovery_change": false,
+      "internal_draft_artifact_change": true,
+      "note": "prefix grammar must be normative; naive concatenation is rejected",
+      "published_abi_change": false,
+      "replay_semantics_change": true,
+      "semantic_identity_change": true,
+      "upcaster_need": "FUTURE_COMPATIBILITY_EDGE"
+    },
+    {
+      "candidate_id": "ND-10/C-B",
+      "formal_wire_encoding_change": false,
+      "golden_corpus_change": false,
+      "historical_recovery_change": false,
+      "internal_draft_artifact_change": true,
+      "note": "15th domain implies authorized registry/corpus extension, not possible in P14",
+      "published_abi_change": false,
+      "replay_semantics_change": true,
+      "semantic_identity_change": true,
+      "upcaster_need": "FUTURE_COMPATIBILITY_EDGE"
+    },
+    {
+      "candidate_id": "ND-10/C-C",
+      "formal_wire_encoding_change": false,
+      "golden_corpus_change": false,
+      "historical_recovery_change": false,
+      "internal_draft_artifact_change": true,
+      "note": "couples to the ND-06 key record batch; no domain growth",
+      "published_abi_change": false,
+      "replay_semantics_change": true,
+      "semantic_identity_change": true,
+      "upcaster_need": "FUTURE_COMPATIBILITY_EDGE"
+    },
+    {
+      "candidate_id": "ND-11/C-A",
+      "formal_wire_encoding_change": false,
+      "golden_corpus_change": false,
+      "historical_recovery_change": false,
+      "internal_draft_artifact_change": true,
+      "note": "fail-closed version handling already exists internally; scope ruling remains open",
+      "published_abi_change": false,
+      "replay_semantics_change": true,
+      "semantic_identity_change": false,
+      "upcaster_need": "FUTURE_COMPATIBILITY_EDGE"
+    },
+    {
+      "candidate_id": "ND-12/C-A",
+      "formal_wire_encoding_change": false,
+      "golden_corpus_change": false,
+      "historical_recovery_change": false,
+      "internal_draft_artifact_change": false,
+      "note": "purely preserves the frozen status quo",
+      "published_abi_change": false,
+      "replay_semantics_change": false,
+      "semantic_identity_change": false,
+      "upcaster_need": "NOT_REQUIRED"
+    },
+    {
+      "candidate_id": "ND-12/C-B",
+      "formal_wire_encoding_change": false,
+      "golden_corpus_change": false,
+      "historical_recovery_change": false,
+      "internal_draft_artifact_change": true,
+      "note": "alias path constructible only after the compatibility manifest exists",
+      "published_abi_change": false,
+      "replay_semantics_change": true,
+      "semantic_identity_change": false,
+      "upcaster_need": "FUTURE_COMPATIBILITY_EDGE"
+    }
+  ],
+  "consumer_facts": [
+    "no published wire consumer exists for Plan/Journal machine shapes",
+    "P5 has no real durable backend, so no real persistent history exists",
+    "current differences affect internal fixtures and draft artifacts only",
+    "frozen ACE1/HashV1/digest conformance corpora must never be overwritten"
+  ],
+  "packet_count": 6,
+  "packets": [
+    {
+      "alternatives": [
+        "ND-01/C-A",
+        "ND-02/C-A"
+      ],
+      "compatibility_effects": "internal draft artifacts only; no published wire consumer; future compatibility edge at formalization",
+      "consequences_of_approval": "permits numbered plan/edge AFIDL drafts and exact-byte computation; does not itself freeze a golden",
+      "consequences_of_rejection": "edition-tag layouts remain internal drafts; publish gate stays blocked",
+      "decision_ids": [
+        "ND-01",
+        "ND-02"
+      ],
+      "packet_id": "AP-01",
+      "packet_status": "REVIEWABLE",
+      "ratified": false,
+      "recommended_candidates": [
+        "ND-01/C-B",
+        "ND-02/C-B"
+      ],
+      "required_approval_type": "AFIDL_NUMBERING",
+      "source_evidence": [
+        "v6 §24.1",
+        "v6 §24.2",
+        "P3 plan.rs/lockgraph.rs",
+        "P13 ND-01/ND-02"
+      ],
+      "subsequent_implementation_tasks": [
+        "allocate plan/edge field_no under the authorized batch",
+        "compute exact ACE1 bytes and independent recheck",
+        "freeze plan/lock golden only after separate GOLDEN_FREEZE authorization"
+      ],
+      "test_evidence": [
+        "p12_* mutation suite",
+        "duplicate_edge_policies_are_observably_distinct",
+        "plan_candidates_differ_on_semantic_axes"
+      ],
+      "title": "Plan encoding batch (PlanCore + LockGraph)",
+      "unresolved_blockers": [
+        "AFIDL_NUMBERING authorization",
+        "duplicate-edge normative rule (CE-02)"
+      ]
+    },
+    {
+      "alternatives": [
+        "ND-03/C-A"
+      ],
+      "compatibility_effects": "first envelope publication; internal struct already matches the 15 fields; future compatibility edge",
+      "consequences_of_approval": "permits two-record candidate/envelope AFIDL drafts and the u32 version rule; no wire deployment",
+      "consequences_of_rejection": "candidate/envelope boundary stays enforced procedurally only",
+      "decision_ids": [
+        "ND-03",
+        "ND-11"
+      ],
+      "packet_id": "AP-02",
+      "packet_status": "REVIEWABLE",
+      "ratified": false,
+      "recommended_candidates": [
+        "ND-03/C-B",
+        "ND-11/C-A"
+      ],
+      "required_approval_type": "AFIDL_NUMBERING",
+      "source_evidence": [
+        "v6 §22.5",
+        "v6 §24.5",
+        "P11 §6",
+        "P12 AM-1..AM-8",
+        "P5 journal.rs"
+      ],
+      "subsequent_implementation_tasks": [
+        "number the two records and the version field",
+        "freeze the unknown-version diagnostic mapping",
+        "bind historical journal replay to decoded versions"
+      ],
+      "test_evidence": [
+        "envelope_has_exactly_the_15_audited_fields_in_v6_order",
+        "candidate_and_committed_authority_do_not_mix",
+        "unknown_draft_schema_version_is_rejected",
+        "EXP-NEG-VERSION"
+      ],
+      "title": "Journal schema framework batch (envelope shape + version policy)",
+      "unresolved_blockers": [
+        "AFIDL_NUMBERING authorization",
+        "version scope ruling (envelope/payload-type/family)"
+      ]
+    },
+    {
+      "alternatives": [
+        "ND-06/C-B",
+        "ND-10/C-A",
+        "ND-10/C-B",
+        "ND-10/C-C"
+      ],
+      "compatibility_effects": "P5 DedupeInput migrates at formalization; domain reuse vs dedicated domain stays unselected",
+      "consequences_of_approval": "a partial approval can number the key record (ND-06); ND-10 cannot be closed in the same packet without the domain ruling",
+      "consequences_of_rejection": "dedupe material stays an internal P5 layout with no production byte claim",
+      "decision_ids": [
+        "ND-06",
+        "ND-10"
+      ],
+      "packet_id": "AP-03",
+      "packet_status": "BLOCKED_ON_DECISION",
+      "ratified": false,
+      "recommended_candidates": [
+        "ND-06/C-A"
+      ],
+      "required_approval_type": "NORMATIVE_REVIEW + AFIDL_NUMBERING",
+      "source_evidence": [
+        "v6 §22.5",
+        "v6 §24.1",
+        "v6 §24.5",
+        "P5 §C",
+        "P14 ND-10 domain analysis"
+      ],
+      "subsequent_implementation_tasks": [
+        "number the structured key record after ND-06 approval",
+        "adjudicate the ND-10 domain question with the CE-06 evidence",
+        "extend the independent oracle once a prefix/domain ruling exists"
+      ],
+      "test_evidence": [
+        "dedupe_verdict_duplicate_conflict_independent",
+        "naive_concat_prefix_admits_collision",
+        "tagged_material_is_collision_free",
+        "DR-DEDUP-01..03",
+        "DR-CONF-01"
+      ],
+      "title": "Identity and dedupe batch (EventKey + dedupe digest)",
+      "unresolved_blockers": [
+        "ND-10 stays OPEN: prefix grammar or dedicated domain requires a normative ruling",
+        "ND-10 hard-blocked on ND-06"
+      ]
+    },
+    {
+      "alternatives": [],
+      "compatibility_effects": "versioned migration from internal SHA-256 with no silent replacement; future compatibility edge",
+      "consequences_of_approval": "nothing executable until ND-04 closes; approval records the target formula only",
+      "consequences_of_rejection": "internal bare SHA-256 remains explicitly non-normative",
+      "decision_ids": [
+        "ND-09"
+      ],
+      "packet_id": "AP-04",
+      "packet_status": "BLOCKED_ON_DECISION",
+      "ratified": false,
+      "recommended_candidates": [
+        "ND-09/C-A"
+      ],
+      "required_approval_type": "AFIDL_NUMBERING + compatibility edge",
+      "source_evidence": [
+        "v6 §24.1",
+        "P5 §C",
+        "P11 §8",
+        "DIGEST_MIGRATION_INVENTORY"
+      ],
+      "subsequent_implementation_tasks": [
+        "wait for AP-05/ND-04 unblock",
+        "build the versioned upcaster",
+        "independently recheck exact digest vectors"
+      ],
+      "test_evidence": [
+        "unregistered_digest_domain_in_a_plan_draft_is_rejected",
+        "internal_digest_skipping_migration_is_rejected"
+      ],
+      "title": "Formal payload digest",
+      "unresolved_blockers": [
+        "ND-04 payload schema not normative",
+        "upcaster artifact TODO-ARTIFACT-006"
+      ]
+    },
+    {
+      "alternatives": [
+        "ND-04/C-A",
+        "ND-05/C-A",
+        "ND-05/C-B",
+        "ND-07/C-A",
+        "ND-07/C-B",
+        "ND-08/C-A",
+        "ND-08/C-B"
+      ],
+      "compatibility_effects": "no normative change; candidates remain experimental and blocked-missing-source",
+      "consequences_of_approval": "not approvable in P14: the packet documents the exact evidence needed to unblock",
+      "consequences_of_rejection": "status quo; zero field closure, zero machine registration",
+      "decision_ids": [
+        "ND-04",
+        "ND-05",
+        "ND-07",
+        "ND-08"
+      ],
+      "packet_id": "AP-05",
+      "packet_status": "DEFERRED_MISSING_SOURCE",
+      "ratified": false,
+      "recommended_candidates": [],
+      "required_approval_type": "NORMATIVE_REVIEW after source retrieval",
+      "source_evidence": [
+        "v6 §22.5",
+        "v6 §24.4",
+        "v6 §24.5",
+        "v6 §24.21",
+        "P11 §7",
+        "P12 §D/§E"
+      ],
+      "subsequent_implementation_tasks": [
+        "retrieve/author the missing normative sources",
+        "re-run the review gates once sources exist",
+        "promote candidates only through the legal state transitions"
+      ],
+      "test_evidence": [
+        "payload_drafts_match_the_frozen_22_family_exactly",
+        "event_id_event_key_journal_seq_are_distinct_roles",
+        "logical_time_and_committed_at_stay_unspecified_evidence"
+      ],
+      "title": "Missing-source deferral batch",
+      "unresolved_blockers": [
+        "failure vocabulary for TaskAttemptOutcome",
+        "MigrationApplied epoch/rationale fields",
+        "event-id derivation rule after envelope shape",
+        "logical_time clock semantics",
+        "committed_at boundary (ND-08 hard-blocked on ND-07)"
+      ]
+    },
+    {
+      "alternatives": [
+        "ND-12/C-B"
+      ],
+      "compatibility_effects": "mapping-only changes nothing; the alias alternative needs a future compatibility manifest",
+      "consequences_of_approval": "mapping-only approval closes nothing new; alias approval is impossible before the external gates",
+      "consequences_of_rejection": "seven mappings stay documentation; wire_alias_authorized stays false",
+      "decision_ids": [
+        "ND-12"
+      ],
+      "packet_id": "AP-06",
+      "packet_status": "EXTERNAL_GATE_REQUIRED",
+      "ratified": false,
+      "recommended_candidates": [
+        "ND-12/C-A"
+      ],
+      "required_approval_type": "NORMATIVE_RETRIEVAL then COMPATIBILITY approval",
+      "source_evidence": [
+        "v6 §24.5",
+        "P2 §C",
+        "P10 KNOWN_CONFLICTS",
+        "P11 §7.2"
+      ],
+      "subsequent_implementation_tasks": [
+        "complete normative retrieval",
+        "author the compatibility manifest",
+        "reopen with versioned alias acceptance semantics"
+      ],
+      "test_evidence": [
+        "alias_marked_as_wire_authorized_is_rejected",
+        "naming1_remains_open_and_explicit"
+      ],
+      "title": "NAMING-1 wire alias question",
+      "unresolved_blockers": [
+        "NORMATIVE_RETRIEVAL",
+        "TODO-ARTIFACT-006 compatibility manifest"
+      ]
+    }
+  ],
+  "ratified_packets": 0,
+  "schema": "agentflow.internal.runtime-approval-packets/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "actual_test": "p38_matrix unit tests, gate Q-21/Q-22/Q-23",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "diagnostic_prefix": "RQV",
+    "fault_rows": 56,
+    "prefix_substitution": "RRV occupied by af-spec runtime_registration (RRV-001..006); RQV registered per AF-PHASE-P38-EXECUTION@1 section 12",
+    "termination_evidence_level": "CONTROLLED_READER_TERMINATION_OBSERVED",
+    "threat_rows": 32,
+    "unlink_evidence_level": "LOCAL_FILE_UNLINK_RACE_VERIFIED"
+  },
+  "evidence_level": "STRUCTURAL_VERIFIED",
+  "evidence_type": "matrix_registry_check",
+  "previous_draft": null,
+  "projection": "fault-and-threat-evidence",
+  "residual_blocker": "unreachable hostile/production conditions stay named with explicit blockers",
+  "source_rule": "F56 rows map 1:1 to RQV codes; T32 rows cover every spec §13.2 threat",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

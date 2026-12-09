@@ -1,0 +1,41 @@
+{
+  "dual_gates": [
+    "authority_sufficient",
+    "pre_action_durability_satisfied"
+  ],
+  "exactly_once_claim": {
+    "supported": "MODEL_ACTION_DEDUPLICATION_VERIFIED",
+    "unsupported": "EXTERNAL_EXACTLY_ONCE_UNVERIFIED"
+  },
+  "identity_separation": {
+    "audit_append_identity": "deduplicates audit records",
+    "conflation_error": "AHV-008",
+    "protected_action_identity": "tracks the logical action across deliveries"
+  },
+  "previous_draft": {
+    "directory": "docs/implementation/drafts/runtime-audit-evidence",
+    "phase": "P18",
+    "relationship": "P19 hardens the P18 model; P18 byte-pinned projections remain validated by the audit-evidence gate"
+  },
+  "ratified": false,
+  "schema": "agentflow.internal.hardening-action-state/1-draft",
+  "states": [
+    "REQUEST_VALIDATED",
+    "AUTHORITY_VERIFIED",
+    "AUDIT_COMMIT_REQUIRED",
+    "AUDIT_COMMITTED_IN_MODEL",
+    "ACTION_READY",
+    "ACTION_INVOCATION_STARTED",
+    "ACTION_OUTCOME_OBSERVED",
+    "ACTION_OUTCOME_UNKNOWN",
+    "RECONCILIATION_REQUIRED",
+    "TERMINAL_CONFIRMED",
+    "REJECTED",
+    "BLOCKED"
+  ],
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ]
+}

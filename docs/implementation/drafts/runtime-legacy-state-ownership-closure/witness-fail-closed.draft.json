@@ -1,0 +1,46 @@
+{
+  "admission_grows_on_rejection": false,
+  "entries": [
+    {
+      "class_driven": true,
+      "rejection": "PBV-022",
+      "symbol": "issue_test_witness"
+    },
+    {
+      "class_driven": true,
+      "rejection": "TIV-013",
+      "symbol": "issue_protected_test_witness"
+    },
+    {
+      "class_driven": true,
+      "rejection": "delegates",
+      "symbol": "issue_bound_test_witness"
+    },
+    {
+      "class_driven": true,
+      "rejection": "always PBV-013",
+      "symbol": "production_durable_witness"
+    }
+  ],
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive LSV-001..040; all earlier diagnostic families retained and never renumbered; general audit appends and read-only recovery helpers are unchanged",
+    "directory": "docs/implementation/drafts/runtime-release-transaction-authority",
+    "draft_version": "P32 legacy state ownership over P31 release transaction authority",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P31",
+    "security_rationale": "no dual-owner protected success remains reachable; unclassifiable facts never default to general; in-process unwind cannot leave a half-published aggregate",
+    "semantic_difference": "the historical two-&mut protected entry now refuses protected writes (LSV-001); all protected success publishes through the single ProtectedAppendState owner; facts carry an authoritative three-state class with UNKNOWN fail-closed; unwind safety bounded to the pre-publication model",
+    "test_reference": "release_p31_surface / unwind_boundary / witness FC tests / p32_matrix"
+  },
+  "ratified": false,
+  "schema": "agentflow.internal.legacy-state-ownership/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Witness fail-closed authority",
+  "unknown_defaults_to_general": false
+}

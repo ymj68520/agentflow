@@ -1,0 +1,26 @@
+{
+  "actual_test": "verify-independent.py 132 legacy + probes 133..144, semantic-coverage.py",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "environment_errors_required": 0,
+    "expected_probe_total": 144,
+    "semantic_statuses": [
+      "PRIVATE_BOUNDARY_COMPILE_VERIFIED",
+      "ENCAPSULATION_PRIVATE_HELPER",
+      "PUBLIC_API_RUNTIME_GUARD_VERIFIED"
+    ]
+  },
+  "evidence_level": "RUNTIME",
+  "evidence_type": "independent_compile_evidence",
+  "previous_draft": null,
+  "projection": "release-probe-integrity",
+  "residual_blocker": "final target is 144/144; compile probes never alone prove runtime API safety",
+  "source_rule": "INV-P35-06 each release probe rejects independently on its own span",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

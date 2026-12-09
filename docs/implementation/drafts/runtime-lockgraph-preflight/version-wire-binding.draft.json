@@ -1,0 +1,69 @@
+{
+  "candidates": [
+    {
+      "approval_required": "RunManifest/ExecutionEpochManifest AFIDL plus joint ND-03/ND-11 numbering",
+      "authority": "run admission pins once; ingress/acceptance re-verify against the baseline",
+      "candidate": "V-A_PINNED_BASELINE_SCHEMA_REF",
+      "compatibility_edge": "registered compatibility matrix plus explicit upcaster references",
+      "independent_oracle_status": "covered by lockgraph-preflight-oracle experiment D",
+      "migration_behavior": "a new epoch carries the new baseline; the old epoch keeps the old one",
+      "missing_context_behavior": "reject; no ambient latest fallback",
+      "owner_takeover_behavior": "new owner reads the same baseline; owner generation never rewrites it",
+      "persistence_requirement": "manifest references must be durable and immutable per Run; formal RunManifest AFIDL still missing",
+      "replay_lookup": "historical binding resolved from the pinned baseline, not current configuration",
+      "run_epoch_binding": "family binding follows the ExecutionEpochManifest; existing Runs never drift to a newer DeploymentRevision",
+      "schema_identity": "outer SpecificationId/TypeSchemaRef pins, never a mutable name",
+      "storage_location": "family version from the pinned Run/Epoch baseline; envelope version from an outer Schema/Type Reference; payload version stays in payload_schema_version (field 7)",
+      "unknown_version_handling": "fail closed at run admission / journal ingress",
+      "wire_location": "WIRE_LOCATION_UNDECIDED"
+    },
+    {
+      "approval_required": "durable storage record contract (Production Durable Backend absent) plus manifest AFIDL",
+      "authority": "canonical journal writer under JournalWriterFence; candidate never writes it",
+      "candidate": "V-B_DURABLE_RECORD_CONTEXT",
+      "compatibility_edge": "context schema versioning itself needs an AFIDL; no durable backend exists yet",
+      "independent_oracle_status": "covered by lockgraph-preflight-oracle experiment D",
+      "migration_behavior": "each record context names the epoch that interprets it",
+      "missing_context_behavior": "reject the record as unauthenticatable",
+      "owner_takeover_behavior": "durable context survives takeover unchanged",
+      "persistence_requirement": "same durability/ordering guarantees as the journal record itself",
+      "replay_lookup": "context read beside each record; cross-checked against the epoch baseline",
+      "run_epoch_binding": "context references the epoch manifest; it must not become a second semantic truth source",
+      "schema_identity": "pinned version triple recorded per record context",
+      "storage_location": "a version context persisted atomically with the durable journal record, outside the 15-field envelope",
+      "unknown_version_handling": "hard fail the record; no skip path",
+      "wire_location": "WIRE_LOCATION_UNDECIDED"
+    },
+    {
+      "approval_required": "type-schema archive contract and envelope reference AFIDL",
+      "authority": "schema universe admission; the digest pins the exact schema body",
+      "candidate": "V-C_VERSIONED_TYPE_IDENTITY",
+      "compatibility_edge": "upcaster registration keyed by source/target digest pair",
+      "independent_oracle_status": "covered by lockgraph-preflight-oracle experiment D",
+      "migration_behavior": "new epoch may reference new schema digests; old records keep theirs",
+      "missing_context_behavior": "reject; a missing schema digest is an incomplete record",
+      "owner_takeover_behavior": "digest identity is owner-independent",
+      "persistence_requirement": "the referenced schema body must remain retrievable for the retention window",
+      "replay_lookup": "digest lookup in an immutable schema archive",
+      "run_epoch_binding": "family reference still pinned per Run/Epoch; type digests travel per record",
+      "schema_identity": "content digest of the type schema, strongest of the three candidates",
+      "storage_location": "envelope schema referenced by explicit TypeSchemaDigest/equivalent identity; family via the pinned specification family reference; payload version remains separate",
+      "unknown_version_handling": "unknown digest fails closed at decode",
+      "wire_location": "WIRE_LOCATION_UNDECIDED"
+    }
+  ],
+  "forbidden_sixteenth_fields": [
+    "family_version",
+    "envelope_schema_version"
+  ],
+  "frozen_envelope_field_count": 15,
+  "ratified": false,
+  "schema": "agentflow.internal.version-wire-binding/1-draft",
+  "scopes_merged": false,
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ],
+  "wire_location_status": "WIRE_LOCATION_UNDECIDED"
+}

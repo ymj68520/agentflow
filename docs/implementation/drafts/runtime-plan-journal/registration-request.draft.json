@@ -1,0 +1,96 @@
+{
+  "c4_staging_block_open": true,
+  "candidate_families": [
+    "agentflow.runtime.plan@1",
+    "agentflow.runtime.journal@1"
+  ],
+  "computed_demand": [
+    {
+      "count": 15,
+      "family": "agentflow.runtime.journal@1",
+      "number_kind": "field_no",
+      "numbering_ready": false,
+      "object": "JournalEventEnvelope record",
+      "reusable_basis": null
+    },
+    {
+      "count": 22,
+      "family": "agentflow.runtime.journal@1",
+      "number_kind": "variant_case",
+      "numbering_ready": false,
+      "object": "22 payload variants",
+      "reusable_basis": null
+    },
+    {
+      "count": 39,
+      "family": "agentflow.runtime.journal@1",
+      "number_kind": "field_no",
+      "numbering_ready": false,
+      "object": "payload record fields",
+      "reusable_basis": null
+    },
+    {
+      "count": 9,
+      "family": "agentflow.runtime.plan@1",
+      "number_kind": "record",
+      "numbering_ready": false,
+      "object": "plan draft contract records",
+      "reusable_basis": null
+    }
+  ],
+  "p11_baseline": {
+    "journal_demand": 76,
+    "plan_demand": 9
+  },
+  "prerequisite_artifacts": [
+    "field-level AFIDL modules (not yet authored)",
+    "independent runtime oracle golden freeze",
+    "CompatibilityManifest/Upcaster (TODO-ARTIFACT-006)",
+    "Analysis8 staging rematerialization authorization (C-4)",
+    "portable-root-export golden regeneration authorization"
+  ],
+  "registration_authorized": false,
+  "reusable_afidl_primitives": [
+    "bool",
+    "int32",
+    "int64",
+    "uint32",
+    "uint64",
+    "float64",
+    "string",
+    "bytes",
+    "list",
+    "option",
+    "record",
+    "enum",
+    "alias"
+  ],
+  "reuse_summary": [
+    {
+      "field_count": 2,
+      "primitive": "bytes"
+    },
+    {
+      "field_count": 1,
+      "primitive": "option"
+    },
+    {
+      "field_count": 6,
+      "primitive": "string"
+    },
+    {
+      "field_count": 1,
+      "primitive": "uint32"
+    },
+    {
+      "field_count": 4,
+      "primitive": "uint64"
+    }
+  ],
+  "schema": "agentflow.internal.runtime-registration-request/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ]
+}

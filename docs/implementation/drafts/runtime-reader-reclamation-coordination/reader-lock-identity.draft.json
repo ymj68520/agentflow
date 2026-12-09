@@ -1,0 +1,26 @@
+{
+  "actual_test": "RD-09/RD-16, RQ-05, gate Q-03/Q-04/Q-05",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "device_mismatch": "RQV-009",
+    "domain_split": "RQV-014",
+    "exclusive_lock": "try_lock on writer.lock",
+    "identity": "held-descriptor (dev,inode) vs path stat",
+    "inode_mismatch": "RQV-010",
+    "lock_replaced": "RQV-011",
+    "shared_lock": "try_lock_shared on writer.lock"
+  },
+  "evidence_level": "LOCAL_READER_WRITER_EXCLUSION_VERIFIED",
+  "evidence_type": "shared_exclusive_flock_observation",
+  "previous_draft": null,
+  "projection": "reader-lock-identity",
+  "residual_blocker": "advisory flock coordinates protocol followers only",
+  "source_rule": "INV-P38-02 reader and writer share one stable lock object",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "credential_fields": [
+    "source_identity",
+    "revision",
+    "TEST_ONLY marker"
+  ],
+  "fence": {
+    "comparison": "sealed CurrentAuthorityRevision PartialEq, mismatch -> TIV-017",
+    "cross_process_or_distributed": "NOT_CLAIMED",
+    "final_resolve": "resolve_current_revision again immediately before the working-set swap",
+    "first_resolve": "resolve_current_revision plus VerifiedCommitTarget::revalidate before candidate build",
+    "scope": "in-process single-owner linearization only",
+    "single_owner_coordination": "registry is &-borrowed during the call; the commit authority is the sole mutable owner of the working set"
+  },
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive LIV-001..036 and PBV-022; TIV/PCV/PBV/TBV and all earlier families retained and never renumbered; the historical two-&mut append entry is retained as a restricted-success compatibility shim, not removed",
+    "directory": "docs/implementation/drafts/runtime-transaction-integrity-recovery",
+    "draft_version": "P31 release transaction authority closure over P30 transaction integrity",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P30",
+    "security_rationale": "one formal state publication on the aggregate path; protected facts cannot witness without a capability domain through any entry; stale authority cannot cross the final commit fence",
+    "semantic_difference": "a single ProtectedAppendState aggregate replaces the two-reference writeback on the primary path; witness issuance is unified behind one fail-closed guard; a final current-revision fence runs immediately before the working-set swap",
+    "test_reference": "release_p31_surface / witness cf11 cf12 / authority_revision / p31_matrix"
+  },
+  "properties_verified_via_other_owners": [
+    "store generation / owner fence (CommitAuthorityGuard)",
+    "transaction identity (VerifiedCommitTarget + transaction_index)",
+    "grant scope (CommitAuthorityGuard)"
+  ],
+  "ratified": false,
+  "schema": "agentflow.internal.release-transaction-authority/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Current-at-commit authority freshness"
+}

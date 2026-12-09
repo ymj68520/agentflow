@@ -1,0 +1,1444 @@
+{
+  "schema": "agentflow.internal.audit-proof-binding-oracle/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "generator_implementation": "tools/audit-proof-binding-oracle.py",
+  "generator_dependencies": [
+    "python3-stdlib"
+  ],
+  "case_count": 68,
+  "cases": [
+    {
+      "case_id": "AUTH-01",
+      "case_type": "authority-proof",
+      "experiment": "A",
+      "title": "trusted issuer binds all dimensions and reaches ACTION_AUTHORIZATION_VERIFIED",
+      "source": "P20 task §3/§4 binding rules",
+      "input": {
+        "check": "valid_issuance"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "AUTH-02",
+      "case_type": "authority-proof",
+      "experiment": "A",
+      "title": "no registered authority object backs the proof",
+      "source": "P20 task §3/§4 binding rules",
+      "input": {
+        "check": "unknown_object"
+      },
+      "expected": {
+        "expected_code": "PBV-001"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-001",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "AUTH-03",
+      "case_type": "authority-proof",
+      "experiment": "A",
+      "title": "proof for action A cannot authorize action B",
+      "source": "P20 task §3/§4 binding rules",
+      "input": {
+        "check": "cross_action"
+      },
+      "expected": {
+        "expected_code": "PBV-003"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-003",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "AUTH-04",
+      "case_type": "authority-proof",
+      "experiment": "A",
+      "title": "proof cannot cross run boundaries",
+      "source": "P20 task §3/§4 binding rules",
+      "input": {
+        "check": "cross_run"
+      },
+      "expected": {
+        "expected_code": "PBV-004"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-004",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "AUTH-05",
+      "case_type": "authority-proof",
+      "experiment": "A",
+      "title": "proof cannot cross execution-epoch boundaries",
+      "source": "P20 task §3/§4 binding rules",
+      "input": {
+        "check": "cross_epoch"
+      },
+      "expected": {
+        "expected_code": "PBV-004"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-004",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "AUTH-06",
+      "case_type": "authority-proof",
+      "experiment": "A",
+      "title": "READ-scoped proof cannot authorize WRITE scope",
+      "source": "P20 task §3/§4 binding rules",
+      "input": {
+        "check": "cross_scope"
+      },
+      "expected": {
+        "expected_code": "PBV-005"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-005",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "AUTH-07",
+      "case_type": "authority-proof",
+      "experiment": "A",
+      "title": "proof cannot serve a different exact-intent digest",
+      "source": "P20 task §3/§4 binding rules",
+      "input": {
+        "check": "different_intent"
+      },
+      "expected": {
+        "expected_code": "PBV-005"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-005",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "AUTH-08",
+      "case_type": "authority-proof",
+      "experiment": "A",
+      "title": "authority revision moved after proof issuance",
+      "source": "P20 task §3/§4 binding rules",
+      "input": {
+        "check": "stale_revision"
+      },
+      "expected": {
+        "expected_code": "PBV-006"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-006",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "AUTH-09",
+      "case_type": "authority-proof",
+      "experiment": "A",
+      "title": "owner generation fence moved after proof issuance",
+      "source": "P20 task §3/§4 binding rules",
+      "input": {
+        "check": "stale_fence"
+      },
+      "expected": {
+        "expected_code": "PBV-007"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-007",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "AUTH-10",
+      "case_type": "authority-proof",
+      "experiment": "A",
+      "title": "revoked authority objects cannot back a proof",
+      "source": "P20 task §3/§4 binding rules",
+      "input": {
+        "check": "revoked_authority"
+      },
+      "expected": {
+        "expected_code": "PBV-006"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-006",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "AUTH-11",
+      "case_type": "authority-proof",
+      "experiment": "A",
+      "title": "a proof only attests evidence; it cannot mint grant authority",
+      "source": "P20 task §3/§4 binding rules",
+      "input": {
+        "check": "proof_no_grant_minting"
+      },
+      "expected": {
+        "expected_code": "PBV-002"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-002",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "AUTH-12",
+      "case_type": "authority-proof",
+      "experiment": "A",
+      "title": "a proof consumed by action A cannot be reused for action B",
+      "source": "P20 task §3/§4 binding rules",
+      "input": {
+        "check": "single_use_registry"
+      },
+      "expected": {
+        "expected_code": "PBV-003"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-003",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "WIT-01",
+      "case_type": "commit-witness",
+      "experiment": "B",
+      "title": "recorder availability is not a completed commit",
+      "source": "P20 task §5 commit-status layering",
+      "input": {
+        "check": "available_not_commit"
+      },
+      "expected": {
+        "expected_code": "PBV-011"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-011",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "WIT-02",
+      "case_type": "commit-witness",
+      "experiment": "B",
+      "title": "an append accepted but still staged cannot gate an action",
+      "source": "P20 task §5 commit-status layering",
+      "input": {
+        "check": "staged_not_committed"
+      },
+      "expected": {
+        "expected_code": "PBV-011"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-011",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "WIT-03",
+      "case_type": "commit-witness",
+      "experiment": "B",
+      "title": "an in-model commit is not production durable storage ACK",
+      "source": "P20 task §5 commit-status layering",
+      "input": {
+        "check": "model_not_durable"
+      },
+      "expected": {
+        "expected_code": "PBV-012"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-012",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "WIT-04",
+      "case_type": "commit-witness",
+      "experiment": "B",
+      "title": "the production durable witness constructor is unreachable",
+      "source": "P20 task §5 commit-status layering",
+      "input": {
+        "check": "production_constructor_blocked"
+      },
+      "expected": {
+        "expected_code": "PBV-013"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-013",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "WIT-05",
+      "case_type": "commit-witness",
+      "experiment": "B",
+      "title": "a witness matching its fact, record and action verifies in test",
+      "source": "P20 task §5 commit-status layering",
+      "input": {
+        "check": "happy_witness"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "WIT-06",
+      "case_type": "commit-witness",
+      "experiment": "B",
+      "title": "a witness cannot verify against a different stream",
+      "source": "P20 task §5 commit-status layering",
+      "input": {
+        "check": "wrong_stream"
+      },
+      "expected": {
+        "expected_code": "PBV-009"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-009",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "WIT-07",
+      "case_type": "commit-witness",
+      "experiment": "B",
+      "title": "a witness with no queryable commit fact is rejected",
+      "source": "P20 task §5 commit-status layering",
+      "input": {
+        "check": "unknown_generation"
+      },
+      "expected": {
+        "expected_code": "PBV-009"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-009",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "WIT-08",
+      "case_type": "commit-witness",
+      "experiment": "B",
+      "title": "a test-only witness cannot pass the production environment gate",
+      "source": "P20 task §5 commit-status layering",
+      "input": {
+        "check": "production_gate"
+      },
+      "expected": {
+        "expected_code": "PBV-013"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-013",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "WIT-09",
+      "case_type": "commit-witness",
+      "experiment": "B",
+      "title": "a witness bound to action A cannot serve action B",
+      "source": "P20 task §5 commit-status layering",
+      "input": {
+        "check": "wrong_action"
+      },
+      "expected": {
+        "expected_code": "PBV-010"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-010",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "WIT-10",
+      "case_type": "commit-witness",
+      "experiment": "B",
+      "title": "witness authority revision differs from the current revision",
+      "source": "P20 task §5 commit-status layering",
+      "input": {
+        "check": "wrong_revision"
+      },
+      "expected": {
+        "expected_code": "PBV-006"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-006",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GATE-01",
+      "case_type": "action-gate",
+      "experiment": "C",
+      "title": "admission without an authority proof is blocked",
+      "source": "P20 task §6 dual-proof gate",
+      "input": {
+        "check": "missing_proof"
+      },
+      "expected": {
+        "expected_code": "PBV-001"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-001",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GATE-02",
+      "case_type": "action-gate",
+      "experiment": "C",
+      "title": "pre-action-durable admission without a witness is blocked",
+      "source": "P20 task §6 dual-proof gate",
+      "input": {
+        "check": "missing_witness"
+      },
+      "expected": {
+        "expected_code": "PBV-008"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-008",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GATE-03",
+      "case_type": "action-gate",
+      "experiment": "C",
+      "title": "policy denial is an authorization outcome, never an outage",
+      "source": "P20 task §6 dual-proof gate",
+      "input": {
+        "check": "policy_deny"
+      },
+      "expected": {
+        "expected_code": "AUV-012"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AUV-012",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GATE-04",
+      "case_type": "action-gate",
+      "experiment": "C",
+      "title": "recorder outage fails closed operationally",
+      "source": "P20 task §6 dual-proof gate",
+      "input": {
+        "check": "recorder_down"
+      },
+      "expected": {
+        "expected_code": "AUV-011"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AUV-011",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GATE-05",
+      "case_type": "action-gate",
+      "experiment": "C",
+      "title": "revalidation against a moved snapshot fails closed",
+      "source": "P20 task §6 dual-proof gate",
+      "input": {
+        "check": "stale_authority"
+      },
+      "expected": {
+        "expected_code": "PBV-006"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-006",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GATE-06",
+      "case_type": "action-gate",
+      "experiment": "C",
+      "title": "the owner fence moved before action start",
+      "source": "P20 task §6 dual-proof gate",
+      "input": {
+        "check": "stale_owner"
+      },
+      "expected": {
+        "expected_code": "PBV-007"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-007",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GATE-07",
+      "case_type": "action-gate",
+      "experiment": "C",
+      "title": "a witness bound to another action fails the gate",
+      "source": "P20 task §6 dual-proof gate",
+      "input": {
+        "check": "wrong_witness"
+      },
+      "expected": {
+        "expected_code": "PBV-010"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-010",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GATE-08",
+      "case_type": "action-gate",
+      "experiment": "C",
+      "title": "an UNKNOWN action cannot be re-admitted",
+      "source": "P20 task §6 dual-proof gate",
+      "input": {
+        "check": "unknown_state"
+      },
+      "expected": {
+        "expected_code": "PBV-014"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-014",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GATE-09",
+      "case_type": "action-gate",
+      "experiment": "C",
+      "title": "both proofs bind the same context; one admission is counted",
+      "source": "P20 task §6 dual-proof gate",
+      "input": {
+        "check": "happy_admission"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GATE-10",
+      "case_type": "action-gate",
+      "experiment": "C",
+      "title": "same action id with different intent material is rejected",
+      "source": "P20 task §6 dual-proof gate",
+      "input": {
+        "check": "conflicting_redelivery"
+      },
+      "expected": {
+        "expected_code": "PBV-015"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-015",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GATE-11",
+      "case_type": "action-gate",
+      "experiment": "C",
+      "title": "test witnesses cannot satisfy the production gate",
+      "source": "P20 task §6 dual-proof gate",
+      "input": {
+        "check": "production_environment"
+      },
+      "expected": {
+        "expected_code": "PBV-013"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-013",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GATE-12",
+      "case_type": "action-gate",
+      "experiment": "C",
+      "title": "primary-evidence-sufficient actions need no pre-action witness",
+      "source": "P20 task §6 dual-proof gate",
+      "input": {
+        "check": "primary_evidence_path"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CRASH-01",
+      "case_type": "crash-recovery",
+      "experiment": "D",
+      "title": "C1 recorder available with no append cannot start the action",
+      "source": "P20 task §7 fault points C1-C16",
+      "input": {
+        "check": "c1_no_append"
+      },
+      "expected": {
+        "expected_code": "PBV-008"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-008",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CRASH-02",
+      "case_type": "crash-recovery",
+      "experiment": "D",
+      "title": "C2 append accepted without commit cannot start the action",
+      "source": "P20 task §7 fault points C1-C16",
+      "input": {
+        "check": "c2_staged"
+      },
+      "expected": {
+        "expected_code": "PBV-011"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-011",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CRASH-03",
+      "case_type": "crash-recovery",
+      "experiment": "D",
+      "title": "C3 commit with lost ACK redelivers idempotently, no second action",
+      "source": "P20 task §7 fault points C1-C16",
+      "input": {
+        "check": "c3_ack_lost"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CRASH-04",
+      "case_type": "crash-recovery",
+      "experiment": "D",
+      "title": "C5 started action with pending outcome stays UNKNOWN-blocked",
+      "source": "P20 task §7 fault points C1-C16",
+      "input": {
+        "check": "c5_outcome_pending"
+      },
+      "expected": {
+        "expected_code": "PBV-014"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-014",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CRASH-05",
+      "case_type": "crash-recovery",
+      "experiment": "D",
+      "title": "C6 outcome ACK loss requires reconciliation, never NOT_APPLIED",
+      "source": "P20 task §7 fault points C1-C16",
+      "input": {
+        "check": "c6_outcome_ack_lost"
+      },
+      "expected": {
+        "expected_code": "PBV-014"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-014",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CRASH-06",
+      "case_type": "crash-recovery",
+      "experiment": "D",
+      "title": "C7 same action id with a new delivery id reuses one track",
+      "source": "P20 task §7 fault points C1-C16",
+      "input": {
+        "check": "c7_redelivery"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CRASH-07",
+      "case_type": "crash-recovery",
+      "experiment": "D",
+      "title": "C8 same action id with different intent material is rejected",
+      "source": "P20 task §7 fault points C1-C16",
+      "input": {
+        "check": "c8_conflicting"
+      },
+      "expected": {
+        "expected_code": "PBV-015"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-015",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CRASH-08",
+      "case_type": "crash-recovery",
+      "experiment": "D",
+      "title": "C9 owner takeover invalidates the old fence proof",
+      "source": "P20 task §7 fault points C1-C16",
+      "input": {
+        "check": "c9_takeover"
+      },
+      "expected": {
+        "expected_code": "PBV-007"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-007",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CRASH-09",
+      "case_type": "crash-recovery",
+      "experiment": "D",
+      "title": "C11 authority revoked between commit and start blocks the action",
+      "source": "P20 task §7 fault points C1-C16",
+      "input": {
+        "check": "c11_revoked"
+      },
+      "expected": {
+        "expected_code": "PBV-006"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-006",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CRASH-10",
+      "case_type": "crash-recovery",
+      "experiment": "D",
+      "title": "C13 one witness cannot authorize a second action",
+      "source": "P20 task §7 fault points C1-C16",
+      "input": {
+        "check": "c13_witness_reuse"
+      },
+      "expected": {
+        "expected_code": "PBV-010"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-010",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CRASH-11",
+      "case_type": "crash-recovery",
+      "experiment": "D",
+      "title": "C16 insufficient reconciliation evidence keeps UNKNOWN",
+      "source": "P20 task §7 fault points C1-C16",
+      "input": {
+        "check": "c16_reconciliation"
+      },
+      "expected": {
+        "expected_code": "PBV-014"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-014",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CTX-01",
+      "case_type": "evidence-context",
+      "experiment": "E",
+      "title": "the 11-row matrix covers every inventory kind with explicit cells",
+      "source": "P20 task §8 context matrix",
+      "input": {
+        "check": "matrix_completeness"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CTX-02",
+      "case_type": "evidence-context",
+      "experiment": "E",
+      "title": "RunAdmissionRecord keeps MISSING_PRIMARY_EVIDENCE_SOURCE",
+      "source": "P20 task §8 context matrix",
+      "input": {
+        "check": "run_admission_blocked"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CTX-03",
+      "case_type": "evidence-context",
+      "experiment": "E",
+      "title": "STILL_UNKNOWN cannot be closed without resolved evidence",
+      "source": "P20 task §8 context matrix",
+      "input": {
+        "check": "still_unknown_guard"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CTX-04",
+      "case_type": "evidence-context",
+      "experiment": "E",
+      "title": "matrix rows name real P8/P9 internal types, not invented strings",
+      "source": "P20 task §8 context matrix",
+      "input": {
+        "check": "real_p8_types"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CTX-05",
+      "case_type": "evidence-context",
+      "experiment": "E",
+      "title": "RunOwnerGeneration fences remain distinct from ExecutionEpoch",
+      "source": "P20 task §8 context matrix",
+      "input": {
+        "check": "owner_epoch_distinct"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "TRUST-01",
+      "case_type": "trust-boundary",
+      "experiment": "F",
+      "title": "a chain-head reference cannot be used as an action commit witness",
+      "source": "P20 task §10 head/witness separation",
+      "input": {
+        "check": "head_not_witness"
+      },
+      "expected": {
+        "expected_code": "PBV-019"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-019",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "TRUST-02",
+      "case_type": "trust-boundary",
+      "experiment": "F",
+      "title": "an expired reference version cannot verify a new segment",
+      "source": "P20 task §10 head/witness separation",
+      "input": {
+        "check": "stale_reference"
+      },
+      "expected": {
+        "expected_code": "AHV-012"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AHV-012",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "TRUST-03",
+      "case_type": "trust-boundary",
+      "experiment": "F",
+      "title": "a reference bound to another stream is rejected",
+      "source": "P20 task §10 head/witness separation",
+      "input": {
+        "check": "wrong_stream"
+      },
+      "expected": {
+        "expected_code": "AHV-012"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AHV-012",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "TRUST-04",
+      "case_type": "trust-boundary",
+      "experiment": "F",
+      "title": "authenticated head verification has no trust root",
+      "source": "P20 task §10 head/witness separation",
+      "input": {
+        "check": "authenticated_unreachable"
+      },
+      "expected": {
+        "expected_code": "AHV-013"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AHV-013",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "TRUST-05",
+      "case_type": "trust-boundary",
+      "experiment": "F",
+      "title": "self-consistent chains cannot claim authenticated head integrity",
+      "source": "P20 task §10 head/witness separation",
+      "input": {
+        "check": "unpinned_claim"
+      },
+      "expected": {
+        "expected_code": "AHV-013"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AHV-013",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "HOLD-01",
+      "case_type": "hold-incident",
+      "experiment": "G",
+      "title": "a place-hold proof cannot release the hold",
+      "source": "P20 task §11 operation binding",
+      "input": {
+        "check": "place_not_release"
+      },
+      "expected": {
+        "expected_code": "PBV-016"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "HOLD-02",
+      "case_type": "hold-incident",
+      "experiment": "G",
+      "title": "a proof for hold A cannot authorize hold B",
+      "source": "P20 task §11 operation binding",
+      "input": {
+        "check": "hold_a_not_b"
+      },
+      "expected": {
+        "expected_code": "PBV-016"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "HOLD-03",
+      "case_type": "hold-incident",
+      "experiment": "G",
+      "title": "a hold proof at an old revision fails revalidation",
+      "source": "P20 task §11 operation binding",
+      "input": {
+        "check": "stale_hold_revision"
+      },
+      "expected": {
+        "expected_code": "PBV-006"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-006",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "HOLD-04",
+      "case_type": "hold-incident",
+      "experiment": "G",
+      "title": "correction authority cannot be replayed on another stream",
+      "source": "P20 task §11 operation binding",
+      "input": {
+        "check": "correction_cross_stream"
+      },
+      "expected": {
+        "expected_code": "PBV-017"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-017",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "HOLD-05",
+      "case_type": "hold-incident",
+      "experiment": "G",
+      "title": "cause verification matches the exact incident evidence identity",
+      "source": "P20 task §11 operation binding",
+      "input": {
+        "check": "incident_cause_identity"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "HOLD-06",
+      "case_type": "hold-incident",
+      "experiment": "G",
+      "title": "an unresolved verdict cannot verify an incident cause",
+      "source": "P20 task §11 operation binding",
+      "input": {
+        "check": "incident_unresolved"
+      },
+      "expected": {
+        "expected_code": "PBV-018"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-018",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-01",
+      "case_type": "governance",
+      "experiment": "H",
+      "title": "22 events / 11 commands / 13 opcodes / 5 decisions stay frozen",
+      "source": "P20 task §13/§22 maturity discipline",
+      "input": {
+        "check": "frozen_vocabulary"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-02",
+      "case_type": "governance",
+      "experiment": "H",
+      "title": "exactly one missing-source row and zero durable claims remain",
+      "source": "P20 task §13/§22 maturity discipline",
+      "input": {
+        "check": "inventory_integrity"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-03",
+      "case_type": "governance",
+      "experiment": "H",
+      "title": "the P17 alignment patch stays review-only",
+      "source": "P20 task §13/§22 maturity discipline",
+      "input": {
+        "check": "p17_patch_blocked"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-04",
+      "case_type": "governance",
+      "experiment": "H",
+      "title": "production durable commit verification stays unreachable",
+      "source": "P20 task §13/§22 maturity discipline",
+      "input": {
+        "check": "production_durable_blocked"
+      },
+      "expected": {
+        "expected_code": "PBV-013"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-013",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-05",
+      "case_type": "governance",
+      "experiment": "H",
+      "title": "the release API exposes no forged-construction path",
+      "source": "P20 task §13/§22 maturity discipline",
+      "input": {
+        "check": "release_gate_closed"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-06",
+      "case_type": "governance",
+      "experiment": "H",
+      "title": "audit hashes stay in the internal draft SHA-256 class",
+      "source": "P20 task §13/§22 maturity discipline",
+      "input": {
+        "check": "no_registered_domain_claim"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-07",
+      "case_type": "governance",
+      "experiment": "H",
+      "title": "proofs cannot create journal facts or skip fences",
+      "source": "P20 task §13/§22 maturity discipline",
+      "input": {
+        "check": "proof_escalation_guard"
+      },
+      "expected": {
+        "expected_code": "PBV-002"
+      },
+      "generator_implementation": "tools/audit-proof-binding-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P20 four-invariant proof-binding rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-002",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    }
+  ]
+}

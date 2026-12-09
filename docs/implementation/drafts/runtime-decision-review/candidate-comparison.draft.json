@@ -1,0 +1,2162 @@
+{
+  "authority_levels": [
+    "IMPLEMENTATION_OBSERVED",
+    "EXPERIMENTAL_CANDIDATE",
+    "RECOMMENDED_FOR_APPROVAL",
+    "SOURCE_DERIVED_CONSTRAINT",
+    "FROZEN_NORMATIVE_CONSTRAINT",
+    "RATIFIED"
+  ],
+  "candidate_count": 22,
+  "candidates": [
+    {
+      "approval_required": "AFIDL_NUMBERING",
+      "assumptions": [
+        "the un-reviewed internal layout is acceptable as normative",
+        "no wire consumer exists today"
+      ],
+      "authority": "IMPLEMENTATION_OBSERVED",
+      "byte_consequences": "current draft bytes would become normative; no re-encoding of existing fixtures",
+      "candidate_id": "ND-01/C-A",
+      "compatibility_consequences": "low immediate migration cost but freezes an ad-hoc layout without AFIDL review",
+      "counterexamples": [
+        "CE-01",
+        "CE-09"
+      ],
+      "decision_id": "ND-01",
+      "design_option": false,
+      "executability": {
+        "missing_inputs": [
+          "plan record field_no allocation",
+          "formal schema version token"
+        ],
+        "status": "NOT_EXECUTABLE_MISSING_SCHEMA"
+      },
+      "identity_digest_consequences": "plan-core digest definition freezes by implementation observation",
+      "label": "freeze current P3 edition-tag layout",
+      "missing_evidence": [
+        "formal field numbers",
+        "normative unknown-field policy",
+        "wire schema version policy"
+      ],
+      "normative_sources": [
+        "v6 §24.2",
+        "P3 plan_core_payload",
+        "P13 ND-01"
+      ],
+      "profile": {
+        "digest_material": [
+          "compiler-semantics-version",
+          "component-pins",
+          "lock-graph-digest",
+          "semantic-ir-closure"
+        ],
+        "field_type_policy": "AD_HOC_REFERENCE_TYPES",
+        "identity_material": [
+          "compiler-semantics-version",
+          "component-pins",
+          "lock-graph-digest",
+          "semantic-ir-closure"
+        ],
+        "ordering": "FIXED_BYTE_LAYOUT",
+        "record_shape": "EDITION_TAG_BYTE_LAYOUT",
+        "replay": "INTERNAL_ONLY",
+        "requiredness": "IMPLICIT_REFERENCE_ENUM",
+        "unknown_field": "UNSPECIFIED",
+        "upcaster": "NONE_INTERNAL_ONLY",
+        "variant_shape": "FIXED_RECORD_ONLY",
+        "version_encoding": "EDITION_TAG"
+      },
+      "proposed_machine_shape": "af-compiler/plan-core-payload@1 edition tag, NUL-separated count-prefixed digest pins",
+      "replay_consequences": "replay semantics remain internal-only until a normative binding exists",
+      "required_dependencies": [
+        "AFIDL_NUMBERING"
+      ],
+      "security_consequences": "no unknown-field rejection rule exists on the ad-hoc layout; parser robustness unstated",
+      "test_evidence": [
+        "table_order_and_source_order_do_not_change_the_plan_digest",
+        "p12_semantic_change_moves_the_plan_digest"
+      ]
+    },
+    {
+      "approval_required": "AFIDL_NUMBERING",
+      "assumptions": [
+        "field numbers are allocated only after AFIDL_NUMBERING authorization",
+        "SourceMap/BuildReport/Worker/Region/CredentialLease stay excluded"
+      ],
+      "authority": "RECOMMENDED_FOR_APPROVAL",
+      "byte_consequences": "canonical bytes differ from the edition-tag layout; no exact bytes before numbering",
+      "candidate_id": "ND-01/C-B",
+      "compatibility_consequences": "compatibility edge required at formalization; internal-only today, no deployed burden",
+      "counterexamples": [
+        "CE-01",
+        "CE-09",
+        "CE-10"
+      ],
+      "decision_id": "ND-01",
+      "design_option": true,
+      "executability": {
+        "missing_inputs": [
+          "plan record field_no allocation",
+          "LockGraph record reference encoding"
+        ],
+        "status": "NOT_EXECUTABLE_MISSING_SCHEMA"
+      },
+      "identity_digest_consequences": "plan-core HashV1 recomputed over ACE1 material; digest values change",
+      "label": "formal AFIDL record encoded with ACE1 into HashV1",
+      "missing_evidence": [
+        "allocated field_no set",
+        "exact bytes on the final schema",
+        "independent exact-byte recheck"
+      ],
+      "normative_sources": [
+        "v6 §24.1",
+        "v6 §24.2",
+        "P13 ND-01"
+      ],
+      "profile": {
+        "digest_material": [
+          "compiler-semantics-version",
+          "component-pins",
+          "lock-graph-digest",
+          "semantic-ir-closure"
+        ],
+        "field_type_policy": "ACE1_PENDING_COMPOSITE",
+        "identity_material": [
+          "compiler-semantics-version",
+          "component-pins",
+          "lock-graph-digest",
+          "semantic-ir-closure"
+        ],
+        "ordering": "NFC_KEY_BYTE_SORT",
+        "record_shape": "SINGLE_ACE1_RECORD",
+        "replay": "DETERMINISTIC_REPLAY_EXPECTED",
+        "requiredness": "PENDING",
+        "unknown_field": "FAIL_CLOSED",
+        "upcaster": "FUTURE_COMPATIBILITY_EDGE",
+        "variant_shape": "FIXED_RECORD_ONLY",
+        "version_encoding": "U32_FAIL_CLOSED"
+      },
+      "proposed_machine_shape": "numbered ACE1 record over the same four semantic components",
+      "replay_consequences": "schema-directed deterministic replay binding becomes possible",
+      "required_dependencies": [
+        "AFIDL_NUMBERING",
+        "ND-11"
+      ],
+      "security_consequences": "deny_unknown_fields and ACE1 fail-closed rules carry over from frozen grammar",
+      "test_evidence": [
+        "p12_semantic_change_moves_the_plan_digest",
+        "p12_nonsemantic_change_is_absorbed",
+        "python_expected_matches_rust_actual_for_every_positive_case"
+      ]
+    },
+    {
+      "approval_required": "AFIDL_NUMBERING",
+      "assumptions": [
+        "duplicate direct dependencies are preserved (current build behavior)"
+      ],
+      "authority": "IMPLEMENTATION_OBSERVED",
+      "byte_consequences": "duplicate edges survive into counts and repeated triples; digest reflects repeats",
+      "candidate_id": "ND-02/C-A",
+      "compatibility_consequences": "freezes preserve-duplicates semantics without an explicit rule",
+      "counterexamples": [
+        "CE-02"
+      ],
+      "decision_id": "ND-02",
+      "design_option": false,
+      "executability": {
+        "missing_inputs": [
+          "edge record field_no allocation"
+        ],
+        "status": "NOT_EXECUTABLE_MISSING_SCHEMA"
+      },
+      "identity_digest_consequences": "lock-graph digest identity includes multiplicity as observed",
+      "label": "freeze current DigestRef triple/sorted layout",
+      "missing_evidence": [
+        "normative duplicate-edge rule",
+        "formal edge record numbers"
+      ],
+      "normative_sources": [
+        "v6 §24.2",
+        "P3 lockgraph.rs",
+        "P13 ND-02"
+      ],
+      "profile": {
+        "digest_material": [
+          "edge-target-set",
+          "edge-dependency-lists",
+          "target-digest-key-order"
+        ],
+        "field_type_policy": "AD_HOC_REFERENCE_TYPES",
+        "identity_material": [
+          "edge-target-set",
+          "edge-dependency-lists",
+          "target-digest-key-order"
+        ],
+        "ordering": "TARGET_DIGEST_KEY_SORT",
+        "record_shape": "EDITION_TAG_BYTE_LAYOUT",
+        "replay": "INTERNAL_ONLY",
+        "requiredness": "IMPLICIT_REFERENCE_ENUM",
+        "unknown_field": "UNSPECIFIED",
+        "upcaster": "NONE_INTERNAL_ONLY",
+        "variant_shape": "FIXED_RECORD_ONLY",
+        "version_encoding": "EDITION_TAG"
+      },
+      "proposed_machine_shape": "af-compiler/lock-graph-payload@1 edition tag, per-edge target triple plus count-prefixed dependency triples",
+      "replay_consequences": "internal only; no normative replay binding",
+      "required_dependencies": [
+        "AFIDL_NUMBERING"
+      ],
+      "security_consequences": "duplicate-edge ingestion is not rejected; ambiguity handled silently by retention",
+      "test_evidence": [
+        "p12_domain_separation_holds_for_identical_bytes"
+      ]
+    },
+    {
+      "approval_required": "AFIDL_NUMBERING",
+      "assumptions": [
+        "duplicate dependencies are rejected at acceptance, not normalized (P13 recommendation)",
+        "acyclicity and closure stay fail-closed"
+      ],
+      "authority": "RECOMMENDED_FOR_APPROVAL",
+      "byte_consequences": "new canonical bytes; rejection vs current preservation is observably different (CE-02)",
+      "candidate_id": "ND-02/C-B",
+      "compatibility_consequences": "edge needed; P3 code must not be changed to match before approval",
+      "counterexamples": [
+        "CE-02"
+      ],
+      "decision_id": "ND-02",
+      "design_option": true,
+      "executability": {
+        "missing_inputs": [
+          "edge record field_no allocation",
+          "list container encoding number"
+        ],
+        "status": "NOT_EXECUTABLE_MISSING_SCHEMA"
+      },
+      "identity_digest_consequences": "multiplicity becomes an acceptance error instead of digest input",
+      "label": "ACE1 list-of-records with explicit duplicate rejection",
+      "missing_evidence": [
+        "allocated edge field_no set",
+        "normative duplicate rejection diagnostic code"
+      ],
+      "normative_sources": [
+        "v6 §24.1",
+        "v6 §24.2",
+        "P13 ND-02"
+      ],
+      "profile": {
+        "digest_material": [
+          "edge-target-set",
+          "edge-dependency-lists",
+          "target-digest-key-order"
+        ],
+        "field_type_policy": "ACE1_PENDING_COMPOSITE",
+        "identity_material": [
+          "edge-target-set",
+          "edge-dependency-lists",
+          "target-digest-key-order"
+        ],
+        "ordering": "NFC_KEY_BYTE_SORT",
+        "record_shape": "ACE1_LIST_OF_RECORDS",
+        "replay": "DETERMINISTIC_REPLAY_EXPECTED",
+        "requiredness": "PENDING",
+        "unknown_field": "FAIL_CLOSED",
+        "upcaster": "FUTURE_COMPATIBILITY_EDGE",
+        "variant_shape": "FIXED_RECORD_ONLY",
+        "version_encoding": "U32_FAIL_CLOSED"
+      },
+      "proposed_machine_shape": "ACE1 record containing an ordered list of numbered edge records",
+      "replay_consequences": "deterministic edge identity under replay",
+      "required_dependencies": [
+        "AFIDL_NUMBERING",
+        "ND-01"
+      ],
+      "security_consequences": "ambiguous duplicate ingestion becomes an explicit rejection",
+      "test_evidence": [
+        "duplicate_edge_policies_are_observably_distinct"
+      ]
+    },
+    {
+      "approval_required": "AFIDL_NUMBERING",
+      "assumptions": [
+        "candidate material is validated before populating acceptance-assigned fields"
+      ],
+      "authority": "EXPERIMENTAL_CANDIDATE",
+      "byte_consequences": "definitive envelope bytes only after numbering; none today",
+      "candidate_id": "ND-03/C-A",
+      "compatibility_consequences": "first publication; internal struct already mirrors the 15 fields",
+      "counterexamples": [
+        "CE-03"
+      ],
+      "decision_id": "ND-03",
+      "design_option": true,
+      "executability": {
+        "missing_inputs": [
+          "envelope field_no allocation",
+          "payload variant case_no allocation"
+        ],
+        "status": "NOT_EXECUTABLE_MISSING_SCHEMA"
+      },
+      "identity_digest_consequences": "single record carries all three identities; boundary enforced procedurally",
+      "label": "single 15-field JournalEventEnvelope record",
+      "missing_evidence": [
+        "15 field_no allocations",
+        "formal requiredness tokens"
+      ],
+      "normative_sources": [
+        "v6 §22.5",
+        "v6 §24.5",
+        "P11 §6",
+        "P12 §D"
+      ],
+      "profile": {
+        "digest_material": [
+          "event_type",
+          "payload",
+          "schema_version"
+        ],
+        "field_type_policy": "ACE1_PENDING_COMPOSITE",
+        "identity_material": [
+          "accepted_epoch",
+          "committed_at",
+          "event_id",
+          "event_key",
+          "event_type",
+          "journal_seq",
+          "logical_time",
+          "payload",
+          "payload_digest",
+          "dedupe_digest",
+          "producer_attempt",
+          "run_id",
+          "schema_version",
+          "writer_id",
+          "writer_epoch"
+        ],
+        "ordering": "NFC_KEY_BYTE_SORT",
+        "record_shape": "SINGLE_ACE1_RECORD",
+        "replay": "PENDING_NORMATIVE_BINDING",
+        "requiredness": "EXPLICIT_15_FIELD_AUDIT",
+        "unknown_field": "FAIL_CLOSED",
+        "upcaster": "FUTURE_COMPATIBILITY_EDGE",
+        "variant_shape": "FIXED_RECORD_ONLY",
+        "version_encoding": "U32_FAIL_CLOSED"
+      },
+      "proposed_machine_shape": "one flat numbered ACE1 record; assignment authority expressed per field",
+      "replay_consequences": "full-envelope replay binding possible",
+      "required_dependencies": [
+        "AFIDL_NUMBERING",
+        "ND-11"
+      ],
+      "security_consequences": "candidate forgery protection relies on procedural checks rather than the type system",
+      "test_evidence": [
+        "envelope_has_exactly_the_15_audited_fields_in_v6_order",
+        "candidate_and_committed_authority_do_not_mix"
+      ]
+    },
+    {
+      "approval_required": "AFIDL_NUMBERING",
+      "assumptions": [
+        "committed envelope retains all 15 audited fields without loss"
+      ],
+      "authority": "RECOMMENDED_FOR_APPROVAL",
+      "byte_consequences": "two canonical shapes; still no exact bytes before numbering",
+      "candidate_id": "ND-03/C-B",
+      "compatibility_consequences": "stronger boundary; internal candidate struct does not auto-become AFIDL",
+      "counterexamples": [
+        "CE-03",
+        "CE-04"
+      ],
+      "decision_id": "ND-03",
+      "design_option": true,
+      "executability": {
+        "missing_inputs": [
+          "candidate record field_no",
+          "envelope record field_no"
+        ],
+        "status": "NOT_EXECUTABLE_MISSING_SCHEMA"
+      },
+      "identity_digest_consequences": "type system blocks candidate forgery of event_id/journal_seq/logical_time/committed_at",
+      "label": "split ExternalSemanticCandidate / CommittedJournalEventEnvelope",
+      "missing_evidence": [
+        "two-record field_no allocation",
+        "candidate-to-envelope acceptance mapping"
+      ],
+      "normative_sources": [
+        "v6 §22.5",
+        "v6 §24.5",
+        "P11 §6",
+        "P12 AM-1..AM-8"
+      ],
+      "profile": {
+        "digest_material": [
+          "event_type",
+          "payload",
+          "schema_version"
+        ],
+        "field_type_policy": "ACE1_PENDING_COMPOSITE",
+        "identity_material": [
+          "accepted_epoch",
+          "committed_at",
+          "event_id",
+          "event_key",
+          "event_type",
+          "journal_seq",
+          "logical_time",
+          "payload",
+          "payload_digest",
+          "dedupe_digest",
+          "producer_attempt",
+          "run_id",
+          "schema_version",
+          "writer_id",
+          "writer_epoch"
+        ],
+        "ordering": "NFC_KEY_BYTE_SORT",
+        "record_shape": "SPLIT_ACE1_RECORDS",
+        "replay": "PENDING_NORMATIVE_BINDING",
+        "requiredness": "EXPLICIT_15_FIELD_AUDIT",
+        "unknown_field": "FAIL_CLOSED",
+        "upcaster": "FUTURE_COMPATIBILITY_EDGE",
+        "variant_shape": "FIXED_RECORD_ONLY",
+        "version_encoding": "U32_FAIL_CLOSED"
+      },
+      "proposed_machine_shape": "two numbered ACE1 records; the candidate type cannot name the four assigned fields",
+      "replay_consequences": "candidate replay and committed replay use distinct shapes",
+      "required_dependencies": [
+        "AFIDL_NUMBERING",
+        "ND-11"
+      ],
+      "security_consequences": "writer authority and canonical acceptance are unrepresentable on the candidate type",
+      "test_evidence": [
+        "candidate_and_committed_authority_do_not_mix",
+        "AM-1..AM-8 authority matrix"
+      ]
+    },
+    {
+      "approval_required": "AFIDL_NUMBERING + GOLDEN_FREEZE",
+      "assumptions": [
+        "failure vocabulary and MigrationApplied fields get normative sources first"
+      ],
+      "authority": "EXPERIMENTAL_CANDIDATE",
+      "byte_consequences": "consumes 22 case_no and 39+ field_no; no exact bytes while sources are missing",
+      "candidate_id": "ND-04/C-A",
+      "compatibility_consequences": "largest numbering batch; failure-vocabulary gap blocks freeze",
+      "counterexamples": [
+        "CE-07",
+        "CE-08"
+      ],
+      "decision_id": "ND-04",
+      "design_option": true,
+      "executability": {
+        "missing_inputs": [
+          "22 case_no",
+          "payload field_no",
+          "failure vocabulary"
+        ],
+        "status": "NOT_EXECUTABLE_MISSING_SCHEMA"
+      },
+      "identity_digest_consequences": "payload digest material becomes schema-directed",
+      "label": "22 ACE1 variants with per-event records",
+      "missing_evidence": [
+        "TaskAttemptOutcome.failure normative vocabulary",
+        "MigrationApplied epoch/rationale fields",
+        "UNKNOWN recovery rules",
+        "39+ wire field types"
+      ],
+      "normative_sources": [
+        "v6 §22.5",
+        "v6 §24.21",
+        "P11 §7",
+        "P12 §E"
+      ],
+      "profile": {
+        "digest_material": [
+          "event_type",
+          "payload",
+          "schema_version"
+        ],
+        "field_type_policy": "ACE1_PENDING_COMPOSITE",
+        "identity_material": [
+          "event_type",
+          "payload fields"
+        ],
+        "ordering": "NFC_KEY_BYTE_SORT",
+        "record_shape": "ACE1_TAGGED_UNION_22",
+        "replay": "PENDING_NORMATIVE_BINDING",
+        "requiredness": "PENDING",
+        "unknown_field": "FAIL_CLOSED",
+        "upcaster": "FUTURE_COMPATIBILITY_EDGE",
+        "variant_shape": "TAGGED_UNION_CLOSED",
+        "version_encoding": "U32_FAIL_CLOSED"
+      },
+      "proposed_machine_shape": "closed tagged union, one numbered record per frozen event name",
+      "replay_consequences": "UNKNOWN recovery implications unsettled for the six safety-critical events",
+      "required_dependencies": [
+        "AFIDL_NUMBERING",
+        "GOLDEN_FREEZE",
+        "failure-vocabulary-source"
+      ],
+      "security_consequences": "TaskAttemptLost/EffectReconciliationResolved authority fields lack normative sources",
+      "test_evidence": [
+        "payload_drafts_match_the_frozen_22_family_exactly"
+      ]
+    },
+    {
+      "approval_required": "NORMATIVE_REVIEW",
+      "assumptions": [
+        "envelope shape and payload digest are normative first"
+      ],
+      "authority": "EXPERIMENTAL_CANDIDATE",
+      "byte_consequences": "id bytes commit to canonical content; derivation undefined today",
+      "candidate_id": "ND-05/C-A",
+      "compatibility_consequences": "internal opaque String would migrate; no deployed history",
+      "counterexamples": [
+        "CE-04"
+      ],
+      "decision_id": "ND-05",
+      "design_option": true,
+      "executability": {
+        "status": "STRUCTURAL_ONLY"
+      },
+      "identity_digest_consequences": "event id becomes a digest; collision/derivation scope must be specified",
+      "label": "content-addressed HashV1 event id",
+      "missing_evidence": [
+        "derivation preimage",
+        "run/epoch inclusion rule",
+        "takeover rule"
+      ],
+      "normative_sources": [
+        "v6 §24.5",
+        "P5 §C",
+        "P12 §D"
+      ],
+      "profile": {
+        "digest_material": [
+          "canonical-envelope-material"
+        ],
+        "field_type_policy": "UNSPECIFIED",
+        "identity_material": [
+          "canonical-envelope-material",
+          "payload-digest"
+        ],
+        "ordering": "UNSPECIFIED",
+        "record_shape": "UNSPECIFIED",
+        "replay": "PENDING_NORMATIVE_BINDING",
+        "requiredness": "PENDING",
+        "unknown_field": "UNSPECIFIED",
+        "upcaster": "FUTURE_COMPATIBILITY_EDGE",
+        "variant_shape": "FIXED_RECORD_ONLY",
+        "version_encoding": "NONE_DEFINED"
+      },
+      "proposed_machine_shape": "32-byte digest identity derived from canonical accepted material",
+      "replay_consequences": "replay must not re-derive a different id; rule currently absent",
+      "required_dependencies": [
+        "ND-03",
+        "ND-09"
+      ],
+      "security_consequences": "writer takeover and duplicate acceptance behavior unspecified for derived ids",
+      "test_evidence": [
+        "event_id_event_key_journal_seq_are_distinct_roles"
+      ]
+    },
+    {
+      "approval_required": "NORMATIVE_REVIEW",
+      "assumptions": [
+        "id namespace (run/epoch scope) is specified separately"
+      ],
+      "authority": "IMPLEMENTATION_OBSERVED",
+      "byte_consequences": "id wire type still undefined (string vs u128)",
+      "candidate_id": "ND-05/C-B",
+      "compatibility_consequences": "matches current internal String; no migration when formalized carefully",
+      "counterexamples": [
+        "CE-04"
+      ],
+      "decision_id": "ND-05",
+      "design_option": true,
+      "executability": {
+        "status": "STRUCTURAL_ONLY"
+      },
+      "identity_digest_consequences": "id carries no content commitment; EventKey handles idempotency",
+      "label": "acceptance-assigned opaque id",
+      "missing_evidence": [
+        "id namespace rule",
+        "wire type",
+        "duplicate acceptance rule"
+      ],
+      "normative_sources": [
+        "v6 §24.5",
+        "P5 §C"
+      ],
+      "profile": {
+        "digest_material": [],
+        "field_type_policy": "AD_HOC_REFERENCE_TYPES",
+        "identity_material": [
+          "acceptance-moment"
+        ],
+        "ordering": "UNSPECIFIED",
+        "record_shape": "OPAQUE_INTERNAL_STRING",
+        "replay": "PENDING_NORMATIVE_BINDING",
+        "requiredness": "IMPLICIT_REFERENCE_ENUM",
+        "unknown_field": "UNSPECIFIED",
+        "upcaster": "NONE_INTERNAL_ONLY",
+        "variant_shape": "FIXED_RECORD_ONLY",
+        "version_encoding": "NONE_DEFINED"
+      },
+      "proposed_machine_shape": "opaque identifier minted at canonical acceptance; no content derivation",
+      "replay_consequences": "stable EventId replay return on same-key retries needs an explicit rule",
+      "required_dependencies": [
+        "ND-03"
+      ],
+      "security_consequences": "minting authority must be unique to the canonical writer",
+      "test_evidence": [
+        "event_id_event_key_journal_seq_are_distinct_roles"
+      ]
+    },
+    {
+      "approval_required": "AFIDL_NUMBERING",
+      "assumptions": [
+        "same-key/same-material duplicate and same-key/different-material conflict stay normative"
+      ],
+      "authority": "EXPERIMENTAL_CANDIDATE",
+      "byte_consequences": "replaces internal DedupeInput; exact bytes await numbering",
+      "candidate_id": "ND-06/C-A",
+      "compatibility_consequences": "P5 internal encoding migrates at formalization; edge required, no deployed burden",
+      "counterexamples": [
+        "CE-05",
+        "CE-06"
+      ],
+      "decision_id": "ND-06",
+      "design_option": true,
+      "executability": {
+        "status": "EXECUTABLE_PRIMITIVE_SUBSET"
+      },
+      "identity_digest_consequences": "dedupe digest material boundary becomes explicit",
+      "label": "normative DedupeInput-derived material",
+      "missing_evidence": [
+        "key record field_no",
+        "cross-region namespace rule"
+      ],
+      "normative_sources": [
+        "v6 §22.5",
+        "v6 §24.5",
+        "P5 §C",
+        "P13 §5.3"
+      ],
+      "profile": {
+        "digest_material": [
+          "canonical-dedupe-material"
+        ],
+        "field_type_policy": "ACE1_PENDING_COMPOSITE",
+        "identity_material": [
+          "run-epoch",
+          "logical-occurrence",
+          "producer",
+          "semantic-uniqueness-slot"
+        ],
+        "ordering": "NFC_KEY_BYTE_SORT",
+        "record_shape": "STRUCTURED_KEY_RECORD",
+        "replay": "DETERMINISTIC_REPLAY_EXPECTED",
+        "requiredness": "PENDING",
+        "unknown_field": "FAIL_CLOSED",
+        "upcaster": "FUTURE_COMPATIBILITY_EDGE",
+        "variant_shape": "FIXED_RECORD_ONLY",
+        "version_encoding": "U32_FAIL_CLOSED"
+      },
+      "proposed_machine_shape": "formalized version of the P5 internal dedupe input byte layout",
+      "replay_consequences": "duplicate/conflict verdicts are replay-deterministic",
+      "required_dependencies": [
+        "ND-03",
+        "AFIDL_NUMBERING"
+      ],
+      "security_consequences": "cross-region dedupe and retry delivery share one key semantics",
+      "test_evidence": [
+        "dedupe_verdict_duplicate_conflict_independent"
+      ]
+    },
+    {
+      "approval_required": "NORMATIVE_REVIEW + AFIDL_NUMBERING",
+      "assumptions": [
+        "a 15th digest domain is itself authorized as a normative event"
+      ],
+      "authority": "EXPERIMENTAL_CANDIDATE",
+      "byte_consequences": "domain table change drives new corpus and conformance rows",
+      "candidate_id": "ND-06/C-B",
+      "compatibility_consequences": "15th domain conflicts with the frozen 14-domain table absent separate authorization",
+      "counterexamples": [
+        "CE-06"
+      ],
+      "decision_id": "ND-06",
+      "design_option": true,
+      "executability": {
+        "status": "STRUCTURAL_ONLY"
+      },
+      "identity_digest_consequences": "strongest domain separation; heaviest registration cost",
+      "label": "structured key record plus separate digest domain",
+      "missing_evidence": [
+        "domain registration authorization",
+        "corpus extension evidence"
+      ],
+      "normative_sources": [
+        "v6 §24.1",
+        "P13 ND-06"
+      ],
+      "profile": {
+        "digest_material": [
+          "canonical-dedupe-material",
+          "dedicated-dedupe-domain"
+        ],
+        "field_type_policy": "ACE1_PENDING_COMPOSITE",
+        "identity_material": [
+          "run-epoch",
+          "logical-occurrence",
+          "producer"
+        ],
+        "ordering": "NFC_KEY_BYTE_SORT",
+        "record_shape": "STRUCTURED_KEY_RECORD",
+        "replay": "DETERMINISTIC_REPLAY_EXPECTED",
+        "requiredness": "PENDING",
+        "unknown_field": "FAIL_CLOSED",
+        "upcaster": "FUTURE_COMPATIBILITY_EDGE",
+        "variant_shape": "FIXED_RECORD_ONLY",
+        "version_encoding": "U32_FAIL_CLOSED"
+      },
+      "proposed_machine_shape": "structured key record; dedupe digest under a new dedicated domain",
+      "replay_consequences": "deterministic once the domain is frozen",
+      "required_dependencies": [
+        "ND-03",
+        "domain-registry-authorization"
+      ],
+      "security_consequences": "eliminates reuse/prefix confusion class by construction",
+      "test_evidence": [
+        "domain_separation_changes_digest"
+      ]
+    },
+    {
+      "approval_required": "NORMATIVE_REVIEW",
+      "assumptions": [
+        "v6 §24.1 encoding rule does not by itself prove wall-clock business semantics"
+      ],
+      "authority": "EXPERIMENTAL_CANDIDATE",
+      "byte_consequences": "canonical integer text once chosen; no bytes while semantics are open",
+      "candidate_id": "ND-07/C-A",
+      "compatibility_consequences": "encoding-only change if semantics later choose counter instead",
+      "counterexamples": [],
+      "decision_id": "ND-07",
+      "design_option": true,
+      "executability": {
+        "status": "STRUCTURAL_ONLY"
+      },
+      "identity_digest_consequences": "digest participation stays UNDECIDED",
+      "label": "nominal timestamp in int64 microseconds",
+      "missing_evidence": [
+        "clock source rule",
+        "assignment moment",
+        "digest participation decision"
+      ],
+      "normative_sources": [
+        "v6 §22.5",
+        "v6 §24.1",
+        "P12 §D"
+      ],
+      "profile": {
+        "digest_material": [],
+        "field_type_policy": "ACE1_INT64_MICROS",
+        "identity_material": [
+          "logical_time"
+        ],
+        "ordering": "NFC_KEY_BYTE_SORT",
+        "record_shape": "SINGLE_ACE1_RECORD",
+        "replay": "PENDING_NORMATIVE_BINDING",
+        "requiredness": "PENDING",
+        "unknown_field": "FAIL_CLOSED",
+        "upcaster": "NONE_INTERNAL_ONLY",
+        "variant_shape": "NONE_UNIT",
+        "version_encoding": "NONE_DEFINED"
+      },
+      "proposed_machine_shape": "ACE1 timestamp primitive (micros); semantics of the clock source unspecified",
+      "replay_consequences": "wall-clock replay determinism is not guaranteed",
+      "required_dependencies": [
+        "NORMATIVE_REVIEW"
+      ],
+      "security_consequences": "clock skew/authority cannot be inferred from the encoding rule",
+      "test_evidence": [
+        "logical_time_and_committed_at_stay_unspecified_evidence"
+      ]
+    },
+    {
+      "approval_required": "NORMATIVE_REVIEW",
+      "assumptions": [
+        "counter scope (run/epoch) and takeover behavior are specified"
+      ],
+      "authority": "EXPERIMENTAL_CANDIDATE",
+      "byte_consequences": "uint64 canonical text; no bytes while semantics are open",
+      "candidate_id": "ND-07/C-B",
+      "compatibility_consequences": "different nominal type from C-A",
+      "counterexamples": [],
+      "decision_id": "ND-07",
+      "design_option": true,
+      "executability": {
+        "status": "STRUCTURAL_ONLY"
+      },
+      "identity_digest_consequences": "digest participation stays UNDECIDED",
+      "label": "monotonic logical counter",
+      "missing_evidence": [
+        "counter scope",
+        "takeover continuity",
+        "digest participation decision"
+      ],
+      "normative_sources": [
+        "v6 §22.5",
+        "P12 §D"
+      ],
+      "profile": {
+        "digest_material": [],
+        "field_type_policy": "ACE1_UINT64_COUNTER",
+        "identity_material": [
+          "logical_time"
+        ],
+        "ordering": "NFC_KEY_BYTE_SORT",
+        "record_shape": "SINGLE_ACE1_RECORD",
+        "replay": "PENDING_NORMATIVE_BINDING",
+        "requiredness": "PENDING",
+        "unknown_field": "FAIL_CLOSED",
+        "upcaster": "NONE_INTERNAL_ONLY",
+        "variant_shape": "NONE_UNIT",
+        "version_encoding": "NONE_DEFINED"
+      },
+      "proposed_machine_shape": "uint64 logical counter assigned by the canonical writer",
+      "replay_consequences": "deterministic ordering under replay if the counter is semantic",
+      "required_dependencies": [
+        "NORMATIVE_REVIEW"
+      ],
+      "security_consequences": "writer takeover counter continuity has no normative rule yet",
+      "test_evidence": [
+        "logical_time_and_committed_at_stay_unspecified_evidence"
+      ]
+    },
+    {
+      "approval_required": "NORMATIVE_REVIEW",
+      "assumptions": [
+        "ND-07 settles the time-family semantics first"
+      ],
+      "authority": "RECOMMENDED_FOR_APPROVAL",
+      "byte_consequences": "field retained (v6 requires it); exclusion is a material-boundary rule",
+      "candidate_id": "ND-08/C-A",
+      "compatibility_consequences": "clean semantic/operational split; no consumer exists today",
+      "counterexamples": [
+        "CE-09"
+      ],
+      "decision_id": "ND-08",
+      "design_option": true,
+      "executability": {
+        "status": "STRUCTURAL_ONLY"
+      },
+      "identity_digest_consequences": "explicitly absent from payload digest material",
+      "label": "operational metadata excluded from semantic digests",
+      "missing_evidence": [
+        "authoritative semantic-boundary source",
+        "ND-07 linkage"
+      ],
+      "normative_sources": [
+        "v6 §22.5",
+        "P12 §D"
+      ],
+      "profile": {
+        "digest_material": [],
+        "field_type_policy": "ACE1_PRIMITIVES_ONLY",
+        "identity_material": [
+          "committed_at"
+        ],
+        "ordering": "NFC_KEY_BYTE_SORT",
+        "record_shape": "SINGLE_ACE1_RECORD",
+        "replay": "INTERNAL_ONLY",
+        "requiredness": "EXPLICIT_15_FIELD_AUDIT",
+        "unknown_field": "FAIL_CLOSED",
+        "upcaster": "NONE_INTERNAL_ONLY",
+        "variant_shape": "NONE_UNIT",
+        "version_encoding": "NONE_DEFINED"
+      },
+      "proposed_machine_shape": "encoded field with an explicit digest-exclusion rule",
+      "replay_consequences": "observability-only; replay does not depend on the wall clock",
+      "required_dependencies": [
+        "ND-07"
+      ],
+      "security_consequences": "tampering with operational timestamps cannot alter semantic identity",
+      "test_evidence": [
+        "logical_time_and_committed_at_stay_unspecified_evidence"
+      ]
+    },
+    {
+      "approval_required": "NORMATIVE_REVIEW",
+      "assumptions": [
+        "commit order is genuinely semantic and not operational wall clock"
+      ],
+      "authority": "EXPERIMENTAL_CANDIDATE",
+      "byte_consequences": "digest inclusion changes identity bytes",
+      "candidate_id": "ND-08/C-B",
+      "compatibility_consequences": "heavier semantic claim with no supporting source",
+      "counterexamples": [
+        "CE-09"
+      ],
+      "decision_id": "ND-08",
+      "design_option": true,
+      "executability": {
+        "status": "STRUCTURAL_ONLY"
+      },
+      "identity_digest_consequences": "couples identity to commit-time material",
+      "label": "semantic commit-order field participating in replay identity",
+      "missing_evidence": [
+        "source proving semantic (not operational) nature"
+      ],
+      "normative_sources": [
+        "v6 §22.5"
+      ],
+      "profile": {
+        "digest_material": [
+          "committed_at"
+        ],
+        "field_type_policy": "ACE1_PRIMITIVES_ONLY",
+        "identity_material": [
+          "committed_at"
+        ],
+        "ordering": "NFC_KEY_BYTE_SORT",
+        "record_shape": "SINGLE_ACE1_RECORD",
+        "replay": "DETERMINISTIC_REPLAY_EXPECTED",
+        "requiredness": "EXPLICIT_15_FIELD_AUDIT",
+        "unknown_field": "FAIL_CLOSED",
+        "upcaster": "FUTURE_COMPATIBILITY_EDGE",
+        "variant_shape": "NONE_UNIT",
+        "version_encoding": "NONE_DEFINED"
+      },
+      "proposed_machine_shape": "semantic field included in digest material and replay ordering",
+      "replay_consequences": "replay ordering becomes time-coupled",
+      "required_dependencies": [
+        "ND-07"
+      ],
+      "security_consequences": "clock manipulation becomes a semantic identity attack surface",
+      "test_evidence": [
+        "logical_time_and_committed_at_stay_unspecified_evidence"
+      ]
+    },
+    {
+      "approval_required": "AFIDL_NUMBERING + compatibility edge",
+      "assumptions": [
+        "ND-04 payload schema, version, variant, requiredness and ordering are settled"
+      ],
+      "authority": "SOURCE_DERIVED_CONSTRAINT",
+      "byte_consequences": "digest values differ from the internal bare SHA-256 layout",
+      "candidate_id": "ND-09/C-A",
+      "compatibility_consequences": "versioned migration + Upcaster at implementation; listed in DIGEST_MIGRATION_INVENTORY",
+      "counterexamples": [
+        "CE-07",
+        "CE-08"
+      ],
+      "decision_id": "ND-09",
+      "design_option": false,
+      "executability": {
+        "missing_inputs": [
+          "payload schema",
+          "variant case_no",
+          "field_no",
+          "domain-binding ruling"
+        ],
+        "status": "NOT_EXECUTABLE_MISSING_SCHEMA"
+      },
+      "identity_digest_consequences": "domain-separated formal digest; internal layout never silently replaced",
+      "label": "HashV1 over ACE1 canonical payload bytes",
+      "missing_evidence": [
+        "formal payload schema (ND-04)",
+        "migration upcaster (TODO-ARTIFACT-006)"
+      ],
+      "normative_sources": [
+        "v6 §24.1",
+        "P5 §C",
+        "P11 §8"
+      ],
+      "profile": {
+        "digest_material": [
+          "ACE1(payload)"
+        ],
+        "field_type_policy": "ACE1_PENDING_COMPOSITE",
+        "identity_material": [
+          "event_type",
+          "payload",
+          "schema_version"
+        ],
+        "ordering": "NFC_KEY_BYTE_SORT",
+        "record_shape": "SINGLE_ACE1_RECORD",
+        "replay": "DETERMINISTIC_REPLAY_EXPECTED",
+        "requiredness": "PENDING",
+        "unknown_field": "FAIL_CLOSED",
+        "upcaster": "FUTURE_COMPATIBILITY_EDGE",
+        "variant_shape": "TAGGED_UNION_CLOSED",
+        "version_encoding": "U32_FAIL_CLOSED"
+      },
+      "proposed_machine_shape": "journal-event-payload domain HashV1 over the formal ACE1 payload",
+      "replay_consequences": "historical journals bind to the versioned migration, not silent rehashing",
+      "required_dependencies": [
+        "ND-04",
+        "AFIDL_NUMBERING"
+      ],
+      "security_consequences": "unknown payload version or variant fails closed before hashing",
+      "test_evidence": [
+        "unregistered_digest_domain_in_a_plan_draft_is_rejected",
+        "internal_digest_skipping_migration_is_rejected"
+      ]
+    },
+    {
+      "approval_required": "NORMATIVE_REVIEW + AFIDL_NUMBERING",
+      "assumptions": [
+        "the prefix encoding is itself normative and unambiguous",
+        "domain reuse is authorized; the frozen domain count is not an authorization"
+      ],
+      "authority": "EXPERIMENTAL_CANDIDATE",
+      "byte_consequences": "no 15th domain; prefix bytes must be frozen (string concatenation is rejected)",
+      "candidate_id": "ND-10/C-A",
+      "compatibility_consequences": "avoids domain growth; extends the registered purpose of an existing domain",
+      "counterexamples": [
+        "CE-05",
+        "CE-06"
+      ],
+      "decision_id": "ND-10",
+      "design_option": true,
+      "executability": {
+        "status": "EXECUTABLE_PRIMITIVE_SUBSET"
+      },
+      "identity_digest_consequences": "type confusion risk with payload digests unless the prefix rule is unambiguous",
+      "label": "reuse journal-event-payload domain with a frozen material prefix",
+      "missing_evidence": [
+        "normative prefix/tag encoding",
+        "domain-purpose extension ruling"
+      ],
+      "normative_sources": [
+        "v6 §22.5",
+        "v6 §24.1",
+        "P5 §C"
+      ],
+      "profile": {
+        "digest_material": [
+          "prefixed-dedupe-material"
+        ],
+        "field_type_policy": "ACE1_PENDING_COMPOSITE",
+        "identity_material": [
+          "material-type-prefix",
+          "canonical-dedupe-material"
+        ],
+        "ordering": "NFC_KEY_BYTE_SORT",
+        "record_shape": "COMPOSITE_FIELD_STRUCTURE",
+        "replay": "DETERMINISTIC_REPLAY_EXPECTED",
+        "requiredness": "PENDING",
+        "unknown_field": "FAIL_CLOSED",
+        "upcaster": "FUTURE_COMPATIBILITY_EDGE",
+        "variant_shape": "FIXED_RECORD_ONLY",
+        "version_encoding": "U32_FAIL_CLOSED"
+      },
+      "proposed_machine_shape": "same domain, distinct ACE1-encoded material type prefix",
+      "replay_consequences": "deterministic once the prefix grammar is frozen",
+      "required_dependencies": [
+        "ND-06",
+        "AFIDL_NUMBERING"
+      ],
+      "security_consequences": "naive prefixes admit concat collisions (CE-06); length-prefixed ACE1 tagging required",
+      "test_evidence": [
+        "naive_concat_prefix_admits_collision",
+        "tagged_material_is_collision_free"
+      ]
+    },
+    {
+      "approval_required": "NORMATIVE_REVIEW + registry authorization",
+      "assumptions": [
+        "domain registry change receives separate heavyweight authorization"
+      ],
+      "authority": "EXPERIMENTAL_CANDIDATE",
+      "byte_consequences": "new domain changes the HashV1 preimage and the frozen 14-domain table",
+      "candidate_id": "ND-10/C-B",
+      "compatibility_consequences": "registry, conformance corpus and digest tests all need authorized extension",
+      "counterexamples": [
+        "CE-06"
+      ],
+      "decision_id": "ND-10",
+      "design_option": true,
+      "executability": {
+        "status": "STRUCTURAL_ONLY"
+      },
+      "identity_digest_consequences": "domain separation removes the type-confusion class entirely",
+      "label": "new dedicated dedupe digest domain",
+      "missing_evidence": [
+        "domain registration authorization",
+        "corpus extension"
+      ],
+      "normative_sources": [
+        "v6 §24.1",
+        "P5 §C"
+      ],
+      "profile": {
+        "digest_material": [
+          "dedicated-domain-material"
+        ],
+        "field_type_policy": "ACE1_PENDING_COMPOSITE",
+        "identity_material": [
+          "canonical-dedupe-material"
+        ],
+        "ordering": "NFC_KEY_BYTE_SORT",
+        "record_shape": "COMPOSITE_FIELD_STRUCTURE",
+        "replay": "DETERMINISTIC_REPLAY_EXPECTED",
+        "requiredness": "PENDING",
+        "unknown_field": "FAIL_CLOSED",
+        "upcaster": "FUTURE_COMPATIBILITY_EDGE",
+        "variant_shape": "FIXED_RECORD_ONLY",
+        "version_encoding": "U32_FAIL_CLOSED"
+      },
+      "proposed_machine_shape": "15th HashV1 domain dedicated to dedupe material",
+      "replay_consequences": "deterministic after freeze",
+      "required_dependencies": [
+        "ND-06",
+        "domain-registry-authorization"
+      ],
+      "security_consequences": "strongest confusion resistance; cost is a normative registry mutation",
+      "test_evidence": [
+        "domain_separation_changes_digest"
+      ]
+    },
+    {
+      "approval_required": "NORMATIVE_REVIEW + AFIDL_NUMBERING",
+      "assumptions": [
+        "the typed tag field is part of the numbered key record (ND-06)"
+      ],
+      "authority": "EXPERIMENTAL_CANDIDATE",
+      "byte_consequences": "no domain growth; ambiguity resolved inside the schema, not by string prefixes",
+      "candidate_id": "ND-10/C-C",
+      "compatibility_consequences": "couples ND-10 to the ND-06 key record batch",
+      "counterexamples": [
+        "CE-05",
+        "CE-06"
+      ],
+      "decision_id": "ND-10",
+      "design_option": true,
+      "executability": {
+        "status": "EXECUTABLE_PRIMITIVE_SUBSET"
+      },
+      "identity_digest_consequences": "confusion resistance comes from the typed record; domain stays single-purpose",
+      "label": "composite key field structure without a new hash domain",
+      "missing_evidence": [
+        "key record numbering",
+        "tag union definition"
+      ],
+      "normative_sources": [
+        "v6 §22.5",
+        "v6 §24.5",
+        "P13 ND-10"
+      ],
+      "profile": {
+        "digest_material": [
+          "ACE1(dedupe-record)"
+        ],
+        "field_type_policy": "ACE1_PENDING_COMPOSITE",
+        "identity_material": [
+          "typed-tag-field",
+          "canonical-dedupe-material"
+        ],
+        "ordering": "NFC_KEY_BYTE_SORT",
+        "record_shape": "STRUCTURED_KEY_RECORD",
+        "replay": "DETERMINISTIC_REPLAY_EXPECTED",
+        "requiredness": "PENDING",
+        "unknown_field": "FAIL_CLOSED",
+        "upcaster": "FUTURE_COMPATIBILITY_EDGE",
+        "variant_shape": "FIXED_RECORD_ONLY",
+        "version_encoding": "U32_FAIL_CLOSED"
+      },
+      "proposed_machine_shape": "structured dedupe record whose tag is a typed field, hashed under existing domains only",
+      "replay_consequences": "deterministic after the key record is numbered",
+      "required_dependencies": [
+        "ND-06",
+        "AFIDL_NUMBERING"
+      ],
+      "security_consequences": "unknown tag values fail closed via the union type",
+      "test_evidence": [
+        "dedupe_verdict_duplicate_conflict_independent"
+      ]
+    },
+    {
+      "approval_required": "AFIDL_NUMBERING",
+      "assumptions": [
+        "the internal 1-draft token never silently becomes wire version 1"
+      ],
+      "authority": "SOURCE_DERIVED_CONSTRAINT",
+      "byte_consequences": "uint32 canonical text already covered by the experimental encoder",
+      "candidate_id": "ND-11/C-A",
+      "compatibility_consequences": "version scope (envelope/payload-type/family) still needs an explicit decision",
+      "counterexamples": [
+        "CE-07"
+      ],
+      "decision_id": "ND-11",
+      "design_option": false,
+      "executability": {
+        "status": "EXECUTABLE_PRIMITIVE_SUBSET"
+      },
+      "identity_digest_consequences": "version participates in payload material",
+      "label": "u32 schema version with fail-closed unknown values",
+      "missing_evidence": [
+        "version scope ruling",
+        "upcaster determinism spec"
+      ],
+      "normative_sources": [
+        "v6 §22.5",
+        "P5 journal.rs",
+        "P11 §6",
+        "ACE1 uint32 primitive"
+      ],
+      "profile": {
+        "digest_material": [
+          "schema_version"
+        ],
+        "field_type_policy": "ACE1_PRIMITIVES_ONLY",
+        "identity_material": [
+          "schema_version"
+        ],
+        "ordering": "NFC_KEY_BYTE_SORT",
+        "record_shape": "SINGLE_ACE1_RECORD",
+        "replay": "DETERMINISTIC_REPLAY_EXPECTED",
+        "requiredness": "PENDING",
+        "unknown_field": "FAIL_CLOSED",
+        "upcaster": "FUTURE_COMPATIBILITY_EDGE",
+        "variant_shape": "NONE_UNIT",
+        "version_encoding": "U32_FAIL_CLOSED"
+      },
+      "proposed_machine_shape": "uint32 canonical text; unknown versions rejected at decode",
+      "replay_consequences": "historical journals bind to their decoded version; upcaster must be deterministic",
+      "required_dependencies": [
+        "ND-03"
+      ],
+      "security_consequences": "unknown-version rejection is the fail-closed boundary (EPV-005 evidence exists)",
+      "test_evidence": [
+        "unknown_draft_schema_version_is_rejected",
+        "EXP-NEG-VERSION"
+      ]
+    },
+    {
+      "approval_required": "NORMATIVE_RETRIEVAL then COMPATIBILITY approval",
+      "assumptions": [
+        "NAMING-1 stays open until normative retrieval"
+      ],
+      "authority": "FROZEN_NORMATIVE_CONSTRAINT",
+      "byte_consequences": "no alias bytes exist",
+      "candidate_id": "ND-12/C-A",
+      "compatibility_consequences": "safest; no 23rd event and no alias variant",
+      "counterexamples": [
+        "CE-03"
+      ],
+      "decision_id": "ND-12",
+      "design_option": false,
+      "executability": {
+        "status": "STRUCTURAL_ONLY"
+      },
+      "identity_digest_consequences": "event identity uses frozen machine names only",
+      "label": "mapping-only; no wire alias (current frozen behavior)",
+      "missing_evidence": [
+        "normative retrieval artifact"
+      ],
+      "normative_sources": [
+        "v6 §24.5",
+        "P2 §C",
+        "P10 KNOWN_CONFLICTS",
+        "P11 §7.2"
+      ],
+      "profile": {
+        "digest_material": [],
+        "field_type_policy": "UNSPECIFIED",
+        "identity_material": [],
+        "ordering": "UNSPECIFIED",
+        "record_shape": "UNSPECIFIED",
+        "replay": "INTERNAL_ONLY",
+        "requiredness": "UNSPECIFIED",
+        "unknown_field": "FAIL_CLOSED",
+        "upcaster": "NONE_INTERNAL_ONLY",
+        "variant_shape": "NONE_UNIT",
+        "version_encoding": "NONE_DEFINED"
+      },
+      "proposed_machine_shape": "seven prose mappings stay documentation; 22 frozen machine names are the wire set",
+      "replay_consequences": "replay recognizes the 22-name closed set",
+      "required_dependencies": [
+        "NORMATIVE_RETRIEVAL"
+      ],
+      "security_consequences": "prose names cannot reach the wire and bypass acceptance rules",
+      "test_evidence": [
+        "alias_marked_as_wire_authorized_is_rejected",
+        "naming1_remains_open_and_explicit"
+      ]
+    },
+    {
+      "approval_required": "NORMATIVE_RETRIEVAL then COMPATIBILITY approval",
+      "assumptions": [
+        "the manifest artifact exists and alias acceptance is versioned"
+      ],
+      "authority": "EXPERIMENTAL_CANDIDATE",
+      "byte_consequences": "alias table becomes machine-readable; not constructible today",
+      "candidate_id": "ND-12/C-B",
+      "compatibility_consequences": "requires TODO-ARTIFACT-006; cannot be approved in this phase",
+      "counterexamples": [
+        "CE-03"
+      ],
+      "decision_id": "ND-12",
+      "design_option": true,
+      "executability": {
+        "status": "STRUCTURAL_ONLY"
+      },
+      "identity_digest_consequences": "alias acceptance must preserve the frozen identity mapping",
+      "label": "formal compatibility aliases via a future CompatibilityManifest",
+      "missing_evidence": [
+        "compatibility manifest artifact",
+        "alias acceptance semantics"
+      ],
+      "normative_sources": [
+        "v6 §24.5",
+        "TODO-ARTIFACT-006"
+      ],
+      "profile": {
+        "digest_material": [],
+        "field_type_policy": "UNSPECIFIED",
+        "identity_material": [],
+        "ordering": "UNSPECIFIED",
+        "record_shape": "UNSPECIFIED",
+        "replay": "PENDING_NORMATIVE_BINDING",
+        "requiredness": "UNSPECIFIED",
+        "unknown_field": "FAIL_CLOSED",
+        "upcaster": "FUTURE_COMPATIBILITY_EDGE",
+        "variant_shape": "NONE_UNIT",
+        "version_encoding": "NONE_DEFINED"
+      },
+      "proposed_machine_shape": "machine-readable alias table gated by a compatibility manifest version",
+      "replay_consequences": "historical journals may carry aliases only through the versioned manifest",
+      "required_dependencies": [
+        "NORMATIVE_RETRIEVAL",
+        "TODO-ARTIFACT-006"
+      ],
+      "security_consequences": "an unauthorized alias path would let prose names bypass event acceptance",
+      "test_evidence": [
+        "alias_marked_as_wire_authorized_is_rejected"
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "blocking_questions": [
+        "ND-01/C-A needs evidence: formal field numbers",
+        "ND-01/C-A needs evidence: normative unknown-field policy",
+        "ND-01/C-A needs evidence: wire schema version policy",
+        "ND-01/C-B needs evidence: allocated field_no set",
+        "ND-01/C-B needs evidence: exact bytes on the final schema",
+        "ND-01/C-B needs evidence: independent exact-byte recheck",
+        "fail-closed unknown-field handling must be normative"
+      ],
+      "candidate_a": "ND-01/C-A",
+      "candidate_b": "ND-01/C-B",
+      "decision_id": "ND-01",
+      "differences": [
+        {
+          "axis": "RecordShape",
+          "candidate_a": "EDITION_TAG_BYTE_LAYOUT",
+          "candidate_b": "SINGLE_ACE1_RECORD",
+          "materiality": "NormativeByteChange"
+        },
+        {
+          "axis": "FieldType",
+          "candidate_a": "AD_HOC_REFERENCE_TYPES",
+          "candidate_b": "ACE1_PENDING_COMPOSITE",
+          "materiality": "NormativeByteChange"
+        },
+        {
+          "axis": "Requiredness",
+          "candidate_a": "IMPLICIT_REFERENCE_ENUM",
+          "candidate_b": "PENDING",
+          "materiality": "SemanticChange"
+        },
+        {
+          "axis": "Ordering",
+          "candidate_a": "FIXED_BYTE_LAYOUT",
+          "candidate_b": "NFC_KEY_BYTE_SORT",
+          "materiality": "NormativeByteChange"
+        },
+        {
+          "axis": "VersionEncoding",
+          "candidate_a": "EDITION_TAG",
+          "candidate_b": "U32_FAIL_CLOSED",
+          "materiality": "NormativeByteChange"
+        },
+        {
+          "axis": "ReplayInterpretation",
+          "candidate_a": "INTERNAL_ONLY",
+          "candidate_b": "DETERMINISTIC_REPLAY_EXPECTED",
+          "materiality": "SemanticChange"
+        },
+        {
+          "axis": "UpcasterRequirement",
+          "candidate_a": "NONE_INTERNAL_ONLY",
+          "candidate_b": "FUTURE_COMPATIBILITY_EDGE",
+          "materiality": "NoNormativeChangeYet"
+        },
+        {
+          "axis": "UnknownFieldPolicy",
+          "candidate_a": "UNSPECIFIED",
+          "candidate_b": "FAIL_CLOSED",
+          "materiality": "SemanticChange"
+        }
+      ],
+      "risks": [
+        "ORDERING: byte layouts diverge; exact bytes unavailable before numbering",
+        "RECORD_SHAPE: byte layouts diverge; exact bytes unavailable before numbering",
+        "replay binding is pending on at least one candidate"
+      ]
+    },
+    {
+      "blocking_questions": [
+        "ND-02/C-A needs evidence: formal edge record numbers",
+        "ND-02/C-A needs evidence: normative duplicate-edge rule",
+        "ND-02/C-B needs evidence: allocated edge field_no set",
+        "ND-02/C-B needs evidence: normative duplicate rejection diagnostic code",
+        "fail-closed unknown-field handling must be normative"
+      ],
+      "candidate_a": "ND-02/C-A",
+      "candidate_b": "ND-02/C-B",
+      "decision_id": "ND-02",
+      "differences": [
+        {
+          "axis": "RecordShape",
+          "candidate_a": "EDITION_TAG_BYTE_LAYOUT",
+          "candidate_b": "ACE1_LIST_OF_RECORDS",
+          "materiality": "NormativeByteChange"
+        },
+        {
+          "axis": "FieldType",
+          "candidate_a": "AD_HOC_REFERENCE_TYPES",
+          "candidate_b": "ACE1_PENDING_COMPOSITE",
+          "materiality": "NormativeByteChange"
+        },
+        {
+          "axis": "Requiredness",
+          "candidate_a": "IMPLICIT_REFERENCE_ENUM",
+          "candidate_b": "PENDING",
+          "materiality": "SemanticChange"
+        },
+        {
+          "axis": "Ordering",
+          "candidate_a": "TARGET_DIGEST_KEY_SORT",
+          "candidate_b": "NFC_KEY_BYTE_SORT",
+          "materiality": "NormativeByteChange"
+        },
+        {
+          "axis": "VersionEncoding",
+          "candidate_a": "EDITION_TAG",
+          "candidate_b": "U32_FAIL_CLOSED",
+          "materiality": "NormativeByteChange"
+        },
+        {
+          "axis": "ReplayInterpretation",
+          "candidate_a": "INTERNAL_ONLY",
+          "candidate_b": "DETERMINISTIC_REPLAY_EXPECTED",
+          "materiality": "SemanticChange"
+        },
+        {
+          "axis": "UpcasterRequirement",
+          "candidate_a": "NONE_INTERNAL_ONLY",
+          "candidate_b": "FUTURE_COMPATIBILITY_EDGE",
+          "materiality": "NoNormativeChangeYet"
+        },
+        {
+          "axis": "UnknownFieldPolicy",
+          "candidate_a": "UNSPECIFIED",
+          "candidate_b": "FAIL_CLOSED",
+          "materiality": "SemanticChange"
+        }
+      ],
+      "risks": [
+        "ORDERING: byte layouts diverge; exact bytes unavailable before numbering",
+        "RECORD_SHAPE: byte layouts diverge; exact bytes unavailable before numbering",
+        "replay binding is pending on at least one candidate"
+      ]
+    },
+    {
+      "blocking_questions": [
+        "ND-03/C-A needs evidence: 15 field_no allocations",
+        "ND-03/C-A needs evidence: formal requiredness tokens",
+        "ND-03/C-B needs evidence: candidate-to-envelope acceptance mapping",
+        "ND-03/C-B needs evidence: two-record field_no allocation"
+      ],
+      "candidate_a": "ND-03/C-A",
+      "candidate_b": "ND-03/C-B",
+      "decision_id": "ND-03",
+      "differences": [
+        {
+          "axis": "RecordShape",
+          "candidate_a": "SINGLE_ACE1_RECORD",
+          "candidate_b": "SPLIT_ACE1_RECORDS",
+          "materiality": "NormativeByteChange"
+        }
+      ],
+      "risks": [
+        "RECORD_SHAPE: byte layouts diverge; exact bytes unavailable before numbering"
+      ]
+    },
+    {
+      "blocking_questions": [
+        "ND-05/C-A needs evidence: derivation preimage",
+        "ND-05/C-A needs evidence: run/epoch inclusion rule",
+        "ND-05/C-A needs evidence: takeover rule",
+        "ND-05/C-B needs evidence: duplicate acceptance rule",
+        "ND-05/C-B needs evidence: id namespace rule",
+        "ND-05/C-B needs evidence: wire type",
+        "which material set is normative for ND-05?"
+      ],
+      "candidate_a": "ND-05/C-A",
+      "candidate_b": "ND-05/C-B",
+      "decision_id": "ND-05",
+      "differences": [
+        {
+          "axis": "RecordShape",
+          "candidate_a": "UNSPECIFIED",
+          "candidate_b": "OPAQUE_INTERNAL_STRING",
+          "materiality": "NormativeByteChange"
+        },
+        {
+          "axis": "FieldType",
+          "candidate_a": "UNSPECIFIED",
+          "candidate_b": "AD_HOC_REFERENCE_TYPES",
+          "materiality": "NormativeByteChange"
+        },
+        {
+          "axis": "Requiredness",
+          "candidate_a": "PENDING",
+          "candidate_b": "IMPLICIT_REFERENCE_ENUM",
+          "materiality": "SemanticChange"
+        },
+        {
+          "axis": "UpcasterRequirement",
+          "candidate_a": "FUTURE_COMPATIBILITY_EDGE",
+          "candidate_b": "NONE_INTERNAL_ONLY",
+          "materiality": "NoNormativeChangeYet"
+        },
+        {
+          "axis": "IdentityMaterial",
+          "candidate_a": "{\"canonical-envelope-material\", \"payload-digest\"}",
+          "candidate_b": "{\"acceptance-moment\"}",
+          "materiality": "SemanticChange"
+        },
+        {
+          "axis": "DigestMaterial",
+          "candidate_a": "{\"canonical-envelope-material\"}",
+          "candidate_b": "{}",
+          "materiality": "NormativeByteChange"
+        }
+      ],
+      "risks": [
+        "DIGEST_MATERIAL: identity boundaries differ; domain confusion must be ruled out",
+        "IDENTITY_MATERIAL: identity boundaries differ; domain confusion must be ruled out",
+        "RECORD_SHAPE: byte layouts diverge; exact bytes unavailable before numbering"
+      ]
+    },
+    {
+      "blocking_questions": [
+        "ND-06/C-A needs evidence: cross-region namespace rule",
+        "ND-06/C-A needs evidence: key record field_no",
+        "ND-06/C-B needs evidence: corpus extension evidence",
+        "ND-06/C-B needs evidence: domain registration authorization",
+        "which material set is normative for ND-06?"
+      ],
+      "candidate_a": "ND-06/C-A",
+      "candidate_b": "ND-06/C-B",
+      "decision_id": "ND-06",
+      "differences": [
+        {
+          "axis": "IdentityMaterial",
+          "candidate_a": "{\"logical-occurrence\", \"producer\", \"run-epoch\", \"semantic-uniqueness-slot\"}",
+          "candidate_b": "{\"logical-occurrence\", \"producer\", \"run-epoch\"}",
+          "materiality": "SemanticChange"
+        },
+        {
+          "axis": "DigestMaterial",
+          "candidate_a": "{\"canonical-dedupe-material\"}",
+          "candidate_b": "{\"canonical-dedupe-material\", \"dedicated-dedupe-domain\"}",
+          "materiality": "NormativeByteChange"
+        }
+      ],
+      "risks": [
+        "DIGEST_MATERIAL: identity boundaries differ; domain confusion must be ruled out",
+        "IDENTITY_MATERIAL: identity boundaries differ; domain confusion must be ruled out"
+      ]
+    },
+    {
+      "blocking_questions": [
+        "ND-07/C-A needs evidence: assignment moment",
+        "ND-07/C-A needs evidence: clock source rule",
+        "ND-07/C-A needs evidence: digest participation decision",
+        "ND-07/C-B needs evidence: counter scope",
+        "ND-07/C-B needs evidence: digest participation decision",
+        "ND-07/C-B needs evidence: takeover continuity"
+      ],
+      "candidate_a": "ND-07/C-A",
+      "candidate_b": "ND-07/C-B",
+      "decision_id": "ND-07",
+      "differences": [
+        {
+          "axis": "FieldType",
+          "candidate_a": "ACE1_INT64_MICROS",
+          "candidate_b": "ACE1_UINT64_COUNTER",
+          "materiality": "NormativeByteChange"
+        }
+      ],
+      "risks": []
+    },
+    {
+      "blocking_questions": [
+        "ND-08/C-A needs evidence: ND-07 linkage",
+        "ND-08/C-A needs evidence: authoritative semantic-boundary source",
+        "ND-08/C-B needs evidence: source proving semantic (not operational) nature",
+        "which material set is normative for ND-08?"
+      ],
+      "candidate_a": "ND-08/C-A",
+      "candidate_b": "ND-08/C-B",
+      "decision_id": "ND-08",
+      "differences": [
+        {
+          "axis": "ReplayInterpretation",
+          "candidate_a": "INTERNAL_ONLY",
+          "candidate_b": "DETERMINISTIC_REPLAY_EXPECTED",
+          "materiality": "SemanticChange"
+        },
+        {
+          "axis": "UpcasterRequirement",
+          "candidate_a": "NONE_INTERNAL_ONLY",
+          "candidate_b": "FUTURE_COMPATIBILITY_EDGE",
+          "materiality": "NoNormativeChangeYet"
+        },
+        {
+          "axis": "DigestMaterial",
+          "candidate_a": "{}",
+          "candidate_b": "{\"committed_at\"}",
+          "materiality": "NormativeByteChange"
+        }
+      ],
+      "risks": [
+        "DIGEST_MATERIAL: identity boundaries differ; domain confusion must be ruled out",
+        "replay binding is pending on at least one candidate"
+      ]
+    },
+    {
+      "blocking_questions": [
+        "ND-10/C-A needs evidence: domain-purpose extension ruling",
+        "ND-10/C-A needs evidence: normative prefix/tag encoding",
+        "ND-10/C-B needs evidence: corpus extension",
+        "ND-10/C-B needs evidence: domain registration authorization",
+        "which material set is normative for ND-10?"
+      ],
+      "candidate_a": "ND-10/C-A",
+      "candidate_b": "ND-10/C-B",
+      "decision_id": "ND-10",
+      "differences": [
+        {
+          "axis": "IdentityMaterial",
+          "candidate_a": "{\"canonical-dedupe-material\", \"material-type-prefix\"}",
+          "candidate_b": "{\"canonical-dedupe-material\"}",
+          "materiality": "SemanticChange"
+        },
+        {
+          "axis": "DigestMaterial",
+          "candidate_a": "{\"prefixed-dedupe-material\"}",
+          "candidate_b": "{\"dedicated-domain-material\"}",
+          "materiality": "NormativeByteChange"
+        }
+      ],
+      "risks": [
+        "DIGEST_MATERIAL: identity boundaries differ; domain confusion must be ruled out",
+        "IDENTITY_MATERIAL: identity boundaries differ; domain confusion must be ruled out"
+      ]
+    },
+    {
+      "blocking_questions": [
+        "ND-10/C-A needs evidence: domain-purpose extension ruling",
+        "ND-10/C-A needs evidence: normative prefix/tag encoding",
+        "ND-10/C-C needs evidence: key record numbering",
+        "ND-10/C-C needs evidence: tag union definition",
+        "which material set is normative for ND-10?"
+      ],
+      "candidate_a": "ND-10/C-A",
+      "candidate_b": "ND-10/C-C",
+      "decision_id": "ND-10",
+      "differences": [
+        {
+          "axis": "RecordShape",
+          "candidate_a": "COMPOSITE_FIELD_STRUCTURE",
+          "candidate_b": "STRUCTURED_KEY_RECORD",
+          "materiality": "NormativeByteChange"
+        },
+        {
+          "axis": "IdentityMaterial",
+          "candidate_a": "{\"canonical-dedupe-material\", \"material-type-prefix\"}",
+          "candidate_b": "{\"canonical-dedupe-material\", \"typed-tag-field\"}",
+          "materiality": "SemanticChange"
+        },
+        {
+          "axis": "DigestMaterial",
+          "candidate_a": "{\"prefixed-dedupe-material\"}",
+          "candidate_b": "{\"ACE1(dedupe-record)\"}",
+          "materiality": "NormativeByteChange"
+        }
+      ],
+      "risks": [
+        "DIGEST_MATERIAL: identity boundaries differ; domain confusion must be ruled out",
+        "IDENTITY_MATERIAL: identity boundaries differ; domain confusion must be ruled out",
+        "RECORD_SHAPE: byte layouts diverge; exact bytes unavailable before numbering"
+      ]
+    },
+    {
+      "blocking_questions": [
+        "ND-10/C-B needs evidence: corpus extension",
+        "ND-10/C-B needs evidence: domain registration authorization",
+        "ND-10/C-C needs evidence: key record numbering",
+        "ND-10/C-C needs evidence: tag union definition",
+        "which material set is normative for ND-10?"
+      ],
+      "candidate_a": "ND-10/C-B",
+      "candidate_b": "ND-10/C-C",
+      "decision_id": "ND-10",
+      "differences": [
+        {
+          "axis": "RecordShape",
+          "candidate_a": "COMPOSITE_FIELD_STRUCTURE",
+          "candidate_b": "STRUCTURED_KEY_RECORD",
+          "materiality": "NormativeByteChange"
+        },
+        {
+          "axis": "IdentityMaterial",
+          "candidate_a": "{\"canonical-dedupe-material\"}",
+          "candidate_b": "{\"canonical-dedupe-material\", \"typed-tag-field\"}",
+          "materiality": "SemanticChange"
+        },
+        {
+          "axis": "DigestMaterial",
+          "candidate_a": "{\"dedicated-domain-material\"}",
+          "candidate_b": "{\"ACE1(dedupe-record)\"}",
+          "materiality": "NormativeByteChange"
+        }
+      ],
+      "risks": [
+        "DIGEST_MATERIAL: identity boundaries differ; domain confusion must be ruled out",
+        "IDENTITY_MATERIAL: identity boundaries differ; domain confusion must be ruled out",
+        "RECORD_SHAPE: byte layouts diverge; exact bytes unavailable before numbering"
+      ]
+    },
+    {
+      "blocking_questions": [
+        "ND-12/C-A needs evidence: normative retrieval artifact",
+        "ND-12/C-B needs evidence: alias acceptance semantics",
+        "ND-12/C-B needs evidence: compatibility manifest artifact"
+      ],
+      "candidate_a": "ND-12/C-A",
+      "candidate_b": "ND-12/C-B",
+      "decision_id": "ND-12",
+      "differences": [
+        {
+          "axis": "ReplayInterpretation",
+          "candidate_a": "INTERNAL_ONLY",
+          "candidate_b": "PENDING_NORMATIVE_BINDING",
+          "materiality": "SemanticChange"
+        },
+        {
+          "axis": "UpcasterRequirement",
+          "candidate_a": "NONE_INTERNAL_ONLY",
+          "candidate_b": "FUTURE_COMPATIBILITY_EDGE",
+          "materiality": "NoNormativeChangeYet"
+        }
+      ],
+      "risks": [
+        "replay binding is pending on at least one candidate"
+      ]
+    }
+  ],
+  "counterexamples": [
+    {
+      "case_id": "CE-01",
+      "executability": {
+        "missing_inputs": [
+          "plan field_no",
+          "formal schema version"
+        ],
+        "status": "NOT_EXECUTABLE_MISSING_SCHEMA"
+      },
+      "mechanism": "structured profile comparison detects 8+ axis differences; exact bytes blocked",
+      "oracle_cases": [],
+      "related_test": "plan_candidates_differ_on_semantic_axes",
+      "required_comparison": 1,
+      "title": "Plan candidate shape difference (edition tag vs ACE1 record)"
+    },
+    {
+      "case_id": "CE-02",
+      "executability": {
+        "status": "EXECUTABLE_PRIMITIVE_SUBSET"
+      },
+      "mechanism": "duplicate_edge_policy_outcomes proves reject/normalize/preserve are observably distinct",
+      "oracle_cases": [
+        "DR-EDGE-01"
+      ],
+      "related_test": "duplicate_edge_policies_are_observably_distinct",
+      "required_comparison": 2,
+      "title": "LockGraph shape difference and duplicate-edge policy"
+    },
+    {
+      "case_id": "CE-03",
+      "executability": {
+        "status": "STRUCTURAL_ONLY"
+      },
+      "mechanism": "AM-1..AM-8 and CANDIDATE_FORBIDDEN_FIELDS reject the four assigned fields on candidate material",
+      "oracle_cases": [],
+      "related_test": "candidate_material_cannot_carry_assigned_fields",
+      "required_comparison": 3,
+      "title": "journal candidate cannot forge committed-envelope fields"
+    },
+    {
+      "case_id": "CE-04",
+      "executability": {
+        "status": "STRUCTURAL_ONLY"
+      },
+      "mechanism": "identity_slot_guard returns ADV-008 on any claimed/actual slot mismatch",
+      "oracle_cases": [
+        "DR-ID-01"
+      ],
+      "related_test": "identity_slot_confusion_is_detected",
+      "required_comparison": 4,
+      "title": "EventId/EventKey/JournalSeq slot mixing is rejected"
+    },
+    {
+      "case_id": "CE-05",
+      "executability": {
+        "status": "EXECUTABLE_PRIMITIVE_SUBSET"
+      },
+      "mechanism": "dedupe_verdict maps same-key/different-material to CONFLICT",
+      "oracle_cases": [
+        "DR-DEDUP-01",
+        "DR-DEDUP-02",
+        "DR-DEDUP-03"
+      ],
+      "related_test": "dedupe_verdict_duplicate_conflict_independent",
+      "required_comparison": 5,
+      "title": "different dedupe material under the same key is a conflict"
+    },
+    {
+      "case_id": "CE-06",
+      "executability": {
+        "status": "EXECUTABLE_PRIMITIVE_SUBSET"
+      },
+      "mechanism": "naive concat collides while length-prefixed tags stay distinct; HashV1 prefix probe stays distinct",
+      "oracle_cases": [
+        "DR-CONF-01",
+        "DR-HASH-01"
+      ],
+      "related_test": "naive_concat_prefix_admits_collision",
+      "required_comparison": 6,
+      "title": "dedupe domain/tag confusion and concat collision"
+    },
+    {
+      "case_id": "CE-07",
+      "executability": {
+        "status": "EXECUTABLE_PRIMITIVE_SUBSET"
+      },
+      "mechanism": "experimental encoder EPV-005 fail-closed path",
+      "oracle_cases": [
+        "DR-VER-01"
+      ],
+      "related_test": "unknown_payload_version_is_rejected",
+      "required_comparison": 7,
+      "title": "unknown payload schema version is rejected"
+    },
+    {
+      "case_id": "CE-08",
+      "executability": {
+        "status": "EXECUTABLE_PRIMITIVE_SUBSET"
+      },
+      "mechanism": "non-primitive composite token hits EPV-003; no placeholder path exists",
+      "oracle_cases": [
+        "DR-VAR-01"
+      ],
+      "related_test": "unsupported_variant_is_rejected",
+      "required_comparison": 8,
+      "title": "unsupported variant/type is rejected"
+    },
+    {
+      "case_id": "CE-09",
+      "executability": {
+        "status": "STRUCTURAL_ONLY"
+      },
+      "mechanism": "PLAN_NON_SEMANTIC_OBJECTS and the 9-class exclusion list never appear in PLAN_IDENTITY_MATERIAL",
+      "oracle_cases": [],
+      "related_test": "nonsemantic_metadata_is_absent_from_identity_material",
+      "required_comparison": 9,
+      "title": "non-semantic metadata is excluded from plan identity material"
+    },
+    {
+      "case_id": "CE-10",
+      "executability": {
+        "status": "EXECUTABLE_PRIMITIVE_SUBSET"
+      },
+      "mechanism": "independently generated base/mutant ACE1 bytes differ; cross-implementation verified",
+      "oracle_cases": [
+        "DR-MUT-01"
+      ],
+      "related_test": "semantic_field_mutation_changes_expected_bytes",
+      "required_comparison": 10,
+      "title": "mutation of a determined semantic field changes canonical bytes"
+    }
+  ],
+  "dedupe_domain_analysis": [
+    {
+      "conclusion": "RISK_IDENTIFIED",
+      "finding": "both would hash under journal-event-payload; separation depends entirely on an unambiguous material boundary that no normative rule currently freezes",
+      "question": "type confusion with the normal payload digest"
+    },
+    {
+      "conclusion": "NO_EVIDENCE_OF_SAFETY",
+      "finding": "no prefix grammar is registered; CE-06 proves naive string concatenation admits collisions and only length-prefixed ACE1 tagging is collision-free in the probe",
+      "question": "whether the material prefix has a verifiable unambiguous encoding"
+    },
+    {
+      "conclusion": "RISK_IDENTIFIED",
+      "finding": "concat_collision_demo shows (ab,c) and (a,bc) collide under naive concatenation; tagged material keeps them distinct",
+      "question": "risk that distinct semantic objects map to the same hash material"
+    },
+    {
+      "conclusion": "NOT_AUTHORIZED",
+      "finding": "journal-event-payload is registered for canonical Journal event payloads; extending its purpose to dedupe material is not implied by the registry and needs a ruling",
+      "question": "whether the 14-domain registry currently permits this use"
+    },
+    {
+      "conclusion": "REQUIRES_NORMATIVE_RULING",
+      "finding": "a 15th domain changes the frozen hash-domains table, conformance corpus and digest tests; it is itself a normative event requiring separate authorization",
+      "question": "registration/compatibility impact of an independent dedupe domain"
+    },
+    {
+      "conclusion": "REQUIRES_NORMATIVE_RULING",
+      "finding": "reuse and new-domain paths both alter normative hash material; the frozen domain count is not itself a reason to reuse, and no option is auto-selected",
+      "question": "whether a formal specification ruling is mandatory"
+    }
+  ],
+  "executable_probes": {
+    "concat_collision": {
+      "naive_concat_collides": true,
+      "tagged_material_distinct": true
+    },
+    "duplicate_edge_policy": {
+      "normalized_count": 2,
+      "observably_distinct": true,
+      "preserved_count": 3,
+      "reject_outcome": "REJECTED_DUPLICATE_EDGE"
+    },
+    "prefix_separation": {
+      "distinct": true,
+      "domain": "journal-event-payload",
+      "hex_prefix_a": "83d3496d1eb865fe22e39f9a49abb742a68c172fe0a1c9a258b5235ca1722434",
+      "hex_prefix_b": "70130f41c8d6b200fbe6f3dff6e44bcc53536ff040e649696bc6cbd3829b14a4"
+    }
+  },
+  "experimental_version": "experimental-draft/1",
+  "ratified_decisions": 0,
+  "review_states": [
+    {
+      "blocking_dependencies": [],
+      "decision_id": "ND-01",
+      "gate_failures": [],
+      "p13_status": "APPROVAL_REQUIRED",
+      "review_state": "APPROVAL_REQUIRED"
+    },
+    {
+      "blocking_dependencies": [],
+      "decision_id": "ND-02",
+      "gate_failures": [],
+      "p13_status": "APPROVAL_REQUIRED",
+      "review_state": "APPROVAL_REQUIRED"
+    },
+    {
+      "blocking_dependencies": [],
+      "decision_id": "ND-03",
+      "gate_failures": [],
+      "p13_status": "APPROVAL_REQUIRED",
+      "review_state": "APPROVAL_REQUIRED"
+    },
+    {
+      "blocking_dependencies": [],
+      "decision_id": "ND-04",
+      "gate_failures": [],
+      "p13_status": "BLOCKED_MISSING_SOURCE",
+      "review_state": "BLOCKED_MISSING_SOURCE"
+    },
+    {
+      "blocking_dependencies": [],
+      "decision_id": "ND-05",
+      "gate_failures": [],
+      "p13_status": "BLOCKED_MISSING_SOURCE",
+      "review_state": "BLOCKED_MISSING_SOURCE"
+    },
+    {
+      "blocking_dependencies": [],
+      "decision_id": "ND-06",
+      "gate_failures": [],
+      "p13_status": "APPROVAL_REQUIRED",
+      "review_state": "APPROVAL_REQUIRED"
+    },
+    {
+      "blocking_dependencies": [],
+      "decision_id": "ND-07",
+      "gate_failures": [
+        {
+          "detail": "ND-07: no executable invariant or counterexample",
+          "gate": "G3_INVARIANT_OR_COUNTEREXAMPLE"
+        }
+      ],
+      "p13_status": "BLOCKED_MISSING_SOURCE",
+      "review_state": "BLOCKED_MISSING_SOURCE"
+    },
+    {
+      "blocking_dependencies": [
+        "ND-07"
+      ],
+      "decision_id": "ND-08",
+      "gate_failures": [],
+      "p13_status": "BLOCKED_MISSING_SOURCE",
+      "review_state": "BLOCKED_MISSING_SOURCE"
+    },
+    {
+      "blocking_dependencies": [
+        "ND-04"
+      ],
+      "decision_id": "ND-09",
+      "gate_failures": [],
+      "p13_status": "APPROVAL_REQUIRED",
+      "review_state": "APPROVAL_REQUIRED"
+    },
+    {
+      "blocking_dependencies": [],
+      "decision_id": "ND-10",
+      "gate_failures": [],
+      "p13_status": "OPEN",
+      "review_state": "OPEN"
+    },
+    {
+      "blocking_dependencies": [],
+      "decision_id": "ND-11",
+      "gate_failures": [],
+      "p13_status": "READY_FOR_NORMATIVE_REVIEW",
+      "review_state": "REVIEWABLE"
+    },
+    {
+      "blocking_dependencies": [],
+      "decision_id": "ND-12",
+      "gate_failures": [],
+      "p13_status": "APPROVAL_REQUIRED",
+      "review_state": "APPROVAL_REQUIRED"
+    }
+  ],
+  "schema": "agentflow.internal.runtime-decision-comparison/1-draft",
+  "status_audit": [
+    {
+      "decision_id": "ND-01",
+      "discrepancy": false,
+      "draft_json_status": "APPROVAL_REQUIRED",
+      "p13_report_status": "APPROVAL_REQUIRED",
+      "reconciled_state": "APPROVAL_REQUIRED",
+      "resolution_note": "consistent; awaits AFIDL_NUMBERING authorization"
+    },
+    {
+      "decision_id": "ND-02",
+      "discrepancy": false,
+      "draft_json_status": "APPROVAL_REQUIRED",
+      "p13_report_status": "APPROVAL_REQUIRED",
+      "reconciled_state": "APPROVAL_REQUIRED",
+      "resolution_note": "consistent; awaits AFIDL_NUMBERING authorization"
+    },
+    {
+      "decision_id": "ND-03",
+      "discrepancy": false,
+      "draft_json_status": "APPROVAL_REQUIRED",
+      "p13_report_status": "APPROVAL_REQUIRED",
+      "reconciled_state": "APPROVAL_REQUIRED",
+      "resolution_note": "consistent; awaits AFIDL_NUMBERING authorization"
+    },
+    {
+      "decision_id": "ND-04",
+      "discrepancy": false,
+      "draft_json_status": "BLOCKED_MISSING_SOURCE",
+      "p13_report_status": "BLOCKED_MISSING_SOURCE",
+      "reconciled_state": "BLOCKED_MISSING_SOURCE",
+      "resolution_note": "consistent; failure vocabulary and MigrationApplied fields missing"
+    },
+    {
+      "decision_id": "ND-05",
+      "discrepancy": false,
+      "draft_json_status": "BLOCKED_MISSING_SOURCE",
+      "p13_report_status": "BLOCKED_MISSING_SOURCE",
+      "reconciled_state": "BLOCKED_MISSING_SOURCE",
+      "resolution_note": "consistent; envelope shape must close first"
+    },
+    {
+      "decision_id": "ND-06",
+      "discrepancy": false,
+      "draft_json_status": "APPROVAL_REQUIRED",
+      "p13_report_status": "APPROVAL_REQUIRED",
+      "reconciled_state": "APPROVAL_REQUIRED",
+      "resolution_note": "consistent; awaits AFIDL_NUMBERING authorization"
+    },
+    {
+      "decision_id": "ND-07",
+      "discrepancy": false,
+      "draft_json_status": "BLOCKED_MISSING_SOURCE",
+      "p13_report_status": "BLOCKED_MISSING_SOURCE",
+      "reconciled_state": "BLOCKED_MISSING_SOURCE",
+      "resolution_note": "consistent; no source settles logical-clock vs timestamp semantics"
+    },
+    {
+      "decision_id": "ND-08",
+      "discrepancy": true,
+      "draft_json_status": "BLOCKED_MISSING_SOURCE",
+      "p13_report_status": "READY_FOR_NORMATIVE_REVIEW",
+      "reconciled_state": "BLOCKED_MISSING_SOURCE",
+      "resolution_note": "no authoritative source settles the committed_at semantic boundary; the operational-metadata candidate stays a recommendation, so the missing-source state from the draft projection is retained and the P13 report section-N row is corrected (not the state string)"
+    },
+    {
+      "decision_id": "ND-09",
+      "discrepancy": false,
+      "draft_json_status": "APPROVAL_REQUIRED",
+      "p13_report_status": "APPROVAL_REQUIRED",
+      "reconciled_state": "APPROVAL_REQUIRED",
+      "resolution_note": "consistent; hard-blocked on ND-04"
+    },
+    {
+      "decision_id": "ND-10",
+      "discrepancy": false,
+      "draft_json_status": "OPEN",
+      "p13_report_status": "OPEN",
+      "reconciled_state": "OPEN",
+      "resolution_note": "consistent; domain-confusion analysis recorded, no prefix encoding frozen"
+    },
+    {
+      "decision_id": "ND-11",
+      "discrepancy": false,
+      "draft_json_status": "READY_FOR_NORMATIVE_REVIEW",
+      "p13_report_status": "READY_FOR_NORMATIVE_REVIEW",
+      "reconciled_state": "REVIEWABLE",
+      "resolution_note": "consistent; u32 fail-closed is the sole candidate with complete evidence"
+    },
+    {
+      "decision_id": "ND-12",
+      "discrepancy": false,
+      "draft_json_status": "APPROVAL_REQUIRED",
+      "p13_report_status": "APPROVAL_REQUIRED",
+      "reconciled_state": "APPROVAL_REQUIRED",
+      "resolution_note": "consistent; NORMATIVE_RETRIEVAL is an external prerequisite"
+    }
+  ],
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ]
+}

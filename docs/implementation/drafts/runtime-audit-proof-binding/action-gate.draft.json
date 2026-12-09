@@ -1,0 +1,37 @@
+{
+  "dual_proofs": [
+    "ActionBoundAuthorityProof",
+    "ApplicableAuditCommitWitness (pre_action_durable only)"
+  ],
+  "previous_draft": {
+    "directory": "docs/implementation/drafts/runtime-audit-hardening",
+    "phase": "P19",
+    "relationship": "P20 binds authority to concrete actions and commits; P19 byte-pinned projections remain validated by the audit-hardening gate"
+  },
+  "ratified": false,
+  "rejection_codes": [
+    "AUV-011",
+    "AUV-012",
+    "PBV-001",
+    "PBV-003",
+    "PBV-005",
+    "PBV-006",
+    "PBV-007",
+    "PBV-008",
+    "PBV-010",
+    "PBV-013",
+    "PBV-014",
+    "PBV-015"
+  ],
+  "schema": "agentflow.internal.proof-binding-action-gate/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ],
+  "write_paths": [
+    "primary_evidence_sufficient",
+    "pre_action_durable"
+  ],
+  "zero_count_guarantee": "every rejection path leaves admitted_count unchanged"
+}

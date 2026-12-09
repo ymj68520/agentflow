@@ -1,0 +1,35 @@
+{
+  "actual_test": "sc-*/gl13/probe-217..228",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "fault_rows": 56,
+    "file_budget": 128,
+    "ghv_codes": 56,
+    "hostile_same_uid_protection_verified": false,
+    "legacy_v0_implicit_migration_rejected": "GHV-050",
+    "legacy_v1_implicit_genesis_migration_rejected": "GHV-051",
+    "power_loss_durability_verified": false,
+    "production_durable_commit_verified": false,
+    "release_probe_target": 228,
+    "release_readiness": "RELEASE_BLOCKED",
+    "residual_power_loss_blocker": "no block-device/power-loss continuity experiment authorized",
+    "residual_production_blocker": "local handoff continuity is not a production durable commit or authority",
+    "sandbox_byte_budget": "64MiB",
+    "sandbox_root": "target/p42-genesis-handoff",
+    "threat_rows": 32,
+    "write_transaction_budget": 1000
+  },
+  "evidence_level": "STRUCTURAL_VERIFIED",
+  "evidence_type": "STRUCTURAL",
+  "previous_draft": null,
+  "projection": "continuity-sandbox-surface",
+  "residual_blocker": "same-UID hostile process needs OS mandatory access control",
+  "source_rule": "contained resources, legacy compatibility and blocked overclaims",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

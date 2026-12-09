@@ -1,0 +1,53 @@
+{
+  "guards": [
+    {
+      "code": "AUV-002",
+      "rule": "audit never mints EffectGrant"
+    },
+    {
+      "code": "AUV-017",
+      "rule": "audit never drives the reducer"
+    },
+    {
+      "code": "AUV-016",
+      "rule": "incidents never synthesize workflow failure"
+    },
+    {
+      "code": "PBV-019",
+      "rule": "head reference cannot replace commit witness"
+    },
+    {
+      "code": "MGV-018",
+      "rule": "test commit cannot pass production gate"
+    },
+    {
+      "code": "MGV-019",
+      "rule": "model atomicity cannot claim durable atomicity"
+    }
+  ],
+  "identity_separation": {
+    "audit_seq_vs_journal_seq": "distinct newtypes, no conversion (E0605 probe)",
+    "logical_action_vs_delivery": "one action id across redeliveries",
+    "owner_generation_vs_epoch": "distinct P9/P8 types",
+    "permit_vs_witness": "non-substitutable sealed types"
+  },
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "legacy request_start/pre_action_durable removed; callers migrated to permit APIs",
+    "directory": "docs/implementation/drafts/runtime-audit-proof-binding",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P20",
+    "relationship": "P21 closes legacy bypasses and adds pre-commit binding; P20 projections remain byte-pinned",
+    "security_rationale": "single release-reachable admission boundary with sealed permits",
+    "semantic_difference": "mandatory permit-gated admission replaces free-form start entries"
+  },
+  "ratified": false,
+  "schema": "agentflow.internal.mandatory-security-gate/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Cross-plane enforcement and identity separation"
+}

@@ -1,0 +1,27 @@
+{
+  "actual_test": "CU-01..08, gate R-12/R-13/R-14, /tmp inventory 15-tmp-inventory.txt",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "foreign_owner_cleanup_rejected": true,
+    "sandbox_roots": [
+      "target/p35-local-writer",
+      "target/p35-gate-sandbox",
+      "target/p35-probe-sandbox"
+    ],
+    "symlink_escape_rejected": true,
+    "test_tmp_leaks": 0
+  },
+  "evidence_level": "RUNTIME",
+  "evidence_type": "runtime_filesystem_observation",
+  "previous_draft": null,
+  "projection": "sandbox-evidence",
+  "residual_blocker": "historical /tmp residuals inventoried, never name-pattern deleted",
+  "source_rule": "cleanup removes only run-owned artifacts inside admitted target sandboxes",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

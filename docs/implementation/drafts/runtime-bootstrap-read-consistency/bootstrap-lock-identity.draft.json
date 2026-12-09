@@ -1,0 +1,26 @@
+{
+  "actual_test": "RO-04/RO-11, BR-14, gate Q-04/Q-05/Q-06/Q-07",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "domain_split_code": "BOV-040",
+    "identity": "held-descriptor (dev,inode) vs path stat",
+    "missing_object_code": "BOV-009",
+    "reader_created_forbidden_code": "BOV-013",
+    "readonly_open": "O_RDONLY without O_CREAT",
+    "same_object_as_writer": true,
+    "shared_lock": "try_lock_shared on existing writer.lock"
+  },
+  "evidence_level": "LOCAL_BOOTSTRAP_WRITER_EXCLUSION_VERIFIED",
+  "evidence_type": "shared_exclusive_flock_observation",
+  "previous_draft": null,
+  "projection": "bootstrap-lock-identity",
+  "residual_blocker": "replaced lock path needs a fresh guarded admission",
+  "source_rule": "INV-P39-04 reader-created lock identity is forbidden",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

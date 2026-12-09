@@ -1,0 +1,27 @@
+{
+  "actual_test": "RD-01..RD-18, gate Q-01/Q-19/Q-20",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "current_head_recovery_entries": [
+      "LocalDurableTransactionStore::open",
+      "LocalFileTransactionStorePrototype::open"
+    ],
+    "guardless_rejection": "RQV-008",
+    "no_raw_descriptor_escape": "VerifiedGenerationHandle owns decoded bytes only",
+    "protected_historical_read_entry": "VerifiedLocalReadSession",
+    "unprotected_success_entries": 0
+  },
+  "evidence_level": "STRUCTURAL_VERIFIED",
+  "evidence_type": "reader_surface_audit",
+  "previous_draft": null,
+  "projection": "reader-entry-surfaces",
+  "residual_blocker": "legacy recovery open reaches current-head bootstrap only",
+  "source_rule": "INV-P38-01 every Release-reachable protected read has a verified lifetime",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

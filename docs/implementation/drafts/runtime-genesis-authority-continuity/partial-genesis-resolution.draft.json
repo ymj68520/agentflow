@@ -1,0 +1,35 @@
+{
+  "actual_test": "PG-01..PG-16/F-01/F-02",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "destructive_recovery_used": false,
+    "different_request_rejection": "GHV-036",
+    "lock_replaced_rejection": "GHV-037",
+    "partial_inferred_fresh": false,
+    "resolution_verdicts": [
+      "GENESIS_ALREADY_COMPLETE",
+      "GENESIS_REPLAY_CONFIRMED",
+      "GENESIS_PREPARED_RECOVERY_REQUIRED",
+      "GENESIS_FORWARD_RESUME_ELIGIBLE",
+      "GENESIS_FORWARD_RESUME_COMPLETED",
+      "GENESIS_CONFLICT",
+      "GENESIS_HISTORY_UNKNOWN",
+      "GENESIS_CORRUPTED"
+    ],
+    "safe_resume_is_idempotent_replay_only": true,
+    "wrong_owner_rejection": "GHV-035"
+  },
+  "evidence_level": "LOCAL_PARTIAL_GENESIS_RESOLUTION_VERIFIED",
+  "evidence_type": "RUNTIME",
+  "previous_draft": null,
+  "projection": "partial-genesis-resolution",
+  "residual_blocker": "none-within-local-cooperative-scope",
+  "source_rule": "INV-P42-06 only a durable genesis is safely resumable, by replay",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "allowed_claims": [
+    "TRUSTED_AUTHORITY_SOURCE_MODEL_VERIFIED",
+    "AUTHORITY_SNAPSHOT_PROVENANCE_VERIFIED",
+    "COMMIT_AUTHORITY_REVISION_MODEL_VERIFIED",
+    "REPAIR_TRANSACTION_IDENTITY_CLOSED",
+    "REPAIR_LEDGER_COMMIT_FACT_VERIFIED",
+    "CANONICAL_PRECOMMIT_ENFORCEMENT_VERIFIED",
+    "SECURITY_FACT_SEPARATION_VERIFIED",
+    "DURABLE_PROTOTYPE_CONTRACT_REVIEWED",
+    "RELEASE_SECURITY_SURFACE_TESTED"
+  ],
+  "conformance_frozen": 0,
+  "field_closed": 0,
+  "forbidden_claims": [
+    "PRODUCTION_AUTHORITY_ROOT_VERIFIED",
+    "PRODUCTION_DURABLE_ATOMICITY_VERIFIED",
+    "PRODUCTION_AUTHORITY_LINEARIZATION_VERIFIED",
+    "DISTRIBUTED_PERMIT_SINGLE_USE_VERIFIED",
+    "DURABLE_BACKEND_APPROVED",
+    "EXTERNAL_EXACTLY_ONCE_VERIFIED",
+    "RUNTIME_WIRE_FROZEN"
+  ],
+  "machine_registered": 0,
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive TBV vocabulary; historical snapshot/flat APIs retained as untrusted material or delegating shims",
+    "directory": "docs/implementation/drafts/runtime-execution-security-closure",
+    "draft_version": "P27 trusted provenance over P26 mandatory closure",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P26",
+    "security_rationale": "self-attestation, repair identity divergence and post-commit-only canonical checks can no longer succeed",
+    "semantic_difference": "snapshots require registry handles, repair has one identity/index, canonical verification precedes the model commit fact",
+    "test_reference": "trusted_authority / repair_identity / canonical_precommit"
+  },
+  "ratified": false,
+  "ratified_decisions": 0,
+  "release_readiness": "RELEASE_BLOCKED",
+  "schema": "agentflow.internal.trusted-boundary-transaction/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "P27 approval readiness",
+  "vocabulary_range": {
+    "first": "TBV-001",
+    "last": "TBV-028"
+  }
+}

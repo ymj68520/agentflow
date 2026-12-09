@@ -1,0 +1,36 @@
+{
+  "actual_test": "xp_process_a_b_c_d/H-01/H-02",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "gen1_retained_after_process_c_gc": true,
+    "hostile_same_uid_protection_verified": false,
+    "process_chain": [
+      "A-genesis",
+      "B-handoff-and-commit",
+      "C-reopen-gc-query",
+      "D-reopen-replay"
+    ],
+    "sigkill_gate": "AF_P34_ENABLE_CRASH_EXPERIMENT",
+    "sigkill_skipped_honestly_without_gate": true,
+    "single_genesis_identity_across_processes": true,
+    "termination_classes": [
+      "NORMAL_PROCESS_EXIT",
+      "DETERMINISTIC_FAULT",
+      "REAL_CONTROLLED_SIGKILL",
+      "NOT_RUN"
+    ]
+  },
+  "evidence_level": "LOCAL_CROSS_PROCESS_HANDOFF_OBSERVED",
+  "evidence_type": "RUNTIME_PROCESS",
+  "previous_draft": null,
+  "projection": "cross-process-continuity",
+  "residual_blocker": "same-UID hostile process needs OS mandatory access control",
+  "source_rule": "INV-P42-08 one genesis identity survives four independent processes",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

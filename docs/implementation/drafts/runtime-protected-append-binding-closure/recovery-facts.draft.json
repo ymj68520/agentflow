@@ -1,0 +1,34 @@
+{
+  "discipline": [
+    "ACK loss is a query, never a re-execution",
+    "UNKNOWN stays UNKNOWN without recovery evidence",
+    "VOLATILE_STATE_LOST is reported honestly",
+    "R-B partial commits keep reconciliation markers",
+    "the D-C outbox is never a second journal"
+  ],
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive PAV vocabulary; PAV/TBV/ECV and all earlier families retained; test fixtures route through registry handles",
+    "directory": "docs/implementation/drafts/runtime-trusted-boundary-transaction",
+    "draft_version": "P28 protected permit and full-binding closure over P27 trusted boundary",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P27",
+    "security_rationale": "self-authorization, cross-category permits and encoding-only protected commits can no longer succeed",
+    "semantic_difference": "string-only permit factory removed; protected model commits require target-bound full binding verification",
+    "test_reference": "protected_permit / full_binding_commit / protected_identity_matrix"
+  },
+  "ratified": false,
+  "rejection_codes": {
+    "insufficient_recovery": "TBV-026",
+    "replay_without_identity": "PAV-025",
+    "unknown_downgrade": "TBV-025"
+  },
+  "schema": "agentflow.internal.protected-append-binding-closure/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Recovery facts and replay discipline"
+}

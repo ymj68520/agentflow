@@ -1,0 +1,2002 @@
+[
+  {
+    "case_id": "A01",
+    "group": "A",
+    "check": "guardless protected read is rejected",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rd01_protected_read_without_guard_rejected",
+    "passed": true
+  },
+  {
+    "case_id": "A02",
+    "group": "A",
+    "check": "valid guard performs the full head read",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rd02_valid_guard_reads_current_head",
+    "passed": true
+  },
+  {
+    "case_id": "A03",
+    "group": "A",
+    "check": "two shared readers coexist",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rd03_two_shared_readers_coexist",
+    "passed": true
+  },
+  {
+    "case_id": "A04",
+    "group": "A",
+    "check": "foreign store binding rejected",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rd10_foreign_store_and_bad_admission_rejected",
+    "passed": true
+  },
+  {
+    "case_id": "A05",
+    "group": "A",
+    "check": "fresh sandbox reports missing pointer",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rd17_head_read_on_fresh_sandbox_reports_missing_pointer",
+    "passed": true
+  },
+  {
+    "case_id": "A06",
+    "group": "A",
+    "check": "foreign pointer rejected under lock",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rd18_foreign_pointer_rejected_under_lock",
+    "passed": true
+  },
+  {
+    "case_id": "A07",
+    "group": "A",
+    "check": "protected reads mint no business fact",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rr08_read_mints_no_business_fact",
+    "passed": true
+  },
+  {
+    "case_id": "A08",
+    "group": "A",
+    "check": "session query agrees with recovery index",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rr09_session_query_matches_recovery_index",
+    "passed": true
+  },
+  {
+    "case_id": "A09",
+    "group": "A",
+    "check": "reclaimed generation has no fallback",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rd14_reclaimed_generation_is_unavailable_no_fallback",
+    "passed": true
+  },
+  {
+    "case_id": "A10",
+    "group": "A",
+    "check": "reader record rejects malformed identity",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:kernel_reader::tests::foreign_owner_and_bad_records_fail_closed",
+    "passed": true
+  },
+  {
+    "case_id": "A11",
+    "group": "A",
+    "check": "shared guard evidence confirms shared mode",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:kernel_reader::tests::two_shared_readers_coexist_and_exclusive_is_refused",
+    "passed": true
+  },
+  {
+    "case_id": "A12",
+    "group": "A",
+    "check": "released guard rejects validation",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:kernel_reader::tests::released_guard_rejects_further_read_validation",
+    "passed": true
+  },
+  {
+    "case_id": "A13",
+    "group": "A",
+    "check": "classification never reports capacity for identity failure",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:durable::quiescence::tests::foreign_owner_is_identity_invalid_not_capacity",
+    "passed": true
+  },
+  {
+    "case_id": "A14",
+    "group": "A",
+    "check": "reader pressure forbidden code is stable",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:durable::quiescence::tests::forbidden_pressure_code_is_stable",
+    "passed": true
+  },
+  {
+    "case_id": "A15",
+    "group": "A",
+    "check": "gate guardless read rejection executed",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "gate:Q-01-unprotected-read-rejected",
+    "passed": true
+  },
+  {
+    "case_id": "A16",
+    "group": "A",
+    "check": "gate reads mint no fact executed",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "gate:Q-20-reads-mint-no-fact",
+    "passed": true
+  },
+  {
+    "case_id": "A17",
+    "group": "A",
+    "check": "child head read is a protected process entry",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:a17-child-head",
+    "passed": true
+  },
+  {
+    "case_id": "A18",
+    "group": "A",
+    "check": "child query reaches the protected index",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:a18-child-query",
+    "passed": true
+  },
+  {
+    "case_id": "A19",
+    "group": "A",
+    "check": "read-session module stays crate-private",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rd01_protected_read_without_guard_rejected",
+    "passed": true
+  },
+  {
+    "case_id": "A20",
+    "group": "A",
+    "check": "no raw descriptor escapes the session",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:fu07_old_descriptor_cannot_mint_current_receipt",
+    "passed": true
+  },
+  {
+    "case_id": "B01",
+    "group": "B",
+    "check": "reader and writer share one lock identity",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rd16_reader_and_writer_share_one_lock_identity",
+    "passed": true
+  },
+  {
+    "case_id": "B02",
+    "group": "B",
+    "check": "lock identity replacement detected",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rd09_lock_identity_replacement_detected",
+    "passed": true
+  },
+  {
+    "case_id": "B03",
+    "group": "B",
+    "check": "different inodes refuse same domain claim",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rq05_different_lock_inode_refuses_same_domain_claim",
+    "passed": true
+  },
+  {
+    "case_id": "B04",
+    "group": "B",
+    "check": "reader contended while writer holds exclusive",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:reader_contended_when_writer_holds_exclusive_lock",
+    "passed": true
+  },
+  {
+    "case_id": "B05",
+    "group": "B",
+    "check": "RQV registry contiguous and unique",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rrv::tests::rqv_codes_are_contiguous_and_unique",
+    "passed": true
+  },
+  {
+    "case_id": "B06",
+    "group": "B",
+    "check": "RQV family distinct from existing prefixes",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rrv::tests::rqv_family_does_not_collide_with_existing_families",
+    "passed": true
+  },
+  {
+    "case_id": "B07",
+    "group": "B",
+    "check": "matrix fault rows match RQV 1:1",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:p38_matrix::tests::fault_matrix_has_56_unique_rows_matching_rqv",
+    "passed": true
+  },
+  {
+    "case_id": "B08",
+    "group": "B",
+    "check": "matrix threat rows unique",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:p38_matrix::tests::threat_matrix_has_32_unique_rows",
+    "passed": true
+  },
+  {
+    "case_id": "B09",
+    "group": "B",
+    "check": "matrix dimensions match contract",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:p38_matrix::tests::dimensions_match_p38_contract",
+    "passed": true
+  },
+  {
+    "case_id": "B10",
+    "group": "B",
+    "check": "quiescence outcome tokens cover five classes",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:durable::quiescence::tests::outcome_tokens_cover_the_five_spec_classes",
+    "passed": true
+  },
+  {
+    "case_id": "B11",
+    "group": "B",
+    "check": "two reader processes coexist",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:b11-two-readers",
+    "passed": true
+  },
+  {
+    "case_id": "B12",
+    "group": "B",
+    "check": "exclusive probe refused under shared lock",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:b12-exclusive-refused",
+    "passed": true
+  },
+  {
+    "case_id": "B13",
+    "group": "B",
+    "check": "exclusive probe acquired once quiescent",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:b13-exclusive-acquired-quiescent",
+    "passed": true
+  },
+  {
+    "case_id": "B14",
+    "group": "B",
+    "check": "foreign lock domain is independent",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:b14-foreign-domain",
+    "passed": true
+  },
+  {
+    "case_id": "B15",
+    "group": "B",
+    "check": "classification reports quiescent without holder",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:b15-classify-quiescent",
+    "passed": true
+  },
+  {
+    "case_id": "B16",
+    "group": "B",
+    "check": "classification reports reader active with holder",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:b16-classify-reader",
+    "passed": true
+  },
+  {
+    "case_id": "B17",
+    "group": "B",
+    "check": "gate unified identity executed",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "gate:Q-04-unified-lock-identity",
+    "passed": true
+  },
+  {
+    "case_id": "B18",
+    "group": "B",
+    "check": "gate reader-contended-by-writer executed",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "gate:Q-05-reader-contended-by-writer",
+    "passed": true
+  },
+  {
+    "case_id": "B19",
+    "group": "B",
+    "check": "RRV prefix substitution documented",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rrv::tests::rqv_family_does_not_collide_with_existing_families",
+    "passed": true
+  },
+  {
+    "case_id": "B20",
+    "group": "B",
+    "check": "shared lock uses try_lock_shared on stable object",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:kernel_reader::tests::two_shared_readers_coexist_and_exclusive_is_refused",
+    "passed": true
+  },
+  {
+    "case_id": "C01",
+    "group": "C",
+    "check": "phase order keeps lock before pointer",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rd11_pointer_is_only_consulted_inside_lock",
+    "passed": true
+  },
+  {
+    "case_id": "C02",
+    "group": "C",
+    "check": "released guard blocks further read",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rd08_read_after_guard_release_rejected",
+    "passed": true
+  },
+  {
+    "case_id": "C03",
+    "group": "C",
+    "check": "pointer regression under lock detected",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rd12_generation_replaced_under_lock_detected",
+    "passed": true
+  },
+  {
+    "case_id": "C04",
+    "group": "C",
+    "check": "damaged snapshot fails closed",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rd13_damaged_snapshot_fails_closed",
+    "passed": true
+  },
+  {
+    "case_id": "C05",
+    "group": "C",
+    "check": "immutable view valid after release",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rd15_immutable_view_valid_after_guard_release",
+    "passed": true
+  },
+  {
+    "case_id": "C06",
+    "group": "C",
+    "check": "explicit release blocks further protected read",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rl02_explicit_release_blocks_further_read",
+    "passed": true
+  },
+  {
+    "case_id": "C07",
+    "group": "C",
+    "check": "guard drop releases lock, view stays immutable",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rl01_guard_drop_releases_lock_and_handle_stays_immutable",
+    "passed": true
+  },
+  {
+    "case_id": "C08",
+    "group": "C",
+    "check": "one guard unlock cannot release another",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rl06_one_guard_unlock_cannot_release_another",
+    "passed": true
+  },
+  {
+    "case_id": "C09",
+    "group": "C",
+    "check": "interrupted read never counts complete",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rl08_interrupted_read_never_counted_as_complete",
+    "passed": true
+  },
+  {
+    "case_id": "C10",
+    "group": "C",
+    "check": "historical generation unavailable is explicit",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:fu01_path_gone_before_open_is_explicit_not_found",
+    "passed": true
+  },
+  {
+    "case_id": "C11",
+    "group": "C",
+    "check": "recreated inode fails closed",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:fu04_recreated_path_with_new_inode_fails_closed",
+    "passed": true
+  },
+  {
+    "case_id": "C12",
+    "group": "C",
+    "check": "same-name replacement rejected",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:fu05_same_name_generation_replacement_rejected",
+    "passed": true
+  },
+  {
+    "case_id": "C13",
+    "group": "C",
+    "check": "old FD is not current authority",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:fu06_old_fd_content_is_not_current_authority",
+    "passed": true
+  },
+  {
+    "case_id": "C14",
+    "group": "C",
+    "check": "old descriptor cannot mint receipt",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:fu07_old_descriptor_cannot_mint_current_receipt",
+    "passed": true
+  },
+  {
+    "case_id": "C15",
+    "group": "C",
+    "check": "child read-gen reports unavailable after GC",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:c15-read-gen-unavailable",
+    "passed": true
+  },
+  {
+    "case_id": "C16",
+    "group": "C",
+    "check": "child head reports current generation",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:c16-head-current",
+    "passed": true
+  },
+  {
+    "case_id": "C17",
+    "group": "C",
+    "check": "child shared-hold reaches acquisition phase",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:c17-shared-hold-phase",
+    "passed": true
+  },
+  {
+    "case_id": "C18",
+    "group": "C",
+    "check": "child release emits phase token",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:c18-release-phase",
+    "passed": true
+  },
+  {
+    "case_id": "C19",
+    "group": "C",
+    "check": "gate guard lifetime covers read",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "gate:Q-06-guard-lifetime-covers-read",
+    "passed": true
+  },
+  {
+    "case_id": "C20",
+    "group": "C",
+    "check": "gate released guard inert",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "gate:Q-07-released-guard-inert",
+    "passed": true
+  },
+  {
+    "case_id": "C21",
+    "group": "C",
+    "check": "gate historical generation no fallback",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "gate:Q-13-historical-generation-unavailable-no-fallback",
+    "passed": true
+  },
+  {
+    "case_id": "C22",
+    "group": "C",
+    "check": "gate missing pointer explicit",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "gate:Q-19-missing-pointer-explicit",
+    "passed": true
+  },
+  {
+    "case_id": "D01",
+    "group": "D",
+    "check": "writer exclusive refused while reader held",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rd04_writer_exclusive_lock_refused_while_reader_held",
+    "passed": true
+  },
+  {
+    "case_id": "D02",
+    "group": "D",
+    "check": "writer succeeds after reader release",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rd06_writer_succeeds_after_reader_release",
+    "passed": true
+  },
+  {
+    "case_id": "D03",
+    "group": "D",
+    "check": "pointer change blocked while reader held",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rq08_pointer_change_blocked_while_reader_held",
+    "passed": true
+  },
+  {
+    "case_id": "D04",
+    "group": "D",
+    "check": "commit with reader held is refused",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rc02_commit_with_reader_held_is_refused",
+    "passed": true
+  },
+  {
+    "case_id": "D05",
+    "group": "D",
+    "check": "long reader hold is never killed",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rc11_long_reader_hold_is_never_killed",
+    "passed": true
+  },
+  {
+    "case_id": "D06",
+    "group": "D",
+    "check": "wait policy never blocks unboundedly",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rc12_wait_policy_never_blocks_unboundedly",
+    "passed": true
+  },
+  {
+    "case_id": "D07",
+    "group": "D",
+    "check": "GC cannot enter during protected read",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:fu02_gc_cannot_enter_during_protected_read",
+    "passed": true
+  },
+  {
+    "case_id": "D08",
+    "group": "D",
+    "check": "quiescent store classifies ready",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:durable::quiescence::tests::quiescent_store_classifies_ready_without_waiting",
+    "passed": true
+  },
+  {
+    "case_id": "D09",
+    "group": "D",
+    "check": "exclusive lock held budget still rejects",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rc03_writer_lock_held_budget_still_rejects",
+    "passed": true
+  },
+  {
+    "case_id": "D10",
+    "group": "D",
+    "check": "rejection changes no pointer or index",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rc08_rc09_rc10_rejection_changes_nothing",
+    "passed": true
+  },
+  {
+    "case_id": "D11",
+    "group": "D",
+    "check": "reader blocks writer process",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:d11-reader-blocks-writer",
+    "passed": true
+  },
+  {
+    "case_id": "D12",
+    "group": "D",
+    "check": "reader exit admits writer process",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:d12-exit-admits-writer",
+    "passed": true
+  },
+  {
+    "case_id": "D13",
+    "group": "D",
+    "check": "gc blocked then admitted in sequence",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:d13-gc-blocked-then-admitted",
+    "passed": true
+  },
+  {
+    "case_id": "D14",
+    "group": "D",
+    "check": "exclusive probe contended code KLV-001",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:d14-exclusive-code",
+    "passed": true
+  },
+  {
+    "case_id": "D15",
+    "group": "D",
+    "check": "shared probe acquired when quiescent",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:d15-shared-acquired",
+    "passed": true
+  },
+  {
+    "case_id": "D16",
+    "group": "D",
+    "check": "gc process under reader emits KLV-001",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:d16-gc-contention",
+    "passed": true
+  },
+  {
+    "case_id": "D17",
+    "group": "D",
+    "check": "classify reader active with holder",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:d17-classify-reader-active",
+    "passed": true
+  },
+  {
+    "case_id": "D18",
+    "group": "D",
+    "check": "classify quiescent after holder exit",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:d18-classify-quiescent-after",
+    "passed": true
+  },
+  {
+    "case_id": "D19",
+    "group": "D",
+    "check": "two readers block maintenance process",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:d19-two-readers-block-gc",
+    "passed": true
+  },
+  {
+    "case_id": "D20",
+    "group": "D",
+    "check": "partial release keeps blocking",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:d20-partial-release",
+    "passed": true
+  },
+  {
+    "case_id": "D21",
+    "group": "D",
+    "check": "gate reader blocks maintenance",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "gate:Q-08-reader-blocks-maintenance",
+    "passed": true
+  },
+  {
+    "case_id": "D22",
+    "group": "D",
+    "check": "gate nonblocking deferral",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "gate:Q-11-nonblocking-deferral-classification",
+    "passed": true
+  },
+  {
+    "case_id": "E01",
+    "group": "E",
+    "check": "reader held GC refused",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rq01_reader_held_gc_refused",
+    "passed": true
+  },
+  {
+    "case_id": "E02",
+    "group": "E",
+    "check": "two readers GC refused",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rq02_two_readers_gc_refused",
+    "passed": true
+  },
+  {
+    "case_id": "E03",
+    "group": "E",
+    "check": "partial release keeps remaining reader blocking",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rq03_partial_release_keeps_remaining_reader_blocking",
+    "passed": true
+  },
+  {
+    "case_id": "E04",
+    "group": "E",
+    "check": "all released GC succeeds with evidence",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rq04_all_readers_released_gc_succeeds",
+    "passed": true
+  },
+  {
+    "case_id": "E05",
+    "group": "E",
+    "check": "empty pin set with held lock still blocks GC",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rq06_empty_pin_set_with_held_lock_still_blocks_gc",
+    "passed": true
+  },
+  {
+    "case_id": "E06",
+    "group": "E",
+    "check": "released guard cannot claim safe read",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rq07_released_guard_cannot_claim_safe_read",
+    "passed": true
+  },
+  {
+    "case_id": "E07",
+    "group": "E",
+    "check": "stale plan still rejected HRV-011",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rq09_stale_plan_still_rejected",
+    "passed": true
+  },
+  {
+    "case_id": "E08",
+    "group": "E",
+    "check": "unknown and foreign fail closed",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rq10_unknown_and_foreign_fail_closed",
+    "passed": true
+  },
+  {
+    "case_id": "E09",
+    "group": "E",
+    "check": "replay after GC stays idempotent",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rq11_replay_after_gc_stays_idempotent",
+    "passed": true
+  },
+  {
+    "case_id": "E10",
+    "group": "E",
+    "check": "failed maintenance changes no business state",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rq12_failed_maintenance_changes_no_business_state",
+    "passed": true
+  },
+  {
+    "case_id": "E11",
+    "group": "E",
+    "check": "gc process blocked under holder",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:e11-gc-blocked",
+    "passed": true
+  },
+  {
+    "case_id": "E12",
+    "group": "E",
+    "check": "gc process completes after release",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:e12-gc-completes",
+    "passed": true
+  },
+  {
+    "case_id": "E13",
+    "group": "E",
+    "check": "gc plan reports quiescent flag",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:e13-plan-quiescent",
+    "passed": true
+  },
+  {
+    "case_id": "E14",
+    "group": "E",
+    "check": "head survives gc process",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:e14-head-survives",
+    "passed": true
+  },
+  {
+    "case_id": "E15",
+    "group": "E",
+    "check": "gc outcome completed after readers leave",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:e15-gc-outcome",
+    "passed": true
+  },
+  {
+    "case_id": "E16",
+    "group": "E",
+    "check": "classify drives no unlink under reader",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:e16-no-unlink-under-reader",
+    "passed": true
+  },
+  {
+    "case_id": "E17",
+    "group": "E",
+    "check": "gate empty pins still block",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "gate:Q-09-empty-pins-still-block",
+    "passed": true
+  },
+  {
+    "case_id": "E18",
+    "group": "E",
+    "check": "gate quiescence predicates",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "gate:Q-10-quiescence-predicates",
+    "passed": true
+  },
+  {
+    "case_id": "E19",
+    "group": "E",
+    "check": "gate pressure never deletes history",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "gate:Q-12-reader-pressure-never-deletes-history",
+    "passed": true
+  },
+  {
+    "case_id": "E20",
+    "group": "E",
+    "check": "gate descriptor lifetime",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "gate:Q-16-descriptor-lifetime",
+    "passed": true
+  },
+  {
+    "case_id": "F01",
+    "group": "F",
+    "check": "reader normal exit releases lock",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rl03_reader_normal_exit_releases_lock",
+    "passed": true
+  },
+  {
+    "case_id": "F02",
+    "group": "F",
+    "check": "controlled SIGKILL releases shared lock",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rl04_controlled_sigkill_releases_shared_lock",
+    "passed": true
+  },
+  {
+    "case_id": "F03",
+    "group": "F",
+    "check": "duplicated descriptor keeps lock alive",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rl05_duplicated_descriptor_keeps_lock_alive",
+    "passed": true
+  },
+  {
+    "case_id": "F04",
+    "group": "F",
+    "check": "maintenance readmitted after reader crash",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rl07_maintenance_readmitted_after_reader_crash",
+    "passed": true
+  },
+  {
+    "case_id": "F05",
+    "group": "F",
+    "check": "dup-hold child reports retained then freed",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:xp08_duplicated_descriptor_lifecycle",
+    "passed": true
+  },
+  {
+    "case_id": "F06",
+    "group": "F",
+    "check": "controlled kill reaped by signal 9",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:xp06_controlled_sigkill_releases_lock",
+    "passed": true
+  },
+  {
+    "case_id": "F07",
+    "group": "F",
+    "check": "holder child reaches shared acquired",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:f07-holder-acquired",
+    "passed": true
+  },
+  {
+    "case_id": "F08",
+    "group": "F",
+    "check": "holder exit frees exclusive acquisition",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:f08-exit-frees",
+    "passed": true
+  },
+  {
+    "case_id": "F09",
+    "group": "F",
+    "check": "sigkill path gated honestly when disabled",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:f09-sigkill-gate",
+    "passed": true
+  },
+  {
+    "case_id": "F10",
+    "group": "F",
+    "check": "dup hold retains after original close",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:f10-dup-retained",
+    "passed": true
+  },
+  {
+    "case_id": "F11",
+    "group": "F",
+    "check": "dup hold frees after all descriptors close",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:f11-dup-freed",
+    "passed": true
+  },
+  {
+    "case_id": "F12",
+    "group": "F",
+    "check": "holder status reports held",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:f12-status-held",
+    "passed": true
+  },
+  {
+    "case_id": "F13",
+    "group": "F",
+    "check": "holder release reports released",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:f13-release-reported",
+    "passed": true
+  },
+  {
+    "case_id": "F14",
+    "group": "F",
+    "check": "holder quit emits bye",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:f14-quit-bye",
+    "passed": true
+  },
+  {
+    "case_id": "F15",
+    "group": "F",
+    "check": "two holders then gc blocked",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:f15-two-holders-gc",
+    "passed": true
+  },
+  {
+    "case_id": "F16",
+    "group": "F",
+    "check": "reaped holder leaves quiescent store",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:f16-reaped-quiescent",
+    "passed": true
+  },
+  {
+    "case_id": "F17",
+    "group": "F",
+    "check": "gate process coordination executed",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "gate:Q-17-reader-child-process-coordination",
+    "passed": true
+  },
+  {
+    "case_id": "F18",
+    "group": "F",
+    "check": "SIGKILL is process lifecycle not power loss",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rl04_controlled_sigkill_releases_shared_lock",
+    "passed": true
+  },
+  {
+    "case_id": "F19",
+    "group": "F",
+    "check": "descriptor inheritance code RQV-035 stable",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rl05_duplicated_descriptor_keeps_lock_alive",
+    "passed": true
+  },
+  {
+    "case_id": "F20",
+    "group": "F",
+    "check": "crash experiment stays behind explicit env gate",
+    "expected": "OK",
+    "verification_type": "STRUCTURAL",
+    "experiment": "source_contract",
+    "evidence_ref": "src:crash-env-gate",
+    "passed": true
+  },
+  {
+    "case_id": "G01",
+    "group": "G",
+    "check": "reader blocks GC near file budget",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rc01_reader_blocks_gc_near_file_budget",
+    "passed": true
+  },
+  {
+    "case_id": "G02",
+    "group": "G",
+    "check": "writer lock held budget still rejects",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rc03_writer_lock_held_budget_still_rejects",
+    "passed": true
+  },
+  {
+    "case_id": "G03",
+    "group": "G",
+    "check": "reader release allows GC",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rc04_reader_release_allows_gc",
+    "passed": true
+  },
+  {
+    "case_id": "G04",
+    "group": "G",
+    "check": "new commit after GC succeeds",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rc05_new_commit_after_gc_succeeds",
+    "passed": true
+  },
+  {
+    "case_id": "G05",
+    "group": "G",
+    "check": "no reclaimable candidate keeps rejection",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rc06_no_reclaimable_candidate_keeps_capacity_rejection",
+    "passed": true
+  },
+  {
+    "case_id": "G06",
+    "group": "G",
+    "check": "index sub-limit not bypassed",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rc07_index_sub_limit_is_not_bypassed",
+    "passed": true
+  },
+  {
+    "case_id": "G07",
+    "group": "G",
+    "check": "rejection changes nothing",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rc08_rc09_rc10_rejection_changes_nothing",
+    "passed": true
+  },
+  {
+    "case_id": "G08",
+    "group": "G",
+    "check": "wait policy has definite outcomes",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rc12_wait_policy_never_blocks_unboundedly",
+    "passed": true
+  },
+  {
+    "case_id": "G09",
+    "group": "G",
+    "check": "file budget exhaustion fails closed",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rc03_writer_lock_held_budget_still_rejects",
+    "passed": true
+  },
+  {
+    "case_id": "G10",
+    "group": "G",
+    "check": "quiescence ready outcome",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:durable::quiescence::tests::quiescent_store_classifies_ready_without_waiting",
+    "passed": true
+  },
+  {
+    "case_id": "G11",
+    "group": "G",
+    "check": "foreign owner identity invalid not capacity",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:durable::quiescence::tests::foreign_owner_is_identity_invalid_not_capacity",
+    "passed": true
+  },
+  {
+    "case_id": "G12",
+    "group": "G",
+    "check": "forbidden pressure code stable",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:durable::quiescence::tests::forbidden_pressure_code_is_stable",
+    "passed": true
+  },
+  {
+    "case_id": "G13",
+    "group": "G",
+    "check": "five outcome tokens present",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:durable::quiescence::tests::outcome_tokens_cover_the_five_spec_classes",
+    "passed": true
+  },
+  {
+    "case_id": "G14",
+    "group": "G",
+    "check": "legal GC reopen correct",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:fu08_reopen_after_legal_gc_is_correct",
+    "passed": true
+  },
+  {
+    "case_id": "G15",
+    "group": "G",
+    "check": "classify under reader is reader active",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:g15-classify-reader",
+    "passed": true
+  },
+  {
+    "case_id": "G16",
+    "group": "G",
+    "check": "classify after release is quiescent",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:g16-classify-quiescent",
+    "passed": true
+  },
+  {
+    "case_id": "G17",
+    "group": "G",
+    "check": "gate pressure non-claim",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "gate:Q-12-reader-pressure-never-deletes-history",
+    "passed": true
+  },
+  {
+    "case_id": "G18",
+    "group": "G",
+    "check": "1 MiB index sub-limit independent of lock state",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rc07_index_sub_limit_is_not_bypassed",
+    "passed": true
+  },
+  {
+    "case_id": "G19",
+    "group": "G",
+    "check": "hard budgets retained from P37",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rc03_writer_lock_held_budget_still_rejects",
+    "passed": true
+  },
+  {
+    "case_id": "G20",
+    "group": "G",
+    "check": "180 probe artifact present",
+    "expected": "PASS",
+    "verification_type": "EVIDENCE",
+    "experiment": "independent_artifact",
+    "evidence_ref": "artifact:probe-independent-180",
+    "passed": true
+  },
+  {
+    "case_id": "H01",
+    "group": "H",
+    "check": "same tx same material replays after blocked GC",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rr01_same_tx_same_material_replays_after_blocked_gc",
+    "passed": true
+  },
+  {
+    "case_id": "H02",
+    "group": "H",
+    "check": "different material still conflicts",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rr02_different_material_still_conflicts",
+    "passed": true
+  },
+  {
+    "case_id": "H03",
+    "group": "H",
+    "check": "permit history survives GC",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rr03_permit_reuse_rejected_after_gc",
+    "passed": true
+  },
+  {
+    "case_id": "H04",
+    "group": "H",
+    "check": "receipt identity stable across reopen",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rr04_receipt_identities_stable_after_reopen",
+    "passed": true
+  },
+  {
+    "case_id": "H05",
+    "group": "H",
+    "check": "unknown stays unknown",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rr05_ack_unknown_stays_unknown",
+    "passed": true
+  },
+  {
+    "case_id": "H06",
+    "group": "H",
+    "check": "V0 history not upgraded",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rr06_v0_history_not_upgraded",
+    "passed": true
+  },
+  {
+    "case_id": "H07",
+    "group": "H",
+    "check": "damaged head fails closed",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rr07_damaged_head_fails_closed",
+    "passed": true
+  },
+  {
+    "case_id": "H08",
+    "group": "H",
+    "check": "reads mint no fact",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rr08_read_mints_no_business_fact",
+    "passed": true
+  },
+  {
+    "case_id": "H09",
+    "group": "H",
+    "check": "session query matches recovery",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rr09_session_query_matches_recovery_index",
+    "passed": true
+  },
+  {
+    "case_id": "H10",
+    "group": "H",
+    "check": "replay and conflict preserved after blocked GC",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:xp15_replay_and_conflict_preserved",
+    "passed": true
+  },
+  {
+    "case_id": "H11",
+    "group": "H",
+    "check": "historical receipt query after GC",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:xp13_historical_receipt_query_after_gc",
+    "passed": true
+  },
+  {
+    "case_id": "H12",
+    "group": "H",
+    "check": "unknown identity stays unknown process-safe",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:xp14_unknown_identity_stays_unknown",
+    "passed": true
+  },
+  {
+    "case_id": "H13",
+    "group": "H",
+    "check": "child query found after GC",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:h13-query-found",
+    "passed": true
+  },
+  {
+    "case_id": "H14",
+    "group": "H",
+    "check": "child query unknown after GC",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:h14-query-unknown",
+    "passed": true
+  },
+  {
+    "case_id": "H15",
+    "group": "H",
+    "check": "child head after GC survives",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:h15-head-after-gc",
+    "passed": true
+  },
+  {
+    "case_id": "H16",
+    "group": "H",
+    "check": "child replay idempotency through index",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:h16-replay-index",
+    "passed": true
+  },
+  {
+    "case_id": "H17",
+    "group": "H",
+    "check": "gate replay no new fact",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "gate:Q-14-replay-after-blocked-gc-no-new-fact",
+    "passed": true
+  },
+  {
+    "case_id": "H18",
+    "group": "H",
+    "check": "gate ACK unknown discipline",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "gate:Q-15-ack-unknown-stays-unknown",
+    "passed": true
+  },
+  {
+    "case_id": "I01",
+    "group": "I",
+    "check": "final sandbox clean and quiescent",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:xp16_final_sandbox_is_clean_and_quiescent",
+    "passed": true
+  },
+  {
+    "case_id": "I02",
+    "group": "I",
+    "check": "path reopen after unlink fails",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:fu03_path_reopen_after_unlink_fails",
+    "passed": true
+  },
+  {
+    "case_id": "I03",
+    "group": "I",
+    "check": "held FD stays readable after unlink",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:fu03_path_reopen_after_unlink_fails",
+    "passed": true
+  },
+  {
+    "case_id": "I04",
+    "group": "I",
+    "check": "V0 session read reports decode failure",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rr06_v0_history_not_upgraded",
+    "passed": true
+  },
+  {
+    "case_id": "I05",
+    "group": "I",
+    "check": "foreign store process classification",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:xp09_foreign_lock_domain_is_independent",
+    "passed": true
+  },
+  {
+    "case_id": "I06",
+    "group": "I",
+    "check": "RQV forbidden claims unreachable",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rrv::tests::forbidden_reader_claims_remain_unreachable_tokens",
+    "passed": true
+  },
+  {
+    "case_id": "I07",
+    "group": "I",
+    "check": "gate registry contiguous",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "gate:Q-21-rqv-registry-contiguous",
+    "passed": true
+  },
+  {
+    "case_id": "I08",
+    "group": "I",
+    "check": "gate frozen surfaces untouched",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "gate:Q-24-frozen-surfaces-untouched",
+    "passed": true
+  },
+  {
+    "case_id": "I09",
+    "group": "I",
+    "check": "child continuity line protocol stable",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:i09-continuity",
+    "passed": true
+  },
+  {
+    "case_id": "I10",
+    "group": "I",
+    "check": "child read-gen failure exit code",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:i10-read-gen-exit",
+    "passed": true
+  },
+  {
+    "case_id": "I11",
+    "group": "I",
+    "check": "child gc failure exit code under reader",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:i11-gc-exit",
+    "passed": true
+  },
+  {
+    "case_id": "I12",
+    "group": "I",
+    "check": "child head failure on foreign store",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:i12-foreign-head",
+    "passed": true
+  },
+  {
+    "case_id": "I13",
+    "group": "I",
+    "check": "child classify output machine parseable",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:i13-classify-parseable",
+    "passed": true
+  },
+  {
+    "case_id": "I14",
+    "group": "I",
+    "check": "child query line format stable",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:i14-query-format",
+    "passed": true
+  },
+  {
+    "case_id": "I15",
+    "group": "I",
+    "check": "eight draft projections byte stable",
+    "expected": "PASS",
+    "verification_type": "EVIDENCE",
+    "experiment": "independent_artifact",
+    "evidence_ref": "artifact:projections",
+    "passed": true
+  },
+  {
+    "case_id": "I16",
+    "group": "I",
+    "check": "semantic coverage 180 probes",
+    "expected": "PASS",
+    "verification_type": "EVIDENCE",
+    "experiment": "independent_artifact",
+    "evidence_ref": "artifact:probe-semantic-180",
+    "passed": true
+  },
+  {
+    "case_id": "I17",
+    "group": "I",
+    "check": "verify.sh PASS",
+    "expected": "PASS",
+    "verification_type": "EVIDENCE",
+    "experiment": "independent_artifact",
+    "evidence_ref": "artifact:verify-sh",
+    "passed": true
+  },
+  {
+    "case_id": "I18",
+    "group": "I",
+    "check": "cargo lock md5 unchanged",
+    "expected": "PASS",
+    "verification_type": "EVIDENCE",
+    "experiment": "independent_artifact",
+    "evidence_ref": "artifact:cargo-lock",
+    "passed": true
+  },
+  {
+    "case_id": "J01",
+    "group": "J",
+    "check": "hostile isolation overclaim unreachable",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rrv::tests::forbidden_reader_claims_remain_unreachable_tokens",
+    "passed": true
+  },
+  {
+    "case_id": "J02",
+    "group": "J",
+    "check": "release readiness stays blocked",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:p38_matrix::tests::threat_matrix_has_32_unique_rows",
+    "passed": true
+  },
+  {
+    "case_id": "J03",
+    "group": "J",
+    "check": "fault rows carry real tests and blockers",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:p38_matrix::tests::fault_matrix_has_56_unique_rows_matching_rqv",
+    "passed": true
+  },
+  {
+    "case_id": "J04",
+    "group": "J",
+    "check": "gate governance non-claims",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "gate:Q-23-governance-non-claims",
+    "passed": true
+  },
+  {
+    "case_id": "J05",
+    "group": "J",
+    "check": "pressure never produces unsafe reclaim",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rc06_no_reclaimable_candidate_keeps_capacity_rejection",
+    "passed": true
+  },
+  {
+    "case_id": "J06",
+    "group": "J",
+    "check": "read completion is not authorization",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rr08_read_mints_no_business_fact",
+    "passed": true
+  },
+  {
+    "case_id": "J07",
+    "group": "J",
+    "check": "old descriptor authority confusion refused",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:fu06_old_fd_content_is_not_current_authority",
+    "passed": true
+  },
+  {
+    "case_id": "J08",
+    "group": "J",
+    "check": "reopen-by-path after unlink refused",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:fu03_path_reopen_after_unlink_fails",
+    "passed": true
+  },
+  {
+    "case_id": "J09",
+    "group": "J",
+    "check": "child exposes no production claim verb",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:j09-no-production-verb",
+    "passed": true
+  },
+  {
+    "case_id": "J10",
+    "group": "J",
+    "check": "child gc output is maintenance only",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:j10-gc-maintenance-only",
+    "passed": true
+  },
+  {
+    "case_id": "J11",
+    "group": "J",
+    "check": "child head never claims linearization",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:j11-no-linearization",
+    "passed": true
+  },
+  {
+    "case_id": "J12",
+    "group": "J",
+    "check": "child error vocabulary stays RQV/KLV/HRV",
+    "expected": "PASS",
+    "verification_type": "RUNTIME_PROCESS",
+    "experiment": "p38-reader-child",
+    "evidence_ref": "proc:j12-vocabulary",
+    "passed": true
+  },
+  {
+    "case_id": "J13",
+    "group": "J",
+    "check": "RQV-053 hostile isolation overclaim pinned",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rrv::tests::forbidden_reader_claims_remain_unreachable_tokens",
+    "passed": true
+  },
+  {
+    "case_id": "J14",
+    "group": "J",
+    "check": "RQV-054 production linearization overclaim pinned",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rrv::tests::forbidden_reader_claims_remain_unreachable_tokens",
+    "passed": true
+  },
+  {
+    "case_id": "J15",
+    "group": "J",
+    "check": "RQV-055 distributed lease overclaim pinned",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rrv::tests::forbidden_reader_claims_remain_unreachable_tokens",
+    "passed": true
+  },
+  {
+    "case_id": "J16",
+    "group": "J",
+    "check": "RQV-056 release readiness overclaim pinned",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:p38_matrix::tests::threat_matrix_has_32_unique_rows",
+    "passed": true
+  },
+  {
+    "case_id": "J17",
+    "group": "J",
+    "check": "frozen digest/opcode surfaces unchanged",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:p38_matrix::tests::dimensions_match_p38_contract",
+    "passed": true
+  },
+  {
+    "case_id": "J18",
+    "group": "J",
+    "check": "MSRV 1.89 declaration retained",
+    "expected": "PASS",
+    "verification_type": "RUNTIME",
+    "experiment": "reader_coordination_engine",
+    "evidence_ref": "test:rrv::tests::rqv_codes_are_contiguous_and_unique",
+    "passed": true
+  },
+  {
+    "case_id": "J19",
+    "group": "J",
+    "check": "probe self-check p38 count 12",
+    "expected": "PASS",
+    "verification_type": "EVIDENCE",
+    "experiment": "independent_artifact",
+    "evidence_ref": "artifact:probe-self-check",
+    "passed": true
+  },
+  {
+    "case_id": "J20",
+    "group": "J",
+    "check": "tamper self-check passes",
+    "expected": "PASS",
+    "verification_type": "EVIDENCE",
+    "experiment": "independent_artifact",
+    "evidence_ref": "artifact:tamper-self-check",
+    "passed": true
+  }
+]

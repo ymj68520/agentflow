@@ -1,0 +1,43 @@
+{
+  "checked_dimensions": [
+    "operation enum and id",
+    "record category",
+    "authority reference and proof",
+    "stream identity and head CAS",
+    "authority revision freshness",
+    "run/epoch scope",
+    "record material fingerprint",
+    "permit single-use index"
+  ],
+  "entry": "PermitConsumptionLedger::consume_and_append (the mechanical append is crate-internal)",
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive PCV vocabulary; OCV prefix retained for af-spec oracle validation; mechanical append_protected becomes crate-internal",
+    "directory": "docs/implementation/drafts/runtime-protected-append-binding-closure",
+    "draft_version": "P29 capability domains and operation-bound consumption over P28 permit closure",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P28",
+    "security_rationale": "test-only capability cannot elevate, operation binding is enforced at consumption, targets stay fresh and facts become idempotent",
+    "semantic_difference": "protected appends now require a typed request, live context, single-use ledger and sealed capability domain; commit targets pin revision/transaction/head",
+    "test_reference": "capability_domain / operation_consumption / rebind_matrix / commit_freshness"
+  },
+  "ratified": false,
+  "rejection_codes": {
+    "append_identity": "PCV-019",
+    "category": "PCV-014",
+    "operation_identity": "PCV-013",
+    "proof": "PCV-015",
+    "record_material": "PCV-016",
+    "run_epoch": "PCV-018",
+    "stale_revision": "PCV-017",
+    "stream_or_head": "PCV-020"
+  },
+  "schema": "agentflow.internal.capability-domain-consumption/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Operation-bound permit consumption"
+}

@@ -1,0 +1,1570 @@
+{
+  "schema": "agentflow.internal.commitment-permit-closure-oracle/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+  "generator_dependencies": [
+    "python3-stdlib"
+  ],
+  "case_count": 74,
+  "cases": [
+    {
+      "case_id": "CMT-01",
+      "case_type": "commitment-integrity",
+      "experiment": "A",
+      "title": "a full-width commitment carries 64 hex characters",
+      "source": "P22 task §3 full-width audit",
+      "input": {
+        "check": "full_width_is_64_hex"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CMT-02",
+      "case_type": "commitment-integrity",
+      "experiment": "A",
+      "title": "a 16-hex-char (64-bit) token is a truncated commitment",
+      "source": "P22 task §3 full-width audit",
+      "input": {
+        "check": "truncated_16_hex_rejected"
+      },
+      "expected": {
+        "expected_code": "CPC-001"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-001",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CMT-03",
+      "case_type": "commitment-integrity",
+      "experiment": "A",
+      "title": "two full digests sharing a prefix remain distinct at full width",
+      "source": "P22 task §3 full-width audit",
+      "input": {
+        "check": "synthetic_prefix_collision_distinct_full"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CMT-04",
+      "case_type": "commitment-integrity",
+      "experiment": "A",
+      "title": "length-prefixed framing prevents field-concatenation ambiguity",
+      "source": "P22 task §3 full-width audit",
+      "input": {
+        "check": "framing_length_prefixed"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CMT-05",
+      "case_type": "commitment-integrity",
+      "experiment": "A",
+      "title": "colons inside an append identity do not create ambiguous material",
+      "source": "P22 task §3 full-width audit",
+      "input": {
+        "check": "separator_in_append_identity_safe"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CMT-06",
+      "case_type": "commitment-integrity",
+      "experiment": "A",
+      "title": "long field values are fully framed, never silently cut",
+      "source": "P22 task §3 full-width audit",
+      "input": {
+        "check": "long_input_not_truncated"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CMT-07",
+      "case_type": "commitment-integrity",
+      "experiment": "A",
+      "title": "a legacy truncated key cannot be read as a full-width V2 key",
+      "source": "P22 task §3 full-width audit",
+      "input": {
+        "check": "version_v1_v2_distinct"
+      },
+      "expected": {
+        "expected_code": "CPC-003"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-003",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CMT-08",
+      "case_type": "commitment-integrity",
+      "experiment": "A",
+      "title": "an empty field changes the commitment rather than being ignored",
+      "source": "P22 task §3 full-width audit",
+      "input": {
+        "check": "empty_field_distinct_from_missing"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "BIN-01",
+      "case_type": "postcommit-binding",
+      "experiment": "B",
+      "title": "a V2 record key promises the full-width binding",
+      "source": "P22 task §4 version compatibility",
+      "input": {
+        "check": "committed_record_matches_binding"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "BIN-02",
+      "case_type": "postcommit-binding",
+      "experiment": "B",
+      "title": "re-binding a committed record to another action is rejected",
+      "source": "P22 task §4 version compatibility",
+      "input": {
+        "check": "post_commit_other_action"
+      },
+      "expected": {
+        "expected_code": "CPC-004"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-004",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "BIN-03",
+      "case_type": "postcommit-binding",
+      "experiment": "B",
+      "title": "a different intent breaks the committed commitment",
+      "source": "P22 task §4 version compatibility",
+      "input": {
+        "check": "post_commit_other_intent"
+      },
+      "expected": {
+        "expected_code": "CPC-004"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-004",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "BIN-04",
+      "case_type": "postcommit-binding",
+      "experiment": "B",
+      "title": "a P21 truncated key cannot authorize a new witness",
+      "source": "P22 task §4 version compatibility",
+      "input": {
+        "check": "legacy_key_under_new_gate"
+      },
+      "expected": {
+        "expected_code": "CPC-003"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-003",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "BIN-05",
+      "case_type": "postcommit-binding",
+      "experiment": "B",
+      "title": "a witness needs an underlying commit fact",
+      "source": "P22 task §4 version compatibility",
+      "input": {
+        "check": "witness_without_committed_material"
+      },
+      "expected": {
+        "expected_code": "CPC-005"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-005",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "BIN-06",
+      "case_type": "postcommit-binding",
+      "experiment": "B",
+      "title": "an append that never committed cannot verify a witness",
+      "source": "P22 task §4 version compatibility",
+      "input": {
+        "check": "staged_never_committed"
+      },
+      "expected": {
+        "expected_code": "CPC-005"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-005",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "BIN-07",
+      "case_type": "postcommit-binding",
+      "experiment": "B",
+      "title": "the same digest on another stream is not the same commitment",
+      "source": "P22 task §4 version compatibility",
+      "input": {
+        "check": "wrong_stream_same_digest"
+      },
+      "expected": {
+        "expected_code": "CPC-004"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-004",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "BIN-08",
+      "case_type": "postcommit-binding",
+      "experiment": "B",
+      "title": "the bound idempotency key enters the existing record digest chain",
+      "source": "P22 task §4 version compatibility",
+      "input": {
+        "check": "full_commitment_in_record_digest"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PER-01",
+      "case_type": "permit-consumption",
+      "experiment": "C",
+      "title": "a permit is issued only by the mandatory gate",
+      "source": "P22 task §6 store-scoped rules",
+      "input": {
+        "check": "permit_through_mandatory_gate"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PER-02",
+      "case_type": "permit-consumption",
+      "experiment": "C",
+      "title": "store B cannot consume a permit issued by store A",
+      "source": "P22 task §6 store-scoped rules",
+      "input": {
+        "check": "foreign_store_rejected"
+      },
+      "expected": {
+        "expected_code": "CPC-006"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-006",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PER-03",
+      "case_type": "permit-consumption",
+      "experiment": "C",
+      "title": "an identical action context does not unify two stores",
+      "source": "P22 task §6 store-scoped rules",
+      "input": {
+        "check": "same_action_different_store_rejected"
+      },
+      "expected": {
+        "expected_code": "CPC-006"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-006",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PER-04",
+      "case_type": "permit-consumption",
+      "experiment": "C",
+      "title": "one permit cannot drive two starts",
+      "source": "P22 task §6 store-scoped rules",
+      "input": {
+        "check": "double_consumption_rejected"
+      },
+      "expected": {
+        "expected_code": "CPC-007"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-007",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PER-05",
+      "case_type": "permit-consumption",
+      "experiment": "C",
+      "title": "competing consumers resolve through one CAS winner",
+      "source": "P22 task §6 store-scoped rules",
+      "input": {
+        "check": "two_consumers_single_winner"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PER-06",
+      "case_type": "permit-consumption",
+      "experiment": "C",
+      "title": "a modified run/context breaks the store binding",
+      "source": "P22 task §6 store-scoped rules",
+      "input": {
+        "check": "permit_context_modification"
+      },
+      "expected": {
+        "expected_code": "CPC-006"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-006",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PER-07",
+      "case_type": "permit-consumption",
+      "experiment": "C",
+      "title": "a stale expected version loses the CAS compare",
+      "source": "P22 task §6 store-scoped rules",
+      "input": {
+        "check": "stale_cas_version"
+      },
+      "expected": {
+        "expected_code": "MGV-009"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-009",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PER-08",
+      "case_type": "permit-consumption",
+      "experiment": "C",
+      "title": "an advanced owner generation invalidates the permit",
+      "source": "P22 task §6 store-scoped rules",
+      "input": {
+        "check": "stale_owner_fence"
+      },
+      "expected": {
+        "expected_code": "CPC-011"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-011",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PER-09",
+      "case_type": "permit-consumption",
+      "experiment": "C",
+      "title": "a lost consumption ACK is resolved by querying the ledger",
+      "source": "P22 task §6 store-scoped rules",
+      "input": {
+        "check": "permit_ack_loss_queryable"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PER-10",
+      "case_type": "permit-consumption",
+      "experiment": "C",
+      "title": "store identity derives from a stable label, not randomness",
+      "source": "P22 task §6 store-scoped rules",
+      "input": {
+        "check": "store_identity_deterministic"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "ATM-01",
+      "case_type": "atomicity",
+      "experiment": "D",
+      "title": "gate admission and recorder counter share the store owner",
+      "source": "P22 task §7 transaction boundary",
+      "input": {
+        "check": "gate_recorder_consistency"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "ATM-02",
+      "case_type": "atomicity",
+      "experiment": "D",
+      "title": "a lifecycle transition needs a matching permit track",
+      "source": "P22 task §7 transaction boundary",
+      "input": {
+        "check": "gate_machine_consistency"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "ATM-03",
+      "case_type": "atomicity",
+      "experiment": "D",
+      "title": "consumption without a machine transition is detectable",
+      "source": "P22 task §7 transaction boundary",
+      "input": {
+        "check": "permit_consumed_machine_unconfirmed"
+      },
+      "expected": {
+        "expected_code": "CPC-010"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-010",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "ATM-04",
+      "case_type": "atomicity",
+      "experiment": "D",
+      "title": "missing recorder state fails closed",
+      "source": "P22 task §7 transaction boundary",
+      "input": {
+        "check": "admit_without_recorder"
+      },
+      "expected": {
+        "expected_code": "CPC-009"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-009",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "ATM-05",
+      "case_type": "atomicity",
+      "experiment": "D",
+      "title": "protected action counters stay at zero without a permit",
+      "source": "P22 task §7 transaction boundary",
+      "input": {
+        "check": "no_permit_counter_zero"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "ATM-06",
+      "case_type": "atomicity",
+      "experiment": "D",
+      "title": "in-process CAS cannot claim cross-process atomicity",
+      "source": "P22 task §7 transaction boundary",
+      "input": {
+        "check": "model_atomicity_not_durable"
+      },
+      "expected": {
+        "expected_code": "CPC-019"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-019",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "ATM-07",
+      "case_type": "atomicity",
+      "experiment": "D",
+      "title": "the only supported claim is SINGLE_PROCESS_MODEL_ATOMICITY",
+      "source": "P22 task §7 transaction boundary",
+      "input": {
+        "check": "single_process_claim_only"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "ATM-08",
+      "case_type": "atomicity",
+      "experiment": "D",
+      "title": "redelivery never creates a second action track",
+      "source": "P22 task §7 transaction boundary",
+      "input": {
+        "check": "redelivery_single_logical_track"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LEG-01",
+      "case_type": "legacy-authority",
+      "experiment": "E",
+      "title": "the authorized: string alone cannot append a correction",
+      "source": "P22 task §8-10 authority closure",
+      "input": {
+        "check": "correction_string_not_authority"
+      },
+      "expected": {
+        "expected_code": "CPC-012"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-012",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LEG-02",
+      "case_type": "legacy-authority",
+      "experiment": "E",
+      "title": "CorrectionAuthority + append_correction_authorized works",
+      "source": "P22 task §8-10 authority closure",
+      "input": {
+        "check": "structured_correction_succeeds"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LEG-03",
+      "case_type": "legacy-authority",
+      "experiment": "E",
+      "title": "a correction proof for another stream is rejected",
+      "source": "P22 task §8-10 authority closure",
+      "input": {
+        "check": "correction_cross_stream"
+      },
+      "expected": {
+        "expected_code": "PBV-017"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-017",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LEG-04",
+      "case_type": "legacy-authority",
+      "experiment": "E",
+      "title": "a caller-created resolver grants no production authority",
+      "source": "P22 task §8-10 authority closure",
+      "input": {
+        "check": "hold_self_registration_not_production"
+      },
+      "expected": {
+        "expected_code": "CPC-013"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-013",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LEG-05",
+      "case_type": "legacy-authority",
+      "experiment": "E",
+      "title": "a place proof cannot release a hold",
+      "source": "P22 task §8-10 authority closure",
+      "input": {
+        "check": "hold_place_not_release"
+      },
+      "expected": {
+        "expected_code": "PBV-016"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LEG-06",
+      "case_type": "legacy-authority",
+      "experiment": "E",
+      "title": "a hold-A proof cannot authorize hold B",
+      "source": "P22 task §8-10 authority closure",
+      "input": {
+        "check": "hold_a_not_hold_b"
+      },
+      "expected": {
+        "expected_code": "PBV-016"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LEG-07",
+      "case_type": "legacy-authority",
+      "experiment": "E",
+      "title": "a generic authority verdict cannot confirm a cause",
+      "source": "P22 task §8-10 authority closure",
+      "input": {
+        "check": "incident_generic_verdict_closed"
+      },
+      "expected": {
+        "expected_code": "CPC-014"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-014",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LEG-08",
+      "case_type": "legacy-authority",
+      "experiment": "E",
+      "title": "identity-bound incident cause verification works",
+      "source": "P22 task §8-10 authority closure",
+      "input": {
+        "check": "incident_bound_evidence_succeeds"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LEG-09",
+      "case_type": "legacy-authority",
+      "experiment": "E",
+      "title": "self-consistent-only evidence cannot drive a repair",
+      "source": "P22 task §8-10 authority closure",
+      "input": {
+        "check": "repair_generic_verdict_insufficient"
+      },
+      "expected": {
+        "expected_code": "AHV-016"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AHV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LEG-10",
+      "case_type": "legacy-authority",
+      "experiment": "E",
+      "title": "the audit plane cannot issue EffectGrant",
+      "source": "P22 task §8-10 authority closure",
+      "input": {
+        "check": "audit_never_grants_effect"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-01",
+      "case_type": "recovery-refinement",
+      "experiment": "F",
+      "title": "an audit commit fact does not imply an action start fact",
+      "source": "P22 task §11 fact separation",
+      "input": {
+        "check": "audit_commit_is_not_start"
+      },
+      "expected": {
+        "expected_code": "CPC-016"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-02",
+      "case_type": "recovery-refinement",
+      "experiment": "F",
+      "title": "admission and invocation are separate plane states",
+      "source": "P22 task §11 fact separation",
+      "input": {
+        "check": "admission_is_not_invocation"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-03",
+      "case_type": "recovery-refinement",
+      "experiment": "F",
+      "title": "a start does not imply an observed outcome",
+      "source": "P22 task §11 fact separation",
+      "input": {
+        "check": "invocation_is_not_outcome"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-04",
+      "case_type": "recovery-refinement",
+      "experiment": "F",
+      "title": "an audit commit ACK loss is classified by its source plane",
+      "source": "P22 task §11 fact separation",
+      "input": {
+        "check": "audit_ack_loss"
+      },
+      "expected": {
+        "expected_code": "CPC-017"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-017",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-05",
+      "case_type": "recovery-refinement",
+      "experiment": "F",
+      "title": "an admission ACK loss differs from an audit ACK loss",
+      "source": "P22 task §11 fact separation",
+      "input": {
+        "check": "admission_ack_loss"
+      },
+      "expected": {
+        "expected_code": "CPC-017"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-017",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-06",
+      "case_type": "recovery-refinement",
+      "experiment": "F",
+      "title": "a start ACK loss never means not-started",
+      "source": "P22 task §11 fact separation",
+      "input": {
+        "check": "invocation_ack_loss"
+      },
+      "expected": {
+        "expected_code": "CPC-017"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-017",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-07",
+      "case_type": "recovery-refinement",
+      "experiment": "F",
+      "title": "an outcome ACK loss keeps OUTCOME_UNKNOWN",
+      "source": "P22 task §11 fact separation",
+      "input": {
+        "check": "outcome_ack_loss_unknown"
+      },
+      "expected": {
+        "expected_code": "CPC-018"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-018",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-08",
+      "case_type": "recovery-refinement",
+      "experiment": "F",
+      "title": "unobservable is not equivalent to did-not-happen",
+      "source": "P22 task §11 fact separation",
+      "input": {
+        "check": "unknown_never_not_applied"
+      },
+      "expected": {
+        "expected_code": "CPC-018"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-018",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-09",
+      "case_type": "recovery-refinement",
+      "experiment": "F",
+      "title": "owner takeover cannot clear an UNKNOWN outcome",
+      "source": "P22 task §11 fact separation",
+      "input": {
+        "check": "takeover_preserves_unknown"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-10",
+      "case_type": "recovery-refinement",
+      "experiment": "F",
+      "title": "C07 is audit-committed with admission not yet verified",
+      "source": "P22 task §11 fact separation",
+      "input": {
+        "check": "p21_c07_refined"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DUR-01",
+      "case_type": "durable-candidates",
+      "experiment": "G",
+      "title": "D-A commits proof/admission/start in one model transaction",
+      "source": "P22 task §12 simulation",
+      "input": {
+        "check": "da_single_transaction_model"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DUR-02",
+      "case_type": "durable-candidates",
+      "experiment": "G",
+      "title": "D-A leaves no partial state on a pre-commit crash",
+      "source": "P22 task §12 simulation",
+      "input": {
+        "check": "da_crash_before_commit"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DUR-03",
+      "case_type": "durable-candidates",
+      "experiment": "G",
+      "title": "D-A committed state survives redelivery idempotently",
+      "source": "P22 task §12 simulation",
+      "input": {
+        "check": "da_crash_after_commit"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DUR-04",
+      "case_type": "durable-candidates",
+      "experiment": "G",
+      "title": "D-B split stores exhibit a real non-atomic window",
+      "source": "P22 task §12 simulation",
+      "input": {
+        "check": "db_partial_commit_window"
+      },
+      "expected": {
+        "expected_code": "CPC-019"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-019",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DUR-05",
+      "case_type": "durable-candidates",
+      "experiment": "G",
+      "title": "D-B stale writers are rejected by revision/fence",
+      "source": "P22 task §12 simulation",
+      "input": {
+        "check": "db_stale_writer"
+      },
+      "expected": {
+        "expected_code": "CPC-011"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-011",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DUR-06",
+      "case_type": "durable-candidates",
+      "experiment": "G",
+      "title": "D-B cannot assume both stores always commit",
+      "source": "P22 task §12 simulation",
+      "input": {
+        "check": "db_inconsistent_recovery"
+      },
+      "expected": {
+        "expected_code": "CPC-019"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-019",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DUR-07",
+      "case_type": "durable-candidates",
+      "experiment": "G",
+      "title": "D-C redelivery reuses the logical action identity",
+      "source": "P22 task §12 simulation",
+      "input": {
+        "check": "dc_outbox_redelivery"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DUR-08",
+      "case_type": "durable-candidates",
+      "experiment": "G",
+      "title": "D-C without provider idempotency stays UNKNOWN",
+      "source": "P22 task §12 simulation",
+      "input": {
+        "check": "dc_unknown_blocks_blind_retry"
+      },
+      "expected": {
+        "expected_code": "CPC-018"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-018",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DUR-09",
+      "case_type": "durable-candidates",
+      "experiment": "G",
+      "title": "none of the simulations is a production durable transaction",
+      "source": "P22 task §12 simulation",
+      "input": {
+        "check": "no_production_durable_claim"
+      },
+      "expected": {
+        "expected_code": "CPC-020"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-020",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "DUR-10",
+      "case_type": "durable-candidates",
+      "experiment": "G",
+      "title": "the outbox candidate never becomes a canonical journal",
+      "source": "P22 task §12 simulation",
+      "input": {
+        "check": "outbox_not_second_journal"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-01",
+      "case_type": "governance",
+      "experiment": "H",
+      "title": "22 events / 11 commands / 13 opcodes / 5 decisions stay frozen",
+      "source": "P22 task §23 maturity discipline",
+      "input": {
+        "check": "frozen_vocabulary"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-02",
+      "case_type": "governance",
+      "experiment": "H",
+      "title": "no fifteenth HashV1 domain is registered",
+      "source": "P22 task §23 maturity discipline",
+      "input": {
+        "check": "fourteen_domains_unchanged"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-03",
+      "case_type": "governance",
+      "experiment": "H",
+      "title": "the alignment patch stays review-only",
+      "source": "P22 task §23 maturity discipline",
+      "input": {
+        "check": "p17_patch_blocked"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-04",
+      "case_type": "governance",
+      "experiment": "H",
+      "title": "RATIFIED decisions remain zero",
+      "source": "P22 task §23 maturity discipline",
+      "input": {
+        "check": "ratified_zero"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-05",
+      "case_type": "governance",
+      "experiment": "H",
+      "title": "no machine registration occurs",
+      "source": "P22 task §23 maturity discipline",
+      "input": {
+        "check": "machine_registered_zero"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-06",
+      "case_type": "governance",
+      "experiment": "H",
+      "title": "production durable atomicity has no constructor",
+      "source": "P22 task §23 maturity discipline",
+      "input": {
+        "check": "production_durable_blocked"
+      },
+      "expected": {
+        "expected_code": "CPC-020"
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-020",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-07",
+      "case_type": "governance",
+      "experiment": "H",
+      "title": "external exactly-once remains unverified",
+      "source": "P22 task §23 maturity discipline",
+      "input": {
+        "check": "external_exactly_once_unverified"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-08",
+      "case_type": "governance",
+      "experiment": "H",
+      "title": "readiness stays at RELEASE_BLOCKED",
+      "source": "P22 task §23 maturity discipline",
+      "input": {
+        "check": "release_gate_closed"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-09",
+      "case_type": "governance",
+      "experiment": "H",
+      "title": "P12-P21 oracle corpora keep their case counts",
+      "source": "P22 task §23 maturity discipline",
+      "input": {
+        "check": "historical_oracles_unchanged"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-10",
+      "case_type": "governance",
+      "experiment": "H",
+      "title": "DISTRIBUTED_PERMIT_SINGLE_USE is never a supported claim",
+      "source": "P22 task §23 maturity discipline",
+      "input": {
+        "check": "distributed_single_use_not_claimed"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/commitment-permit-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P22 invariants and the CPC vocabulary; full-width commitment recomputed independently; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    }
+  ]
+}

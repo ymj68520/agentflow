@@ -1,0 +1,42 @@
+{
+  "actual_test": "sw01..sw10 / local_single_writer",
+  "approval_status": "INTERNAL_DRAFT",
+  "claim_boundary": "LOCAL_COOPERATIVE_SINGLE_WRITER_VERIFIED",
+  "evidence_level": "LOCAL_COOPERATIVE_SINGLE_WRITER_VERIFIED",
+  "experiment_type": "single_writer",
+  "freeze_eligibility": "BLOCKED",
+  "mechanism": [
+    "O_CREAT|O_EXCL lock acquisition",
+    "validated ownership record",
+    "monotonic LocalWriterEpoch",
+    "supervisor-confirmed stale takeover"
+  ],
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive LCR-001..048; DLV and all earlier families retained; no new external dependency and Cargo.lock byte-identical",
+    "directory": "docs/implementation/drafts/runtime-local-durable-prototype",
+    "draft_version": "P34 controlled crash recovery over P33 local durable prototype",
+    "evidence_level": "CONTROLLED_CHILD_TERMINATION_OBSERVED",
+    "phase": "P33",
+    "security_rationale": "only owned supervised children are signalled; recovery never invents facts; same-UID hostile processes remain an open threat",
+    "semantic_difference": "adds supervised child termination, deterministic phase barriers, commit/ACK uncertainty classification and cooperative single-writer epoch fencing",
+    "test_reference": "sw01..sw10 / local_single_writer"
+  },
+  "ratified": false,
+  "schema": "agentflow.internal.local-crash-recovery/1-draft",
+  "single_writer_exclusivity_verified": true,
+  "source_rule": "P34 spec §7",
+  "stale_epoch_rejected": "LCR-033",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Cooperative single writer and epoch fencing",
+  "unsupported_claims": [
+    "HOSTILE_LOCAL_PROCESS_TAMPERING_PREVENTED",
+    "CROSS_PROCESS_PRODUCTION_AUTHORITY_VERIFIED"
+  ],
+  "writer_epoch_fencing_verified": true
+}

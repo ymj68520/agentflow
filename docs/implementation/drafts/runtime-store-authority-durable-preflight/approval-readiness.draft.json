@@ -1,0 +1,49 @@
+{
+  "allowed_claims": [
+    "STORE_AUTHORITY_PROVENANCE_MODEL_VERIFIED",
+    "LEDGER_OWNERSHIP_MODEL_VERIFIED",
+    "STORE_LIFECYCLE_INVARIANTS_VERIFIED",
+    "REPAIR_OPERATION_AUTHORIZATION_MODEL_VERIFIED",
+    "LEGAL_HOLD_TRUST_BOUNDARY_TESTED",
+    "COMMITMENT_CANONICALIZATION_MODEL_VERIFIED",
+    "DURABLE_CANDIDATES_COMPARATIVELY_ASSESSED",
+    "RELEASE_SECURITY_SURFACE_TESTED"
+  ],
+  "conformance_frozen": 0,
+  "field_closed": 0,
+  "forbidden_claims": [
+    "PRODUCTION_STORE_AUTHORITY_VERIFIED",
+    "PRODUCTION_DURABLE_LEDGER_VERIFIED",
+    "DISTRIBUTED_SINGLE_USE_PERMIT_VERIFIED",
+    "PRODUCTION_DURABLE_ATOMICITY_VERIFIED",
+    "EXTERNAL_EXACTLY_ONCE_VERIFIED",
+    "RUNTIME_WIRE_FROZEN"
+  ],
+  "machine_registered": 0,
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "execute_repair closed behind RepairAuthorityProof; store registry is test-only",
+    "directory": "docs/implementation/drafts/runtime-commitment-permit-closure",
+    "draft_version": "P23 provenance over P22 closure",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P22",
+    "security_rationale": "label is not authority; generic verdict is not repair authority; model is not durable production",
+    "semantic_difference": "store identity provenance, operation repair proofs, canonical commitment parsing, conditional durable decision"
+  },
+  "prototype_contract_fields": 15,
+  "ratified": false,
+  "ratified_decisions": 0,
+  "release_readiness": "RELEASE_BLOCKED",
+  "schema": "agentflow.internal.store-authority-durable-preflight/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "P23 approval readiness",
+  "vocabulary_range": {
+    "first": "SAV-001",
+    "last": "SAV-024"
+  }
+}

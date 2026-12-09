@@ -1,0 +1,71 @@
+{
+  "edge_identity_complete": false,
+  "edge_identity_component_audits": [
+    {
+      "blocker": "normative edge-kind taxonomy and an edge-record AFIDL field are both absent",
+      "component": "dependency_kind",
+      "conflict_semantics": "undefined: no machine vocabulary exists to express a kind conflict",
+      "current_rust_representation": "edges are produced only from ComputationBody::CallSubflow leaves; the kind is implicit in the single producer",
+      "identity_participation": "UNDECIDED (P16) -> BLOCKED (P17)",
+      "machine_field_source": "no field on LockGraphEdge (only target: DigestRefValue, dependencies: Vec<DigestRefValue>)",
+      "normalization_implication": "undecided components must be presumed distinct; no formal dedup across kinds",
+      "normative_source": "UNSPECIFIED: v6 §24.2 freezes the resolver shape but names no edge-kind taxonomy for subflow dependencies",
+      "semantic_effect": "would distinguish dependency semantics if multiple edge-producing bodies ever exist",
+      "source_kind": "UNSPECIFIED",
+      "status": "BLOCKED_MISSING_SOURCE"
+    },
+    {
+      "blocker": "agentflow.resolver-semantics@1 package machine definition is unmaterialized",
+      "component": "resolution_constraints",
+      "conflict_semantics": "two constraint sets resolving to the same pinned digest are observationally equal today; divergent pins are already distinct edges",
+      "current_rust_representation": "the chosen DigestRefValue pin is the only resolver output that reaches identity; eligible/yank/revoke inputs are NOT_IMPLEMENTED",
+      "identity_participation": "UNDECIDED (P16) -> BLOCKED (P17)",
+      "machine_field_source": "no field on LockGraphEdge; only the post-resolution pin survives",
+      "normalization_implication": "input constraints must not be presumed equal merely because outputs match; formal closure needs the resolver contract",
+      "normative_source": "SOURCE_EXPLICIT (prose): v6 §24.2 ties resolution to eligible-version selection, but the package resolver machinery has no materialized machine definition in this repository (see lockgraph.rs module docs)",
+      "semantic_effect": "constraints influence resolver selection before pinning; after pinning, the exact digest is the identity, not the constraint",
+      "source_kind": "SOURCE_EXPLICIT",
+      "status": "BLOCKED_MISSING_SOURCE"
+    },
+    {
+      "blocker": "normative qualifier source and machine representation both missing",
+      "component": "semantic_qualifiers",
+      "conflict_semantics": "undefined",
+      "current_rust_representation": "absent; no qualifier-bearing edge exists in the current IR model",
+      "identity_participation": "UNDECIDED (P16) -> BLOCKED (P17)",
+      "machine_field_source": "no field on LockGraphEdge or the CALL_SUBFLOW body",
+      "normalization_implication": "undecided qualifiers block any formal equivalence class beyond exact digest identity",
+      "normative_source": "UNSPECIFIED: no normative qualifier vocabulary for dependency edges was located",
+      "semantic_effect": "unknown — cannot claim inclusion or exclusion without a source",
+      "source_kind": "UNSPECIFIED",
+      "status": "BLOCKED_MISSING_SOURCE"
+    },
+    {
+      "blocker": "none for the edge-record exclusion; the upstream IR identity already accounts for the declaration",
+      "component": "source_declaration",
+      "conflict_semantics": "declaration divergence is detected via the semantic-ir digest, not via an edge field",
+      "current_rust_representation": "LockGraph content_address frames digest pins exclusively; the declaration shapes the document's own SemanticIrDigest upstream",
+      "identity_participation": "UNDECIDED (P16) -> EXCLUDED_FROM_EDGE_RECORD (P17)",
+      "machine_field_source": "the declaration lives in the SemanticIrDocument; the edge record stores only the resolved pin",
+      "normalization_implication": "edge-level NORMALIZE may ignore declaration multiplicity only inside the exact-pin equivalence class",
+      "normative_source": "SOURCE_DERIVED: Phase 3D derives every edge from a CALL_SUBFLOW computation + ContractRefEntry (af-ir/src/subflow.rs)",
+      "semantic_effect": "different declarations produce different root IR documents and therefore different digests, even when resolved edge sets match (P16 G-A/G-B)",
+      "source_kind": "SOURCE_DERIVED",
+      "status": "EXCLUDED_WITH_EVIDENCE"
+    }
+  ],
+  "normalize_safety_precondition": "undecided components must never be presumed equal",
+  "p16_projection_modified": false,
+  "p17_undecided_components": [
+    "dependency_kind",
+    "resolution_constraints",
+    "semantic_qualifiers"
+  ],
+  "ratified": false,
+  "schema": "agentflow.internal.edge-identity-audit/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ]
+}

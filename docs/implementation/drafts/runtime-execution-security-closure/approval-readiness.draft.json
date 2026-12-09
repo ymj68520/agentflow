@@ -1,0 +1,46 @@
+{
+  "allowed_claims": [
+    "COMMIT_FRESHNESS_MANDATORY_MODEL_VERIFIED",
+    "REPAIR_SINGLE_TRANSACTION_PATH_VERIFIED",
+    "COMMITMENT_PRODUCER_PARSER_CLOSED",
+    "GRANT_POLICY_COMMIT_AUTHORITY_MODEL_VERIFIED",
+    "EXECUTION_RECOVERY_INVARIANTS_VERIFIED",
+    "RELEASE_SECURITY_SURFACE_TESTED"
+  ],
+  "conformance_frozen": 0,
+  "field_closed": 0,
+  "forbidden_claims": [
+    "PRODUCTION_STORE_AUTHORITY_VERIFIED",
+    "PRODUCTION_DURABLE_ATOMICITY_VERIFIED",
+    "PRODUCTION_AUTHORITY_LINEARIZATION_VERIFIED",
+    "DURABLE_BACKEND_APPROVED",
+    "EXTERNAL_EXACTLY_ONCE_VERIFIED",
+    "RUNTIME_WIRE_FROZEN"
+  ],
+  "machine_registered": 0,
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive ECV vocabulary; historical String/flat APIs retained read-only or as delegating shims",
+    "directory": "docs/implementation/drafts/runtime-authority-freshness-repair-transaction",
+    "draft_version": "P26 mandatory closure over P25 optional freshness",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P25",
+    "security_rationale": "no release-reachable protected commit can bypass freshness, the transactional repair core or canonical commitment",
+    "semantic_difference": "freshness becomes mandatory, repair has one write path, commitment is canonical, grant/policy checked at commit"
+  },
+  "ratified": false,
+  "ratified_decisions": 0,
+  "release_readiness": "RELEASE_BLOCKED",
+  "schema": "agentflow.internal.execution-security-closure/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "P26 approval readiness",
+  "vocabulary_range": {
+    "first": "ECV-001",
+    "last": "ECV-024"
+  }
+}

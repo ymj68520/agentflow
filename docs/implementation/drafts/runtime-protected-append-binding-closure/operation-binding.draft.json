@@ -1,0 +1,43 @@
+{
+  "operations": [
+    "RepairBackfill -> AUDIT_BACKFILL",
+    "Correction -> AUDIT_CORRECTION",
+    "PreActionDurable -> PRE_ACTION_DURABLE"
+  ],
+  "pc_cases": [
+    "PC-01 repair->correction",
+    "PC-02 correction->pre-action",
+    "PC-03 pre-action->repair",
+    "PC-05 foreign stream",
+    "PC-09 stale revision",
+    "PC-10 ACK-loss idempotent redelivery"
+  ],
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive PAV vocabulary; PAV/TBV/ECV and all earlier families retained; test fixtures route through registry handles",
+    "directory": "docs/implementation/drafts/runtime-trusted-boundary-transaction",
+    "draft_version": "P28 protected permit and full-binding closure over P27 trusted boundary",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P27",
+    "security_rationale": "self-authorization, cross-category permits and encoding-only protected commits can no longer succeed",
+    "semantic_difference": "string-only permit factory removed; protected model commits require target-bound full binding verification",
+    "test_reference": "protected_permit / full_binding_commit / protected_identity_matrix"
+  },
+  "ratified": false,
+  "rejection_codes": {
+    "category_mismatch": "PAV-008",
+    "foreign_operation": "PAV-009",
+    "foreign_proof": "PAV-011",
+    "foreign_run_epoch": "PAV-012",
+    "foreign_stream": "PAV-010",
+    "stale_revision_replay": "PAV-013"
+  },
+  "schema": "agentflow.internal.protected-append-binding-closure/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Operation-scoped append binding"
+}

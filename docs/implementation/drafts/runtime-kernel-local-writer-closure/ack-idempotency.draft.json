@@ -1,0 +1,22 @@
+{
+  "actual_test": "TK-07/09/10, KL-12, gate R-15",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "ack_lost_classification": "PUBLISHED_ACK_UNKNOWN",
+    "not_applied_inference_rejected": "LCR MissingAckInferredNotApplied",
+    "resubmit_semantics": "monotonic new generation, latest pointer recoverable"
+  },
+  "evidence_level": "RUNTIME",
+  "evidence_type": "runtime_fault_injection_and_classification",
+  "previous_draft": null,
+  "projection": "ack-idempotency",
+  "residual_blocker": "no exactly-once claim at the file-store layer (EXTERNAL_EXACTLY_ONCE blocked)",
+  "source_rule": "INV-P35-05 ACK UNKNOWN stays query-only; never inferred NOT_APPLIED",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

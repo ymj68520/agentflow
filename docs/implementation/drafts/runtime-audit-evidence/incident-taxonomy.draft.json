@@ -1,0 +1,76 @@
+{
+  "incident_kinds": [
+    {
+      "kind": "RuntimeInvariantViolation",
+      "plane": "RUNTIME_PROTOCOL_INCIDENT",
+      "wire_enum_registered": false
+    },
+    {
+      "kind": "JournalSemanticMismatch",
+      "plane": "RUNTIME_PROTOCOL_INCIDENT",
+      "wire_enum_registered": false
+    },
+    {
+      "kind": "ProtocolConflict",
+      "plane": "RUNTIME_PROTOCOL_INCIDENT",
+      "wire_enum_registered": false
+    },
+    {
+      "kind": "CommandConflict",
+      "plane": "RUNTIME_PROTOCOL_INCIDENT",
+      "wire_enum_registered": false
+    },
+    {
+      "kind": "ArtifactIntegrityViolation",
+      "plane": "RUNTIME_PROTOCOL_INCIDENT",
+      "wire_enum_registered": false
+    },
+    {
+      "kind": "DurabilityInvariantViolation",
+      "plane": "RUNTIME_PROTOCOL_INCIDENT",
+      "wire_enum_registered": false
+    },
+    {
+      "kind": "SecurityGateFailure",
+      "plane": "RUNTIME_PROTOCOL_INCIDENT",
+      "wire_enum_registered": false
+    },
+    {
+      "kind": "CompatibilityIncident",
+      "plane": "RUNTIME_PROTOCOL_INCIDENT",
+      "wire_enum_registered": false
+    },
+    {
+      "kind": "StorageIncident",
+      "plane": "PLATFORM_DEGRADATION",
+      "wire_enum_registered": false
+    },
+    {
+      "kind": "AuditIntegrityIncident",
+      "plane": "RUNTIME_PROTOCOL_INCIDENT",
+      "wire_enum_registered": false
+    }
+  ],
+  "progression": "Detected -> OperationalGateHalted -> Investigation/Recovery; never a synthetic workflow failure or reducer mutation",
+  "projection_views": [
+    "Outcome",
+    "Conditions",
+    "Incidents",
+    "Recovery Status/Cause"
+  ],
+  "ratified": false,
+  "schema": "agentflow.internal.incident-taxonomy/1-draft",
+  "six_planes": [
+    "SEMANTIC_FAILURE",
+    "CONTROL_TERMINATION",
+    "RECOVERY_STATE",
+    "OPERATIONAL_CONDITION",
+    "RUNTIME_PROTOCOL_INCIDENT",
+    "PLATFORM_DEGRADATION"
+  ],
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ]
+}

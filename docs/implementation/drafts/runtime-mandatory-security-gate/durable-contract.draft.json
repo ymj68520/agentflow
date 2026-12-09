@@ -1,0 +1,121 @@
+{
+  "atomicity_options": [
+    {
+      "description": "single durable transaction commits admission and action state atomically",
+      "option": "D-A",
+      "status": "DURABLE_CONTRACT_CANDIDATE"
+    },
+    {
+      "description": "separate audit and action stores with immutable correlation, idempotency and fail-closed recovery",
+      "option": "D-B",
+      "status": "DURABLE_CONTRACT_CANDIDATE"
+    },
+    {
+      "description": "journal/action outbox with explicit intent, transitions and reconciliation; never a second canonical journal",
+      "option": "D-C",
+      "status": "DURABLE_CONTRACT_CANDIDATE"
+    }
+  ],
+  "blocked_claims": [
+    "PRODUCTION_DURABLE_ATOMICITY_VERIFIED",
+    "PRODUCTION_AUTHORITY_LINEARIZATION_VERIFIED",
+    "EXTERNAL_EXACTLY_ONCE_VERIFIED"
+  ],
+  "field_candidates": [
+    {
+      "field": "run_id",
+      "rationale": "bound in proof, witness and pre-commit material",
+      "status": "MODEL_VERIFIED"
+    },
+    {
+      "field": "execution_epoch",
+      "rationale": "bound across the full admission chain",
+      "status": "MODEL_VERIFIED"
+    },
+    {
+      "field": "owner_generation_fence",
+      "rationale": "model fence exists; cross-process fencing needs a durable owner store",
+      "status": "DURABLE_CONTRACT_CANDIDATE"
+    },
+    {
+      "field": "protected_action_id",
+      "rationale": "single logical track in the transition store",
+      "status": "MODEL_VERIFIED"
+    },
+    {
+      "field": "exact_intent_digest",
+      "rationale": "committed through the pre-commit binding",
+      "status": "MODEL_VERIFIED"
+    },
+    {
+      "field": "authority_proof_reference",
+      "rationale": "proof id recorded on the transition record",
+      "status": "MODEL_VERIFIED"
+    },
+    {
+      "field": "authority_revision",
+      "rationale": "revalidated at admission and recovery",
+      "status": "MODEL_VERIFIED"
+    },
+    {
+      "field": "audit_binding_reference",
+      "rationale": "in-memory commitment; durable persistence is unbuilt",
+      "status": "DURABLE_CONTRACT_CANDIDATE"
+    },
+    {
+      "field": "stream_seq_record_digest",
+      "rationale": "committed in the model stream only",
+      "status": "DURABLE_CONTRACT_CANDIDATE"
+    },
+    {
+      "field": "commit_generation",
+      "rationale": "monotonic in-process; no durable transaction log",
+      "status": "DURABLE_CONTRACT_CANDIDATE"
+    },
+    {
+      "field": "admission_state",
+      "rationale": "CAS store is single-process; durable admission ledger missing",
+      "status": "DURABLE_CONTRACT_CANDIDATE"
+    },
+    {
+      "field": "action_start_state",
+      "rationale": "lifecycle state has no durable snapshot contract",
+      "status": "DURABLE_CONTRACT_CANDIDATE"
+    },
+    {
+      "field": "outcome_or_unknown",
+      "rationale": "external outcome reconciliation contract does not exist",
+      "status": "BLOCKED_MISSING_MACHINE_CONTRACT"
+    },
+    {
+      "field": "reconciliation_reference",
+      "rationale": "no provider idempotency contract exists",
+      "status": "BLOCKED_MISSING_MACHINE_CONTRACT"
+    },
+    {
+      "field": "state_revision_cas_version",
+      "rationale": "CAS semantics proven in-process; durable linearizability unproven",
+      "status": "DURABLE_CONTRACT_CANDIDATE"
+    }
+  ],
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "legacy request_start/pre_action_durable removed; callers migrated to permit APIs",
+    "directory": "docs/implementation/drafts/runtime-audit-proof-binding",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P20",
+    "relationship": "P21 closes legacy bypasses and adds pre-commit binding; P20 projections remain byte-pinned",
+    "security_rationale": "single release-reachable admission boundary with sealed permits",
+    "semantic_difference": "mandatory permit-gated admission replaces free-form start entries"
+  },
+  "production_status": "BLOCKED_MISSING_MACHINE_CONTRACT",
+  "ratified": false,
+  "schema": "agentflow.internal.mandatory-security-gate/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Cross-process durable contract preflight"
+}

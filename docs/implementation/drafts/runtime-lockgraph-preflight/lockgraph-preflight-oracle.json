@@ -1,0 +1,1078 @@
+{
+  "schema": "agentflow.internal.lockgraph-preflight-oracle/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "generator_implementation": "tools/lockgraph-preflight-oracle.py",
+  "generator_dependencies": [
+    "python3-stdlib"
+  ],
+  "case_count": 55,
+  "cases": [
+    {
+      "case_id": "ENT-D1",
+      "case_type": "entry",
+      "experiment": "A",
+      "title": "direct-input finding D1",
+      "source": "independently authored P17 LockGraph entry vector",
+      "input": {
+        "test_id": "D1"
+      },
+      "expected": {
+        "expected_reachability": "PUBLIC_REACHABLE",
+        "expected_verdict": "ACCEPTED_EMPTY"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "ENT-D2",
+      "case_type": "entry",
+      "experiment": "A",
+      "title": "direct-input finding D2",
+      "source": "independently authored P17 LockGraph entry vector",
+      "input": {
+        "test_id": "D2"
+      },
+      "expected": {
+        "expected_reachability": "PUBLIC_REACHABLE",
+        "expected_verdict": "ACCEPTED_EDGE_SORTED"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "ENT-D3",
+      "case_type": "entry",
+      "experiment": "A",
+      "title": "direct-input finding D3",
+      "source": "independently authored P17 LockGraph entry vector",
+      "input": {
+        "test_id": "D3"
+      },
+      "expected": {
+        "expected_reachability": "STRUCTURALLY_UNREACHABLE",
+        "expected_verdict": "DEDUPED_AT_UNIVERSE_INSERT"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "ENT-D4",
+      "case_type": "entry",
+      "experiment": "A",
+      "title": "direct-input finding D4",
+      "source": "independently authored P17 LockGraph entry vector",
+      "input": {
+        "test_id": "D4"
+      },
+      "expected": {
+        "expected_reachability": "PUBLIC_REACHABLE",
+        "expected_verdict": "TWO_DISTINCT_DEPENDENCIES_RETAINED"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "ENT-D5",
+      "case_type": "entry",
+      "experiment": "A",
+      "title": "direct-input finding D5",
+      "source": "independently authored P17 LockGraph entry vector",
+      "input": {
+        "test_id": "D5"
+      },
+      "expected": {
+        "expected_reachability": "STRUCTURALLY_UNREACHABLE",
+        "expected_verdict": "BLOCKED_MISSING_EDGE_CONTRACT"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "ENT-D6",
+      "case_type": "entry",
+      "experiment": "A",
+      "title": "direct-input finding D6",
+      "source": "independently authored P17 LockGraph entry vector",
+      "input": {
+        "test_id": "D6"
+      },
+      "expected": {
+        "expected_reachability": "PUBLIC_REACHABLE",
+        "expected_verdict": "DETERMINISTIC_SORTED_MATERIAL"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "ENT-D7",
+      "case_type": "entry",
+      "experiment": "A",
+      "title": "direct-input finding D7",
+      "source": "independently authored P17 LockGraph entry vector",
+      "input": {
+        "test_id": "D7"
+      },
+      "expected": {
+        "expected_reachability": "STRUCTURALLY_UNREACHABLE",
+        "expected_verdict": "NOT_CLOSED_OBSERVED_CYCLE_ARM_UNREACHABLE"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "ENT-D8",
+      "case_type": "entry",
+      "experiment": "A",
+      "title": "direct-input finding D8",
+      "source": "independently authored P17 LockGraph entry vector",
+      "input": {
+        "test_id": "D8"
+      },
+      "expected": {
+        "expected_reachability": "STRUCTURALLY_UNREACHABLE",
+        "expected_verdict": "NOT_CLOSED_OBSERVED_CYCLE_ARM_UNREACHABLE"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "ENT-D9",
+      "case_type": "entry",
+      "experiment": "A",
+      "title": "direct-input finding D9",
+      "source": "independently authored P17 LockGraph entry vector",
+      "input": {
+        "test_id": "D9"
+      },
+      "expected": {
+        "expected_reachability": "PUBLIC_REACHABLE",
+        "expected_verdict": "NOT_CLOSED_FAIL_CLOSED"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "ENT-D10",
+      "case_type": "entry",
+      "experiment": "A",
+      "title": "direct-input finding D10",
+      "source": "independently authored P17 LockGraph entry vector",
+      "input": {
+        "test_id": "D10"
+      },
+      "expected": {
+        "expected_reachability": "PUBLIC_REACHABLE",
+        "expected_verdict": "EQUAL_REBUILD_OK_SUBSTITUTION_REFUSED"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PF-01",
+      "case_type": "preflight",
+      "experiment": "B",
+      "title": "admission status is partial (AC1/AC5/AC7 unsatisfied)",
+      "source": "P17 task §7.3 eight admission conditions",
+      "input": {
+        "check": "admission_status"
+      },
+      "expected": {
+        "expected_status": "PATCH_PARTIAL"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PF-02",
+      "case_type": "preflight",
+      "experiment": "B",
+      "title": "isolated digest causality stays unverified",
+      "source": "P17 task §7.4 (G-A/G-B root IR confound)",
+      "input": {
+        "check": "isolated_causality"
+      },
+      "expected": {
+        "expected_causality": "ISOLATED_DIGEST_CAUSALITY_UNVERIFIED"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PF-03",
+      "case_type": "preflight",
+      "experiment": "B",
+      "title": "the alignment patch is not applied",
+      "source": "P17 task §2.2 patch prohibition",
+      "input": {
+        "check": "patch_applied"
+      },
+      "expected": {
+        "expected_applied": false
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PF-04",
+      "case_type": "preflight",
+      "experiment": "B",
+      "title": "no identity-semantic change on public legal input",
+      "source": "P17 task §18.1 compatibility proof",
+      "input": {
+        "check": "public_identity_change"
+      },
+      "expected": {
+        "expected_public_identity_change": false
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PF-05",
+      "case_type": "preflight",
+      "experiment": "B",
+      "title": "impact matrix covers D1-D10 plus G-A/G-B and G-C",
+      "source": "P17 task §7.2 matrix requirement",
+      "input": {
+        "check": "impact_matrix_rows"
+      },
+      "expected": {
+        "expected_rows": 12
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "EI-01",
+      "case_type": "edge-identity",
+      "experiment": "C",
+      "title": "component audit for dependency_kind",
+      "source": "P17 task §6 deep source review",
+      "input": {
+        "check": "component",
+        "component": "dependency_kind"
+      },
+      "expected": {
+        "expected_status": "BLOCKED_MISSING_SOURCE"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "EI-02",
+      "case_type": "edge-identity",
+      "experiment": "C",
+      "title": "component audit for resolution_constraints",
+      "source": "P17 task §6 deep source review",
+      "input": {
+        "check": "component",
+        "component": "resolution_constraints"
+      },
+      "expected": {
+        "expected_status": "BLOCKED_MISSING_SOURCE"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "EI-03",
+      "case_type": "edge-identity",
+      "experiment": "C",
+      "title": "component audit for semantic_qualifiers",
+      "source": "P17 task §6 deep source review",
+      "input": {
+        "check": "component",
+        "component": "semantic_qualifiers"
+      },
+      "expected": {
+        "expected_status": "BLOCKED_MISSING_SOURCE"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "EI-04",
+      "case_type": "edge-identity",
+      "experiment": "C",
+      "title": "component audit for source_declaration",
+      "source": "P17 task §6 deep source review",
+      "input": {
+        "check": "component",
+        "component": "source_declaration"
+      },
+      "expected": {
+        "expected_status": "EXCLUDED_WITH_EVIDENCE"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "EI-05",
+      "case_type": "edge-identity",
+      "experiment": "C",
+      "title": "edge identity remains incomplete",
+      "source": "P17 task §6.3 closure condition",
+      "input": {
+        "check": "completion"
+      },
+      "expected": {
+        "expected_complete": false
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "EI-06",
+      "case_type": "edge-identity",
+      "experiment": "C",
+      "title": "three components stay undecided after P17",
+      "source": "P17 task §6.2 allowed outcomes",
+      "input": {
+        "check": "undecided_count"
+      },
+      "expected": {
+        "expected_undecided": 3
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "EI-07",
+      "case_type": "edge-identity",
+      "experiment": "C",
+      "title": "formal NORMALIZE precondition fails while components are open",
+      "source": "P17 task §6.3 fail-closed rule",
+      "input": {
+        "check": "precondition"
+      },
+      "expected": {
+        "expected_code": "LEV-003"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "WL-01",
+      "case_type": "wire-location",
+      "experiment": "D",
+      "title": "candidate V-A_PINNED_BASELINE_SCHEMA_REF is a known non-normative candidate",
+      "source": "P17 task §8.2/§8.4 candidate attributes",
+      "input": {
+        "candidate": "V-A_PINNED_BASELINE_SCHEMA_REF",
+        "envelope_field_count": 15,
+        "forbidden_field": "",
+        "expect_error": false
+      },
+      "expected": {
+        "expected_error": false
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "WL-02",
+      "case_type": "wire-location",
+      "experiment": "D",
+      "title": "candidate V-B_DURABLE_RECORD_CONTEXT is a known non-normative candidate",
+      "source": "P17 task §8.2/§8.4 candidate attributes",
+      "input": {
+        "candidate": "V-B_DURABLE_RECORD_CONTEXT",
+        "envelope_field_count": 15,
+        "forbidden_field": "",
+        "expect_error": false
+      },
+      "expected": {
+        "expected_error": false
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "WL-03",
+      "case_type": "wire-location",
+      "experiment": "D",
+      "title": "candidate V-C_VERSIONED_TYPE_IDENTITY is a known non-normative candidate",
+      "source": "P17 task §8.2/§8.4 candidate attributes",
+      "input": {
+        "candidate": "V-C_VERSIONED_TYPE_IDENTITY",
+        "envelope_field_count": 15,
+        "forbidden_field": "",
+        "expect_error": false
+      },
+      "expected": {
+        "expected_error": false
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "WL-04",
+      "case_type": "wire-location",
+      "experiment": "D",
+      "title": "family_version as an envelope field is refused",
+      "source": "P17 task §8.3 no-sixteenth-field rule",
+      "input": {
+        "candidate": "V-A_PINNED_BASELINE_SCHEMA_REF",
+        "envelope_field_count": 15,
+        "forbidden_field": "family_version",
+        "expect_error": true
+      },
+      "expected": {
+        "expected_code": "LEV-007"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "WL-05",
+      "case_type": "wire-location",
+      "experiment": "D",
+      "title": "envelope_schema_version as an envelope field is refused",
+      "source": "P17 task §8.3 no-sixteenth-field rule",
+      "input": {
+        "candidate": "V-B_DURABLE_RECORD_CONTEXT",
+        "envelope_field_count": 15,
+        "forbidden_field": "envelope_schema_version",
+        "expect_error": true
+      },
+      "expected": {
+        "expected_code": "LEV-007"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "WL-06",
+      "case_type": "wire-location",
+      "experiment": "D",
+      "title": "a drifted sixteen-field envelope is refused",
+      "source": "P17 task §11.1 frozen fifteen fields",
+      "input": {
+        "candidate": "V-C_VERSIONED_TYPE_IDENTITY",
+        "envelope_field_count": 16,
+        "forbidden_field": "",
+        "expect_error": true
+      },
+      "expected": {
+        "expected_code": "LEV-007"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "WL-07",
+      "case_type": "wire-location",
+      "experiment": "D",
+      "title": "an unknown candidate id cannot be classified",
+      "source": "P17 task §8.2 closed candidate set",
+      "input": {
+        "candidate": "V-X_UNINVENTED",
+        "envelope_field_count": 15,
+        "forbidden_field": "",
+        "expect_error": true
+      },
+      "expected": {
+        "expected_error": true
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "WL-08",
+      "case_type": "wire-location",
+      "experiment": "D",
+      "title": "the existing payload_schema_version field stays legal at fifteen",
+      "source": "P17 task §8.1 confirmed boundary",
+      "input": {
+        "candidate": "V-A_PINNED_BASELINE_SCHEMA_REF",
+        "envelope_field_count": 15,
+        "forbidden_field": "payload_schema_version",
+        "expect_error": false
+      },
+      "expected": {
+        "expected_error": false
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-R1",
+      "case_type": "epoch-replay",
+      "experiment": "E",
+      "title": "recovery scenario R1",
+      "source": "P17 task §10.1 recovery boundary",
+      "input": {
+        "scenario": "R1"
+      },
+      "expected": {
+        "expected_verdict": "REPLAY_PROCEED"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-R2",
+      "case_type": "epoch-replay",
+      "experiment": "E",
+      "title": "recovery scenario R2",
+      "source": "P17 task §10.1 recovery boundary",
+      "input": {
+        "scenario": "R2"
+      },
+      "expected": {
+        "expected_verdict": "CHECKPOINT_REJECTED_FALLBACK"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-R3",
+      "case_type": "epoch-replay",
+      "experiment": "E",
+      "title": "recovery scenario R3",
+      "source": "P17 task §10.1 recovery boundary",
+      "input": {
+        "scenario": "R3"
+      },
+      "expected": {
+        "expected_verdict": "HARD_FAIL"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-R4",
+      "case_type": "epoch-replay",
+      "experiment": "E",
+      "title": "recovery scenario R4",
+      "source": "P17 task §10.1 recovery boundary",
+      "input": {
+        "scenario": "R4"
+      },
+      "expected": {
+        "expected_verdict": "CHECKPOINT_REJECTED"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-R5",
+      "case_type": "epoch-replay",
+      "experiment": "E",
+      "title": "recovery scenario R5",
+      "source": "P17 task §10.1 recovery boundary",
+      "input": {
+        "scenario": "R5"
+      },
+      "expected": {
+        "expected_verdict": "HARD_FAIL"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-R6",
+      "case_type": "epoch-replay",
+      "experiment": "E",
+      "title": "recovery scenario R6",
+      "source": "P17 task §10.1 recovery boundary",
+      "input": {
+        "scenario": "R6"
+      },
+      "expected": {
+        "expected_verdict": "UPCAST_PATH_ENTERED"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-R7",
+      "case_type": "epoch-replay",
+      "experiment": "E",
+      "title": "recovery scenario R7",
+      "source": "P17 task §10.1 recovery boundary",
+      "input": {
+        "scenario": "R7"
+      },
+      "expected": {
+        "expected_verdict": "REPLAY_PROCEED"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-R8",
+      "case_type": "epoch-replay",
+      "experiment": "E",
+      "title": "recovery scenario R8",
+      "source": "P17 task §10.1 recovery boundary",
+      "input": {
+        "scenario": "R8"
+      },
+      "expected": {
+        "expected_verdict": "EPOCH_ISOLATED_REPLAY"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-R9",
+      "case_type": "epoch-replay",
+      "experiment": "E",
+      "title": "recovery scenario R9",
+      "source": "P17 task §10.1 recovery boundary",
+      "input": {
+        "scenario": "R9"
+      },
+      "expected": {
+        "expected_verdict": "MISSING_CONTEXT_REJECTED"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-R10",
+      "case_type": "epoch-replay",
+      "experiment": "E",
+      "title": "recovery scenario R10",
+      "source": "P17 task §10.1 recovery boundary",
+      "input": {
+        "scenario": "R10"
+      },
+      "expected": {
+        "expected_verdict": "CONFLICT_REJECTED"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "EK-01",
+      "case_type": "eventkey",
+      "experiment": "F",
+      "title": "EventKey pollution vector EK-01",
+      "source": "P17 task §12.2/§12.3 idempotency boundary",
+      "input": {
+        "event_key_fields": [
+          "run_id",
+          "execution_epoch",
+          "logical_occurrence_binding",
+          "producer_identity",
+          "semantic_uniqueness_slot",
+          "event_specific_correlation"
+        ]
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "EK-02",
+      "case_type": "eventkey",
+      "experiment": "F",
+      "title": "EventKey pollution vector EK-02",
+      "source": "P17 task §12.2/§12.3 idempotency boundary",
+      "input": {
+        "event_key_fields": [
+          "run_id",
+          "delivery_id"
+        ]
+      },
+      "expected": {
+        "expected_code": "LEV-014"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "EK-03",
+      "case_type": "eventkey",
+      "experiment": "F",
+      "title": "EventKey pollution vector EK-03",
+      "source": "P17 task §12.2/§12.3 idempotency boundary",
+      "input": {
+        "event_key_fields": [
+          "run_id",
+          "transport_attempt"
+        ]
+      },
+      "expected": {
+        "expected_code": "LEV-014"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "EK-04",
+      "case_type": "eventkey",
+      "experiment": "F",
+      "title": "EventKey pollution vector EK-04",
+      "source": "P17 task §12.2/§12.3 idempotency boundary",
+      "input": {
+        "event_key_fields": [
+          "run_id",
+          "dispatcher"
+        ]
+      },
+      "expected": {
+        "expected_code": "LEV-014"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "EK-05",
+      "case_type": "eventkey",
+      "experiment": "F",
+      "title": "EventKey pollution vector EK-05",
+      "source": "P17 task §12.2/§12.3 idempotency boundary",
+      "input": {
+        "event_key_fields": [
+          "run_id",
+          "region"
+        ]
+      },
+      "expected": {
+        "expected_code": "LEV-014"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "EK-06",
+      "case_type": "eventkey",
+      "experiment": "F",
+      "title": "EventKey pollution vector EK-06",
+      "source": "P17 task §12.2/§12.3 idempotency boundary",
+      "input": {
+        "event_key_fields": [
+          "run_id",
+          "received_at",
+          "routing_metadata"
+        ]
+      },
+      "expected": {
+        "expected_code": "LEV-014"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "EK-07",
+      "case_type": "eventkey",
+      "experiment": "F",
+      "title": "EventKey pollution vector EK-07",
+      "source": "P17 task §12.2/§12.3 idempotency boundary",
+      "input": {
+        "event_key_fields": [
+          "run_id",
+          "owner_generation"
+        ]
+      },
+      "expected": {
+        "expected_code": "LEV-014"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CF-01",
+      "case_type": "authority",
+      "experiment": "G",
+      "title": "candidate forgery scenario 1",
+      "source": "P17 task §11.3 candidate version authority",
+      "input": {
+        "scenario": "CF-01",
+        "claims_canonical_authority": true
+      },
+      "expected": {
+        "expected_code": "LEV-013"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CF-02",
+      "case_type": "authority",
+      "experiment": "G",
+      "title": "candidate forgery scenario 2",
+      "source": "P17 task §11.3 candidate version authority",
+      "input": {
+        "scenario": "CF-02",
+        "claims_canonical_authority": true
+      },
+      "expected": {
+        "expected_code": "LEV-013"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CF-03",
+      "case_type": "authority",
+      "experiment": "G",
+      "title": "candidate forgery scenario 3",
+      "source": "P17 task §11.3 candidate version authority",
+      "input": {
+        "scenario": "CF-03",
+        "claims_canonical_authority": true
+      },
+      "expected": {
+        "expected_code": "LEV-013"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CF-04",
+      "case_type": "authority",
+      "experiment": "G",
+      "title": "candidate forgery scenario 4",
+      "source": "P17 task §11.3 candidate version authority",
+      "input": {
+        "scenario": "CF-04",
+        "claims_canonical_authority": true
+      },
+      "expected": {
+        "expected_code": "LEV-013"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CF-05",
+      "case_type": "authority",
+      "experiment": "G",
+      "title": "candidate forgery scenario 5",
+      "source": "P17 task §11.3 candidate version authority",
+      "input": {
+        "scenario": "CF-05",
+        "claims_canonical_authority": true
+      },
+      "expected": {
+        "expected_code": "LEV-013"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CF-06",
+      "case_type": "authority",
+      "experiment": "G",
+      "title": "candidate forgery scenario 6",
+      "source": "P17 task §11.3 candidate version authority",
+      "input": {
+        "scenario": "CF-06",
+        "claims_canonical_authority": true
+      },
+      "expected": {
+        "expected_code": "LEV-013"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CF-07",
+      "case_type": "authority",
+      "experiment": "G",
+      "title": "candidate forgery scenario 7",
+      "source": "P17 task §11.3 candidate version authority",
+      "input": {
+        "scenario": "CF-07",
+        "claims_canonical_authority": true
+      },
+      "expected": {
+        "expected_code": "LEV-013"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CF-08",
+      "case_type": "authority",
+      "experiment": "G",
+      "title": "candidate forgery scenario 8",
+      "source": "P17 task §11.3 candidate version authority",
+      "input": {
+        "scenario": "CF-08",
+        "claims_canonical_authority": true
+      },
+      "expected": {
+        "expected_code": "LEV-013"
+      },
+      "generator_provenance": "tools/lockgraph-preflight-oracle.py",
+      "independence_basis": "expected values authored from normative prose and the audited source surface; never copied from Rust output or digests",
+      "freeze_eligibility": "BLOCKED",
+      "actual_result": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    }
+  ]
+}

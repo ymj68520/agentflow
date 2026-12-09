@@ -1,0 +1,27 @@
+{
+  "ack_loss_code": "AEV-019",
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "issue_proof closed behind resolver; unbound transition stores reject CAS; parser splits at the last colon",
+    "directory": "docs/implementation/drafts/runtime-store-authority-durable-preflight",
+    "draft_version": "P24 enforcement over P23 provenance",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P23",
+    "security_rationale": "identity digest is not ownership; self-supplied repair context is not authority; model transaction is not durable production",
+    "semantic_difference": "mandatory registry ownership, resolver-backed repair issuer, commitment colon compatibility, D-A model transaction"
+  },
+  "ratified": false,
+  "rule": "commit ACK loss is queried by transaction id; it is never re-executed or downgraded to not-applied",
+  "schema": "agentflow.internal.authority-enforcement-transaction/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "test_snapshot_marker": "TEST_ONLY_RECOVERY_SNAPSHOT",
+  "title": "Crash and ACK-loss recovery boundaries",
+  "unknown_auto_retry_code": "AEV-021",
+  "untrusted_state_code": "AEV-020",
+  "volatile_loss_marker": "VOLATILE_STATE_LOST"
+}

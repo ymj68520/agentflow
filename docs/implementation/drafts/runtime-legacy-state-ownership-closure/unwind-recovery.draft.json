@@ -1,0 +1,38 @@
+{
+  "custom_drop_impls": 0,
+  "forbidden_inferences": [
+    "ACK_LOST => NOT_APPLIED",
+    "AUDIT_COMMITTED => ADMISSION_COMMITTED",
+    "WITNESS_ISSUED => ACTION_STARTED",
+    "PROVIDER_UNKNOWN => SAFE_TO_RETRY"
+  ],
+  "four_fault_classes": {
+    "Result::Err": "modeled by seven deterministic stages",
+    "durable_crash": "BLOCKED",
+    "panic_unwind": "catch_unwind proves pre-swap zero mutation",
+    "process_abort": "UNVERIFIED"
+  },
+  "interior_mutability_in_state_modules": 0,
+  "panic_unwind_evidence_level": "PRE_PUBLICATION_UNWIND_MODEL_VERIFIED",
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive LSV-001..040; all earlier diagnostic families retained and never renumbered; general audit appends and read-only recovery helpers are unchanged",
+    "directory": "docs/implementation/drafts/runtime-release-transaction-authority",
+    "draft_version": "P32 legacy state ownership over P31 release transaction authority",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P31",
+    "security_rationale": "no dual-owner protected success remains reachable; unclassifiable facts never default to general; in-process unwind cannot leave a half-published aggregate",
+    "semantic_difference": "the historical two-&mut protected entry now refuses protected writes (LSV-001); all protected success publishes through the single ProtectedAppendState owner; facts carry an authoritative three-state class with UNKNOWN fail-closed; unwind safety bounded to the pre-publication model",
+    "test_reference": "release_p31_surface / unwind_boundary / witness FC tests / p32_matrix"
+  },
+  "ratified": false,
+  "schema": "agentflow.internal.legacy-state-ownership/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Unwind evidence boundary and recovery",
+  "unsafe_in_state_modules": 0
+}

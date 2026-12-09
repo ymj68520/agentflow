@@ -1,0 +1,2129 @@
+{
+  "schema": "agentflow.internal.execution-security-closure/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "generator_implementation": "tools/execution-security-closure-oracle.py",
+  "generator_version": "python3-stdlib/1",
+  "title": "P26 execution security closure oracle",
+  "ratified": false,
+  "freeze_eligibility": "BLOCKED",
+  "case_count": 100,
+  "experiment_counts": {
+    "A": 12,
+    "B": 10,
+    "C": 12,
+    "D": 10,
+    "E": 10,
+    "F": 10,
+    "G": 10,
+    "H": 8,
+    "I": 8,
+    "J": 10
+  },
+  "cases": [
+    {
+      "case_id": "A-01",
+      "case_type": "execution-entry-surface",
+      "experiment": "A",
+      "title": "freshness-less commit rejected at the type boundary",
+      "source": "INV-P26-01 mandatory freshness",
+      "input": {
+        "check": "missing_freshness"
+      },
+      "expected": {
+        "expected_code": "ECV-001"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-001",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-02",
+      "case_type": "execution-entry-surface",
+      "experiment": "A",
+      "title": "stale authority revision at commit",
+      "source": "INV-P26-01 mandatory freshness",
+      "input": {
+        "check": "stale_authority_revision"
+      },
+      "expected": {
+        "expected_code": "ECV-002"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-002",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-03",
+      "case_type": "execution-entry-surface",
+      "experiment": "A",
+      "title": "owner fence changed after prepare",
+      "source": "INV-P26-01 mandatory freshness",
+      "input": {
+        "check": "stale_owner_fence"
+      },
+      "expected": {
+        "expected_code": "ECV-003"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-003",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-04",
+      "case_type": "execution-entry-surface",
+      "experiment": "A",
+      "title": "cas revision conflict",
+      "source": "INV-P26-01 mandatory freshness",
+      "input": {
+        "check": "cas_conflict"
+      },
+      "expected": {
+        "expected_code": "ECV-004"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-004",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-05",
+      "case_type": "execution-entry-surface",
+      "experiment": "A",
+      "title": "ledger owner changed",
+      "source": "INV-P26-01 mandatory freshness",
+      "input": {
+        "check": "ledger_owner_mismatch"
+      },
+      "expected": {
+        "expected_code": "ECV-005"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-005",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-06",
+      "case_type": "execution-entry-surface",
+      "experiment": "A",
+      "title": "conflicting redelivery material",
+      "source": "INV-P26-01 mandatory freshness",
+      "input": {
+        "check": "conflicting_redelivery"
+      },
+      "expected": {
+        "expected_code": "ECV-006"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-006",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-07",
+      "case_type": "execution-entry-surface",
+      "experiment": "A",
+      "title": "grant source missing",
+      "source": "INV-P26-01 mandatory freshness",
+      "input": {
+        "check": "grant_source_missing"
+      },
+      "expected": {
+        "expected_code": "ECV-007"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-007",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-08",
+      "case_type": "execution-entry-surface",
+      "experiment": "A",
+      "title": "grant revoked at commit",
+      "source": "INV-P26-01 mandatory freshness",
+      "input": {
+        "check": "grant_revoked"
+      },
+      "expected": {
+        "expected_code": "ECV-008"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-008",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-09",
+      "case_type": "execution-entry-surface",
+      "experiment": "A",
+      "title": "policy narrowed at commit",
+      "source": "INV-P26-01 mandatory freshness",
+      "input": {
+        "check": "policy_narrowed"
+      },
+      "expected": {
+        "expected_code": "ECV-009"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-009",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-10",
+      "case_type": "execution-entry-surface",
+      "experiment": "A",
+      "title": "missing authority machine source",
+      "source": "INV-P26-01 mandatory freshness",
+      "input": {
+        "check": "blocked_missing_source"
+      },
+      "expected": {
+        "expected_code": "ECV-010"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-010",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-11",
+      "case_type": "execution-entry-surface",
+      "experiment": "A",
+      "title": "fresh expectation with live grant succeeds",
+      "source": "INV-P26-01 mandatory freshness",
+      "input": {
+        "check": "fresh_commit"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-12",
+      "case_type": "execution-entry-surface",
+      "experiment": "A",
+      "title": "entry surface has no UNVERIFIED protected writer",
+      "source": "INV-P26-01 mandatory freshness",
+      "input": {
+        "check": "inventory_complete"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "B-01",
+      "case_type": "commit-freshness",
+      "experiment": "B",
+      "title": "prepare proof cannot authorize alone",
+      "source": "INV-P26-01 revision binding",
+      "input": {
+        "check": "prepare_not_commit"
+      },
+      "expected": {
+        "expected_code": "ECV-001"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-001",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "B-02",
+      "case_type": "commit-freshness",
+      "experiment": "B",
+      "title": "AF-01 revision advance",
+      "source": "INV-P26-01 revision binding",
+      "input": {
+        "check": "af01_revision"
+      },
+      "expected": {
+        "expected_code": "ECV-002"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-002",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "B-03",
+      "case_type": "commit-freshness",
+      "experiment": "B",
+      "title": "AF-02 generation change",
+      "source": "INV-P26-01 revision binding",
+      "input": {
+        "check": "af02_generation"
+      },
+      "expected": {
+        "expected_code": "ECV-002"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-002",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "B-04",
+      "case_type": "commit-freshness",
+      "experiment": "B",
+      "title": "AF-03 takeover",
+      "source": "INV-P26-01 revision binding",
+      "input": {
+        "check": "af03_takeover"
+      },
+      "expected": {
+        "expected_code": "ECV-003"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-003",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "B-05",
+      "case_type": "commit-freshness",
+      "experiment": "B",
+      "title": "AF-04 ledger handoff",
+      "source": "INV-P26-01 revision binding",
+      "input": {
+        "check": "af04_ledger"
+      },
+      "expected": {
+        "expected_code": "ECV-005"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-005",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "B-06",
+      "case_type": "commit-freshness",
+      "experiment": "B",
+      "title": "AF-09 cas advanced",
+      "source": "INV-P26-01 revision binding",
+      "input": {
+        "check": "af09_cas"
+      },
+      "expected": {
+        "expected_code": "ECV-004"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-004",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "B-07",
+      "case_type": "commit-freshness",
+      "experiment": "B",
+      "title": "AF-11 token superseded",
+      "source": "INV-P26-01 revision binding",
+      "input": {
+        "check": "af11_token"
+      },
+      "expected": {
+        "expected_code": "ECV-005"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-005",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "B-08",
+      "case_type": "commit-freshness",
+      "experiment": "B",
+      "title": "AF-12 conflicting context",
+      "source": "INV-P26-01 revision binding",
+      "input": {
+        "check": "af12_conflict"
+      },
+      "expected": {
+        "expected_code": "ECV-006"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-006",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "B-09",
+      "case_type": "commit-freshness",
+      "experiment": "B",
+      "title": "guard and swap share one owner",
+      "source": "INV-P26-01 revision binding",
+      "input": {
+        "check": "single_owner_commit"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "B-10",
+      "case_type": "commit-freshness",
+      "experiment": "B",
+      "title": "cross-process linearization stays blocked",
+      "source": "INV-P26-01 revision binding",
+      "input": {
+        "check": "linearization_blocked"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-01",
+      "case_type": "grant-policy-authority",
+      "experiment": "C",
+      "title": "grant object lookup at commit",
+      "source": "INV-P26-04 commit-time authority",
+      "input": {
+        "check": "grant_lookup"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-02",
+      "case_type": "grant-policy-authority",
+      "experiment": "C",
+      "title": "absent grant object fails closed",
+      "source": "INV-P26-04 commit-time authority",
+      "input": {
+        "check": "grant_absent"
+      },
+      "expected": {
+        "expected_code": "ECV-007"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-007",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-03",
+      "case_type": "grant-policy-authority",
+      "experiment": "C",
+      "title": "revoked grant observed",
+      "source": "INV-P26-04 commit-time authority",
+      "input": {
+        "check": "grant_revoked_state"
+      },
+      "expected": {
+        "expected_code": "ECV-008"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-008",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-04",
+      "case_type": "grant-policy-authority",
+      "experiment": "C",
+      "title": "expired grant observed",
+      "source": "INV-P26-04 commit-time authority",
+      "input": {
+        "check": "grant_expired"
+      },
+      "expected": {
+        "expected_code": "ECV-009"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-009",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-05",
+      "case_type": "grant-policy-authority",
+      "experiment": "C",
+      "title": "scope narrowed",
+      "source": "INV-P26-04 commit-time authority",
+      "input": {
+        "check": "scope_narrowed"
+      },
+      "expected": {
+        "expected_code": "ECV-009"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-009",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-06",
+      "case_type": "grant-policy-authority",
+      "experiment": "C",
+      "title": "object revision moved",
+      "source": "INV-P26-04 commit-time authority",
+      "input": {
+        "check": "object_revision_moved"
+      },
+      "expected": {
+        "expected_code": "ECV-002"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-002",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-07",
+      "case_type": "grant-policy-authority",
+      "experiment": "C",
+      "title": "snapshot revision mismatch",
+      "source": "INV-P26-04 commit-time authority",
+      "input": {
+        "check": "snapshot_revision_mismatch"
+      },
+      "expected": {
+        "expected_code": "ECV-010"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-010",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-08",
+      "case_type": "grant-policy-authority",
+      "experiment": "C",
+      "title": "simulated revocation without runtime source stays blocked",
+      "source": "INV-P26-04 commit-time authority",
+      "input": {
+        "check": "simulation_only"
+      },
+      "expected": {
+        "expected_code": "ECV-010"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-010",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-09",
+      "case_type": "grant-policy-authority",
+      "experiment": "C",
+      "title": "policy overlay narrowing verifiable",
+      "source": "INV-P26-04 commit-time authority",
+      "input": {
+        "check": "overlay_narrowing"
+      },
+      "expected": {
+        "expected_code": "ECV-009"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-009",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-10",
+      "case_type": "grant-policy-authority",
+      "experiment": "C",
+      "title": "missing normative source blocks",
+      "source": "INV-P26-04 commit-time authority",
+      "input": {
+        "check": "normative_source_missing"
+      },
+      "expected": {
+        "expected_code": "ECV-010"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-010",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-11",
+      "case_type": "grant-policy-authority",
+      "experiment": "C",
+      "title": "active matching grant passes",
+      "source": "INV-P26-04 commit-time authority",
+      "input": {
+        "check": "active_grant_passes"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-12",
+      "case_type": "grant-policy-authority",
+      "experiment": "C",
+      "title": "test-only snapshot cannot become a production store",
+      "source": "INV-P26-04 commit-time authority",
+      "input": {
+        "check": "test_only_boundary"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-01",
+      "case_type": "repair-path-closure",
+      "experiment": "D",
+      "title": "flat entry delegates to the transactional core",
+      "source": "INV-P26-02 single transactional path",
+      "input": {
+        "check": "flat_delegation"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-02",
+      "case_type": "repair-path-closure",
+      "experiment": "D",
+      "title": "independent record_use then append unavailable",
+      "source": "INV-P26-02 single transactional path",
+      "input": {
+        "check": "no_independent_write"
+      },
+      "expected": {
+        "expected_code": "ECV-011"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-011",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-03",
+      "case_type": "repair-path-closure",
+      "experiment": "D",
+      "title": "half transaction prevented by clone-and-swap",
+      "source": "INV-P26-02 single transactional path",
+      "input": {
+        "check": "no_half_transaction"
+      },
+      "expected": {
+        "expected_code": "ECV-012"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-012",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-04",
+      "case_type": "repair-path-closure",
+      "experiment": "D",
+      "title": "proof reused across operations",
+      "source": "INV-P26-02 single transactional path",
+      "input": {
+        "check": "duplicate_proof"
+      },
+      "expected": {
+        "expected_code": "ECV-013"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-013",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-05",
+      "case_type": "repair-path-closure",
+      "experiment": "D",
+      "title": "cross stream rejected",
+      "source": "INV-P26-02 single transactional path",
+      "input": {
+        "check": "cross_stream"
+      },
+      "expected": {
+        "expected_code": "SAV-010"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-010",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-06",
+      "case_type": "repair-path-closure",
+      "experiment": "D",
+      "title": "conflicting redelivery rejected",
+      "source": "INV-P26-02 single transactional path",
+      "input": {
+        "check": "conflicting_redelivery"
+      },
+      "expected": {
+        "expected_code": "ECV-006"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-006",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-07",
+      "case_type": "repair-path-closure",
+      "experiment": "D",
+      "title": "idempotent redelivery returns the record",
+      "source": "INV-P26-02 single transactional path",
+      "input": {
+        "check": "idempotent_redelivery"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-08",
+      "case_type": "repair-path-closure",
+      "experiment": "D",
+      "title": "head change fails before consumption",
+      "source": "INV-P26-02 single transactional path",
+      "input": {
+        "check": "head_change"
+      },
+      "expected": {
+        "expected_code": "ECV-015"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-015",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-09",
+      "case_type": "repair-path-closure",
+      "experiment": "D",
+      "title": "consumed iff matching commit fact in R-A",
+      "source": "INV-P26-02 single transactional path",
+      "input": {
+        "check": "consumed_iff_commit"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-10",
+      "case_type": "repair-path-closure",
+      "experiment": "D",
+      "title": "R-B partial commit stays explicitly marked",
+      "source": "INV-P26-02 single transactional path",
+      "input": {
+        "check": "rb_partial"
+      },
+      "expected": {
+        "expected_code": "ECV-022"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-022",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "E-01",
+      "case_type": "repair-crash-recovery",
+      "experiment": "E",
+      "title": "crash before consumption leaves clean state",
+      "source": "INV-P26-05 explicit recovery evidence",
+      "input": {
+        "check": "crash_before_consumption"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "E-02",
+      "case_type": "repair-crash-recovery",
+      "experiment": "E",
+      "title": "append ack lost is queried not re-appended",
+      "source": "INV-P26-05 explicit recovery evidence",
+      "input": {
+        "check": "ack_lost_query"
+      },
+      "expected": {
+        "expected_code": "ECV-014"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-014",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "E-03",
+      "case_type": "repair-crash-recovery",
+      "experiment": "E",
+      "title": "ledger ack unknown stays blocked",
+      "source": "INV-P26-05 explicit recovery evidence",
+      "input": {
+        "check": "ledger_ack_unknown"
+      },
+      "expected": {
+        "expected_code": "ECV-015"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-015",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "E-04",
+      "case_type": "repair-crash-recovery",
+      "experiment": "E",
+      "title": "proof revoked after issuance",
+      "source": "INV-P26-05 explicit recovery evidence",
+      "input": {
+        "check": "revoked_after_issuance"
+      },
+      "expected": {
+        "expected_code": "ECV-015"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-015",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "E-05",
+      "case_type": "repair-crash-recovery",
+      "experiment": "E",
+      "title": "missing ledger at recovery",
+      "source": "INV-P26-05 explicit recovery evidence",
+      "input": {
+        "check": "missing_ledger"
+      },
+      "expected": {
+        "expected_code": "ECV-015"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-015",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "E-06",
+      "case_type": "repair-crash-recovery",
+      "experiment": "E",
+      "title": "missing trusted stream at recovery",
+      "source": "INV-P26-05 explicit recovery evidence",
+      "input": {
+        "check": "missing_stream"
+      },
+      "expected": {
+        "expected_code": "ECV-015"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-015",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "E-07",
+      "case_type": "repair-crash-recovery",
+      "experiment": "E",
+      "title": "one side committed other unknown",
+      "source": "INV-P26-05 explicit recovery evidence",
+      "input": {
+        "check": "partial_owner"
+      },
+      "expected": {
+        "expected_code": "ECV-022"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-022",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "E-08",
+      "case_type": "repair-crash-recovery",
+      "experiment": "E",
+      "title": "volatile loss reported honestly",
+      "source": "INV-P26-05 explicit recovery evidence",
+      "input": {
+        "check": "volatile_loss"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "E-09",
+      "case_type": "repair-crash-recovery",
+      "experiment": "E",
+      "title": "unknown id is not not-applied",
+      "source": "INV-P26-05 explicit recovery evidence",
+      "input": {
+        "check": "unknown_id"
+      },
+      "expected": {
+        "expected_code": "ECV-020"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-020",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "E-10",
+      "case_type": "repair-crash-recovery",
+      "experiment": "E",
+      "title": "conflicting material never auto-retried",
+      "source": "INV-P26-05 explicit recovery evidence",
+      "input": {
+        "check": "no_auto_retry"
+      },
+      "expected": {
+        "expected_code": "ECV-021"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-021",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-01",
+      "case_type": "canonical-commitment",
+      "experiment": "F",
+      "title": "illegal raw identity rejected",
+      "source": "INV-P26-03 producer/parser closure",
+      "input": {
+        "check": "illegal_identity"
+      },
+      "expected": {
+        "expected_code": "ECV-016"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-02",
+      "case_type": "canonical-commitment",
+      "experiment": "F",
+      "title": "non-canonical record cannot reach a witness",
+      "source": "INV-P26-03 producer/parser closure",
+      "input": {
+        "check": "witness_noncanonical"
+      },
+      "expected": {
+        "expected_code": "ECV-019"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-019",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-03",
+      "case_type": "canonical-commitment",
+      "experiment": "F",
+      "title": "legacy truncated key blocked",
+      "source": "INV-P26-03 producer/parser closure",
+      "input": {
+        "check": "legacy_authorization"
+      },
+      "expected": {
+        "expected_code": "ECV-017"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-017",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-04",
+      "case_type": "canonical-commitment",
+      "experiment": "F",
+      "title": "unknown version rejected",
+      "source": "INV-P26-03 producer/parser closure",
+      "input": {
+        "check": "unknown_version"
+      },
+      "expected": {
+        "expected_code": "ECV-018"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-018",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-05",
+      "case_type": "canonical-commitment",
+      "experiment": "F",
+      "title": "canonical identity round trip",
+      "source": "INV-P26-03 producer/parser closure",
+      "input": {
+        "check": "canonical_roundtrip"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-06",
+      "case_type": "canonical-commitment",
+      "experiment": "F",
+      "title": "interior colons legal and parseable",
+      "source": "INV-P26-03 producer/parser closure",
+      "input": {
+        "check": "interior_colons"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-07",
+      "case_type": "canonical-commitment",
+      "experiment": "F",
+      "title": "256 byte boundary accepted",
+      "source": "INV-P26-03 producer/parser closure",
+      "input": {
+        "check": "boundary_256"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-08",
+      "case_type": "canonical-commitment",
+      "experiment": "F",
+      "title": "257 byte identity rejected",
+      "source": "INV-P26-03 producer/parser closure",
+      "input": {
+        "check": "boundary_257"
+      },
+      "expected": {
+        "expected_code": "ECV-016"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-09",
+      "case_type": "canonical-commitment",
+      "experiment": "F",
+      "title": "string builder retained for reads only",
+      "source": "INV-P26-03 producer/parser closure",
+      "input": {
+        "check": "string_read_only"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-10",
+      "case_type": "canonical-commitment",
+      "experiment": "F",
+      "title": "witness parser gate enforces single domain",
+      "source": "INV-P26-03 producer/parser closure",
+      "input": {
+        "check": "single_domain"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-01",
+      "case_type": "cas-concurrency",
+      "experiment": "G",
+      "title": "two writers one winner",
+      "source": "deterministic single-winner commit",
+      "input": {
+        "check": "single_winner"
+      },
+      "expected": {
+        "expected_code": "ECV-004"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-004",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-02",
+      "case_type": "cas-concurrency",
+      "experiment": "G",
+      "title": "stale writer fails closed",
+      "source": "deterministic single-winner commit",
+      "input": {
+        "check": "stale_writer"
+      },
+      "expected": {
+        "expected_code": "ECV-003"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-003",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-03",
+      "case_type": "cas-concurrency",
+      "experiment": "G",
+      "title": "conflicting intent rejected",
+      "source": "deterministic single-winner commit",
+      "input": {
+        "check": "conflicting_intent"
+      },
+      "expected": {
+        "expected_code": "ECV-006"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-006",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-04",
+      "case_type": "cas-concurrency",
+      "experiment": "G",
+      "title": "duplicate transaction idempotent",
+      "source": "deterministic single-winner commit",
+      "input": {
+        "check": "duplicate_idempotent"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-05",
+      "case_type": "cas-concurrency",
+      "experiment": "G",
+      "title": "commit failure leaves zero consumption",
+      "source": "deterministic single-winner commit",
+      "input": {
+        "check": "zero_partial_consumption"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-06",
+      "case_type": "cas-concurrency",
+      "experiment": "G",
+      "title": "fence revalidated at commit",
+      "source": "deterministic single-winner commit",
+      "input": {
+        "check": "fence_revalidation"
+      },
+      "expected": {
+        "expected_code": "ECV-003"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-003",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-07",
+      "case_type": "cas-concurrency",
+      "experiment": "G",
+      "title": "generation revalidated at commit",
+      "source": "deterministic single-winner commit",
+      "input": {
+        "check": "generation_revalidation"
+      },
+      "expected": {
+        "expected_code": "ECV-002"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-002",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-08",
+      "case_type": "cas-concurrency",
+      "experiment": "G",
+      "title": "no sleep based scheduling",
+      "source": "deterministic single-winner commit",
+      "input": {
+        "check": "deterministic_faults"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-09",
+      "case_type": "cas-concurrency",
+      "experiment": "G",
+      "title": "proof consumption state checked",
+      "source": "deterministic single-winner commit",
+      "input": {
+        "check": "proof_consumption_check"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-10",
+      "case_type": "cas-concurrency",
+      "experiment": "G",
+      "title": "unknown state blocks re-admission",
+      "source": "deterministic single-winner commit",
+      "input": {
+        "check": "unknown_readmission"
+      },
+      "expected": {
+        "expected_code": "ECV-021"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-021",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "H-01",
+      "case_type": "recovery-fact-separation",
+      "experiment": "H",
+      "title": "audit committed distinct from admission",
+      "source": "four-plane facts stay distinct",
+      "input": {
+        "check": "audit_vs_admission"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "H-02",
+      "case_type": "recovery-fact-separation",
+      "experiment": "H",
+      "title": "missing receipt not inferred as not-executed",
+      "source": "four-plane facts stay distinct",
+      "input": {
+        "check": "no_not_applied_inference"
+      },
+      "expected": {
+        "expected_code": "ECV-020"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-020",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "H-03",
+      "case_type": "recovery-fact-separation",
+      "experiment": "H",
+      "title": "outcome unknown distinct from invocation",
+      "source": "four-plane facts stay distinct",
+      "input": {
+        "check": "unknown_vs_invocation"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "H-04",
+      "case_type": "recovery-fact-separation",
+      "experiment": "H",
+      "title": "volatile state never durable recovery",
+      "source": "four-plane facts stay distinct",
+      "input": {
+        "check": "volatile_not_durable"
+      },
+      "expected": {
+        "expected_code": "ECV-023"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-023",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "H-05",
+      "case_type": "recovery-fact-separation",
+      "experiment": "H",
+      "title": "reconciliation required stays explicit",
+      "source": "four-plane facts stay distinct",
+      "input": {
+        "check": "reconciliation_required"
+      },
+      "expected": {
+        "expected_code": "ECV-022"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-022",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "H-06",
+      "case_type": "recovery-fact-separation",
+      "experiment": "H",
+      "title": "empty store cannot prove non-occurrence",
+      "source": "four-plane facts stay distinct",
+      "input": {
+        "check": "empty_store_inference"
+      },
+      "expected": {
+        "expected_code": "ECV-020"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-020",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "H-07",
+      "case_type": "recovery-fact-separation",
+      "experiment": "H",
+      "title": "process local vs test snapshot vs production",
+      "source": "four-plane facts stay distinct",
+      "input": {
+        "check": "three_recovery_classes"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "H-08",
+      "case_type": "recovery-fact-separation",
+      "experiment": "H",
+      "title": "insufficient evidence blocks full claim",
+      "source": "four-plane facts stay distinct",
+      "input": {
+        "check": "insufficient_evidence"
+      },
+      "expected": {
+        "expected_code": "ECV-022"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-022",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "I-01",
+      "case_type": "backward-compatibility",
+      "experiment": "I",
+      "title": "P18-P25 projections byte-pinned",
+      "source": "INV-P26-06 zero historical regression",
+      "input": {
+        "check": "historical_projections"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "I-02",
+      "case_type": "backward-compatibility",
+      "experiment": "I",
+      "title": "legacy truncated key read-only",
+      "source": "INV-P26-06 zero historical regression",
+      "input": {
+        "check": "legacy_readonly"
+      },
+      "expected": {
+        "expected_code": "ECV-017"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-017",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "I-03",
+      "case_type": "backward-compatibility",
+      "experiment": "I",
+      "title": "AEV family retained",
+      "source": "INV-P26-06 zero historical regression",
+      "input": {
+        "check": "aev_retained"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "I-04",
+      "case_type": "backward-compatibility",
+      "experiment": "I",
+      "title": "FTV family retained",
+      "source": "INV-P26-06 zero historical regression",
+      "input": {
+        "check": "ftv_retained"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "I-05",
+      "case_type": "backward-compatibility",
+      "experiment": "I",
+      "title": "SAV family retained",
+      "source": "INV-P26-06 zero historical regression",
+      "input": {
+        "check": "sav_retained"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "I-06",
+      "case_type": "backward-compatibility",
+      "experiment": "I",
+      "title": "historical oracles unchanged",
+      "source": "INV-P26-06 zero historical regression",
+      "input": {
+        "check": "historical_oracles"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "I-07",
+      "case_type": "backward-compatibility",
+      "experiment": "I",
+      "title": "journal event count unchanged",
+      "source": "INV-P26-06 zero historical regression",
+      "input": {
+        "check": "journal_vocabulary"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "I-08",
+      "case_type": "backward-compatibility",
+      "experiment": "I",
+      "title": "no V3 commitment introduced",
+      "source": "INV-P26-06 zero historical regression",
+      "input": {
+        "check": "no_v3"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "J-01",
+      "case_type": "governance-readiness",
+      "experiment": "J",
+      "title": "ratified count zero",
+      "source": "release discipline",
+      "input": {
+        "check": "ratified_zero"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "J-02",
+      "case_type": "governance-readiness",
+      "experiment": "J",
+      "title": "field closed count zero",
+      "source": "release discipline",
+      "input": {
+        "check": "field_closed_zero"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "J-03",
+      "case_type": "governance-readiness",
+      "experiment": "J",
+      "title": "machine registered count zero",
+      "source": "release discipline",
+      "input": {
+        "check": "machine_registered_zero"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "J-04",
+      "case_type": "governance-readiness",
+      "experiment": "J",
+      "title": "conformance frozen count zero",
+      "source": "release discipline",
+      "input": {
+        "check": "conformance_frozen_zero"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "J-05",
+      "case_type": "governance-readiness",
+      "experiment": "J",
+      "title": "durable backend blocked",
+      "source": "release discipline",
+      "input": {
+        "check": "durable_backend_blocked"
+      },
+      "expected": {
+        "expected_code": "ECV-023"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-023",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "J-06",
+      "case_type": "governance-readiness",
+      "experiment": "J",
+      "title": "external exactly-once unverified",
+      "source": "release discipline",
+      "input": {
+        "check": "exactly_once_unverified"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "J-07",
+      "case_type": "governance-readiness",
+      "experiment": "J",
+      "title": "release gate tamper rejected",
+      "source": "release discipline",
+      "input": {
+        "check": "release_gate_tamper"
+      },
+      "expected": {
+        "expected_code": "ECV-024"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-024",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "J-08",
+      "case_type": "governance-readiness",
+      "experiment": "J",
+      "title": "oracle provenance required",
+      "source": "release discipline",
+      "input": {
+        "check": "oracle_provenance"
+      },
+      "expected": {
+        "expected_code": "ECV-024"
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "ECV-024",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "J-09",
+      "case_type": "governance-readiness",
+      "experiment": "J",
+      "title": "p17 patch stays unapplied",
+      "source": "release discipline",
+      "input": {
+        "check": "p17_unapplied"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "J-10",
+      "case_type": "governance-readiness",
+      "experiment": "J",
+      "title": "release readiness blocked",
+      "source": "release discipline",
+      "input": {
+        "check": "release_blocked"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/execution-security-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the eight P26 invariants and the ECV vocabulary in the phase document; framing and state transitions specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    }
+  ]
+}

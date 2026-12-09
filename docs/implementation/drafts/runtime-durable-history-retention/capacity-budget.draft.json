@@ -1,0 +1,29 @@
+{
+  "actual_test": "CP-01..CP-08, gate R-14/R-15",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "file_budget": 128,
+    "file_code": "HRV-027",
+    "forbidden_history_deletion": "HRV-030",
+    "matrix_fault_rows": 56,
+    "sandbox_budget_bytes": 67108864,
+    "sandbox_code": "HRV-026",
+    "snapshot_budget_bytes": 4194304,
+    "snapshot_code": "HRV-025",
+    "transaction_budget": 1000,
+    "transaction_code": "HRV-028"
+  },
+  "evidence_level": "LOCAL_CAPACITY_FAILURE_VERIFIED",
+  "evidence_type": "capacity_precheck_observation",
+  "previous_draft": null,
+  "projection": "capacity-budget",
+  "residual_blocker": "64 MiB and 1000-tx limits bind through the evaluator as the file budget binds first",
+  "source_rule": "INV-P37 quota exhaustion never deletes protected history",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

@@ -1,0 +1,940 @@
+{
+  "schema": "agentflow.internal.audit-integrity-oracle/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "generator_implementation": "tools/audit-integrity-oracle.py",
+  "generator_dependencies": [
+    "python3-stdlib"
+  ],
+  "case_count": 44,
+  "cases": [
+    {
+      "case_id": "SEQ-01",
+      "case_type": "sequence",
+      "experiment": "A",
+      "title": "contiguous per-stream sequence",
+      "source": "v6 §24.20 per-stream AuditSeq",
+      "input": {
+        "check": "contiguous"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SEQ-02",
+      "case_type": "sequence",
+      "experiment": "A",
+      "title": "streams have independent genesis and seq",
+      "source": "v6 §24.20 no global audit total order",
+      "input": {
+        "check": "independent_streams"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SEQ-03",
+      "case_type": "sequence",
+      "experiment": "A",
+      "title": "duplicate append is an idempotent redelivery",
+      "source": "P18 task §5.3 append rule 8",
+      "input": {
+        "check": "duplicate_idempotent"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SEQ-04",
+      "case_type": "sequence",
+      "experiment": "A",
+      "title": "same idempotency key, different material conflicts",
+      "source": "P18 task §5.3 append rule 9",
+      "input": {
+        "check": "same_key_diff_material"
+      },
+      "expected": {
+        "expected_code": "AUV-005"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "AUV-005",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SEQ-05",
+      "case_type": "sequence",
+      "experiment": "A",
+      "title": "stale writer head is rejected",
+      "source": "P18 task §5.3 append rule 10",
+      "input": {
+        "check": "stale_head"
+      },
+      "expected": {
+        "expected_code": "AUV-005"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "AUV-005",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SEQ-06",
+      "case_type": "sequence",
+      "experiment": "A",
+      "title": "records without primary evidence are refused",
+      "source": "P18 task §4.3 reference discipline",
+      "input": {
+        "check": "no_evidence"
+      },
+      "expected": {
+        "expected_code": "AUV-002"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "AUV-002",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CHN-01",
+      "case_type": "chain",
+      "experiment": "B",
+      "title": "legal chain verifies",
+      "source": "v6 §24.20 hash chain; P18 task §6.3/§6.4",
+      "input": {
+        "tamper": "none"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CHN-02",
+      "case_type": "chain",
+      "experiment": "B",
+      "title": "record payload mutation is detected",
+      "source": "v6 §24.20 hash chain; P18 task §6.3/§6.4",
+      "input": {
+        "tamper": "payload"
+      },
+      "expected": {
+        "expected_code": "AUV-006"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "AUV-006",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CHN-03",
+      "case_type": "chain",
+      "experiment": "B",
+      "title": "previous-digest tampering is detected",
+      "source": "v6 §24.20 hash chain; P18 task §6.3/§6.4",
+      "input": {
+        "tamper": "previous_digest"
+      },
+      "expected": {
+        "expected_code": "AUV-005"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "AUV-005",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CHN-04",
+      "case_type": "chain",
+      "experiment": "B",
+      "title": "middle-record deletion breaks the sequence",
+      "source": "v6 §24.20 hash chain; P18 task §6.3/§6.4",
+      "input": {
+        "tamper": "middle_delete"
+      },
+      "expected": {
+        "expected_code": "AUV-005"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "AUV-005",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CHN-05",
+      "case_type": "chain",
+      "experiment": "B",
+      "title": "record reordering is detected",
+      "source": "v6 §24.20 hash chain; P18 task §6.3/§6.4",
+      "input": {
+        "tamper": "reorder"
+      },
+      "expected": {
+        "expected_code": "AUV-005"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "AUV-005",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CHN-06",
+      "case_type": "chain",
+      "experiment": "B",
+      "title": "internally consistent rewrite is beyond chain-only detection",
+      "source": "v6 §24.20 hash chain; P18 task §6.3/§6.4",
+      "input": {
+        "tamper": "full_rewrite"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CHN-07",
+      "case_type": "chain",
+      "experiment": "B",
+      "title": "a trusted head detects truncation",
+      "source": "v6 §24.20 hash chain; P18 task §6.3/§6.4",
+      "input": {
+        "tamper": "truncation_with_trusted_head"
+      },
+      "expected": {
+        "expected_code": "AUV-008"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "AUV-008",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CHN-08",
+      "case_type": "chain",
+      "experiment": "B",
+      "title": "foreign genesis linkage is detected",
+      "source": "v6 §24.20 hash chain; P18 task §6.3/§6.4",
+      "input": {
+        "tamper": "genesis_replace"
+      },
+      "expected": {
+        "expected_code": "AUV-005"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "AUV-005",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SEG-01",
+      "case_type": "segment",
+      "experiment": "C",
+      "title": "Merkle root is deterministic",
+      "source": "P18 task §7.2 fixed draft algorithm",
+      "input": {
+        "check": "merkle_root"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SEG-02",
+      "case_type": "segment",
+      "experiment": "C",
+      "title": "leaf order changes the root",
+      "source": "P18 task §7.3 leaf reorder negative",
+      "input": {
+        "check": "leaf_order"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SEG-03",
+      "case_type": "segment",
+      "experiment": "C",
+      "title": "discontinuous seq range is rejected",
+      "source": "P18 task §7.3 range negative",
+      "input": {
+        "check": "discontinuous_range"
+      },
+      "expected": {
+        "expected_code": "AUV-009"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "AUV-009",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SEG-04",
+      "case_type": "segment",
+      "experiment": "C",
+      "title": "wrong previous-segment linkage is rejected",
+      "source": "P18 task §7.3 previous segment negative",
+      "input": {
+        "check": "previous_segment"
+      },
+      "expected": {
+        "expected_code": "AUV-005"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "AUV-005",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SEG-05",
+      "case_type": "segment",
+      "experiment": "C",
+      "title": "Merkle inclusion proofs verify",
+      "source": "P18 task §7.2 proof verification",
+      "input": {
+        "check": "proof_path"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SEG-06",
+      "case_type": "segment",
+      "experiment": "C",
+      "title": "no external anchor is available",
+      "source": "P18 task §7.4 anchor blocker",
+      "input": {
+        "check": "no_anchor"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-01",
+      "case_type": "recorder",
+      "experiment": "D",
+      "title": "primary evidence sufficient path projects",
+      "source": "v6 §24.20 primary_evidence_sufficient",
+      "input": {
+        "check": "primary_evidence_sufficient"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-02",
+      "case_type": "recorder",
+      "experiment": "D",
+      "title": "projection failure becomes repair work",
+      "source": "P18 task §9.1 recorder failure does not touch primary evidence",
+      "input": {
+        "check": "projection_repair_needed"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-03",
+      "case_type": "recorder",
+      "experiment": "D",
+      "title": "pre-action durable commit precedes the action",
+      "source": "v6 §24.20 pre_action_durable",
+      "input": {
+        "check": "pre_action_durable"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-04",
+      "case_type": "recorder",
+      "experiment": "D",
+      "title": "recorder unavailable fails closed operationally",
+      "source": "P18 task §9.2 FAIL_CLOSED_OPERATIONALLY",
+      "input": {
+        "check": "recorder_unavailable"
+      },
+      "expected": {
+        "expected_code": "AUV-011"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "AUV-011",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-05",
+      "case_type": "recorder",
+      "experiment": "D",
+      "title": "policy denial is not an availability failure",
+      "source": "P18 task §9.4 UNAVAILABLE != DENIED",
+      "input": {
+        "check": "policy_denied"
+      },
+      "expected": {
+        "expected_code": "AUV-012"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "AUV-012",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-06",
+      "case_type": "recorder",
+      "experiment": "D",
+      "title": "crash before commit keeps the action count at zero",
+      "source": "P18 task §9.4 crash before commit",
+      "input": {
+        "check": "crash_before_commit"
+      },
+      "expected": {
+        "expected_code": "AUV-011"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "AUV-011",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REP-01",
+      "case_type": "repair",
+      "experiment": "E",
+      "title": "missing projections are backfilled append-only",
+      "source": "P18 task §10.3 repair rules",
+      "input": {
+        "check": "backfill"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REC-02",
+      "case_type": "repair",
+      "experiment": "E",
+      "title": "repeated backfill is idempotent",
+      "source": "P18 task §10.3 duplicate backfill",
+      "input": {
+        "check": "repeated_backfill"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REP-03",
+      "case_type": "repair",
+      "experiment": "E",
+      "title": "repair without primary evidence is blocked",
+      "source": "P18 task §10.1 repair authority",
+      "input": {
+        "check": "missing_evidence"
+      },
+      "expected": {
+        "expected_code": "AUV-013"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "AUV-013",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REP-04",
+      "case_type": "repair",
+      "experiment": "E",
+      "title": "authorized corrections append a new record",
+      "source": "P18 task §11 AuditCorrectionRecord",
+      "input": {
+        "check": "correction_append"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REP-05",
+      "case_type": "repair",
+      "experiment": "E",
+      "title": "unauthorized corrections are rejected",
+      "source": "P18 task §11 unauthorized correction",
+      "input": {
+        "check": "unauthorized_correction"
+      },
+      "expected": {
+        "expected_code": "AUV-014"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "AUV-014",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REP-06",
+      "case_type": "repair",
+      "experiment": "E",
+      "title": "an active legal hold blocks cleanup",
+      "source": "P18 task §12 independent hold authority",
+      "input": {
+        "check": "legal_hold"
+      },
+      "expected": {
+        "expected_code": "AUV-015"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "AUV-015",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "INC-01",
+      "case_type": "incident",
+      "experiment": "F",
+      "title": "classification of JournalSemanticMismatch",
+      "source": "v6 §22.12/§24.15 six-plane separation",
+      "input": {
+        "incident": "JournalSemanticMismatch"
+      },
+      "expected": {
+        "expected_plane": "RUNTIME_PROTOCOL_INCIDENT"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "INC-02",
+      "case_type": "incident",
+      "experiment": "F",
+      "title": "classification of ProtocolConflict",
+      "source": "v6 §22.12/§24.15 six-plane separation",
+      "input": {
+        "incident": "ProtocolConflict"
+      },
+      "expected": {
+        "expected_plane": "RUNTIME_PROTOCOL_INCIDENT"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "INC-03",
+      "case_type": "incident",
+      "experiment": "F",
+      "title": "classification of CommandConflict",
+      "source": "v6 §22.12/§24.15 six-plane separation",
+      "input": {
+        "incident": "CommandConflict"
+      },
+      "expected": {
+        "expected_plane": "RUNTIME_PROTOCOL_INCIDENT"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "INC-04",
+      "case_type": "incident",
+      "experiment": "F",
+      "title": "classification of RecoveryBlocked",
+      "source": "v6 §22.12/§24.15 six-plane separation",
+      "input": {
+        "incident": "RecoveryBlocked"
+      },
+      "expected": {
+        "expected_plane": "RECOVERY_STATE"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "INC-05",
+      "case_type": "incident",
+      "experiment": "F",
+      "title": "classification of WaitingQuota",
+      "source": "v6 §22.12/§24.15 six-plane separation",
+      "input": {
+        "incident": "WaitingQuota"
+      },
+      "expected": {
+        "expected_plane": "OPERATIONAL_CONDITION"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "INC-06",
+      "case_type": "incident",
+      "experiment": "F",
+      "title": "classification of PlatformDegradation",
+      "source": "v6 §22.12/§24.15 six-plane separation",
+      "input": {
+        "incident": "PlatformDegradation"
+      },
+      "expected": {
+        "expected_plane": "PLATFORM_DEGRADATION"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "INC-07",
+      "case_type": "incident",
+      "experiment": "F",
+      "title": "classification of AuditIntegrityFailure",
+      "source": "v6 §22.12/§24.15 six-plane separation",
+      "input": {
+        "incident": "AuditIntegrityFailure"
+      },
+      "expected": {
+        "expected_plane": "RUNTIME_PROTOCOL_INCIDENT"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "XPL-01",
+      "case_type": "cross-plane",
+      "experiment": "G",
+      "title": "audit never drives the reducer",
+      "source": "v6 §24.20 hard boundary",
+      "input": {
+        "check": "no_reducer_input"
+      },
+      "expected": {
+        "expected_code": "AUV-017"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "AUV-017",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "XPL-02",
+      "case_type": "cross-plane",
+      "experiment": "G",
+      "title": "audit references cannot issue grants",
+      "source": "v6 §24.20 no EffectGrant replacement",
+      "input": {
+        "check": "no_grant_issuance"
+      },
+      "expected": {
+        "expected_code": "AUV-002"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "AUV-002",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "XPL-03",
+      "case_type": "cross-plane",
+      "experiment": "G",
+      "title": "incidents never synthesize workflow failures",
+      "source": "P18 task §13.4 progression gate",
+      "input": {
+        "check": "no_synthetic_failure"
+      },
+      "expected": {
+        "expected_code": "AUV-016"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "AUV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "XPL-04",
+      "case_type": "cross-plane",
+      "experiment": "G",
+      "title": "an evidence reference is not a bearer capability",
+      "source": "P18 task §4.3 reference discipline",
+      "input": {
+        "check": "evidence_ref_not_capability"
+      },
+      "expected": {
+        "expected_code": "AUV-006"
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "AUV-006",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "XPL-05",
+      "case_type": "cross-plane",
+      "experiment": "G",
+      "title": "owner takeover does not change evidence identity",
+      "source": "P18 task §14.3 owner takeover",
+      "input": {
+        "check": "takeover_no_semantic_change"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator": "tools/audit-integrity-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expectations authored from v6 §24.20 prose and the closed internal vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error_code": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    }
+  ]
+}

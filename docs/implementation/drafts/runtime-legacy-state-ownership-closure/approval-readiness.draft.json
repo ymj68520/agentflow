@@ -1,0 +1,41 @@
+{
+  "conformance_frozen": 0,
+  "field_closed": 0,
+  "forbidden_production_claims": [
+    "PRODUCTION_DURABLE_ATOMICITY_VERIFIED",
+    "PRODUCTION_AUTHORITY_LINEARIZATION_VERIFIED",
+    "DISTRIBUTED_PERMIT_SINGLE_USE_VERIFIED",
+    "DURABLE_BACKEND_APPROVED",
+    "RUNTIME_WIRE_FROZEN",
+    "PROCESS_CRASH_DURABILITY_VERIFIED"
+  ],
+  "machine_registered": 0,
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive LSV-001..040; all earlier diagnostic families retained and never renumbered; general audit appends and read-only recovery helpers are unchanged",
+    "directory": "docs/implementation/drafts/runtime-release-transaction-authority",
+    "draft_version": "P32 legacy state ownership over P31 release transaction authority",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P31",
+    "security_rationale": "no dual-owner protected success remains reachable; unclassifiable facts never default to general; in-process unwind cannot leave a half-published aggregate",
+    "semantic_difference": "the historical two-&mut protected entry now refuses protected writes (LSV-001); all protected success publishes through the single ProtectedAppendState owner; facts carry an authoritative three-state class with UNKNOWN fail-closed; unwind safety bounded to the pre-publication model",
+    "test_reference": "release_p31_surface / unwind_boundary / witness FC tests / p32_matrix"
+  },
+  "ratified": false,
+  "ratified_decisions": 0,
+  "release_readiness": "RELEASE_BLOCKED",
+  "schema": "agentflow.internal.legacy-state-ownership/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Approval readiness and governance",
+  "vocabulary_range": {
+    "additive": "PBV-022 retained; LSV-001 emitted via PCV cross-family code",
+    "first": "LSV-001",
+    "last": "LSV-040",
+    "retained": "AUV/AHV/PBV/MGV/CPC/SAV/AEV/FTV/ECV/TBV/PAV/PCV/TIV/LIV/OCV"
+  }
+}

@@ -1,0 +1,244 @@
+{
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "legacy correction entry closed; V1 truncated keys read-only; V2 full-width mandatory",
+    "directory": "docs/implementation/drafts/runtime-mandatory-security-gate",
+    "draft_version": "P22 closure over P21 mandatory gate",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P21",
+    "security_rationale": "close truncation, foreign-store, legacy bypass and fact-conflation gaps",
+    "semantic_difference": "full-width commitment, store-scoped permits, legacy authority closure, fact separation"
+  },
+  "ratified": false,
+  "schema": "agentflow.internal.commitment-permit-closure/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "threat_count": 20,
+  "threats": [
+    {
+      "attacker_capability": "presents truncated 64-bit commitment",
+      "entry_surface": "pre-commit binding",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "truncated identity authorizes an action",
+      "mitigation": "full-width V2 key; legacy keys rejected at the gate (CPC-001/003)",
+      "precondition": "legacy 16-hex key exists",
+      "residual_risk": "in-process memory tampering out of scope",
+      "test_reference": "commitment_integrity::truncated_commitment_rejected",
+      "threat_id": "P22-T01"
+    },
+    {
+      "attacker_capability": "crafts ambiguous field concatenation",
+      "entry_surface": "commitment framing",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "two field sets yield identical material bytes",
+      "mitigation": "length-prefixed P18 framing, no raw concatenation",
+      "precondition": "uncontrolled string joining",
+      "residual_risk": "hash collision not proven absent",
+      "test_reference": "commitment_integrity::framing_is_unambiguous",
+      "threat_id": "P22-T02"
+    },
+    {
+      "attacker_capability": "presents old key under new gate",
+      "entry_surface": "legacy commitment upgrade",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "legacy key impersonates full-width V2",
+      "mitigation": "CommitmentVersion prefix classification (CPC-003)",
+      "precondition": "P21 truncated records exist",
+      "residual_risk": "historical records remain read-only legacy",
+      "test_reference": "commitment_integrity::legacy_key_rejected_by_v2_gate",
+      "threat_id": "P22-T03"
+    },
+    {
+      "attacker_capability": "post-commit rebinding",
+      "entry_surface": "witness issuance",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "witness binds a different action",
+      "mitigation": "verify_committed_binding recomputes full-width material",
+      "precondition": "committed record exists",
+      "residual_risk": "attacker rewriting all local references out of scope",
+      "test_reference": "precommit_binding::post_commit_rebinding",
+      "threat_id": "P22-T04"
+    },
+    {
+      "attacker_capability": "presents permit to a foreign store",
+      "entry_surface": "permit consumption",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "store B accepts store A's permit",
+      "mitigation": "AdmissionStoreIdentity binding (CPC-006)",
+      "precondition": "two independent transition stores",
+      "residual_risk": "cross-process store identity unbuilt",
+      "test_reference": "store_scoped_permit::foreign_store_rejected",
+      "threat_id": "P22-T05"
+    },
+    {
+      "attacker_capability": "replays a valid permit across consumers",
+      "entry_surface": "permit reuse",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "two consumers each see an unconsumed permit",
+      "mitigation": "permit-id CAS consumption record (CPC-007)",
+      "precondition": "permit already consumed",
+      "residual_risk": "durable consumption ledger missing",
+      "test_reference": "store_scoped_permit::double_consumption",
+      "threat_id": "P22-T06"
+    },
+    {
+      "attacker_capability": "independent state owners",
+      "entry_surface": "gate/recorder boundary",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "gate and recorder state diverge silently",
+      "mitigation": "shared store identity and permit correlation (CPC-009)",
+      "precondition": "separate gate and recorder instances",
+      "residual_risk": "distributed transactions unmodeled",
+      "test_reference": "store_scoped_permit::gate_recorder_consistency",
+      "threat_id": "P22-T07"
+    },
+    {
+      "attacker_capability": "split commit across objects",
+      "entry_surface": "gate/machine boundary",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "machine starts without gate evidence",
+      "mitigation": "track permit-id linkage (CPC-010)",
+      "precondition": "admission without lifecycle transition",
+      "residual_risk": "crash between in-process objects modeled only",
+      "test_reference": "store_scoped_permit::gate_machine_consistency",
+      "threat_id": "P22-T08"
+    },
+    {
+      "attacker_capability": "process killed post-admission",
+      "entry_surface": "crash after admission",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "blind retry creates a second track",
+      "mitigation": "CAS version and recovery fact separation",
+      "precondition": "permit issued, consumption unconfirmed",
+      "residual_risk": "durable ACK semantics blocked",
+      "test_reference": "crash_closure::admission_ack_loss",
+      "threat_id": "P22-T09"
+    },
+    {
+      "attacker_capability": "process killed post-consumption",
+      "entry_surface": "crash after permit consumption",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "retry reuses the consumed permit",
+      "mitigation": "PERMIT_ALREADY_CONSUMED classification (CPC-007)",
+      "precondition": "permit marked consumed",
+      "residual_risk": "external effect exactly-once unverified",
+      "test_reference": "crash_closure::consumption_ack_loss",
+      "threat_id": "P22-T10"
+    },
+    {
+      "attacker_capability": "stale owner after takeover",
+      "entry_surface": "owner fence",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "old owner drives a transition",
+      "mitigation": "fence in permit and CAS compare (CPC-011)",
+      "precondition": "owner generation advanced",
+      "residual_risk": "durable fence store is a candidate",
+      "test_reference": "store_scoped_permit::stale_fence_rejected",
+      "threat_id": "P22-T11"
+    },
+    {
+      "attacker_capability": "uses authorized: string alone",
+      "entry_surface": "correction entry",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "correction appended without structural authority",
+      "mitigation": "legacy entry closed; CorrectionAuthority mandatory (CPC-012)",
+      "precondition": "legacy append_correction reachable",
+      "residual_risk": "none beyond in-process boundary",
+      "test_reference": "legacy_closure::correction_requires_authority",
+      "threat_id": "P22-T12"
+    },
+    {
+      "attacker_capability": "self-registers a credential",
+      "entry_surface": "hold resolver",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "self-attested credential grants production hold",
+      "mitigation": "TEST_ONLY snapshot marker; no production authority path (CPC-013)",
+      "precondition": "caller-created resolver",
+      "residual_risk": "cross-process authority store missing",
+      "test_reference": "legacy_closure::hold_self_attestation_blocked",
+      "threat_id": "P22-T13"
+    },
+    {
+      "attacker_capability": "presents generic authority verdict",
+      "entry_surface": "incident verification",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "generic verdict confirms a cause",
+      "mitigation": "verify_cause closed; identity binding required (CPC-014)",
+      "precondition": "incident without bound evidence",
+      "residual_risk": "none beyond in-process boundary",
+      "test_reference": "legacy_closure::incident_requires_binding",
+      "threat_id": "P22-T14"
+    },
+    {
+      "attacker_capability": "reuses generic resolved verdict",
+      "entry_surface": "repair entry",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "backfill appended without operation authority",
+      "mitigation": "resolved-evidence guard retained (CPC-015)",
+      "precondition": "repair without context binding",
+      "residual_risk": "operation-bound repair authority is a future item",
+      "test_reference": "legacy_closure::repair_requires_resolved_evidence",
+      "threat_id": "P22-T15"
+    },
+    {
+      "attacker_capability": "conflates audit commit with start",
+      "entry_surface": "recovery classification",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "audit fact implies action start",
+      "mitigation": "four-plane RecoveryFacts separation (CPC-016)",
+      "precondition": "audit committed, admission unknown",
+      "residual_risk": "cross-plane correlation needs durable storage",
+      "test_reference": "recovery_closure::audit_commit_is_not_start",
+      "threat_id": "P22-T16"
+    },
+    {
+      "attacker_capability": "loses any ACK",
+      "entry_surface": "ACK handling",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "one generic recovery state for all ACK kinds",
+      "mitigation": "six AckKind classifications (CPC-017)",
+      "precondition": "ACK loss in any plane",
+      "residual_risk": "network semantics beyond the model",
+      "test_reference": "recovery_closure::ack_kinds_distinguished",
+      "threat_id": "P22-T17"
+    },
+    {
+      "attacker_capability": "partial commit across stores",
+      "entry_surface": "split-store simulation",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "split atomicity claimed as durable atomicity",
+      "mitigation": "non-atomic windows surfaced; overclaim rejected (CPC-019)",
+      "precondition": "D-B independent stores",
+      "residual_risk": "no real distributed transaction",
+      "test_reference": "durable_simulation::db_partial_commit",
+      "threat_id": "P22-T18"
+    },
+    {
+      "attacker_capability": "presents model commit as production",
+      "entry_surface": "test commit evidence",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "production durable gate passes",
+      "mitigation": "production constructor unreachable (CPC-020)",
+      "precondition": "test-only witness available",
+      "residual_risk": "no production backend to test",
+      "test_reference": "durable_simulation::model_not_production",
+      "threat_id": "P22-T19"
+    },
+    {
+      "attacker_capability": "arbitrary in-process code execution",
+      "entry_surface": "full local state control",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "model claims defense at this capability",
+      "mitigation": "documented as undefendable; no false assurance",
+      "precondition": "attacker controls memory and references",
+      "residual_risk": "fundamentally out of the model trust boundary",
+      "test_reference": "threat matrix residual risk column",
+      "threat_id": "P22-T20"
+    }
+  ],
+  "title": "P22 security threat matrix"
+}

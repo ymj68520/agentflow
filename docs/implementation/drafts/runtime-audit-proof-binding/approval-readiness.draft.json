@@ -1,0 +1,35 @@
+{
+  "allowed_claims": [
+    "AUTHORITY_PROOF_BINDING_MODEL_VERIFIED",
+    "AUDIT_COMMIT_WITNESS_MODEL_VERIFIED",
+    "ACTION_START_GATE_MODEL_VERIFIED",
+    "CRASH_RECOVERY_INVARIANT_VERIFIED",
+    "RELEASE_PROOF_API_ISOLATION_VERIFIED"
+  ],
+  "conformance_frozen": 0,
+  "field_closed": 0,
+  "forbidden_claims": [
+    "PRODUCTION_DURABLE_COMMIT_VERIFIED",
+    "PRODUCTION_AUTHORITY_LINEARIZATION_VERIFIED",
+    "EXTERNAL_EXACTLY_ONCE_VERIFIED",
+    "CRYPTOGRAPHIC_ANCHOR_VERIFIED",
+    "PRODUCTION_SECURITY_CONFORMANCE_VERIFIED",
+    "RUNTIME_WIRE_FROZEN"
+  ],
+  "machine_registered": 0,
+  "previous_draft": {
+    "directory": "docs/implementation/drafts/runtime-audit-hardening",
+    "phase": "P19",
+    "relationship": "P20 binds authority to concrete actions and commits; P19 byte-pinned projections remain validated by the audit-hardening gate"
+  },
+  "production_durable_commit": "PRODUCTION_DURABLE_COMMIT_BLOCKED",
+  "ratified": false,
+  "ratified_decisions": 0,
+  "release_readiness": "RELEASE_BLOCKED",
+  "schema": "agentflow.internal.proof-binding-approval-readiness/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ]
+}

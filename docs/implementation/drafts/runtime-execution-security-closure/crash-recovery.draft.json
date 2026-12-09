@@ -1,0 +1,35 @@
+{
+  "four_planes": [
+    "Audit Persistence",
+    "Admission",
+    "Invocation",
+    "Outcome"
+  ],
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive ECV vocabulary; historical String/flat APIs retained read-only or as delegating shims",
+    "directory": "docs/implementation/drafts/runtime-authority-freshness-repair-transaction",
+    "draft_version": "P26 mandatory closure over P25 optional freshness",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P25",
+    "security_rationale": "no release-reachable protected commit can bypass freshness, the transactional repair core or canonical commitment",
+    "semantic_difference": "freshness becomes mandatory, repair has one write path, commitment is canonical, grant/policy checked at commit"
+  },
+  "ratified": false,
+  "rejection_codes": {
+    "ack_unknown": "ECV-014",
+    "auto_retry": "ECV-021",
+    "illegal_inference": "ECV-020",
+    "insufficient_evidence": "ECV-022",
+    "recovery_untrusted": "ECV-015"
+  },
+  "schema": "agentflow.internal.execution-security-closure/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Repair and transaction crash recovery",
+  "volatile_marker": "VOLATILE_STATE_LOST"
+}

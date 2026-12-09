@@ -1,0 +1,1988 @@
+{
+  "schema": "agentflow.internal.schema-closure-oracle/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "draft_shape_version": "experimental-draft/1",
+  "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+  "generator_implementation": "tools/schema-closure-oracle.py",
+  "generator_dependencies": "python3-stdlib-only",
+  "case_count": 53,
+  "cases": [
+    {
+      "case_id": "PLAN-A-BASE",
+      "case_type": "ace1",
+      "experiment": "A",
+      "shape": {
+        "shape_id": "PLAN-A-BASE",
+        "version": "experimental-draft/1",
+        "fields": [
+          {
+            "name": "canonical_record_version",
+            "shape_token": "uint32",
+            "value": "1"
+          },
+          {
+            "name": "compiler_semantics_version",
+            "shape_token": "string",
+            "value": "agentflow.compiler-semantics@1"
+          }
+        ]
+      },
+      "expected_ace1_utf8": "{\"canonical_record_version\":\"1\",\"compiler_semantics_version\":\"agentflow.compiler-semantics@1\"}",
+      "expected_error": null,
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "EXPERIMENTAL_DRAFT_VERIFIED",
+        "note": "primitive-only PlanCore subshape; full record stays NOT_EXECUTABLE_MISSING_SCHEMA"
+      }
+    },
+    {
+      "case_id": "PLAN-A-MUTANT",
+      "case_type": "ace1",
+      "experiment": "A",
+      "shape": {
+        "shape_id": "PLAN-A-MUTANT",
+        "version": "experimental-draft/1",
+        "fields": [
+          {
+            "name": "canonical_record_version",
+            "shape_token": "uint32",
+            "value": "2"
+          },
+          {
+            "name": "compiler_semantics_version",
+            "shape_token": "string",
+            "value": "agentflow.compiler-semantics@1"
+          }
+        ]
+      },
+      "expected_ace1_utf8": "{\"canonical_record_version\":\"2\",\"compiler_semantics_version\":\"agentflow.compiler-semantics@1\"}",
+      "expected_error": null,
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "EXPERIMENTAL_DRAFT_VERIFIED",
+        "note": "semantic version mutation must change canonical bytes"
+      }
+    },
+    {
+      "case_id": "PLAN-A-BAD-DOMAIN",
+      "case_type": "ace1",
+      "experiment": "A",
+      "shape": {
+        "shape_id": "PLAN-A-BAD-DOMAIN",
+        "version": "experimental-draft/1",
+        "fields": [
+          {
+            "name": "lock_graph_digest",
+            "shape_token": "DigestRef",
+            "value": "x"
+          }
+        ]
+      },
+      "expected_ace1_utf8": null,
+      "expected_error": "non-primitive/unknown shape token",
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "NOT_EXECUTABLE_MISSING_SCHEMA",
+        "note": "composite digest-ref blocks exact bytes"
+      }
+    },
+    {
+      "case_id": "EDGE-G1_EMPTY_GRAPH-REJECT",
+      "case_type": "duplicate-edge",
+      "experiment": "B",
+      "fixture": "G1_EMPTY_GRAPH",
+      "edges": [],
+      "policy": "REJECT",
+      "expected": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "b41283ae1a3d896fac0c814be6259ee13ba8463647bc46acde79d4f95c6f12d9",
+        "edge_count": 0,
+        "dependency_counts": []
+      },
+      "expected_plan_closure": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "65bd8cb6cce61c9daf5069e4cb7130618e8b8335854cf766b7da783daae43ed7",
+        "edge_count": 0,
+        "dependency_counts": [
+          0
+        ]
+      },
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independently framed simulator identity; not a HashV1 domain digest"
+      }
+    },
+    {
+      "case_id": "EDGE-G1_EMPTY_GRAPH-NORMALIZE",
+      "case_type": "duplicate-edge",
+      "experiment": "B",
+      "fixture": "G1_EMPTY_GRAPH",
+      "edges": [],
+      "policy": "NORMALIZE",
+      "expected": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "b41283ae1a3d896fac0c814be6259ee13ba8463647bc46acde79d4f95c6f12d9",
+        "edge_count": 0,
+        "dependency_counts": []
+      },
+      "expected_plan_closure": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "65bd8cb6cce61c9daf5069e4cb7130618e8b8335854cf766b7da783daae43ed7",
+        "edge_count": 0,
+        "dependency_counts": [
+          0
+        ]
+      },
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independently framed simulator identity; not a HashV1 domain digest"
+      }
+    },
+    {
+      "case_id": "EDGE-G1_EMPTY_GRAPH-PRESERVE",
+      "case_type": "duplicate-edge",
+      "experiment": "B",
+      "fixture": "G1_EMPTY_GRAPH",
+      "edges": [],
+      "policy": "PRESERVE",
+      "expected": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "b41283ae1a3d896fac0c814be6259ee13ba8463647bc46acde79d4f95c6f12d9",
+        "edge_count": 0,
+        "dependency_counts": []
+      },
+      "expected_plan_closure": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "65bd8cb6cce61c9daf5069e4cb7130618e8b8335854cf766b7da783daae43ed7",
+        "edge_count": 0,
+        "dependency_counts": [
+          0
+        ]
+      },
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independently framed simulator identity; not a HashV1 domain digest"
+      }
+    },
+    {
+      "case_id": "EDGE-G2_EXACT_DUPLICATE-REJECT",
+      "case_type": "duplicate-edge",
+      "experiment": "B",
+      "fixture": "G2_EXACT_DUPLICATE",
+      "edges": [
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-a",
+            "d-a",
+            "d-b"
+          ]
+        },
+        {
+          "target": "d-a",
+          "dependencies": []
+        },
+        {
+          "target": "d-b",
+          "dependencies": []
+        }
+      ],
+      "policy": "REJECT",
+      "expected": {
+        "verdict": "REJECTED_DUPLICATE_EDGE",
+        "identity_hex": "",
+        "edge_count": 0,
+        "dependency_counts": []
+      },
+      "expected_plan_closure": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "7902a3f2ac65c69a044b2d837d589ce5abe0bedc97ea9bd876851ec15f697579",
+        "edge_count": 3,
+        "dependency_counts": [
+          3
+        ]
+      },
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independently framed simulator identity; not a HashV1 domain digest"
+      }
+    },
+    {
+      "case_id": "EDGE-G2_EXACT_DUPLICATE-NORMALIZE",
+      "case_type": "duplicate-edge",
+      "experiment": "B",
+      "fixture": "G2_EXACT_DUPLICATE",
+      "edges": [
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-a",
+            "d-a",
+            "d-b"
+          ]
+        },
+        {
+          "target": "d-a",
+          "dependencies": []
+        },
+        {
+          "target": "d-b",
+          "dependencies": []
+        }
+      ],
+      "policy": "NORMALIZE",
+      "expected": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "50eaa13259aee13e8b81cc725a9881b2de71b7ec92926fab831488081a7cb54b",
+        "edge_count": 3,
+        "dependency_counts": [
+          0,
+          0,
+          2
+        ]
+      },
+      "expected_plan_closure": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "7902a3f2ac65c69a044b2d837d589ce5abe0bedc97ea9bd876851ec15f697579",
+        "edge_count": 3,
+        "dependency_counts": [
+          3
+        ]
+      },
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independently framed simulator identity; not a HashV1 domain digest"
+      }
+    },
+    {
+      "case_id": "EDGE-G2_EXACT_DUPLICATE-PRESERVE",
+      "case_type": "duplicate-edge",
+      "experiment": "B",
+      "fixture": "G2_EXACT_DUPLICATE",
+      "edges": [
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-a",
+            "d-a",
+            "d-b"
+          ]
+        },
+        {
+          "target": "d-a",
+          "dependencies": []
+        },
+        {
+          "target": "d-b",
+          "dependencies": []
+        }
+      ],
+      "policy": "PRESERVE",
+      "expected": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "59d8a12a2f0bd8a0e04f47874e3285f12e0c73918c69f70455d21e6ccf937356",
+        "edge_count": 3,
+        "dependency_counts": [
+          0,
+          0,
+          3
+        ]
+      },
+      "expected_plan_closure": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "7902a3f2ac65c69a044b2d837d589ce5abe0bedc97ea9bd876851ec15f697579",
+        "edge_count": 3,
+        "dependency_counts": [
+          3
+        ]
+      },
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independently framed simulator identity; not a HashV1 domain digest"
+      }
+    },
+    {
+      "case_id": "EDGE-G3_SAME_TARGET_DIFFERENT_DIGEST-REJECT",
+      "case_type": "duplicate-edge",
+      "experiment": "B",
+      "fixture": "G3_SAME_TARGET_DIFFERENT_DIGEST",
+      "edges": [
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-a",
+            "d-b"
+          ]
+        },
+        {
+          "target": "d-a",
+          "dependencies": []
+        },
+        {
+          "target": "d-b",
+          "dependencies": []
+        }
+      ],
+      "policy": "REJECT",
+      "expected": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "50eaa13259aee13e8b81cc725a9881b2de71b7ec92926fab831488081a7cb54b",
+        "edge_count": 3,
+        "dependency_counts": [
+          0,
+          0,
+          2
+        ]
+      },
+      "expected_plan_closure": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "7902a3f2ac65c69a044b2d837d589ce5abe0bedc97ea9bd876851ec15f697579",
+        "edge_count": 3,
+        "dependency_counts": [
+          3
+        ]
+      },
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independently framed simulator identity; not a HashV1 domain digest"
+      }
+    },
+    {
+      "case_id": "EDGE-G3_SAME_TARGET_DIFFERENT_DIGEST-NORMALIZE",
+      "case_type": "duplicate-edge",
+      "experiment": "B",
+      "fixture": "G3_SAME_TARGET_DIFFERENT_DIGEST",
+      "edges": [
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-a",
+            "d-b"
+          ]
+        },
+        {
+          "target": "d-a",
+          "dependencies": []
+        },
+        {
+          "target": "d-b",
+          "dependencies": []
+        }
+      ],
+      "policy": "NORMALIZE",
+      "expected": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "50eaa13259aee13e8b81cc725a9881b2de71b7ec92926fab831488081a7cb54b",
+        "edge_count": 3,
+        "dependency_counts": [
+          0,
+          0,
+          2
+        ]
+      },
+      "expected_plan_closure": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "7902a3f2ac65c69a044b2d837d589ce5abe0bedc97ea9bd876851ec15f697579",
+        "edge_count": 3,
+        "dependency_counts": [
+          3
+        ]
+      },
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independently framed simulator identity; not a HashV1 domain digest"
+      }
+    },
+    {
+      "case_id": "EDGE-G3_SAME_TARGET_DIFFERENT_DIGEST-PRESERVE",
+      "case_type": "duplicate-edge",
+      "experiment": "B",
+      "fixture": "G3_SAME_TARGET_DIFFERENT_DIGEST",
+      "edges": [
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-a",
+            "d-b"
+          ]
+        },
+        {
+          "target": "d-a",
+          "dependencies": []
+        },
+        {
+          "target": "d-b",
+          "dependencies": []
+        }
+      ],
+      "policy": "PRESERVE",
+      "expected": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "50eaa13259aee13e8b81cc725a9881b2de71b7ec92926fab831488081a7cb54b",
+        "edge_count": 3,
+        "dependency_counts": [
+          0,
+          0,
+          2
+        ]
+      },
+      "expected_plan_closure": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "7902a3f2ac65c69a044b2d837d589ce5abe0bedc97ea9bd876851ec15f697579",
+        "edge_count": 3,
+        "dependency_counts": [
+          3
+        ]
+      },
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independently framed simulator identity; not a HashV1 domain digest"
+      }
+    },
+    {
+      "case_id": "EDGE-G3_PRIME_ALTERNATIVE_DIGEST-REJECT",
+      "case_type": "duplicate-edge",
+      "experiment": "B",
+      "fixture": "G3_PRIME_ALTERNATIVE_DIGEST",
+      "edges": [
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-a",
+            "d-c"
+          ]
+        },
+        {
+          "target": "d-a",
+          "dependencies": []
+        },
+        {
+          "target": "d-c",
+          "dependencies": []
+        }
+      ],
+      "policy": "REJECT",
+      "expected": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "ecc982838447a0493a4980b1cbd07a354760ece264c2293da807fbbd406b9fdf",
+        "edge_count": 3,
+        "dependency_counts": [
+          0,
+          0,
+          2
+        ]
+      },
+      "expected_plan_closure": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "15fbbde7961f4e92d32297fe84a40c8c9e32e11735fbc4a07647ceabb7314f1c",
+        "edge_count": 3,
+        "dependency_counts": [
+          3
+        ]
+      },
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independently framed simulator identity; not a HashV1 domain digest"
+      }
+    },
+    {
+      "case_id": "EDGE-G3_PRIME_ALTERNATIVE_DIGEST-NORMALIZE",
+      "case_type": "duplicate-edge",
+      "experiment": "B",
+      "fixture": "G3_PRIME_ALTERNATIVE_DIGEST",
+      "edges": [
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-a",
+            "d-c"
+          ]
+        },
+        {
+          "target": "d-a",
+          "dependencies": []
+        },
+        {
+          "target": "d-c",
+          "dependencies": []
+        }
+      ],
+      "policy": "NORMALIZE",
+      "expected": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "ecc982838447a0493a4980b1cbd07a354760ece264c2293da807fbbd406b9fdf",
+        "edge_count": 3,
+        "dependency_counts": [
+          0,
+          0,
+          2
+        ]
+      },
+      "expected_plan_closure": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "15fbbde7961f4e92d32297fe84a40c8c9e32e11735fbc4a07647ceabb7314f1c",
+        "edge_count": 3,
+        "dependency_counts": [
+          3
+        ]
+      },
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independently framed simulator identity; not a HashV1 domain digest"
+      }
+    },
+    {
+      "case_id": "EDGE-G3_PRIME_ALTERNATIVE_DIGEST-PRESERVE",
+      "case_type": "duplicate-edge",
+      "experiment": "B",
+      "fixture": "G3_PRIME_ALTERNATIVE_DIGEST",
+      "edges": [
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-a",
+            "d-c"
+          ]
+        },
+        {
+          "target": "d-a",
+          "dependencies": []
+        },
+        {
+          "target": "d-c",
+          "dependencies": []
+        }
+      ],
+      "policy": "PRESERVE",
+      "expected": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "ecc982838447a0493a4980b1cbd07a354760ece264c2293da807fbbd406b9fdf",
+        "edge_count": 3,
+        "dependency_counts": [
+          0,
+          0,
+          2
+        ]
+      },
+      "expected_plan_closure": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "15fbbde7961f4e92d32297fe84a40c8c9e32e11735fbc4a07647ceabb7314f1c",
+        "edge_count": 3,
+        "dependency_counts": [
+          3
+        ]
+      },
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independently framed simulator identity; not a HashV1 domain digest"
+      }
+    },
+    {
+      "case_id": "EDGE-G5_REORDERED_SAME_SET-REJECT",
+      "case_type": "duplicate-edge",
+      "experiment": "B",
+      "fixture": "G5_REORDERED_SAME_SET",
+      "edges": [
+        {
+          "target": "d-b",
+          "dependencies": []
+        },
+        {
+          "target": "d-a",
+          "dependencies": []
+        },
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-b",
+            "d-a",
+            "d-a"
+          ]
+        }
+      ],
+      "policy": "REJECT",
+      "expected": {
+        "verdict": "REJECTED_DUPLICATE_EDGE",
+        "identity_hex": "",
+        "edge_count": 0,
+        "dependency_counts": []
+      },
+      "expected_plan_closure": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "7902a3f2ac65c69a044b2d837d589ce5abe0bedc97ea9bd876851ec15f697579",
+        "edge_count": 3,
+        "dependency_counts": [
+          3
+        ]
+      },
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independently framed simulator identity; not a HashV1 domain digest"
+      }
+    },
+    {
+      "case_id": "EDGE-G5_REORDERED_SAME_SET-NORMALIZE",
+      "case_type": "duplicate-edge",
+      "experiment": "B",
+      "fixture": "G5_REORDERED_SAME_SET",
+      "edges": [
+        {
+          "target": "d-b",
+          "dependencies": []
+        },
+        {
+          "target": "d-a",
+          "dependencies": []
+        },
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-b",
+            "d-a",
+            "d-a"
+          ]
+        }
+      ],
+      "policy": "NORMALIZE",
+      "expected": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "50eaa13259aee13e8b81cc725a9881b2de71b7ec92926fab831488081a7cb54b",
+        "edge_count": 3,
+        "dependency_counts": [
+          0,
+          0,
+          2
+        ]
+      },
+      "expected_plan_closure": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "7902a3f2ac65c69a044b2d837d589ce5abe0bedc97ea9bd876851ec15f697579",
+        "edge_count": 3,
+        "dependency_counts": [
+          3
+        ]
+      },
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independently framed simulator identity; not a HashV1 domain digest"
+      }
+    },
+    {
+      "case_id": "EDGE-G5_REORDERED_SAME_SET-PRESERVE",
+      "case_type": "duplicate-edge",
+      "experiment": "B",
+      "fixture": "G5_REORDERED_SAME_SET",
+      "edges": [
+        {
+          "target": "d-b",
+          "dependencies": []
+        },
+        {
+          "target": "d-a",
+          "dependencies": []
+        },
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-b",
+            "d-a",
+            "d-a"
+          ]
+        }
+      ],
+      "policy": "PRESERVE",
+      "expected": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "59d8a12a2f0bd8a0e04f47874e3285f12e0c73918c69f70455d21e6ccf937356",
+        "edge_count": 3,
+        "dependency_counts": [
+          0,
+          0,
+          3
+        ]
+      },
+      "expected_plan_closure": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "7902a3f2ac65c69a044b2d837d589ce5abe0bedc97ea9bd876851ec15f697579",
+        "edge_count": 3,
+        "dependency_counts": [
+          3
+        ]
+      },
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independently framed simulator identity; not a HashV1 domain digest"
+      }
+    },
+    {
+      "case_id": "EDGE-G6_SELF_DEPENDENCY-REJECT",
+      "case_type": "duplicate-edge",
+      "experiment": "B",
+      "fixture": "G6_SELF_DEPENDENCY",
+      "edges": [
+        {
+          "target": "t-root",
+          "dependencies": [
+            "t-root"
+          ]
+        }
+      ],
+      "policy": "REJECT",
+      "expected": {
+        "verdict": "REJECTED_CYCLE",
+        "identity_hex": "",
+        "edge_count": 0,
+        "dependency_counts": []
+      },
+      "expected_plan_closure": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "153d69ae4418ff55c5a6de05544822214a792a5b609adf5220ceff4618d133f4",
+        "edge_count": 1,
+        "dependency_counts": [
+          1
+        ]
+      },
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independently framed simulator identity; not a HashV1 domain digest"
+      }
+    },
+    {
+      "case_id": "EDGE-G6_SELF_DEPENDENCY-NORMALIZE",
+      "case_type": "duplicate-edge",
+      "experiment": "B",
+      "fixture": "G6_SELF_DEPENDENCY",
+      "edges": [
+        {
+          "target": "t-root",
+          "dependencies": [
+            "t-root"
+          ]
+        }
+      ],
+      "policy": "NORMALIZE",
+      "expected": {
+        "verdict": "REJECTED_CYCLE",
+        "identity_hex": "",
+        "edge_count": 0,
+        "dependency_counts": []
+      },
+      "expected_plan_closure": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "153d69ae4418ff55c5a6de05544822214a792a5b609adf5220ceff4618d133f4",
+        "edge_count": 1,
+        "dependency_counts": [
+          1
+        ]
+      },
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independently framed simulator identity; not a HashV1 domain digest"
+      }
+    },
+    {
+      "case_id": "EDGE-G6_SELF_DEPENDENCY-PRESERVE",
+      "case_type": "duplicate-edge",
+      "experiment": "B",
+      "fixture": "G6_SELF_DEPENDENCY",
+      "edges": [
+        {
+          "target": "t-root",
+          "dependencies": [
+            "t-root"
+          ]
+        }
+      ],
+      "policy": "PRESERVE",
+      "expected": {
+        "verdict": "REJECTED_CYCLE",
+        "identity_hex": "",
+        "edge_count": 0,
+        "dependency_counts": []
+      },
+      "expected_plan_closure": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "153d69ae4418ff55c5a6de05544822214a792a5b609adf5220ceff4618d133f4",
+        "edge_count": 1,
+        "dependency_counts": [
+          1
+        ]
+      },
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independently framed simulator identity; not a HashV1 domain digest"
+      }
+    },
+    {
+      "case_id": "EDGE-G7_TWO_NODE_CYCLE-REJECT",
+      "case_type": "duplicate-edge",
+      "experiment": "B",
+      "fixture": "G7_TWO_NODE_CYCLE",
+      "edges": [
+        {
+          "target": "t-a",
+          "dependencies": [
+            "t-b"
+          ]
+        },
+        {
+          "target": "t-b",
+          "dependencies": [
+            "t-a"
+          ]
+        }
+      ],
+      "policy": "REJECT",
+      "expected": {
+        "verdict": "REJECTED_CYCLE",
+        "identity_hex": "",
+        "edge_count": 0,
+        "dependency_counts": []
+      },
+      "expected_plan_closure": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "a3c4032208423711b662e417631aff069cc3a3df0908c098ce7ce11369000c25",
+        "edge_count": 2,
+        "dependency_counts": [
+          2
+        ]
+      },
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independently framed simulator identity; not a HashV1 domain digest"
+      }
+    },
+    {
+      "case_id": "EDGE-G7_TWO_NODE_CYCLE-NORMALIZE",
+      "case_type": "duplicate-edge",
+      "experiment": "B",
+      "fixture": "G7_TWO_NODE_CYCLE",
+      "edges": [
+        {
+          "target": "t-a",
+          "dependencies": [
+            "t-b"
+          ]
+        },
+        {
+          "target": "t-b",
+          "dependencies": [
+            "t-a"
+          ]
+        }
+      ],
+      "policy": "NORMALIZE",
+      "expected": {
+        "verdict": "REJECTED_CYCLE",
+        "identity_hex": "",
+        "edge_count": 0,
+        "dependency_counts": []
+      },
+      "expected_plan_closure": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "a3c4032208423711b662e417631aff069cc3a3df0908c098ce7ce11369000c25",
+        "edge_count": 2,
+        "dependency_counts": [
+          2
+        ]
+      },
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independently framed simulator identity; not a HashV1 domain digest"
+      }
+    },
+    {
+      "case_id": "EDGE-G7_TWO_NODE_CYCLE-PRESERVE",
+      "case_type": "duplicate-edge",
+      "experiment": "B",
+      "fixture": "G7_TWO_NODE_CYCLE",
+      "edges": [
+        {
+          "target": "t-a",
+          "dependencies": [
+            "t-b"
+          ]
+        },
+        {
+          "target": "t-b",
+          "dependencies": [
+            "t-a"
+          ]
+        }
+      ],
+      "policy": "PRESERVE",
+      "expected": {
+        "verdict": "REJECTED_CYCLE",
+        "identity_hex": "",
+        "edge_count": 0,
+        "dependency_counts": []
+      },
+      "expected_plan_closure": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "a3c4032208423711b662e417631aff069cc3a3df0908c098ce7ce11369000c25",
+        "edge_count": 2,
+        "dependency_counts": [
+          2
+        ]
+      },
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independently framed simulator identity; not a HashV1 domain digest"
+      }
+    },
+    {
+      "case_id": "EDGE-CONFLICT-REJECT",
+      "case_type": "duplicate-edge",
+      "experiment": "B",
+      "fixture": "CONFLICTING_RECORDS",
+      "edges": [
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-a"
+          ]
+        },
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-b"
+          ]
+        },
+        {
+          "target": "d-a",
+          "dependencies": []
+        },
+        {
+          "target": "d-b",
+          "dependencies": []
+        }
+      ],
+      "policy": "REJECT",
+      "expected": {
+        "verdict": "REJECTED_CONFLICTING_RECORDS",
+        "identity_hex": "",
+        "edge_count": 0,
+        "dependency_counts": []
+      },
+      "expected_plan_closure": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "7902a3f2ac65c69a044b2d837d589ce5abe0bedc97ea9bd876851ec15f697579",
+        "edge_count": 4,
+        "dependency_counts": [
+          3
+        ]
+      },
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "duplicate target declarations conflict"
+      }
+    },
+    {
+      "case_id": "EDGE-CONFLICT-NORMALIZE",
+      "case_type": "duplicate-edge",
+      "experiment": "B",
+      "fixture": "CONFLICTING_RECORDS",
+      "edges": [
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-a"
+          ]
+        },
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-b"
+          ]
+        },
+        {
+          "target": "d-a",
+          "dependencies": []
+        },
+        {
+          "target": "d-b",
+          "dependencies": []
+        }
+      ],
+      "policy": "NORMALIZE",
+      "expected": {
+        "verdict": "REJECTED_CONFLICTING_RECORDS",
+        "identity_hex": "",
+        "edge_count": 0,
+        "dependency_counts": []
+      },
+      "expected_plan_closure": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "7902a3f2ac65c69a044b2d837d589ce5abe0bedc97ea9bd876851ec15f697579",
+        "edge_count": 4,
+        "dependency_counts": [
+          3
+        ]
+      },
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "duplicate target declarations conflict"
+      }
+    },
+    {
+      "case_id": "EDGE-CONFLICT-PRESERVE",
+      "case_type": "duplicate-edge",
+      "experiment": "B",
+      "fixture": "CONFLICTING_RECORDS",
+      "edges": [
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-a"
+          ]
+        },
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-b"
+          ]
+        },
+        {
+          "target": "d-a",
+          "dependencies": []
+        },
+        {
+          "target": "d-b",
+          "dependencies": []
+        }
+      ],
+      "policy": "PRESERVE",
+      "expected": {
+        "verdict": "REJECTED_CONFLICTING_RECORDS",
+        "identity_hex": "",
+        "edge_count": 0,
+        "dependency_counts": []
+      },
+      "expected_plan_closure": {
+        "verdict": "MATERIALIZED",
+        "identity_hex": "7902a3f2ac65c69a044b2d837d589ce5abe0bedc97ea9bd876851ec15f697579",
+        "edge_count": 4,
+        "dependency_counts": [
+          3
+        ]
+      },
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "duplicate target declarations conflict"
+      }
+    },
+    {
+      "case_id": "ENV-NEG-01",
+      "case_type": "envelope",
+      "experiment": "C",
+      "declared_fields": [
+        "journal_seq"
+      ],
+      "attempted_variant": null,
+      "expected_code": "SCV-007",
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "candidate authority boundary vector"
+      }
+    },
+    {
+      "case_id": "ENV-NEG-02",
+      "case_type": "envelope",
+      "experiment": "C",
+      "declared_fields": [
+        "event_id"
+      ],
+      "attempted_variant": null,
+      "expected_code": "SCV-007",
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "candidate authority boundary vector"
+      }
+    },
+    {
+      "case_id": "ENV-NEG-03",
+      "case_type": "envelope",
+      "experiment": "C",
+      "declared_fields": [
+        "committed_at"
+      ],
+      "attempted_variant": null,
+      "expected_code": "SCV-007",
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "candidate authority boundary vector"
+      }
+    },
+    {
+      "case_id": "ENV-NEG-04",
+      "case_type": "envelope",
+      "experiment": "C",
+      "declared_fields": [
+        "logical_time"
+      ],
+      "attempted_variant": null,
+      "expected_code": "SCV-007",
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "candidate authority boundary vector"
+      }
+    },
+    {
+      "case_id": "ENV-NEG-05",
+      "case_type": "envelope",
+      "experiment": "C",
+      "declared_fields": [
+        "journal_writer_fence"
+      ],
+      "attempted_variant": null,
+      "expected_code": "SCV-007",
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "candidate authority boundary vector"
+      }
+    },
+    {
+      "case_id": "ENV-NEG-07",
+      "case_type": "envelope",
+      "experiment": "C",
+      "declared_fields": [
+        "surprise_durable_field"
+      ],
+      "attempted_variant": null,
+      "expected_code": "SCV-017",
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "candidate authority boundary vector"
+      }
+    },
+    {
+      "case_id": "ENV-NEG-08",
+      "case_type": "envelope",
+      "experiment": "C",
+      "declared_fields": [
+        "event_key"
+      ],
+      "attempted_variant": "NoSuchEvent",
+      "expected_code": "SCV-017",
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "candidate authority boundary vector"
+      }
+    },
+    {
+      "case_id": "ENV-NEG-06",
+      "case_type": "run-epoch",
+      "experiment": "C",
+      "candidate": {
+        "run_id": "run-9",
+        "epoch": 7
+      },
+      "store": {
+        "run_id": "run-9",
+        "epoch": 6
+      },
+      "expected_code": "SCV-017",
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "wrong epoch binding rejected"
+      }
+    },
+    {
+      "case_id": "ENV-NEG-09",
+      "case_type": "committed-envelope",
+      "experiment": "C",
+      "present_fields": [
+        "event_id",
+        "event_key"
+      ],
+      "digest_matches": true,
+      "expected_code": "SCV-015",
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "incomplete committed envelope"
+      }
+    },
+    {
+      "case_id": "ENV-NEG-10",
+      "case_type": "committed-envelope",
+      "experiment": "C",
+      "present_fields": "ALL_FIFTEEN",
+      "digest_matches": false,
+      "expected_code": "SCV-016",
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "payload digest mismatch"
+      }
+    },
+    {
+      "case_id": "VER-KNOWN",
+      "case_type": "version",
+      "experiment": "D",
+      "registry": {
+        "families": [
+          1
+        ],
+        "envelopes": [
+          1,
+          2
+        ],
+        "payloads": {
+          "TaskAttemptStarted": [
+            1,
+            2
+          ],
+          "LegacyEvent": [
+            2
+          ]
+        },
+        "family_envelope": {
+          "1": [
+            1
+          ]
+        },
+        "upcasters": [
+          [
+            "LegacyEvent",
+            1
+          ]
+        ]
+      },
+      "query": {
+        "spec_family_version": 1,
+        "envelope_schema_version": 1,
+        "payload_type": "TaskAttemptStarted",
+        "payload_schema_version": 2
+      },
+      "expected_verdict": "KNOWN_SCHEMA",
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independent resolution reference"
+      }
+    },
+    {
+      "case_id": "VER-UNSUPPORTED",
+      "case_type": "version",
+      "experiment": "D",
+      "registry": {
+        "families": [
+          1
+        ],
+        "envelopes": [
+          1,
+          2
+        ],
+        "payloads": {
+          "TaskAttemptStarted": [
+            1,
+            2
+          ],
+          "LegacyEvent": [
+            2
+          ]
+        },
+        "family_envelope": {
+          "1": [
+            1
+          ]
+        },
+        "upcasters": [
+          [
+            "LegacyEvent",
+            1
+          ]
+        ]
+      },
+      "query": {
+        "spec_family_version": 1,
+        "envelope_schema_version": 1,
+        "payload_type": "TaskAttemptStarted",
+        "payload_schema_version": 9
+      },
+      "expected_verdict": "UNSUPPORTED_VERSION",
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independent resolution reference"
+      }
+    },
+    {
+      "case_id": "VER-MISSING",
+      "case_type": "version",
+      "experiment": "D",
+      "registry": {
+        "families": [
+          1
+        ],
+        "envelopes": [
+          1,
+          2
+        ],
+        "payloads": {
+          "TaskAttemptStarted": [
+            1,
+            2
+          ],
+          "LegacyEvent": [
+            2
+          ]
+        },
+        "family_envelope": {
+          "1": [
+            1
+          ]
+        },
+        "upcasters": [
+          [
+            "LegacyEvent",
+            1
+          ]
+        ]
+      },
+      "query": {
+        "spec_family_version": 1,
+        "envelope_schema_version": 1,
+        "payload_type": "UnknownEvent",
+        "payload_schema_version": 1
+      },
+      "expected_verdict": "MISSING_SCHEMA",
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independent resolution reference"
+      }
+    },
+    {
+      "case_id": "VER-CONFLICT",
+      "case_type": "version",
+      "experiment": "D",
+      "registry": {
+        "families": [
+          1
+        ],
+        "envelopes": [
+          1,
+          2
+        ],
+        "payloads": {
+          "TaskAttemptStarted": [
+            1,
+            2
+          ],
+          "LegacyEvent": [
+            2
+          ]
+        },
+        "family_envelope": {
+          "1": [
+            1
+          ]
+        },
+        "upcasters": [
+          [
+            "LegacyEvent",
+            1
+          ]
+        ]
+      },
+      "query": {
+        "spec_family_version": 1,
+        "envelope_schema_version": 2,
+        "payload_type": "TaskAttemptStarted",
+        "payload_schema_version": 1
+      },
+      "expected_verdict": "CONFLICT",
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independent resolution reference"
+      }
+    },
+    {
+      "case_id": "VER-UPCAST",
+      "case_type": "version",
+      "experiment": "D",
+      "registry": {
+        "families": [
+          1
+        ],
+        "envelopes": [
+          1,
+          2
+        ],
+        "payloads": {
+          "TaskAttemptStarted": [
+            1,
+            2
+          ],
+          "LegacyEvent": [
+            2
+          ]
+        },
+        "family_envelope": {
+          "1": [
+            1
+          ]
+        },
+        "upcasters": [
+          [
+            "LegacyEvent",
+            1
+          ]
+        ]
+      },
+      "query": {
+        "spec_family_version": 1,
+        "envelope_schema_version": 1,
+        "payload_type": "LegacyEvent",
+        "payload_schema_version": 1
+      },
+      "expected_verdict": "UPCAST_REQUIRED",
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independent resolution reference"
+      }
+    },
+    {
+      "case_id": "VER-BAD-FAMILY",
+      "case_type": "version",
+      "experiment": "D",
+      "registry": {
+        "families": [
+          1
+        ],
+        "envelopes": [
+          1,
+          2
+        ],
+        "payloads": {
+          "TaskAttemptStarted": [
+            1,
+            2
+          ],
+          "LegacyEvent": [
+            2
+          ]
+        },
+        "family_envelope": {
+          "1": [
+            1
+          ]
+        },
+        "upcasters": [
+          [
+            "LegacyEvent",
+            1
+          ]
+        ]
+      },
+      "query": {
+        "spec_family_version": 7,
+        "envelope_schema_version": 1,
+        "payload_type": "TaskAttemptStarted",
+        "payload_schema_version": 1
+      },
+      "expected_verdict": "UNSUPPORTED_VERSION",
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independent resolution reference"
+      }
+    },
+    {
+      "case_id": "VER-TOKEN-0-draft",
+      "case_type": "version-token",
+      "experiment": "D",
+      "token": "0-draft",
+      "expected_formal_allowed": false,
+      "expected_code": "SCV-010",
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "draft tokens never promote to formal versions"
+      }
+    },
+    {
+      "case_id": "VER-TOKEN-1-draft",
+      "case_type": "version-token",
+      "experiment": "D",
+      "token": "1-draft",
+      "expected_formal_allowed": false,
+      "expected_code": "SCV-010",
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "draft tokens never promote to formal versions"
+      }
+    },
+    {
+      "case_id": "VER-TOKEN-@1",
+      "case_type": "version-token",
+      "experiment": "D",
+      "token": "@1",
+      "expected_formal_allowed": true,
+      "expected_code": null,
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "draft tokens never promote to formal versions"
+      }
+    },
+    {
+      "case_id": "VER-TOKEN-@2",
+      "case_type": "version-token",
+      "experiment": "D",
+      "token": "@2",
+      "expected_formal_allowed": true,
+      "expected_code": null,
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "draft tokens never promote to formal versions"
+      }
+    },
+    {
+      "case_id": "VER-RECOVERY-CHECKPOINT",
+      "case_type": "recovery",
+      "experiment": "D",
+      "artifact": "CHECKPOINT",
+      "version_known": false,
+      "expected_verdict": "CHECKPOINT_REJECTED_FALLBACK",
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "checkpoint fallback differs from journal hard fail"
+      }
+    },
+    {
+      "case_id": "VER-RECOVERY-JOURNAL",
+      "case_type": "recovery",
+      "experiment": "D",
+      "artifact": "JOURNAL_EVENT",
+      "version_known": false,
+      "expected_verdict": "JOURNAL_UNKNOWN_HARD_FAIL",
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "unknown journal event has no fallback path"
+      }
+    },
+    {
+      "case_id": "KEY-DEDUP-DUPLICATE",
+      "case_type": "eventkey",
+      "experiment": "E",
+      "inputs": {
+        "same_key": true,
+        "material_equal": true
+      },
+      "expected_verdict": "DUPLICATE",
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "dedupe relationship reference"
+      }
+    },
+    {
+      "case_id": "KEY-DEDUP-CONFLICT",
+      "case_type": "eventkey",
+      "experiment": "E",
+      "inputs": {
+        "same_key": true,
+        "material_equal": false
+      },
+      "expected_verdict": "CONFLICT",
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "dedupe relationship reference"
+      }
+    },
+    {
+      "case_id": "KEY-DEDUP-INDEPENDENT",
+      "case_type": "eventkey",
+      "experiment": "E",
+      "inputs": {
+        "same_key": false,
+        "material_equal": true
+      },
+      "expected_verdict": "INDEPENDENTLY_EVALUATED",
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "dedupe relationship reference"
+      }
+    },
+    {
+      "case_id": "KEY-TAKEOVER-INVARIANT",
+      "case_type": "takeover",
+      "experiment": "E",
+      "key_before": "run-7/epoch-2/occ-3",
+      "key_after_same_fact": "run-7/epoch-2/occ-3",
+      "expected_invariant_holds": true,
+      "nd06_dependency_satisfied": false,
+      "provenance": {
+        "input": "independently authored P15 schema-closure vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "generator_implementation": "tools/schema-closure-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "GOLDEN_INELIGIBLE",
+        "note": "owner takeover does not change the EventKey; ND-03 dependency still open"
+      }
+    }
+  ]
+}

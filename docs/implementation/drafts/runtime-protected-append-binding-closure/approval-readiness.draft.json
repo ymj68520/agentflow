@@ -1,0 +1,53 @@
+{
+  "allowed_claims": [
+    "PROTECTED_APPEND_PERMIT_PROVENANCE_VERIFIED",
+    "TEST_ONLY_PERMIT_ISOLATION_VERIFIED",
+    "OPERATION_SCOPED_APPEND_BINDING_VERIFIED",
+    "FULL_BINDING_PRECOMMIT_MODEL_VERIFIED",
+    "ALTERNATIVE_COMMIT_SURFACES_CLOSED",
+    "COMMIT_WITNESS_FACT_SEPARATION_VERIFIED",
+    "REPAIR_CORRECTION_PREACTION_MODEL_VERIFIED",
+    "DURABLE_PROTOTYPE_READINESS_REVIEWED",
+    "RELEASE_SECURITY_SURFACE_TESTED"
+  ],
+  "conformance_frozen": 0,
+  "field_closed": 0,
+  "forbidden_claims": [
+    "PRODUCTION_AUTHORITY_ROOT_VERIFIED",
+    "PRODUCTION_DURABLE_ATOMICITY_VERIFIED",
+    "PRODUCTION_AUTHORITY_LINEARIZATION_VERIFIED",
+    "DISTRIBUTED_PERMIT_SINGLE_USE_VERIFIED",
+    "EXTERNAL_EXACTLY_ONCE_VERIFIED",
+    "CRYPTOGRAPHIC_ANCHOR_VERIFIED",
+    "DURABLE_BACKEND_APPROVED",
+    "PRODUCTION_SECURITY_CONFORMANCE_VERIFIED",
+    "RUNTIME_WIRE_FROZEN"
+  ],
+  "machine_registered": 0,
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive PAV vocabulary; PAV/TBV/ECV and all earlier families retained; test fixtures route through registry handles",
+    "directory": "docs/implementation/drafts/runtime-trusted-boundary-transaction",
+    "draft_version": "P28 protected permit and full-binding closure over P27 trusted boundary",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P27",
+    "security_rationale": "self-authorization, cross-category permits and encoding-only protected commits can no longer succeed",
+    "semantic_difference": "string-only permit factory removed; protected model commits require target-bound full binding verification",
+    "test_reference": "protected_permit / full_binding_commit / protected_identity_matrix"
+  },
+  "ratified": false,
+  "ratified_decisions": 0,
+  "release_readiness": "RELEASE_BLOCKED",
+  "schema": "agentflow.internal.protected-append-binding-closure/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "P28 approval readiness",
+  "vocabulary_range": {
+    "first": "PAV-001",
+    "last": "PAV-030"
+  }
+}

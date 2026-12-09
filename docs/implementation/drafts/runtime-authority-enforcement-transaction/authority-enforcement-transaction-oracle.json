@@ -1,0 +1,1624 @@
+{
+  "schema": "agentflow.internal.authority-enforcement-transaction/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+  "generator_version": "python3-stdlib/1",
+  "title": "P24 authority enforcement and D-A transaction oracle",
+  "ratified": false,
+  "freeze_eligibility": "BLOCKED",
+  "case_count": 76,
+  "experiment_counts": {
+    "A": 10,
+    "B": 8,
+    "C": 10,
+    "D": 10,
+    "E": 6,
+    "F": 10,
+    "G": 8,
+    "H": 6,
+    "I": 8
+  },
+  "cases": [
+    {
+      "case_id": "A-01",
+      "case_type": "store-enforcement",
+      "experiment": "A",
+      "title": "unregistered instance cannot mint a token",
+      "source": "INV-P24-01 registry ownership",
+      "input": {
+        "check": "unregistered_token_refused"
+      },
+      "expected": {
+        "expected_code": "SAV-002"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-002",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-02",
+      "case_type": "store-enforcement",
+      "experiment": "A",
+      "title": "unbound store CAS fails closed",
+      "source": "INV-P24-01 registry ownership",
+      "input": {
+        "check": "unbound_cas_refused"
+      },
+      "expected": {
+        "expected_code": "MGV-002"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-002",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-03",
+      "case_type": "store-enforcement",
+      "experiment": "A",
+      "title": "identical digest material gets distinct ledger owners",
+      "source": "INV-P24-01 registry ownership",
+      "input": {
+        "check": "identical_digest_distinct_ledger"
+      },
+      "expected": {
+        "expected_code": "AEV-005"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-005",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-04",
+      "case_type": "store-enforcement",
+      "experiment": "A",
+      "title": "stale generation cannot mint a current context",
+      "source": "INV-P24-01 registry ownership",
+      "input": {
+        "check": "stale_generation_rejected"
+      },
+      "expected": {
+        "expected_code": "AEV-004"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-004",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-05",
+      "case_type": "store-enforcement",
+      "experiment": "A",
+      "title": "stale owner fence is rejected",
+      "source": "INV-P24-01 registry ownership",
+      "input": {
+        "check": "stale_fence_rejected"
+      },
+      "expected": {
+        "expected_code": "AEV-006"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-006",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-06",
+      "case_type": "store-enforcement",
+      "experiment": "A",
+      "title": "TEST_ONLY authority cannot claim production",
+      "source": "INV-P24-01 registry ownership",
+      "input": {
+        "check": "test_only_production_blocked"
+      },
+      "expected": {
+        "expected_code": "AEV-007"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-007",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-07",
+      "case_type": "store-enforcement",
+      "experiment": "A",
+      "title": "current ownership verifies against its bound store",
+      "source": "INV-P24-01 registry ownership",
+      "input": {
+        "check": "current_ownership_verifies"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-08",
+      "case_type": "store-enforcement",
+      "experiment": "A",
+      "title": "superseded token is rejected at context minting",
+      "source": "INV-P24-01 registry ownership",
+      "input": {
+        "check": "superseded_token_refused"
+      },
+      "expected": {
+        "expected_code": "AEV-005"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-005",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-09",
+      "case_type": "store-enforcement",
+      "experiment": "A",
+      "title": "foreign registry context cannot verify the store",
+      "source": "INV-P24-01 registry ownership",
+      "input": {
+        "check": "foreign_registry_rejected"
+      },
+      "expected": {
+        "expected_code": "AEV-005"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-005",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-10",
+      "case_type": "store-enforcement",
+      "experiment": "A",
+      "title": "bound store tracks its sealed ownership view",
+      "source": "INV-P24-01 registry ownership",
+      "input": {
+        "check": "bound_store_tracks_ownership"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "B-01",
+      "case_type": "ownership-ledger",
+      "experiment": "B",
+      "title": "permit double consumption is rejected",
+      "source": "INV-P24-01 ledger owner",
+      "input": {
+        "check": "permit_double_consumption"
+      },
+      "expected": {
+        "expected_code": "CPC-007"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-007",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "B-02",
+      "case_type": "ownership-ledger",
+      "experiment": "B",
+      "title": "foreign store consumption is rejected",
+      "source": "INV-P24-01 ledger owner",
+      "input": {
+        "check": "foreign_store_consumption"
+      },
+      "expected": {
+        "expected_code": "CPC-006"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "CPC-006",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "B-03",
+      "case_type": "ownership-ledger",
+      "experiment": "B",
+      "title": "ledger owner mismatch is an AEV-005 condition",
+      "source": "INV-P24-01 ledger owner",
+      "input": {
+        "check": "ledger_owner_mismatch"
+      },
+      "expected": {
+        "expected_code": "AEV-005"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-005",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "B-04",
+      "case_type": "ownership-ledger",
+      "experiment": "B",
+      "title": "permit consumption needs an ownership-bound store",
+      "source": "INV-P24-01 ledger owner",
+      "input": {
+        "check": "unbound_permit_consumption"
+      },
+      "expected": {
+        "expected_code": "MGV-002"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-002",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "B-05",
+      "case_type": "ownership-ledger",
+      "experiment": "B",
+      "title": "single-process store-owned claim is supported",
+      "source": "INV-P24-01 ledger owner",
+      "input": {
+        "check": "single_process_claim"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "B-06",
+      "case_type": "ownership-ledger",
+      "experiment": "B",
+      "title": "distributed single-use claim stays blocked",
+      "source": "INV-P24-01 ledger owner",
+      "input": {
+        "check": "distributed_claim_blocked"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "B-07",
+      "case_type": "ownership-ledger",
+      "experiment": "B",
+      "title": "store generation is a private-field newtype",
+      "source": "INV-P24-01 ledger owner",
+      "input": {
+        "check": "store_generation_type_is_private"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "B-08",
+      "case_type": "ownership-ledger",
+      "experiment": "B",
+      "title": "bound store ownership stays observable",
+      "source": "INV-P24-01 ledger owner",
+      "input": {
+        "check": "bound_store_tracks_ownership"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-01",
+      "case_type": "repair-issuer",
+      "experiment": "C",
+      "title": "self-supplied context cannot mint a proof",
+      "source": "INV-P24-02 repair provenance",
+      "input": {
+        "check": "self_supplied_context_refused"
+      },
+      "expected": {
+        "expected_code": "SAV-010"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-010",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-02",
+      "case_type": "repair-issuer",
+      "experiment": "C",
+      "title": "missing authoritative object is rejected",
+      "source": "INV-P24-02 repair provenance",
+      "input": {
+        "check": "missing_object_refused"
+      },
+      "expected": {
+        "expected_code": "SAV-010"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-010",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-03",
+      "case_type": "repair-issuer",
+      "experiment": "C",
+      "title": "revoked evidence is rejected",
+      "source": "INV-P24-02 repair provenance",
+      "input": {
+        "check": "revoked_evidence_refused"
+      },
+      "expected": {
+        "expected_code": "SAV-010"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-010",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-04",
+      "case_type": "repair-issuer",
+      "experiment": "C",
+      "title": "authority source mismatch is rejected",
+      "source": "INV-P24-02 repair provenance",
+      "input": {
+        "check": "source_mismatch"
+      },
+      "expected": {
+        "expected_code": "SAV-012"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-012",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-05",
+      "case_type": "repair-issuer",
+      "experiment": "C",
+      "title": "run/epoch/scope context mismatch is rejected",
+      "source": "INV-P24-02 repair provenance",
+      "input": {
+        "check": "run_epoch_scope_mismatch"
+      },
+      "expected": {
+        "expected_code": "SAV-012"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-012",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-06",
+      "case_type": "repair-issuer",
+      "experiment": "C",
+      "title": "stale authority revision is rejected",
+      "source": "INV-P24-02 repair provenance",
+      "input": {
+        "check": "stale_revision"
+      },
+      "expected": {
+        "expected_code": "SAV-013"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-013",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-07",
+      "case_type": "repair-issuer",
+      "experiment": "C",
+      "title": "proof reuse for another operation is rejected",
+      "source": "INV-P24-02 repair provenance",
+      "input": {
+        "check": "cross_operation_proof"
+      },
+      "expected": {
+        "expected_code": "SAV-011"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-011",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-08",
+      "case_type": "repair-issuer",
+      "experiment": "C",
+      "title": "cross-stream execution is rejected",
+      "source": "INV-P24-02 repair provenance",
+      "input": {
+        "check": "cross_stream_execution"
+      },
+      "expected": {
+        "expected_code": "SAV-010"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-010",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-09",
+      "case_type": "repair-issuer",
+      "experiment": "C",
+      "title": "head change after issuance blocks execution",
+      "source": "INV-P24-02 repair provenance",
+      "input": {
+        "check": "head_change_refused"
+      },
+      "expected": {
+        "expected_code": "SAV-010"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-010",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-10",
+      "case_type": "repair-issuer",
+      "experiment": "C",
+      "title": "authorized repair appends once",
+      "source": "INV-P24-02 repair provenance",
+      "input": {
+        "check": "happy_path_append"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-01",
+      "case_type": "commitment-compatibility",
+      "experiment": "D",
+      "title": "plain append identity round-trips",
+      "source": "INV-P24-03 canonical identity",
+      "input": {
+        "check": "plain_round_trip"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-02",
+      "case_type": "commitment-compatibility",
+      "experiment": "D",
+      "title": "single-colon append identity round-trips",
+      "source": "INV-P24-03 canonical identity",
+      "input": {
+        "check": "colon_round_trip"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-03",
+      "case_type": "commitment-compatibility",
+      "experiment": "D",
+      "title": "multi-colon append identity round-trips",
+      "source": "INV-P24-03 canonical identity",
+      "input": {
+        "check": "multi_colon_round_trip"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-04",
+      "case_type": "commitment-compatibility",
+      "experiment": "D",
+      "title": "non-ASCII append identity is rejected",
+      "source": "INV-P24-03 canonical identity",
+      "input": {
+        "check": "non_ascii_rejected"
+      },
+      "expected": {
+        "expected_code": "SAV-016"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-05",
+      "case_type": "commitment-compatibility",
+      "experiment": "D",
+      "title": "empty append identity is rejected",
+      "source": "INV-P24-03 canonical identity",
+      "input": {
+        "check": "empty_append_rejected"
+      },
+      "expected": {
+        "expected_code": "SAV-016"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-06",
+      "case_type": "commitment-compatibility",
+      "experiment": "D",
+      "title": "whitespace is rejected",
+      "source": "INV-P24-03 canonical identity",
+      "input": {
+        "check": "whitespace_rejected"
+      },
+      "expected": {
+        "expected_code": "SAV-016"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-07",
+      "case_type": "commitment-compatibility",
+      "experiment": "D",
+      "title": "short digest is rejected",
+      "source": "INV-P24-03 canonical identity",
+      "input": {
+        "check": "short_digest_rejected"
+      },
+      "expected": {
+        "expected_code": "SAV-016"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-08",
+      "case_type": "commitment-compatibility",
+      "experiment": "D",
+      "title": "unknown version fails closed",
+      "source": "INV-P24-03 canonical identity",
+      "input": {
+        "check": "unknown_version"
+      },
+      "expected": {
+        "expected_code": "SAV-017"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-017",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-09",
+      "case_type": "commitment-compatibility",
+      "experiment": "D",
+      "title": "legacy key cannot authorize",
+      "source": "INV-P24-03 canonical identity",
+      "input": {
+        "check": "legacy_version"
+      },
+      "expected": {
+        "expected_code": "SAV-018"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-018",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-10",
+      "case_type": "commitment-compatibility",
+      "experiment": "D",
+      "title": "repeated version prefix is rejected",
+      "source": "INV-P24-03 canonical identity",
+      "input": {
+        "check": "repeated_prefix"
+      },
+      "expected": {
+        "expected_code": "SAV-016"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "E-01",
+      "case_type": "oracle-independence",
+      "experiment": "E",
+      "title": "the review documents six entries",
+      "source": "INV-P24-04 independent oracle",
+      "input": {
+        "check": "review_has_six_entries"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "E-02",
+      "case_type": "oracle-independence",
+      "experiment": "E",
+      "title": "every entry carries an independent basis",
+      "source": "INV-P24-04 independent oracle",
+      "input": {
+        "check": "all_entries_have_basis"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "E-03",
+      "case_type": "oracle-independence",
+      "experiment": "E",
+      "title": "original mismatch evidence is honestly marked unavailable",
+      "source": "INV-P24-04 independent oracle",
+      "input": {
+        "check": "original_evidence_marker"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "E-04",
+      "case_type": "oracle-independence",
+      "experiment": "E",
+      "title": "tampered status markers are rejected",
+      "source": "INV-P24-04 independent oracle",
+      "input": {
+        "check": "tamper_marker_rejected"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "E-05",
+      "case_type": "oracle-independence",
+      "experiment": "E",
+      "title": "back-fitted expectations are rejected",
+      "source": "INV-P24-04 independent oracle",
+      "input": {
+        "check": "no_backfit_allowed"
+      },
+      "expected": {
+        "expected_code": "AEV-016"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "E-06",
+      "case_type": "oracle-independence",
+      "experiment": "E",
+      "title": "expectations without a basis are rejected",
+      "source": "INV-P24-04 independent oracle",
+      "input": {
+        "check": "expectation_requires_basis"
+      },
+      "expected": {
+        "expected_code": "AEV-015"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-015",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-01",
+      "case_type": "da-transaction",
+      "experiment": "F",
+      "title": "valid transaction commits the atomic state set",
+      "source": "INV-P24-05 model transaction",
+      "input": {
+        "check": "valid_commit"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-02",
+      "case_type": "da-transaction",
+      "experiment": "F",
+      "title": "duplicate transaction id is idempotent",
+      "source": "INV-P24-05 model transaction",
+      "input": {
+        "check": "duplicate_idempotent"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-03",
+      "case_type": "da-transaction",
+      "experiment": "F",
+      "title": "CAS conflict has a single winner",
+      "source": "INV-P24-05 model transaction",
+      "input": {
+        "check": "cas_conflict"
+      },
+      "expected": {
+        "expected_code": "AEV-017"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-017",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-04",
+      "case_type": "da-transaction",
+      "experiment": "F",
+      "title": "TX01 authority fault aborts before commit",
+      "source": "INV-P24-05 model transaction",
+      "input": {
+        "check": "tx01_authority_fault"
+      },
+      "expected": {
+        "expected_code": "AEV-001"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-001",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-05",
+      "case_type": "da-transaction",
+      "experiment": "F",
+      "title": "TX03 partial-state fault aborts cleanly",
+      "source": "INV-P24-05 model transaction",
+      "input": {
+        "check": "tx03_partial_fault"
+      },
+      "expected": {
+        "expected_code": "AEV-018"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-018",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-06",
+      "case_type": "da-transaction",
+      "experiment": "F",
+      "title": "TX11 owner takeover blocks the stale writer",
+      "source": "INV-P24-05 model transaction",
+      "input": {
+        "check": "tx11_takeover"
+      },
+      "expected": {
+        "expected_code": "AEV-006"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-006",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-07",
+      "case_type": "da-transaction",
+      "experiment": "F",
+      "title": "TX13 stale generation is rejected",
+      "source": "INV-P24-05 model transaction",
+      "input": {
+        "check": "tx13_stale_generation"
+      },
+      "expected": {
+        "expected_code": "AEV-004"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-004",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-08",
+      "case_type": "da-transaction",
+      "experiment": "F",
+      "title": "TX14 foreign ledger is rejected",
+      "source": "INV-P24-05 model transaction",
+      "input": {
+        "check": "tx14_foreign_ledger"
+      },
+      "expected": {
+        "expected_code": "AEV-005"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-005",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-09",
+      "case_type": "da-transaction",
+      "experiment": "F",
+      "title": "TX16 already-consumed permit is rejected",
+      "source": "INV-P24-05 model transaction",
+      "input": {
+        "check": "tx16_permit_consumed"
+      },
+      "expected": {
+        "expected_code": "AEV-018"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-018",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-10",
+      "case_type": "da-transaction",
+      "experiment": "F",
+      "title": "TX24 needs a provider idempotency contract",
+      "source": "INV-P24-05 model transaction",
+      "input": {
+        "check": "tx24_provider_idempotency"
+      },
+      "expected": {
+        "expected_code": "AEV-023"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-023",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-01",
+      "case_type": "crash-recovery",
+      "experiment": "G",
+      "title": "commit ACK loss is queried, never retried",
+      "source": "INV-P24-05 recovery honesty",
+      "input": {
+        "check": "ack_loss_query_not_retry"
+      },
+      "expected": {
+        "expected_code": "AEV-019"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-019",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-02",
+      "case_type": "crash-recovery",
+      "experiment": "G",
+      "title": "UNKNOWN outcome blocks blind retry",
+      "source": "INV-P24-05 recovery honesty",
+      "input": {
+        "check": "tx19_unknown_no_retry"
+      },
+      "expected": {
+        "expected_code": "AEV-021"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-021",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-03",
+      "case_type": "crash-recovery",
+      "experiment": "G",
+      "title": "missing recovery snapshot is untrusted",
+      "source": "INV-P24-05 recovery honesty",
+      "input": {
+        "check": "tx20_missing_snapshot"
+      },
+      "expected": {
+        "expected_code": "AEV-020"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-020",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-04",
+      "case_type": "crash-recovery",
+      "experiment": "G",
+      "title": "stale recovery snapshot is rejected",
+      "source": "INV-P24-05 recovery honesty",
+      "input": {
+        "check": "tx22_stale_snapshot"
+      },
+      "expected": {
+        "expected_code": "AEV-004"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-004",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-05",
+      "case_type": "crash-recovery",
+      "experiment": "G",
+      "title": "volatile state loss is honestly marked",
+      "source": "INV-P24-05 recovery honesty",
+      "input": {
+        "check": "volatile_state_lost"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-06",
+      "case_type": "crash-recovery",
+      "experiment": "G",
+      "title": "unknown transaction id is untrusted, not not-applied",
+      "source": "INV-P24-05 recovery honesty",
+      "input": {
+        "check": "unknown_id_untrusted"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-07",
+      "case_type": "crash-recovery",
+      "experiment": "G",
+      "title": "recovery view exposes four fact planes",
+      "source": "INV-P24-05 recovery honesty",
+      "input": {
+        "check": "four_fact_recovery_view"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-08",
+      "case_type": "crash-recovery",
+      "experiment": "G",
+      "title": "ACK kinds stay separately classified",
+      "source": "INV-P24-05 recovery honesty",
+      "input": {
+        "check": "ack_classification"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "H-01",
+      "case_type": "db-dc-compatibility",
+      "experiment": "H",
+      "title": "outbox redelivery needs a provider contract",
+      "source": "INV-P24-05 candidate boundaries",
+      "input": {
+        "check": "outbox_requires_contract"
+      },
+      "expected": {
+        "expected_code": "AEV-023"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-023",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "H-02",
+      "case_type": "db-dc-compatibility",
+      "experiment": "H",
+      "title": "split-commit atomicity overclaim is rejected",
+      "source": "INV-P24-05 candidate boundaries",
+      "input": {
+        "check": "split_overclaim"
+      },
+      "expected": {
+        "expected_code": "AEV-022"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-022",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "H-03",
+      "case_type": "db-dc-compatibility",
+      "experiment": "H",
+      "title": "D-B partial commits stay detectable",
+      "source": "INV-P24-05 candidate boundaries",
+      "input": {
+        "check": "db_partial_commit"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "H-04",
+      "case_type": "db-dc-compatibility",
+      "experiment": "H",
+      "title": "D-A never shows a cross-store window",
+      "source": "INV-P24-05 candidate boundaries",
+      "input": {
+        "check": "da_no_partial_window"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "H-05",
+      "case_type": "db-dc-compatibility",
+      "experiment": "H",
+      "title": "outbox redelivery reuses the logical action id",
+      "source": "INV-P24-05 candidate boundaries",
+      "input": {
+        "check": "outbox_reuses_action_id"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "H-06",
+      "case_type": "db-dc-compatibility",
+      "experiment": "H",
+      "title": "D-C external effect window stays open",
+      "source": "INV-P24-05 candidate boundaries",
+      "input": {
+        "check": "dc_external_window"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "I-01",
+      "case_type": "governance",
+      "experiment": "I",
+      "title": "no durable backend is approved",
+      "source": "release discipline",
+      "input": {
+        "check": "no_durable_backend_approved"
+      },
+      "expected": {
+        "expected_code": "AEV-024"
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-024",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "I-02",
+      "case_type": "governance",
+      "experiment": "I",
+      "title": "frozen 22/11/13/5 vocabulary is unchanged",
+      "source": "release discipline",
+      "input": {
+        "check": "frozen_vocabulary_unchanged"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "I-03",
+      "case_type": "governance",
+      "experiment": "I",
+      "title": "evidence inventory keeps one missing source",
+      "source": "release discipline",
+      "input": {
+        "check": "domains_unchanged"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "I-04",
+      "case_type": "governance",
+      "experiment": "I",
+      "title": "P17 alignment patch stays unapplied",
+      "source": "release discipline",
+      "input": {
+        "check": "p17_patch_unapplied"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "I-05",
+      "case_type": "governance",
+      "experiment": "I",
+      "title": "ratified decisions stay at zero",
+      "source": "release discipline",
+      "input": {
+        "check": "ratified_zero"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "I-06",
+      "case_type": "governance",
+      "experiment": "I",
+      "title": "release readiness stays blocked",
+      "source": "release discipline",
+      "input": {
+        "check": "release_blocked"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "I-07",
+      "case_type": "governance",
+      "experiment": "I",
+      "title": "AEV vocabulary endpoints are AEV-001/AEV-026",
+      "source": "release discipline",
+      "input": {
+        "check": "aev_vocabulary_endpoints"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "I-08",
+      "case_type": "governance",
+      "experiment": "I",
+      "title": "P24 matrix dimensions stay 16/16",
+      "source": "release discipline",
+      "input": {
+        "check": "matrix_dimensions"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-enforcement-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P24 invariants and the AEV/SAV/CPC/MGV vocabulary specified in the phase document; canonicalization and fault rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    }
+  ]
+}

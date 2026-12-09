@@ -1,0 +1,27 @@
+{
+  "actual_test": "DH-01..DH-08, PX-04/PX-05, gate R-04/R-05/R-06/R-14/R-17",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "missing_head": "DTI-021",
+    "stale_generation": "DTI-017",
+    "stale_memory_handle_successes": 0,
+    "stale_revision": "DTI-018",
+    "under_lock_reads": [
+      "entry disk pointer",
+      "pre-publish disk pointer"
+    ]
+  },
+  "evidence_level": "LOCAL_DISK_HEAD_CAS_VERIFIED",
+  "evidence_type": "runtime_disk_head_revalidation",
+  "previous_draft": null,
+  "projection": "disk-head-cas",
+  "residual_blocker": "advisory flock; hostile same-UID uncontained",
+  "source_rule": "INV-P36-04 commit uses current disk pointer, not cached memory revision",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "crash_points": [
+    "CRASH_BEFORE_COMMIT",
+    "CRASH_AFTER_COMMIT_BEFORE_ACK",
+    "CRASH_AFTER_ACK"
+  ],
+  "durable_witness": "TEST_ONLY in-memory witness; no production durable recorder",
+  "pre_action_durable_qualification": "BLOCKED without a production durable backend",
+  "protected_action_counter_starts_at_zero": true,
+  "ratified": false,
+  "schema": "agentflow.internal.audit-recorder-gates/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ],
+  "unavailable_not_denied": "AUV-011 operational fail-closed is distinct from AUV-012 policy denial",
+  "write_paths": [
+    "primary_evidence_sufficient",
+    "pre_action_durable"
+  ]
+}

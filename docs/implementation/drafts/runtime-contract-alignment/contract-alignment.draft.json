@@ -1,0 +1,106 @@
+{
+  "cross_contract_checks": [
+    {
+      "check_id": "CC-01",
+      "detail": "PlanCore candidate references compiler_semantics_version (P15 field contract)",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "CC-02",
+      "detail": "PlanCore::lock_graph_digest feeds plan_core payload (P3 plan.rs content_address)",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "CC-03",
+      "detail": "normalize_edges dedups identical entries; PlanCore closure already sort+dedup",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "CC-04",
+      "detail": "BLOCKED_MISSING_MACHINE_CONTRACT: family version wire location unapproved",
+      "verdict": "BLOCKED_MISSING_MACHINE_CONTRACT"
+    },
+    {
+      "check_id": "CC-05",
+      "detail": "VersionRegistryCandidate enforces family/envelope compatibility",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "CC-06",
+      "detail": "validate_candidate_fields rejects names outside the 22-event family",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "CC-07",
+      "detail": "CANDIDATE_FORBIDDEN_P15 blocks six canonical fields/fences",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "CC-08",
+      "detail": "verify_event_key_boundary rejects delivery metadata (ACV-013)",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "CC-09",
+      "detail": "unknown versions resolve UNSUPPORTED_VERSION, never latest",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "CC-10",
+      "detail": "UPCAST_REQUIRED only with an explicitly registered upcaster",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "CC-11",
+      "detail": "PLAN_EXCLUDED_OBJECTS and DELIVERY_ENVELOPE_FIELDS keep physical metadata out",
+      "verdict": "PASS"
+    },
+    {
+      "check_id": "CC-12",
+      "detail": "PlanCore::publishable retains its three blockers",
+      "verdict": "PASS"
+    }
+  ],
+  "machine_registered": 0,
+  "p16_directions": [
+    {
+      "authorization": "DESIGN_DIRECTION_AUTHORIZED",
+      "decision_id": "ND-02",
+      "direction": "NORMALIZE",
+      "scope_allowed": [
+        "deterministic normalization of identical-identity duplicate edges",
+        "edge identity candidate rules",
+        "executable normalization property proofs"
+      ],
+      "scope_denied": [
+        "modifying P3 LockGraph::build or PlanCore digest computation",
+        "merging edges with different effective constraints",
+        "masking conflicts by dedup",
+        "ratifying the policy"
+      ]
+    },
+    {
+      "authorization": "DESIGN_DIRECTION_AUTHORIZED",
+      "decision_id": "ND-11",
+      "direction": "THREE_SCOPES_SEPARATED",
+      "scope_allowed": [
+        "separate family/envelope/payload-type version modeling",
+        "explicit compatibility relations",
+        "fail-closed unknown-version handling"
+      ],
+      "scope_denied": [
+        "merging the three scopes into one u32",
+        "freezing wire locations",
+        "implementing a formal upcaster registry"
+      ]
+    }
+  ],
+  "ratified_decisions": 0,
+  "release_readiness": "RELEASE_BLOCKED",
+  "schema": "agentflow.internal.contract-alignment/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ]
+}

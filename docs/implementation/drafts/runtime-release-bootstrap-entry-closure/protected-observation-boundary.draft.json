@@ -1,0 +1,34 @@
+{
+  "actual_test": "LE-09/LE-15, gate Q-03/Q-04/Q-05/Q-15",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "generation_open_without_guard_successes": 0,
+    "phase_order": [
+      "AFTER_BOOTSTRAP_LOCK",
+      "BEFORE_POINTER_READ",
+      "AFTER_POINTER_READ",
+      "BEFORE_GENERATION_OPEN",
+      "AFTER_GENERATION_OPEN",
+      "BEFORE_SNAPSHOT_DECODE",
+      "AFTER_SNAPSHOT_DECODE",
+      "BEFORE_GUARD_RELEASE"
+    ],
+    "pointer_before_guard_successes": 0,
+    "requires_reader_guard": true,
+    "single_guarded_entry": "VerifiedLocalBootstrapSession",
+    "snapshot_decode_after_guard_release_successes": 0
+  },
+  "evidence_level": "PROTECTED_BOOTSTRAP_SHARED_GUARD_VERIFIED",
+  "evidence_type": "protected_boundary",
+  "previous_draft": null,
+  "projection": "protected-observation-boundary",
+  "residual_blocker": "none-within-local-cooperative-scope",
+  "source_rule": "INV-P40-03 one reader-guard boundary for every committed-head recovery",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

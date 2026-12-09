@@ -1,0 +1,30 @@
+{
+  "chain_rule": "record digest over core + envelope + previous_record_digest",
+  "detection_boundary": "UNVERIFIED_WITHOUT_TRUSTED_ANCHOR",
+  "digest_class": "INTERNAL_AUDIT_SHA256_DRAFT",
+  "framing": "tag || u32-be(length) || bytes; no ambiguous concatenation",
+  "genesis_rule": "genesis digest is a function of the stream identity",
+  "no_tamper_proof_claim": true,
+  "ratified": false,
+  "registered_hash_v1_domain_used": false,
+  "schema": "agentflow.internal.audit-integrity-chain/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ],
+  "tamper_detection": [
+    "field mutation",
+    "middle deletion",
+    "reordering",
+    "previous-digest tamper",
+    "genesis replacement",
+    "cross-stream digest reuse"
+  ],
+  "verification_levels": [
+    "CHAIN_INTERNAL_CONSISTENCY",
+    "TRUSTED_HEAD_VERIFICATION",
+    "SEGMENT_SEAL_VERIFICATION",
+    "EXTERNAL_ANCHOR_VERIFICATION"
+  ]
+}

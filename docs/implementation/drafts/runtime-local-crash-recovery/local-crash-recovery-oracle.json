@@ -1,0 +1,3382 @@
+{
+  "gate": "local-crash-recovery-fencing",
+  "generator_implementation": "local-crash-recovery-oracle.py",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "total_cases": 168,
+  "runtime_case_count": 96,
+  "structural_case_count": 72,
+  "child_termination_case_count": 27,
+  "minimum_runtime_cases": 96,
+  "minimum_termination_cases": 24,
+  "freeze_eligibility_default": "BLOCKED",
+  "release_readiness": "RELEASE_BLOCKED",
+  "power_loss_durability_verified": false,
+  "production_crash_consistency_verified": false,
+  "cases": [
+    {
+      "case_id": "A01",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "admit_fresh_sandbox_admitted",
+        "group": "A"
+      },
+      "expected": {
+        "expected_code": "CRASH_CHILD_SANDBOX_ADMITTED"
+      },
+      "experiment_type": "admission",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "A02",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "admit_termination_allowed_flag",
+        "group": "A"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "admission",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "A03",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "admit_rejects_unknown_executable",
+        "group": "A"
+      },
+      "expected": {
+        "expected_code": "LCR-003"
+      },
+      "experiment_type": "admission",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "A04",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "admit_rejects_run_reuse",
+        "group": "A"
+      },
+      "expected": {
+        "expected_code": "LCR-004"
+      },
+      "experiment_type": "admission",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "A05",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "admit_canonicalizes_root_under_target",
+        "group": "A"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "admission",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "A06",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "admit_same_filesystem_observed",
+        "group": "A"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "admission",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "A07",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "platform_linux_gate",
+        "group": "A"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "admission",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A08",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "budget_64mib_not_exceeded",
+        "group": "A"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "admission",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A09",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "budget_128_files_not_exceeded",
+        "group": "A"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "admission",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A10",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "budget_1000_tx_not_exceeded",
+        "group": "A"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "admission",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A11",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "round_limit_64",
+        "group": "A"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "admission",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A12",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "concurrent_termination_targets_one",
+        "group": "A"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "admission",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A13",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "blocked_verdict_token_pinned",
+        "group": "A"
+      },
+      "expected": {
+        "expected_code": "CRASH_CHILD_SANDBOX_BLOCKED"
+      },
+      "experiment_type": "admission",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A14",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "partial_verdict_token_pinned",
+        "group": "A"
+      },
+      "expected": {
+        "expected_code": "CRASH_CHILD_SANDBOX_PARTIAL"
+      },
+      "experiment_type": "admission",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A15",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "proc_liveness_cooperative_only",
+        "group": "A"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "admission",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "A16",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "admission_record_checks_complete",
+        "group": "A"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "admission",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B01",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "term_before_temp_write_no_commit",
+        "group": "B"
+      },
+      "expected": {
+        "expected_code": "LOCAL_RECOVERY_NOT_COMMITTED_WITH_EVIDENCE"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "B02",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "term_after_temp_write_prepared",
+        "group": "B"
+      },
+      "expected": {
+        "expected_code": "LOCAL_RECOVERY_PREPARED_ONLY"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "B03",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "term_after_file_sync_prepared",
+        "group": "B"
+      },
+      "expected": {
+        "expected_code": "LOCAL_RECOVERY_PREPARED_ONLY"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "B04",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "term_after_generation_rename_orphan",
+        "group": "B"
+      },
+      "expected": {
+        "expected_code": "LOCAL_RECOVERY_NOT_COMMITTED_WITH_EVIDENCE"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "B05",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "term_after_generation_dir_sync_orphan",
+        "group": "B"
+      },
+      "expected": {
+        "expected_code": "LOCAL_RECOVERY_NOT_COMMITTED_WITH_EVIDENCE"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "B06",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "term_after_pointer_write_prepared",
+        "group": "B"
+      },
+      "expected": {
+        "expected_code": "LOCAL_RECOVERY_PREPARED_ONLY"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "B07",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "term_after_pointer_rename_committed",
+        "group": "B"
+      },
+      "expected": {
+        "expected_code": "LOCAL_RECOVERY_COMMITTED"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "B08",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "term_after_final_dir_sync_committed",
+        "group": "B"
+      },
+      "expected": {
+        "expected_code": "LOCAL_RECOVERY_COMMITTED"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "B09",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "barrier_all_fifteen_phases",
+        "group": "B"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "phase_barrier",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B10",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "barrier_placement_before_after_classes",
+        "group": "B"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "phase_barrier",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B11",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "barrier_unknown_token_rejected",
+        "group": "B"
+      },
+      "expected": {
+        "expected_code": "LCR-013"
+      },
+      "experiment_type": "phase_barrier",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B12",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "child_role_unknown_rejected",
+        "group": "B"
+      },
+      "expected": {
+        "expected_code": "LCR-014"
+      },
+      "experiment_type": "phase_barrier",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B13",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "phase_protocol_line_tokens",
+        "group": "B"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "phase_barrier",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B14",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "barriers_never_claim_power_loss",
+        "group": "B"
+      },
+      "expected": {
+        "expected_code": "POWER_LOSS_DURABILITY_UNVERIFIED"
+      },
+      "experiment_type": "phase_barrier",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B15",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "barrier_order_matches_inventory",
+        "group": "B"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "phase_barrier",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "B16",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "deterministic_no_sleep_design",
+        "group": "B"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "phase_barrier",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "C01",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "term_before_file_sync_prepared",
+        "group": "C"
+      },
+      "expected": {
+        "expected_code": "LOCAL_RECOVERY_PREPARED_ONLY"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C02",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "term_before_generation_rename_prepared",
+        "group": "C"
+      },
+      "expected": {
+        "expected_code": "LOCAL_RECOVERY_PREPARED_ONLY"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C03",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "term_after_pointer_file_sync_prepared",
+        "group": "C"
+      },
+      "expected": {
+        "expected_code": "LOCAL_RECOVERY_PREPARED_ONLY"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C04",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "term_before_pointer_rename_prepared",
+        "group": "C"
+      },
+      "expected": {
+        "expected_code": "LOCAL_RECOVERY_PREPARED_ONLY"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C05",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "term_before_final_dir_sync_committed",
+        "group": "C"
+      },
+      "expected": {
+        "expected_code": "LOCAL_RECOVERY_COMMITTED"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C06",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "term_before_ack_committed",
+        "group": "C"
+      },
+      "expected": {
+        "expected_code": "LOCAL_RECOVERY_COMMITTED"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C07",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "term_after_ack_committed",
+        "group": "C"
+      },
+      "expected": {
+        "expected_code": "LOCAL_RECOVERY_COMMITTED"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C08",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "termination_signal_is_sigkill",
+        "group": "C"
+      },
+      "expected": {
+        "expected_code": "CONTROLLED_CHILD_TERMINATION_OBSERVED"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C09",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "recovery_runs_in_fresh_process",
+        "group": "C"
+      },
+      "expected": {
+        "expected_code": "CONTROLLED_CHILD_RECOVERY_OBSERVED"
+      },
+      "experiment_type": "child_recovery",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C10",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "already_exited_child_not_signalled",
+        "group": "C"
+      },
+      "expected": {
+        "expected_code": "LCR-009"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C11",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "foreign_supervisor_refuses_termination",
+        "group": "C"
+      },
+      "expected": {
+        "expected_code": "LCR-008"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C12",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "start_token_mismatch_rejected",
+        "group": "C"
+      },
+      "expected": {
+        "expected_code": "LCR-008"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C13",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "phase_mismatch_rejected",
+        "group": "C"
+      },
+      "expected": {
+        "expected_code": "LCR-011"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C14",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "malformed_protocol_rejected",
+        "group": "C"
+      },
+      "expected": {
+        "expected_code": "LCR-012"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C15",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "graceful_reopen_recovers_committed",
+        "group": "C"
+      },
+      "expected": {
+        "expected_code": "LOCAL_GRACEFUL_RESTART_RECOVERY_OBSERVED"
+      },
+      "experiment_type": "graceful_restart",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C16",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "writer_lock_remains_after_kill",
+        "group": "C"
+      },
+      "expected": {
+        "expected_code": "LOCAL_COOPERATIVE_SINGLE_WRITER_VERIFIED"
+      },
+      "experiment_type": "single_writer",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C17",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "stale_lock_classified",
+        "group": "C"
+      },
+      "expected": {
+        "expected_code": "LCR-032"
+      },
+      "experiment_type": "single_writer",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C18",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "supervised_takeover_bumps_epoch",
+        "group": "C"
+      },
+      "expected": {
+        "expected_code": "LOCAL_COOPERATIVE_SINGLE_WRITER_VERIFIED"
+      },
+      "experiment_type": "single_writer",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C19",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "unauthorized_takeover_rejected",
+        "group": "C"
+      },
+      "expected": {
+        "expected_code": "LCR-037"
+      },
+      "experiment_type": "single_writer",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C20",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "lifecycle_state_progression",
+        "group": "C"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "supervision",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C21",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "env_clear_no_credentials",
+        "group": "C"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "supervision",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C22",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "child_self_exe_verification",
+        "group": "C"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "supervision",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C23",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "evidence_signal_recorded",
+        "group": "C"
+      },
+      "expected": {
+        "expected_code": "CONTROLLED_CHILD_TERMINATION_OBSERVED"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "C24",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "no_writer_without_admission",
+        "group": "C"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "admission",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "D01",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "ca01_pre_commit_history_unknown",
+        "group": "D"
+      },
+      "expected": {
+        "expected_code": "HISTORY_UNKNOWN"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "D02",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "ca02_orphan_generation_not_committed",
+        "group": "D"
+      },
+      "expected": {
+        "expected_code": "LCR-019"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "D03",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "ca03_sync_sequence_incomplete",
+        "group": "D"
+      },
+      "expected": {
+        "expected_code": "SYNC_SEQUENCE_INCOMPLETE"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "D04",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "ca04_published_ack_unknown",
+        "group": "D"
+      },
+      "expected": {
+        "expected_code": "PUBLISHED_ACK_UNKNOWN"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "D05",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "ca05_recovered_committed_local",
+        "group": "D"
+      },
+      "expected": {
+        "expected_code": "RECOVERED_COMMITTED_LOCAL"
+      },
+      "experiment_type": "child_termination",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "D06",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "ca06_same_material_replay",
+        "group": "D"
+      },
+      "expected": {
+        "expected_code": "RECOVERED_COMMITTED_LOCAL"
+      },
+      "experiment_type": "ack_boundary",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "D07",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "ca07_different_material_conflict",
+        "group": "D"
+      },
+      "expected": {
+        "expected_code": "RECOVERY_CONFLICT"
+      },
+      "experiment_type": "ack_boundary",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D08",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "missing_ack_never_not_applied",
+        "group": "D"
+      },
+      "expected": {
+        "expected_code": "LCR-015"
+      },
+      "experiment_type": "ack_boundary",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D09",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "pre_sync_durability_claim_rejected",
+        "group": "D"
+      },
+      "expected": {
+        "expected_code": "LCR-016"
+      },
+      "experiment_type": "ack_boundary",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D10",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "ack_lost_query_required",
+        "group": "D"
+      },
+      "expected": {
+        "expected_code": "LCR-017"
+      },
+      "experiment_type": "ack_boundary",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D11",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "pointer_missing_with_orphan_candidates",
+        "group": "D"
+      },
+      "expected": {
+        "expected_code": "LCR-018"
+      },
+      "experiment_type": "ack_boundary",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "D12",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "pointer_sync_incomplete_token",
+        "group": "D"
+      },
+      "expected": {
+        "expected_code": "LCR-020"
+      },
+      "experiment_type": "ack_boundary",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "D13",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "three_ack_facts_separated",
+        "group": "D"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "ack_boundary",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "D14",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "volatile_ack_lost_token",
+        "group": "D"
+      },
+      "expected": {
+        "expected_code": "VOLATILE_CLIENT_ACK_LOST"
+      },
+      "experiment_type": "ack_boundary",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D15",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "ca_case_table_complete_ca01_ca08",
+        "group": "D"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "ack_boundary",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D16",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "pointer_published_fact_distinct",
+        "group": "D"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "ack_boundary",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D17",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "required_sync_fact_distinct",
+        "group": "D"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "ack_boundary",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D18",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "ack_observed_fact_distinct",
+        "group": "D"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "ack_boundary",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D19",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "sync_incomplete_never_durable",
+        "group": "D"
+      },
+      "expected": {
+        "expected_code": "LCR-016"
+      },
+      "experiment_type": "ack_boundary",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "D20",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "ack_unknown_never_auto_resubmit",
+        "group": "D"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "ack_boundary",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E01",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "writer_a_acquires",
+        "group": "E"
+      },
+      "expected": {
+        "expected_code": "WRITER_ACQUIRED"
+      },
+      "experiment_type": "single_writer",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "E02",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "second_writer_rejected",
+        "group": "E"
+      },
+      "expected": {
+        "expected_code": "LCR-031"
+      },
+      "experiment_type": "single_writer",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "E03",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "foreign_store_writer_rejected",
+        "group": "E"
+      },
+      "expected": {
+        "expected_code": "LCR-034"
+      },
+      "experiment_type": "single_writer",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "E04",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "release_then_reacquire",
+        "group": "E"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "single_writer",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "E05",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "stale_epoch_commit_rejected",
+        "group": "E"
+      },
+      "expected": {
+        "expected_code": "LCR-033"
+      },
+      "experiment_type": "single_writer",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "E06",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "revision_mismatch_rejected",
+        "group": "E"
+      },
+      "expected": {
+        "expected_code": "LCR-035"
+      },
+      "experiment_type": "single_writer",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "E07",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "lock_pointer_contradiction_rejected",
+        "group": "E"
+      },
+      "expected": {
+        "expected_code": "LCR-036"
+      },
+      "experiment_type": "single_writer",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "E08",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "competing_writers_max_one",
+        "group": "E"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "single_writer",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "E09",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "lock_record_roundtrips",
+        "group": "E"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "single_writer",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "E10",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "lock_file_o_excl_observed",
+        "group": "E"
+      },
+      "expected": {
+        "expected_code": "LOCAL_COOPERATIVE_SINGLE_WRITER_VERIFIED"
+      },
+      "experiment_type": "single_writer",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "E11",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "guard_drop_releases_lock",
+        "group": "E"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "single_writer",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "E12",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "takeover_requires_confirmed_exit",
+        "group": "E"
+      },
+      "expected": {
+        "expected_code": "LCR-037"
+      },
+      "experiment_type": "single_writer",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "E13",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "writer_epoch_monotonic",
+        "group": "E"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "single_writer",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "E14",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "acquisition_verdict_vocabulary",
+        "group": "E"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "single_writer",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E15",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "cooperative_only_claim",
+        "group": "E"
+      },
+      "expected": {
+        "expected_code": "LCR-046"
+      },
+      "experiment_type": "governance",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E16",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "pid_liveness_is_hint_only",
+        "group": "E"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "single_writer",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E17",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "hostile_same_uid_threat_stays_open",
+        "group": "E"
+      },
+      "expected": {
+        "expected_code": "LCR-046"
+      },
+      "experiment_type": "governance",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "E18",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "no_production_authority_in_lock",
+        "group": "E"
+      },
+      "expected": {
+        "expected_code": "LCR-045"
+      },
+      "experiment_type": "governance",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F01",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "recovery_store_identity_checked",
+        "group": "F"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "recovery",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "F02",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "foreign_store_recovery_corrupted",
+        "group": "F"
+      },
+      "expected": {
+        "expected_code": "DLV-009"
+      },
+      "experiment_type": "recovery",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "F03",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "stream_chain_revalidated",
+        "group": "F"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "recovery",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "F04",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "ledger_index_rebuilt",
+        "group": "F"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "recovery",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "F05",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "permit_single_use_after_recovery",
+        "group": "F"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "recovery",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "F06",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "idempotency_index_rebuilt",
+        "group": "F"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "recovery",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "F07",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "recovery_never_uses_old_memory",
+        "group": "F"
+      },
+      "expected": {
+        "expected_code": "CONTROLLED_CHILD_RECOVERY_OBSERVED"
+      },
+      "experiment_type": "child_recovery",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "F08",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "missing_pointer_generation",
+        "group": "F"
+      },
+      "expected": {
+        "expected_code": "LCR-022"
+      },
+      "experiment_type": "recovery",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "F09",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "pointer_corrupt_fails_closed",
+        "group": "F"
+      },
+      "expected": {
+        "expected_code": "DLV-026"
+      },
+      "experiment_type": "corruption",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "F10",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "digest_mismatch_fails_closed",
+        "group": "F"
+      },
+      "expected": {
+        "expected_code": "DLV-012"
+      },
+      "experiment_type": "corruption",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "F11",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "magic_mismatch_fails_closed",
+        "group": "F"
+      },
+      "expected": {
+        "expected_code": "DLV-007"
+      },
+      "experiment_type": "corruption",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "F12",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "unsupported_version_fails_closed",
+        "group": "F"
+      },
+      "expected": {
+        "expected_code": "DLV-008"
+      },
+      "experiment_type": "corruption",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "F13",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "nine_p33_verdicts_retained",
+        "group": "F"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "recovery",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F14",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "nine_p34_classifications_distinct",
+        "group": "F"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "recovery",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F15",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "no_empty_ledger_invention",
+        "group": "F"
+      },
+      "expected": {
+        "expected_code": "LCR-028"
+      },
+      "experiment_type": "recovery",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F16",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "no_generation_reset_on_recovery",
+        "group": "F"
+      },
+      "expected": {
+        "expected_code": "LCR-021"
+      },
+      "experiment_type": "recovery",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F17",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "no_witness_minted_on_recovery",
+        "group": "F"
+      },
+      "expected": {
+        "expected_code": "LCR-045"
+      },
+      "experiment_type": "governance",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "F18",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "lineage_fields_complete",
+        "group": "F"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "recovery",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "G01",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "dangling_pointer_to_missing_generation",
+        "group": "G"
+      },
+      "expected": {
+        "expected_code": "DLV-027"
+      },
+      "experiment_type": "corruption",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "G02",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "corrupt_pointer_text",
+        "group": "G"
+      },
+      "expected": {
+        "expected_code": "DLV-026"
+      },
+      "experiment_type": "corruption",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "G03",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "snapshot_digest_flip",
+        "group": "G"
+      },
+      "expected": {
+        "expected_code": "DLV-012"
+      },
+      "experiment_type": "corruption",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "G04",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "snapshot_magic_flip",
+        "group": "G"
+      },
+      "expected": {
+        "expected_code": "DLV-007"
+      },
+      "experiment_type": "corruption",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "G05",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "snapshot_version_flip",
+        "group": "G"
+      },
+      "expected": {
+        "expected_code": "DLV-008"
+      },
+      "experiment_type": "corruption",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "G06",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "snapshot_truncation",
+        "group": "G"
+      },
+      "expected": {
+        "expected_code": "DLV-013"
+      },
+      "experiment_type": "corruption",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "G07",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "orphan_temp_classified_first",
+        "group": "G"
+      },
+      "expected": {
+        "expected_code": "LCR-038"
+      },
+      "experiment_type": "orphan",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "G08",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "unknown_generation_preserved",
+        "group": "G"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "orphan",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "G09",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "cleanup_unknown_owner_rejected",
+        "group": "G"
+      },
+      "expected": {
+        "expected_code": "LCR-039"
+      },
+      "experiment_type": "cleanup",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "G10",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "cleanup_active_writer_rejected",
+        "group": "G"
+      },
+      "expected": {
+        "expected_code": "LCR-040"
+      },
+      "experiment_type": "cleanup",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "G11",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "unknown_recovery_evidence_preserved",
+        "group": "G"
+      },
+      "expected": {
+        "expected_code": "LCR-042"
+      },
+      "experiment_type": "cleanup",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "G12",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "registered_orphan_removed",
+        "group": "G"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "orphan",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "G13",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "orphan_generation_never_committed",
+        "group": "G"
+      },
+      "expected": {
+        "expected_code": "LCR-019"
+      },
+      "experiment_type": "orphan",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "G14",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "pointer_revision_regression_guard",
+        "group": "G"
+      },
+      "expected": {
+        "expected_code": "LCR-021"
+      },
+      "experiment_type": "corruption",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "G15",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "stream_chain_broken_guard",
+        "group": "G"
+      },
+      "expected": {
+        "expected_code": "LCR-027"
+      },
+      "experiment_type": "corruption",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "G16",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "idempotency_conflict_guard",
+        "group": "G"
+      },
+      "expected": {
+        "expected_code": "LCR-029"
+      },
+      "experiment_type": "corruption",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "H01",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "sandbox_zero_leftover_after_round",
+        "group": "H"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "sandbox",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H02",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "artifact_report_fields_observed",
+        "group": "H"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "sandbox",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H03",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "run_owned_tmp_removed",
+        "group": "H"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "cleanup",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H04",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "foreign_generation_preserved_on_cleanup",
+        "group": "H"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "cleanup",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H05",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "owner_marker_required",
+        "group": "H"
+      },
+      "expected": {
+        "expected_code": "LCR-039"
+      },
+      "experiment_type": "cleanup",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H06",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "path_escape_cleanup_rejected",
+        "group": "H"
+      },
+      "expected": {
+        "expected_code": "LCR-041"
+      },
+      "experiment_type": "cleanup",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H07",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "p34_sandbox_under_target",
+        "group": "H"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "sandbox",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H08",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "budget_constants_bounded",
+        "group": "H"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "sandbox",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H09",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "marker_distinct_from_p33",
+        "group": "H"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "sandbox",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H10",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "fresh_run_never_reused",
+        "group": "H"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "sandbox",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H11",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "no_broad_recursive_delete",
+        "group": "H"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "cleanup",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "RUNTIME"
+    },
+    {
+      "case_id": "H12",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "cleanup_protocol_ordered",
+        "group": "H"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "cleanup",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "H13",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "unknown_evidence_never_deleted",
+        "group": "H"
+      },
+      "expected": {
+        "expected_code": "LCR-042"
+      },
+      "experiment_type": "cleanup",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "H14",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "sandbox_round_limit_enforced",
+        "group": "H"
+      },
+      "expected": {
+        "expected_code": "LCR-043"
+      },
+      "experiment_type": "sandbox",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "H15",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "containment_checks_retained",
+        "group": "H"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "sandbox",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "H16",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "p33_sandboxes_untouched",
+        "group": "H"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "sandbox",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I01",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "lcr_prefix_audit_unique",
+        "group": "I"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "compatibility",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I02",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "lcr_001_048_complete",
+        "group": "I"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "compatibility",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I03",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "dlv_family_retained",
+        "group": "I"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "compatibility",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I04",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "historical_diagnostics_no_renumber",
+        "group": "I"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "compatibility",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I05",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "p31_p33_corpora_byte_stable",
+        "group": "I"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "compatibility",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I06",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "snapshot_v0_format_unchanged",
+        "group": "I"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "compatibility",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I07",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "cargo_lock_md5_pinned",
+        "group": "I"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "compatibility",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I08",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "hashv1_domains_remain_fourteen",
+        "group": "I"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "compatibility",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I09",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "journal_and_opcodes_unchanged",
+        "group": "I"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "compatibility",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I10",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "no_new_external_dependency",
+        "group": "I"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "compatibility",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I11",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "p33_recovery_verdicts_nine",
+        "group": "I"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "compatibility",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "I12",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "frozen_abi_unchanged",
+        "group": "I"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "compatibility",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J01",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "kill_never_power_loss",
+        "group": "J"
+      },
+      "expected": {
+        "expected_code": "LCR-044"
+      },
+      "experiment_type": "governance",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J02",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "test_only_never_promoted",
+        "group": "J"
+      },
+      "expected": {
+        "expected_code": "LCR-045"
+      },
+      "experiment_type": "governance",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J03",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "cooperative_never_hostile_proof",
+        "group": "J"
+      },
+      "expected": {
+        "expected_code": "LCR-046"
+      },
+      "experiment_type": "governance",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J04",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "release_stays_blocked",
+        "group": "J"
+      },
+      "expected": {
+        "expected_code": "LCR-048"
+      },
+      "experiment_type": "governance",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J05",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "governance_counters_zero",
+        "group": "J"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "governance",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J06",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "ratified_decisions_zero",
+        "group": "J"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "governance",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J07",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "power_loss_unverified_pin",
+        "group": "J"
+      },
+      "expected": {
+        "expected_code": "POWER_LOSS_DURABILITY_UNVERIFIED"
+      },
+      "experiment_type": "governance",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J08",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "production_crash_unverified_pin",
+        "group": "J"
+      },
+      "expected": {
+        "expected_code": "PRODUCTION_CRASH_CONSISTENCY_UNVERIFIED"
+      },
+      "experiment_type": "governance",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J09",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "no_durable_conformance_registered",
+        "group": "J"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "governance",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J10",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "no_provider_invoked_on_recovery",
+        "group": "J"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "governance",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J11",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "evidence_levels_strictly_separated",
+        "group": "J"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "governance",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    },
+    {
+      "case_id": "J12",
+      "status_markers": [
+        "EXPERIMENTAL_BYTES",
+        "NOT_NORMATIVE_EXPECTED",
+        "NOT_WIRE_COMPATIBLE",
+        "NOT_GOLDEN_FROZEN"
+      ],
+      "generator_implementation": "local-crash-recovery-oracle.py",
+      "input": {
+        "check": "phase_verdict_honest",
+        "group": "J"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "experiment_type": "governance",
+      "freeze_eligibility": "BLOCKED",
+      "verification_type": "STRUCTURAL"
+    }
+  ]
+}

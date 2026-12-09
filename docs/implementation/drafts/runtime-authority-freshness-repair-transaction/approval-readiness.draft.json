@@ -1,0 +1,51 @@
+{
+  "allowed_claims": [
+    "COMMIT_AUTHORITY_FRESHNESS_MODEL_VERIFIED",
+    "AUTHORITY_CAS_FENCE_INVARIANTS_VERIFIED",
+    "REPAIR_TRANSACTION_CONSISTENCY_MODEL_VERIFIED",
+    "REPAIR_ACK_RECOVERY_MODEL_VERIFIED",
+    "COMMITMENT_PRODUCER_PARSER_CLOSED",
+    "DA_TRANSACTION_COMMIT_PRECONDITIONS_VERIFIED",
+    "CRASH_RECOVERY_INVARIANTS_VERIFIED",
+    "RELEASE_SECURITY_SURFACE_TESTED"
+  ],
+  "conformance_frozen": 0,
+  "field_closed": 0,
+  "forbidden_claims": [
+    "PRODUCTION_STORE_AUTHORITY_VERIFIED",
+    "PRODUCTION_DURABLE_LEDGER_VERIFIED",
+    "DISTRIBUTED_SINGLE_USE_PERMIT_VERIFIED",
+    "PRODUCTION_DURABLE_ATOMICITY_VERIFIED",
+    "PRODUCTION_AUTHORITY_LINEARIZATION_VERIFIED",
+    "EXTERNAL_EXACTLY_ONCE_VERIFIED",
+    "CRYPTOGRAPHIC_ANCHOR_VERIFIED",
+    "DURABLE_BACKEND_APPROVED",
+    "RUNTIME_WIRE_FROZEN"
+  ],
+  "machine_registered": 0,
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive FTV vocabulary; unvalidated String binding constructor retained for migration",
+    "directory": "docs/implementation/drafts/runtime-authority-enforcement-transaction",
+    "draft_version": "P25 freshness over P24 enforcement",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P24",
+    "security_rationale": "prepare evidence cannot authorize a later commit; repair consumption and append commit together; model never implies durability",
+    "semantic_difference": "commit-time revalidation, transactional repair, producer-validated commitment keys, durable prototype contract"
+  },
+  "ratified": false,
+  "ratified_decisions": 0,
+  "release_readiness": "RELEASE_BLOCKED",
+  "schema": "agentflow.internal.authority-freshness-repair-transaction/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "P25 approval readiness",
+  "vocabulary_range": {
+    "first": "FTV-001",
+    "last": "FTV-026"
+  }
+}

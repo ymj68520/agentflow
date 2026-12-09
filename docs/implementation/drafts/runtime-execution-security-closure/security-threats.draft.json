@@ -1,0 +1,151 @@
+{
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive ECV vocabulary; historical String/flat APIs retained read-only or as delegating shims",
+    "directory": "docs/implementation/drafts/runtime-authority-freshness-repair-transaction",
+    "draft_version": "P26 mandatory closure over P25 optional freshness",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P25",
+    "security_rationale": "no release-reachable protected commit can bypass freshness, the transactional repair core or canonical commitment",
+    "semantic_difference": "freshness becomes mandatory, repair has one write path, commitment is canonical, grant/policy checked at commit"
+  },
+  "ratified": false,
+  "schema": "agentflow.internal.execution-security-closure/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "threats": [
+    {
+      "entry_surface": "transaction request type",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "commit without commit-time revalidation",
+      "mitigation": "mandatory sealed expectation field (ECV-001)",
+      "residual_risk": "cross-process authority unbuilt",
+      "threat_id": "P26-T01"
+    },
+    {
+      "entry_surface": "registry revision",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "stale revision commits",
+      "mitigation": "live revision compare (ECV-002)",
+      "residual_risk": "durable revision lineage absent",
+      "threat_id": "P26-T02"
+    },
+    {
+      "entry_surface": "owner fence",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "old fence commits",
+      "mitigation": "fence compare at commit (ECV-003)",
+      "residual_risk": "cross-process fence unbuilt",
+      "threat_id": "P26-T03"
+    },
+    {
+      "entry_surface": "CAS track",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "dual commit",
+      "mitigation": "single CAS winner (ECV-004)",
+      "residual_risk": "distributed linearization blocked",
+      "threat_id": "P26-T04"
+    },
+    {
+      "entry_surface": "grant snapshot",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "revoked grant authorizes",
+      "mitigation": "live object state/source checks (ECV-007/008/009)",
+      "residual_risk": "snapshot is TEST_ONLY",
+      "threat_id": "P26-T05"
+    },
+    {
+      "entry_surface": "flat repair entry",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "orphan consumption",
+      "mitigation": "single delegated transactional core (ECV-011/012)",
+      "residual_risk": "R-B independent owners stay non-atomic",
+      "threat_id": "P26-T06"
+    },
+    {
+      "entry_surface": "repair proof registry",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "double consumption",
+      "mitigation": "single-use registry (ECV-013)",
+      "residual_risk": "durable consumption ledger absent",
+      "threat_id": "P26-T07"
+    },
+    {
+      "entry_surface": "repair ACK path",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "second backfill",
+      "mitigation": "idempotent recovery query (ECV-014)",
+      "residual_risk": "durable ACK semantics absent",
+      "threat_id": "P26-T08"
+    },
+    {
+      "entry_surface": "commitment producer",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "non-canonical committed key",
+      "mitigation": "sealed validated identity (ECV-016)",
+      "residual_risk": "legacy String constructor retained for reads",
+      "threat_id": "P26-T09"
+    },
+    {
+      "entry_surface": "witness issuance",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "witness without canonical key",
+      "mitigation": "parser gate inside issue_bound_test_witness (ECV-019)",
+      "residual_risk": "V3 still unimplemented and unneeded",
+      "threat_id": "P26-T10"
+    },
+    {
+      "entry_surface": "legacy commitment material",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "legacy key gains authority",
+      "mitigation": "ECV-017/018 fail-closed classification",
+      "residual_risk": "historical read-only surface retained",
+      "threat_id": "P26-T11"
+    },
+    {
+      "entry_surface": "oracle corpus",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "shared defect passes",
+      "mitigation": "provenance envelope and tamper negatives",
+      "residual_risk": "human review remains the final independence control",
+      "threat_id": "P26-T12"
+    },
+    {
+      "entry_surface": "model restart",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "fabricated durable recovery",
+      "mitigation": "VOLATILE_STATE_LOST honesty (ECV-020/022)",
+      "residual_risk": "undefendable without durable storage",
+      "threat_id": "P26-T13"
+    },
+    {
+      "entry_surface": "UNKNOWN outcome",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "duplicate external effect",
+      "mitigation": "reconciliation-required gate (ECV-021)",
+      "residual_risk": "provider idempotency contract missing",
+      "threat_id": "P26-T14"
+    },
+    {
+      "entry_surface": "D-B split stores",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "atomicity overclaim",
+      "mitigation": "partial-commit markers (FTV-022/ECV-022)",
+      "residual_risk": "cross-store atomicity unavailable",
+      "threat_id": "P26-T15"
+    },
+    {
+      "entry_surface": "full local state control",
+      "evidence_level": "MODEL_VERIFIED",
+      "forbidden_behavior": "model claims defense at this capability",
+      "mitigation": "sealed types raise the bar; documented as out of model",
+      "residual_risk": "arbitrary code and cross-process tampering undefendable",
+      "threat_id": "P26-T16"
+    }
+  ],
+  "title": "P26 security threat matrix"
+}

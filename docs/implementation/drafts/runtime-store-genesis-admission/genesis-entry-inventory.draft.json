@@ -1,0 +1,96 @@
+{
+  "actual_test": "GAP-01/GAP-03/A-01",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "empty_observation_grants_authority": false,
+    "entries": [
+      {
+        "authority_source": "observation-only",
+        "creates_lock_object": false,
+        "disposition": "observational",
+        "entry_type": "SANDBOX_ADMISSION",
+        "publishes_pointer": false,
+        "requires_writer_guard": false,
+        "symbol": "classify_bootstrap_admission"
+      },
+      {
+        "authority_source": "none",
+        "creates_lock_object": false,
+        "disposition": "non-authoritative",
+        "entry_type": "OBSERVATIONAL_CLASSIFICATION",
+        "publishes_pointer": false,
+        "requires_writer_guard": false,
+        "symbol": "classify_v1_static"
+      },
+      {
+        "authority_source": "none",
+        "creates_lock_object": false,
+        "disposition": "non-authoritative",
+        "entry_type": "OBSERVATIONAL_CLASSIFICATION",
+        "publishes_pointer": false,
+        "requires_writer_guard": false,
+        "symbol": "inspect_materials"
+      },
+      {
+        "authority_source": "explicit-request-plus-O_EXCL-lock",
+        "creates_lock_object": true,
+        "disposition": "sealed-authority",
+        "entry_type": "GENESIS_ADMISSION",
+        "publishes_pointer": false,
+        "requires_writer_guard": true,
+        "symbol": "admit_fresh_genesis"
+      },
+      {
+        "authority_source": "sealed-genesis-admission",
+        "creates_lock_object": false,
+        "disposition": "coherent-publication",
+        "entry_type": "GENESIS_PUBLICATION",
+        "publishes_pointer": true,
+        "requires_writer_guard": true,
+        "symbol": "GenesisAdmission::publish"
+      },
+      {
+        "authority_source": "committed-gen1-identity",
+        "creates_lock_object": false,
+        "disposition": "idempotent-or-conflict",
+        "entry_type": "EXISTING_STORE_RECOVERY",
+        "publishes_pointer": false,
+        "requires_writer_guard": false,
+        "symbol": "replay_genesis"
+      },
+      {
+        "authority_source": "shared-reader-guard",
+        "creates_lock_object": false,
+        "disposition": "read-only-existing",
+        "entry_type": "EXISTING_STORE_RECOVERY",
+        "publishes_pointer": false,
+        "requires_writer_guard": false,
+        "symbol": "VerifiedLocalBootstrapSession::open"
+      },
+      {
+        "authority_source": "owner-marker-only",
+        "creates_lock_object": false,
+        "disposition": "not-a-genesis-authority",
+        "entry_type": "LEGACY_SANDBOX_ADMISSION",
+        "publishes_pointer": false,
+        "requires_writer_guard": false,
+        "symbol": "LocalDurableTransactionStore::admit"
+      }
+    ],
+    "entry_count": 8,
+    "sealed_admission_public_constructor": false
+  },
+  "evidence_level": "IN_MEMORY_RUNTIME_VERIFIED",
+  "evidence_type": "RUNTIME",
+  "previous_draft": null,
+  "projection": "genesis-entry-inventory",
+  "residual_blocker": "none-within-local-cooperative-scope",
+  "source_rule": "INV-P41-01 observation is never genesis authority",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

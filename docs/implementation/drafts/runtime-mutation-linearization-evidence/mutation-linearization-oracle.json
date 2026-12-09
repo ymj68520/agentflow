@@ -1,0 +1,4508 @@
+{
+  "schema": "p46-mutation-linearization-oracle-v2",
+  "status_markers": [
+    "INTERNAL_DRAFT",
+    "NOT_NORMATIVE",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "total": 264,
+  "passed": 264,
+  "failed": 0,
+  "by_verification_type": {
+    "RUNTIME": 204,
+    "RUNTIME_PROCESS": 25,
+    "RUNTIME_TEST": 14,
+    "MACHINE_EVIDENCE": 7,
+    "EVIDENCE": 10,
+    "STRUCTURAL": 4
+  },
+  "cases": [
+    {
+      "case_id": "A01",
+      "group": "A",
+      "check": "P45 addendum binds all 256 cases",
+      "expected_code": "CMV-001",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_a",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-p45-oracle-execution-provenance-addendum.json",
+        "field": "summary.total_cases"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "A02",
+      "group": "A",
+      "check": "zero unverifiable P45 process cases",
+      "expected_code": "CMV-002",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_a",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-p45-oracle-execution-provenance-addendum.json",
+        "field": "summary.process_unverifiable"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "A03",
+      "group": "A",
+      "check": "zero blank actual values",
+      "expected_code": "CMV-008",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_a",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-p45-oracle-execution-provenance-addendum.json",
+        "field": "summary.blank_actual_values"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "A04",
+      "group": "A",
+      "check": "historical P45 corpus preserved",
+      "expected_code": "CMV-049",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_a",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-cleanup-provenance/cleanup-provenance-oracle.json"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "A05",
+      "group": "A",
+      "check": "P45 addendum binds all 256 cases",
+      "expected_code": "CMV-001",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_a",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-p45-oracle-execution-provenance-addendum.json",
+        "field": "summary.total_cases"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "A06",
+      "group": "A",
+      "check": "zero unverifiable P45 process cases",
+      "expected_code": "CMV-002",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_a",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-p45-oracle-execution-provenance-addendum.json",
+        "field": "summary.process_unverifiable"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "A07",
+      "group": "A",
+      "check": "zero blank actual values",
+      "expected_code": "CMV-008",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_a",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-p45-oracle-execution-provenance-addendum.json",
+        "field": "summary.blank_actual_values"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "A08",
+      "group": "A",
+      "check": "historical P45 corpus preserved",
+      "expected_code": "CMV-049",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_a",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-cleanup-provenance/cleanup-provenance-oracle.json"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "A09",
+      "group": "A",
+      "check": "P45 addendum binds all 256 cases",
+      "expected_code": "CMV-001",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_a",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-p45-oracle-execution-provenance-addendum.json",
+        "field": "summary.total_cases"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "A10",
+      "group": "A",
+      "check": "zero unverifiable P45 process cases",
+      "expected_code": "CMV-002",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_a",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-p45-oracle-execution-provenance-addendum.json",
+        "field": "summary.process_unverifiable"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "A11",
+      "group": "A",
+      "check": "zero blank actual values",
+      "expected_code": "CMV-008",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_a",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-p45-oracle-execution-provenance-addendum.json",
+        "field": "summary.blank_actual_values"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "A12",
+      "group": "A",
+      "check": "historical P45 corpus preserved",
+      "expected_code": "CMV-049",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_a",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-cleanup-provenance/cleanup-provenance-oracle.json"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "A13",
+      "group": "A",
+      "check": "P45 addendum binds all 256 cases",
+      "expected_code": "CMV-001",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_a",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-p45-oracle-execution-provenance-addendum.json",
+        "field": "summary.total_cases"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "A14",
+      "group": "A",
+      "check": "zero unverifiable P45 process cases",
+      "expected_code": "CMV-002",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_a",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-p45-oracle-execution-provenance-addendum.json",
+        "field": "summary.process_unverifiable"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "A15",
+      "group": "A",
+      "check": "zero blank actual values",
+      "expected_code": "CMV-008",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_a",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-p45-oracle-execution-provenance-addendum.json",
+        "field": "summary.blank_actual_values"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "A16",
+      "group": "A",
+      "check": "historical P45 corpus preserved",
+      "expected_code": "CMV-049",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_a",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-cleanup-provenance/cleanup-provenance-oracle.json"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "A17",
+      "group": "A",
+      "check": "P45 addendum binds all 256 cases",
+      "expected_code": "CMV-001",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_a",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-p45-oracle-execution-provenance-addendum.json",
+        "field": "summary.total_cases"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "A18",
+      "group": "A",
+      "check": "zero unverifiable P45 process cases",
+      "expected_code": "CMV-002",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_a",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-p45-oracle-execution-provenance-addendum.json",
+        "field": "summary.process_unverifiable"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "A19",
+      "group": "A",
+      "check": "zero blank actual values",
+      "expected_code": "CMV-008",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_a",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-p45-oracle-execution-provenance-addendum.json",
+        "field": "summary.blank_actual_values"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "A20",
+      "group": "A",
+      "check": "historical P45 corpus preserved",
+      "expected_code": "CMV-049",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_a",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-cleanup-provenance/cleanup-provenance-oracle.json"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "A21",
+      "group": "A",
+      "check": "P45 addendum binds all 256 cases",
+      "expected_code": "CMV-001",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_a",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-p45-oracle-execution-provenance-addendum.json",
+        "field": "summary.total_cases"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "A22",
+      "group": "A",
+      "check": "zero unverifiable P45 process cases",
+      "expected_code": "CMV-002",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_a",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-p45-oracle-execution-provenance-addendum.json",
+        "field": "summary.process_unverifiable"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "A23",
+      "group": "A",
+      "check": "zero blank actual values",
+      "expected_code": "CMV-008",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_a",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-p45-oracle-execution-provenance-addendum.json",
+        "field": "summary.blank_actual_values"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "A24",
+      "group": "A",
+      "check": "historical P45 corpus preserved",
+      "expected_code": "CMV-049",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_a",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-cleanup-provenance/cleanup-provenance-oracle.json"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B01",
+      "group": "B",
+      "check": "CMV registry contiguous",
+      "expected_code": "CMV-001",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/cmv.rs",
+        "symbol": "pub enum CleanupMutationViolation"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B02",
+      "group": "B",
+      "check": "runtime cases bind real test functions",
+      "expected_code": "CMV-004",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "E-02-p45-addendum-complete",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B03",
+      "group": "B",
+      "check": "shared execution groups disclosed",
+      "expected_code": "CMV-007",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_ledger_accounting_is_run_level",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_ledger_accounting_is_run_level ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B04",
+      "group": "B",
+      "check": "stale artifacts rejected by digest",
+      "expected_code": "CMV-008",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B05",
+      "group": "B",
+      "check": "CMV registry contiguous",
+      "expected_code": "CMV-001",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/cmv.rs",
+        "symbol": "pub enum CleanupMutationViolation"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B06",
+      "group": "B",
+      "check": "runtime cases bind real test functions",
+      "expected_code": "CMV-004",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "E-02-p45-addendum-complete",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B07",
+      "group": "B",
+      "check": "shared execution groups disclosed",
+      "expected_code": "CMV-007",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_ledger_accounting_is_run_level",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_ledger_accounting_is_run_level ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B08",
+      "group": "B",
+      "check": "stale artifacts rejected by digest",
+      "expected_code": "CMV-008",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B09",
+      "group": "B",
+      "check": "CMV registry contiguous",
+      "expected_code": "CMV-001",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/cmv.rs",
+        "symbol": "pub enum CleanupMutationViolation"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B10",
+      "group": "B",
+      "check": "runtime cases bind real test functions",
+      "expected_code": "CMV-004",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "E-02-p45-addendum-complete",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B11",
+      "group": "B",
+      "check": "shared execution groups disclosed",
+      "expected_code": "CMV-007",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_ledger_accounting_is_run_level",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_ledger_accounting_is_run_level ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B12",
+      "group": "B",
+      "check": "stale artifacts rejected by digest",
+      "expected_code": "CMV-008",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B13",
+      "group": "B",
+      "check": "CMV registry contiguous",
+      "expected_code": "CMV-001",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/cmv.rs",
+        "symbol": "pub enum CleanupMutationViolation"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B14",
+      "group": "B",
+      "check": "runtime cases bind real test functions",
+      "expected_code": "CMV-004",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "E-02-p45-addendum-complete",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B15",
+      "group": "B",
+      "check": "shared execution groups disclosed",
+      "expected_code": "CMV-007",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_ledger_accounting_is_run_level",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_ledger_accounting_is_run_level ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B16",
+      "group": "B",
+      "check": "stale artifacts rejected by digest",
+      "expected_code": "CMV-008",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B17",
+      "group": "B",
+      "check": "CMV registry contiguous",
+      "expected_code": "CMV-001",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/cmv.rs",
+        "symbol": "pub enum CleanupMutationViolation"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B18",
+      "group": "B",
+      "check": "runtime cases bind real test functions",
+      "expected_code": "CMV-004",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "E-02-p45-addendum-complete",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B19",
+      "group": "B",
+      "check": "shared execution groups disclosed",
+      "expected_code": "CMV-007",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_ledger_accounting_is_run_level",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_ledger_accounting_is_run_level ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B20",
+      "group": "B",
+      "check": "stale artifacts rejected by digest",
+      "expected_code": "CMV-008",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B21",
+      "group": "B",
+      "check": "CMV registry contiguous",
+      "expected_code": "CMV-001",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/cmv.rs",
+        "symbol": "pub enum CleanupMutationViolation"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B22",
+      "group": "B",
+      "check": "runtime cases bind real test functions",
+      "expected_code": "CMV-004",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "E-02-p45-addendum-complete",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B23",
+      "group": "B",
+      "check": "shared execution groups disclosed",
+      "expected_code": "CMV-007",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_ledger_accounting_is_run_level",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_ledger_accounting_is_run_level ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B24",
+      "group": "B",
+      "check": "stale artifacts rejected by digest",
+      "expected_code": "CMV-008",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B25",
+      "group": "B",
+      "check": "CMV registry contiguous",
+      "expected_code": "CMV-001",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/cmv.rs",
+        "symbol": "pub enum CleanupMutationViolation"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B26",
+      "group": "B",
+      "check": "runtime cases bind real test functions",
+      "expected_code": "CMV-004",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "E-02-p45-addendum-complete",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B27",
+      "group": "B",
+      "check": "shared execution groups disclosed",
+      "expected_code": "CMV-007",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_ledger_accounting_is_run_level",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_ledger_accounting_is_run_level ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "B28",
+      "group": "B",
+      "check": "stale artifacts rejected by digest",
+      "expected_code": "CMV-008",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_b",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C01",
+      "group": "C",
+      "check": "ledger counts real independent launches",
+      "expected_code": "CMV-002",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_ledger_accounting_is_run_level",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_ledger_accounting_is_run_level ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C02",
+      "group": "C",
+      "check": "ledger covers 16+ scenarios",
+      "expected_code": "CMV-042",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "field": "unique_scenarios"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C03",
+      "group": "C",
+      "check": "ledger covers 16+ distinct inputs",
+      "expected_code": "CMV-005",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "field": "unique_inputs"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C04",
+      "group": "C",
+      "check": "every launch carries a run-level row",
+      "expected_code": "CMV-041",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "field": "launches"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C05",
+      "group": "C",
+      "check": "ledger counts real independent launches",
+      "expected_code": "CMV-002",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_ledger_accounting_is_run_level",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_ledger_accounting_is_run_level ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C06",
+      "group": "C",
+      "check": "ledger covers 16+ scenarios",
+      "expected_code": "CMV-042",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "field": "unique_scenarios"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C07",
+      "group": "C",
+      "check": "ledger covers 16+ distinct inputs",
+      "expected_code": "CMV-005",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "field": "unique_inputs"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C08",
+      "group": "C",
+      "check": "every launch carries a run-level row",
+      "expected_code": "CMV-041",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "field": "launches"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C09",
+      "group": "C",
+      "check": "ledger counts real independent launches",
+      "expected_code": "CMV-002",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_ledger_accounting_is_run_level",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_ledger_accounting_is_run_level ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C10",
+      "group": "C",
+      "check": "ledger covers 16+ scenarios",
+      "expected_code": "CMV-042",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "field": "unique_scenarios"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C11",
+      "group": "C",
+      "check": "ledger covers 16+ distinct inputs",
+      "expected_code": "CMV-005",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "field": "unique_inputs"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C12",
+      "group": "C",
+      "check": "every launch carries a run-level row",
+      "expected_code": "CMV-041",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "field": "launches"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C13",
+      "group": "C",
+      "check": "ledger counts real independent launches",
+      "expected_code": "CMV-002",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_ledger_accounting_is_run_level",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_ledger_accounting_is_run_level ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C14",
+      "group": "C",
+      "check": "ledger covers 16+ scenarios",
+      "expected_code": "CMV-042",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "field": "unique_scenarios"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C15",
+      "group": "C",
+      "check": "ledger covers 16+ distinct inputs",
+      "expected_code": "CMV-005",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "field": "unique_inputs"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C16",
+      "group": "C",
+      "check": "every launch carries a run-level row",
+      "expected_code": "CMV-041",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "field": "launches"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C17",
+      "group": "C",
+      "check": "ledger counts real independent launches",
+      "expected_code": "CMV-002",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_ledger_accounting_is_run_level",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_ledger_accounting_is_run_level ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C18",
+      "group": "C",
+      "check": "ledger covers 16+ scenarios",
+      "expected_code": "CMV-042",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "field": "unique_scenarios"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C19",
+      "group": "C",
+      "check": "ledger covers 16+ distinct inputs",
+      "expected_code": "CMV-005",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "field": "unique_inputs"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C20",
+      "group": "C",
+      "check": "every launch carries a run-level row",
+      "expected_code": "CMV-041",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "field": "launches"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C21",
+      "group": "C",
+      "check": "ledger counts real independent launches",
+      "expected_code": "CMV-002",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_ledger_accounting_is_run_level",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_ledger_accounting_is_run_level ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C22",
+      "group": "C",
+      "check": "ledger covers 16+ scenarios",
+      "expected_code": "CMV-042",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "field": "unique_scenarios"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C23",
+      "group": "C",
+      "check": "ledger covers 16+ distinct inputs",
+      "expected_code": "CMV-005",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "field": "unique_inputs"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C24",
+      "group": "C",
+      "check": "every launch carries a run-level row",
+      "expected_code": "CMV-041",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "field": "launches"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C25",
+      "group": "C",
+      "check": "ledger counts real independent launches",
+      "expected_code": "CMV-002",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_ledger_accounting_is_run_level",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_ledger_accounting_is_run_level ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C26",
+      "group": "C",
+      "check": "ledger covers 16+ scenarios",
+      "expected_code": "CMV-042",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "field": "unique_scenarios"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C27",
+      "group": "C",
+      "check": "ledger covers 16+ distinct inputs",
+      "expected_code": "CMV-005",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "field": "unique_inputs"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "C28",
+      "group": "C",
+      "check": "every launch carries a run-level row",
+      "expected_code": "CMV-041",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_c",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "field": "launches"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D01",
+      "group": "D",
+      "check": "zero unclassified mutation sites",
+      "expected_code": "CMV-009",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "projection": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.unclassified_reachable_mutation_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D02",
+      "group": "D",
+      "check": "zero unclassified release entries",
+      "expected_code": "CMV-010",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "projection": "docs/implementation/drafts/runtime-mutation-linearization-evidence/release-reachability.draft.json",
+        "field": "unclassified_reachable_mutation_entries"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D03",
+      "group": "D",
+      "check": "non-mutating labels explain every token",
+      "expected_code": "CMV-011",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "projection": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.unexplained_nonmutating_token_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D04",
+      "group": "D",
+      "check": "real mutation sites are enumerated",
+      "expected_code": "CMV-012",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.real_mutation_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D05",
+      "group": "D",
+      "check": "zero unclassified mutation sites",
+      "expected_code": "CMV-009",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "projection": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.unclassified_reachable_mutation_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D06",
+      "group": "D",
+      "check": "zero unclassified release entries",
+      "expected_code": "CMV-010",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "projection": "docs/implementation/drafts/runtime-mutation-linearization-evidence/release-reachability.draft.json",
+        "field": "unclassified_reachable_mutation_entries"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D07",
+      "group": "D",
+      "check": "non-mutating labels explain every token",
+      "expected_code": "CMV-011",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "projection": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.unexplained_nonmutating_token_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D08",
+      "group": "D",
+      "check": "real mutation sites are enumerated",
+      "expected_code": "CMV-012",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.real_mutation_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D09",
+      "group": "D",
+      "check": "zero unclassified mutation sites",
+      "expected_code": "CMV-009",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "projection": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.unclassified_reachable_mutation_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D10",
+      "group": "D",
+      "check": "zero unclassified release entries",
+      "expected_code": "CMV-010",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "projection": "docs/implementation/drafts/runtime-mutation-linearization-evidence/release-reachability.draft.json",
+        "field": "unclassified_reachable_mutation_entries"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D11",
+      "group": "D",
+      "check": "non-mutating labels explain every token",
+      "expected_code": "CMV-011",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "projection": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.unexplained_nonmutating_token_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D12",
+      "group": "D",
+      "check": "real mutation sites are enumerated",
+      "expected_code": "CMV-012",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.real_mutation_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D13",
+      "group": "D",
+      "check": "zero unclassified mutation sites",
+      "expected_code": "CMV-009",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "projection": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.unclassified_reachable_mutation_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D14",
+      "group": "D",
+      "check": "zero unclassified release entries",
+      "expected_code": "CMV-010",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "projection": "docs/implementation/drafts/runtime-mutation-linearization-evidence/release-reachability.draft.json",
+        "field": "unclassified_reachable_mutation_entries"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D15",
+      "group": "D",
+      "check": "non-mutating labels explain every token",
+      "expected_code": "CMV-011",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "projection": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.unexplained_nonmutating_token_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D16",
+      "group": "D",
+      "check": "real mutation sites are enumerated",
+      "expected_code": "CMV-012",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.real_mutation_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D17",
+      "group": "D",
+      "check": "zero unclassified mutation sites",
+      "expected_code": "CMV-009",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "projection": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.unclassified_reachable_mutation_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D18",
+      "group": "D",
+      "check": "zero unclassified release entries",
+      "expected_code": "CMV-010",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "projection": "docs/implementation/drafts/runtime-mutation-linearization-evidence/release-reachability.draft.json",
+        "field": "unclassified_reachable_mutation_entries"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D19",
+      "group": "D",
+      "check": "non-mutating labels explain every token",
+      "expected_code": "CMV-011",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "projection": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.unexplained_nonmutating_token_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D20",
+      "group": "D",
+      "check": "real mutation sites are enumerated",
+      "expected_code": "CMV-012",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.real_mutation_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D21",
+      "group": "D",
+      "check": "zero unclassified mutation sites",
+      "expected_code": "CMV-009",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "projection": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.unclassified_reachable_mutation_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D22",
+      "group": "D",
+      "check": "zero unclassified release entries",
+      "expected_code": "CMV-010",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "projection": "docs/implementation/drafts/runtime-mutation-linearization-evidence/release-reachability.draft.json",
+        "field": "unclassified_reachable_mutation_entries"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D23",
+      "group": "D",
+      "check": "non-mutating labels explain every token",
+      "expected_code": "CMV-011",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "projection": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.unexplained_nonmutating_token_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D24",
+      "group": "D",
+      "check": "real mutation sites are enumerated",
+      "expected_code": "CMV-012",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.real_mutation_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D25",
+      "group": "D",
+      "check": "zero unclassified mutation sites",
+      "expected_code": "CMV-009",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "projection": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.unclassified_reachable_mutation_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D26",
+      "group": "D",
+      "check": "zero unclassified release entries",
+      "expected_code": "CMV-010",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "projection": "docs/implementation/drafts/runtime-mutation-linearization-evidence/release-reachability.draft.json",
+        "field": "unclassified_reachable_mutation_entries"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D27",
+      "group": "D",
+      "check": "non-mutating labels explain every token",
+      "expected_code": "CMV-011",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "S-03-per-operation-scan-clean",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "projection": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.unexplained_nonmutating_token_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "D28",
+      "group": "D",
+      "check": "real mutation sites are enumerated",
+      "expected_code": "CMV-012",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_d",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.real_mutation_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E01",
+      "group": "E",
+      "check": "cleanup defers while a writer holds the domain",
+      "expected_code": "CMV-017",
+      "verification_type": "RUNTIME_PROCESS",
+      "experiment": "p46_mutation_race_child",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "assertion_ids": [
+          "xp46_01_cleanup_defers_while_writer_holds_domain#2",
+          "xp46_03_inflight_tmp_material_protected#2",
+          "xp46_04_unpublished_generation_survives#2",
+          "xp46_05_published_head_protected_under_hold#2",
+          "xp46_15_reader_shared_lock_blocks_cleanup#1"
+        ],
+        "launch_ids": [
+          "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-cleanup-once-2",
+          "p46-launch-xp46_03_inflight_tmp_material_protected-cleanup-once-2",
+          "p46-launch-xp46_04_unpublished_generation_survives-cleanup-once-2",
+          "p46-launch-xp46_05_published_head_protected_under_hold-cleanup-once-2",
+          "p46-launch-xp46_15_reader_shared_lock_blocks_cleanup-cleanup-once-1"
+        ],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "primary_assertion_id": "xp46_01_cleanup_defers_while_writer_holds_domain#2"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E02",
+      "group": "E",
+      "check": "in-flight commit material is protected",
+      "expected_code": "CMV-020",
+      "verification_type": "RUNTIME_TEST",
+      "experiment": "runtime_test",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_03_inflight_tmp_material_protected",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_03_inflight_tmp_material_protected ... ok",
+        "reclassification_reason": "the material-survival assertion executes in the supervisor test process; the child only evidences the CMV-017 deferral, not material protection"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E03",
+      "group": "E",
+      "check": "the wrapper shares the exclusion domain",
+      "expected_code": "CMV-022",
+      "verification_type": "MACHINE_EVIDENCE",
+      "experiment": "machine_evidence",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/durable/store.rs",
+        "symbol": "CleanupExclusionGuard::try_acquire",
+        "reclassification_reason": "shared-domain entry is established by source/callgraph scanning, not by a child-process observation"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E04",
+      "group": "E",
+      "check": "lock identity mismatch is rejected",
+      "expected_code": "CMV-021",
+      "verification_type": "RUNTIME_TEST",
+      "experiment": "runtime_test",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "R-05-lock-inode-drift-rejected",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "reclassification_reason": "identity-mismatch rejection has no child-binary role; it is exercised in-process by the CL suite and gate verdict R-05"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E05",
+      "group": "E",
+      "check": "cleanup defers while a writer holds the domain",
+      "expected_code": "CMV-017",
+      "verification_type": "RUNTIME_PROCESS",
+      "experiment": "p46_mutation_race_child",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "assertion_ids": [
+          "xp46_01_cleanup_defers_while_writer_holds_domain#2",
+          "xp46_03_inflight_tmp_material_protected#2",
+          "xp46_04_unpublished_generation_survives#2",
+          "xp46_05_published_head_protected_under_hold#2",
+          "xp46_15_reader_shared_lock_blocks_cleanup#1"
+        ],
+        "launch_ids": [
+          "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-cleanup-once-2",
+          "p46-launch-xp46_03_inflight_tmp_material_protected-cleanup-once-2",
+          "p46-launch-xp46_04_unpublished_generation_survives-cleanup-once-2",
+          "p46-launch-xp46_05_published_head_protected_under_hold-cleanup-once-2",
+          "p46-launch-xp46_15_reader_shared_lock_blocks_cleanup-cleanup-once-1"
+        ],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "primary_assertion_id": "xp46_15_reader_shared_lock_blocks_cleanup#1"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E06",
+      "group": "E",
+      "check": "in-flight commit material is protected",
+      "expected_code": "CMV-020",
+      "verification_type": "RUNTIME_TEST",
+      "experiment": "runtime_test",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_03_inflight_tmp_material_protected",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_03_inflight_tmp_material_protected ... ok",
+        "reclassification_reason": "the material-survival assertion executes in the supervisor test process; the child only evidences the CMV-017 deferral, not material protection"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E07",
+      "group": "E",
+      "check": "the wrapper shares the exclusion domain",
+      "expected_code": "CMV-022",
+      "verification_type": "MACHINE_EVIDENCE",
+      "experiment": "machine_evidence",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/durable/store.rs",
+        "symbol": "CleanupExclusionGuard::try_acquire",
+        "reclassification_reason": "shared-domain entry is established by source/callgraph scanning, not by a child-process observation"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E08",
+      "group": "E",
+      "check": "lock identity mismatch is rejected",
+      "expected_code": "CMV-021",
+      "verification_type": "RUNTIME_TEST",
+      "experiment": "runtime_test",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "R-05-lock-inode-drift-rejected",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "reclassification_reason": "identity-mismatch rejection has no child-binary role; it is exercised in-process by the CL suite and gate verdict R-05"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E09",
+      "group": "E",
+      "check": "cleanup defers while a writer holds the domain",
+      "expected_code": "CMV-017",
+      "verification_type": "RUNTIME_PROCESS",
+      "experiment": "p46_mutation_race_child",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "assertion_ids": [
+          "xp46_01_cleanup_defers_while_writer_holds_domain#2",
+          "xp46_03_inflight_tmp_material_protected#2",
+          "xp46_04_unpublished_generation_survives#2",
+          "xp46_05_published_head_protected_under_hold#2",
+          "xp46_15_reader_shared_lock_blocks_cleanup#1"
+        ],
+        "launch_ids": [
+          "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-cleanup-once-2",
+          "p46-launch-xp46_03_inflight_tmp_material_protected-cleanup-once-2",
+          "p46-launch-xp46_04_unpublished_generation_survives-cleanup-once-2",
+          "p46-launch-xp46_05_published_head_protected_under_hold-cleanup-once-2",
+          "p46-launch-xp46_15_reader_shared_lock_blocks_cleanup-cleanup-once-1"
+        ],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "primary_assertion_id": "xp46_05_published_head_protected_under_hold#2"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E10",
+      "group": "E",
+      "check": "in-flight commit material is protected",
+      "expected_code": "CMV-020",
+      "verification_type": "RUNTIME_TEST",
+      "experiment": "runtime_test",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_03_inflight_tmp_material_protected",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_03_inflight_tmp_material_protected ... ok",
+        "reclassification_reason": "the material-survival assertion executes in the supervisor test process; the child only evidences the CMV-017 deferral, not material protection"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E11",
+      "group": "E",
+      "check": "the wrapper shares the exclusion domain",
+      "expected_code": "CMV-022",
+      "verification_type": "MACHINE_EVIDENCE",
+      "experiment": "machine_evidence",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/durable/store.rs",
+        "symbol": "CleanupExclusionGuard::try_acquire",
+        "reclassification_reason": "shared-domain entry is established by source/callgraph scanning, not by a child-process observation"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E12",
+      "group": "E",
+      "check": "lock identity mismatch is rejected",
+      "expected_code": "CMV-021",
+      "verification_type": "RUNTIME_TEST",
+      "experiment": "runtime_test",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "R-05-lock-inode-drift-rejected",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "reclassification_reason": "identity-mismatch rejection has no child-binary role; it is exercised in-process by the CL suite and gate verdict R-05"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E13",
+      "group": "E",
+      "check": "cleanup defers while a writer holds the domain",
+      "expected_code": "CMV-017",
+      "verification_type": "RUNTIME_PROCESS",
+      "experiment": "p46_mutation_race_child",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "assertion_ids": [
+          "xp46_01_cleanup_defers_while_writer_holds_domain#2",
+          "xp46_03_inflight_tmp_material_protected#2",
+          "xp46_04_unpublished_generation_survives#2",
+          "xp46_05_published_head_protected_under_hold#2",
+          "xp46_15_reader_shared_lock_blocks_cleanup#1"
+        ],
+        "launch_ids": [
+          "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-cleanup-once-2",
+          "p46-launch-xp46_03_inflight_tmp_material_protected-cleanup-once-2",
+          "p46-launch-xp46_04_unpublished_generation_survives-cleanup-once-2",
+          "p46-launch-xp46_05_published_head_protected_under_hold-cleanup-once-2",
+          "p46-launch-xp46_15_reader_shared_lock_blocks_cleanup-cleanup-once-1"
+        ],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "primary_assertion_id": "xp46_04_unpublished_generation_survives#2"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E14",
+      "group": "E",
+      "check": "in-flight commit material is protected",
+      "expected_code": "CMV-020",
+      "verification_type": "RUNTIME_TEST",
+      "experiment": "runtime_test",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_03_inflight_tmp_material_protected",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_03_inflight_tmp_material_protected ... ok",
+        "reclassification_reason": "the material-survival assertion executes in the supervisor test process; the child only evidences the CMV-017 deferral, not material protection"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E15",
+      "group": "E",
+      "check": "the wrapper shares the exclusion domain",
+      "expected_code": "CMV-022",
+      "verification_type": "MACHINE_EVIDENCE",
+      "experiment": "machine_evidence",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/durable/store.rs",
+        "symbol": "CleanupExclusionGuard::try_acquire",
+        "reclassification_reason": "shared-domain entry is established by source/callgraph scanning, not by a child-process observation"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E16",
+      "group": "E",
+      "check": "lock identity mismatch is rejected",
+      "expected_code": "CMV-021",
+      "verification_type": "RUNTIME_TEST",
+      "experiment": "runtime_test",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "R-05-lock-inode-drift-rejected",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "reclassification_reason": "identity-mismatch rejection has no child-binary role; it is exercised in-process by the CL suite and gate verdict R-05"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E17",
+      "group": "E",
+      "check": "cleanup defers while a writer holds the domain",
+      "expected_code": "CMV-017",
+      "verification_type": "RUNTIME_PROCESS",
+      "experiment": "p46_mutation_race_child",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "assertion_ids": [
+          "xp46_01_cleanup_defers_while_writer_holds_domain#2",
+          "xp46_03_inflight_tmp_material_protected#2",
+          "xp46_04_unpublished_generation_survives#2",
+          "xp46_05_published_head_protected_under_hold#2",
+          "xp46_15_reader_shared_lock_blocks_cleanup#1"
+        ],
+        "launch_ids": [
+          "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-cleanup-once-2",
+          "p46-launch-xp46_03_inflight_tmp_material_protected-cleanup-once-2",
+          "p46-launch-xp46_04_unpublished_generation_survives-cleanup-once-2",
+          "p46-launch-xp46_05_published_head_protected_under_hold-cleanup-once-2",
+          "p46-launch-xp46_15_reader_shared_lock_blocks_cleanup-cleanup-once-1"
+        ],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "primary_assertion_id": "xp46_03_inflight_tmp_material_protected#2"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E18",
+      "group": "E",
+      "check": "in-flight commit material is protected",
+      "expected_code": "CMV-020",
+      "verification_type": "RUNTIME_TEST",
+      "experiment": "runtime_test",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_03_inflight_tmp_material_protected",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_03_inflight_tmp_material_protected ... ok",
+        "reclassification_reason": "the material-survival assertion executes in the supervisor test process; the child only evidences the CMV-017 deferral, not material protection"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E19",
+      "group": "E",
+      "check": "the wrapper shares the exclusion domain",
+      "expected_code": "CMV-022",
+      "verification_type": "MACHINE_EVIDENCE",
+      "experiment": "machine_evidence",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/durable/store.rs",
+        "symbol": "CleanupExclusionGuard::try_acquire",
+        "reclassification_reason": "shared-domain entry is established by source/callgraph scanning, not by a child-process observation"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E20",
+      "group": "E",
+      "check": "lock identity mismatch is rejected",
+      "expected_code": "CMV-021",
+      "verification_type": "RUNTIME_TEST",
+      "experiment": "runtime_test",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "R-05-lock-inode-drift-rejected",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "reclassification_reason": "identity-mismatch rejection has no child-binary role; it is exercised in-process by the CL suite and gate verdict R-05"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E21",
+      "group": "E",
+      "check": "cleanup defers while a writer holds the domain",
+      "expected_code": "CMV-017",
+      "verification_type": "RUNTIME_PROCESS",
+      "experiment": "p46_mutation_race_child",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "assertion_ids": [
+          "xp46_01_cleanup_defers_while_writer_holds_domain#2",
+          "xp46_03_inflight_tmp_material_protected#2",
+          "xp46_04_unpublished_generation_survives#2",
+          "xp46_05_published_head_protected_under_hold#2",
+          "xp46_15_reader_shared_lock_blocks_cleanup#1"
+        ],
+        "launch_ids": [
+          "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-cleanup-once-2",
+          "p46-launch-xp46_03_inflight_tmp_material_protected-cleanup-once-2",
+          "p46-launch-xp46_04_unpublished_generation_survives-cleanup-once-2",
+          "p46-launch-xp46_05_published_head_protected_under_hold-cleanup-once-2",
+          "p46-launch-xp46_15_reader_shared_lock_blocks_cleanup-cleanup-once-1"
+        ],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "primary_assertion_id": "xp46_01_cleanup_defers_while_writer_holds_domain#2"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E22",
+      "group": "E",
+      "check": "in-flight commit material is protected",
+      "expected_code": "CMV-020",
+      "verification_type": "RUNTIME_TEST",
+      "experiment": "runtime_test",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_03_inflight_tmp_material_protected",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_03_inflight_tmp_material_protected ... ok",
+        "reclassification_reason": "the material-survival assertion executes in the supervisor test process; the child only evidences the CMV-017 deferral, not material protection"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E23",
+      "group": "E",
+      "check": "the wrapper shares the exclusion domain",
+      "expected_code": "CMV-022",
+      "verification_type": "MACHINE_EVIDENCE",
+      "experiment": "machine_evidence",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/durable/store.rs",
+        "symbol": "CleanupExclusionGuard::try_acquire",
+        "reclassification_reason": "shared-domain entry is established by source/callgraph scanning, not by a child-process observation"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E24",
+      "group": "E",
+      "check": "lock identity mismatch is rejected",
+      "expected_code": "CMV-021",
+      "verification_type": "RUNTIME_TEST",
+      "experiment": "runtime_test",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "R-05-lock-inode-drift-rejected",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "reclassification_reason": "identity-mismatch rejection has no child-binary role; it is exercised in-process by the CL suite and gate verdict R-05"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E25",
+      "group": "E",
+      "check": "cleanup defers while a writer holds the domain",
+      "expected_code": "CMV-017",
+      "verification_type": "RUNTIME_PROCESS",
+      "experiment": "p46_mutation_race_child",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "assertion_ids": [
+          "xp46_01_cleanup_defers_while_writer_holds_domain#2",
+          "xp46_03_inflight_tmp_material_protected#2",
+          "xp46_04_unpublished_generation_survives#2",
+          "xp46_05_published_head_protected_under_hold#2",
+          "xp46_15_reader_shared_lock_blocks_cleanup#1"
+        ],
+        "launch_ids": [
+          "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-cleanup-once-2",
+          "p46-launch-xp46_03_inflight_tmp_material_protected-cleanup-once-2",
+          "p46-launch-xp46_04_unpublished_generation_survives-cleanup-once-2",
+          "p46-launch-xp46_05_published_head_protected_under_hold-cleanup-once-2",
+          "p46-launch-xp46_15_reader_shared_lock_blocks_cleanup-cleanup-once-1"
+        ],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "primary_assertion_id": "xp46_15_reader_shared_lock_blocks_cleanup#1"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E26",
+      "group": "E",
+      "check": "in-flight commit material is protected",
+      "expected_code": "CMV-020",
+      "verification_type": "RUNTIME_TEST",
+      "experiment": "runtime_test",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_03_inflight_tmp_material_protected",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_03_inflight_tmp_material_protected ... ok",
+        "reclassification_reason": "the material-survival assertion executes in the supervisor test process; the child only evidences the CMV-017 deferral, not material protection"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E27",
+      "group": "E",
+      "check": "the wrapper shares the exclusion domain",
+      "expected_code": "CMV-022",
+      "verification_type": "MACHINE_EVIDENCE",
+      "experiment": "machine_evidence",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/durable/store.rs",
+        "symbol": "CleanupExclusionGuard::try_acquire",
+        "reclassification_reason": "shared-domain entry is established by source/callgraph scanning, not by a child-process observation"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "E28",
+      "group": "E",
+      "check": "lock identity mismatch is rejected",
+      "expected_code": "CMV-021",
+      "verification_type": "RUNTIME_TEST",
+      "experiment": "runtime_test",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "R-05-lock-inode-drift-rejected",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log",
+        "reclassification_reason": "identity-mismatch rejection has no child-binary role; it is exercised in-process by the CL suite and gate verdict R-05"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F01",
+      "group": "F",
+      "check": "exclusion guard revalidates lock identity",
+      "expected_code": "CMV-026",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "R-05-lock-inode-drift-rejected",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F02",
+      "group": "F",
+      "check": "plan/execute file identity revalidation retained",
+      "expected_code": "CMV-027",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/durable/store.rs",
+        "symbol": "safe_cleanup_linearized"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F03",
+      "group": "F",
+      "check": "lock probes never mutate",
+      "expected_code": "CMV-024",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.lock_probe_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F04",
+      "group": "F",
+      "check": "hardlink alias protection retained",
+      "expected_code": "CMV-032",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_14_hardlink_alias_rejected",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_14_hardlink_alias_rejected ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F05",
+      "group": "F",
+      "check": "exclusion guard revalidates lock identity",
+      "expected_code": "CMV-026",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "R-05-lock-inode-drift-rejected",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F06",
+      "group": "F",
+      "check": "plan/execute file identity revalidation retained",
+      "expected_code": "CMV-027",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/durable/store.rs",
+        "symbol": "safe_cleanup_linearized"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F07",
+      "group": "F",
+      "check": "lock probes never mutate",
+      "expected_code": "CMV-024",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.lock_probe_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F08",
+      "group": "F",
+      "check": "hardlink alias protection retained",
+      "expected_code": "CMV-032",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_14_hardlink_alias_rejected",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_14_hardlink_alias_rejected ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F09",
+      "group": "F",
+      "check": "exclusion guard revalidates lock identity",
+      "expected_code": "CMV-026",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "R-05-lock-inode-drift-rejected",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F10",
+      "group": "F",
+      "check": "plan/execute file identity revalidation retained",
+      "expected_code": "CMV-027",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/durable/store.rs",
+        "symbol": "safe_cleanup_linearized"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F11",
+      "group": "F",
+      "check": "lock probes never mutate",
+      "expected_code": "CMV-024",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.lock_probe_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F12",
+      "group": "F",
+      "check": "hardlink alias protection retained",
+      "expected_code": "CMV-032",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_14_hardlink_alias_rejected",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_14_hardlink_alias_rejected ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F13",
+      "group": "F",
+      "check": "exclusion guard revalidates lock identity",
+      "expected_code": "CMV-026",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "R-05-lock-inode-drift-rejected",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F14",
+      "group": "F",
+      "check": "plan/execute file identity revalidation retained",
+      "expected_code": "CMV-027",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/durable/store.rs",
+        "symbol": "safe_cleanup_linearized"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F15",
+      "group": "F",
+      "check": "lock probes never mutate",
+      "expected_code": "CMV-024",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.lock_probe_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F16",
+      "group": "F",
+      "check": "hardlink alias protection retained",
+      "expected_code": "CMV-032",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_14_hardlink_alias_rejected",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_14_hardlink_alias_rejected ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F17",
+      "group": "F",
+      "check": "exclusion guard revalidates lock identity",
+      "expected_code": "CMV-026",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "R-05-lock-inode-drift-rejected",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F18",
+      "group": "F",
+      "check": "plan/execute file identity revalidation retained",
+      "expected_code": "CMV-027",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/durable/store.rs",
+        "symbol": "safe_cleanup_linearized"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F19",
+      "group": "F",
+      "check": "lock probes never mutate",
+      "expected_code": "CMV-024",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.lock_probe_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F20",
+      "group": "F",
+      "check": "hardlink alias protection retained",
+      "expected_code": "CMV-032",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_14_hardlink_alias_rejected",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_14_hardlink_alias_rejected ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F21",
+      "group": "F",
+      "check": "exclusion guard revalidates lock identity",
+      "expected_code": "CMV-026",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "R-05-lock-inode-drift-rejected",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F22",
+      "group": "F",
+      "check": "plan/execute file identity revalidation retained",
+      "expected_code": "CMV-027",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/durable/store.rs",
+        "symbol": "safe_cleanup_linearized"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F23",
+      "group": "F",
+      "check": "lock probes never mutate",
+      "expected_code": "CMV-024",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.lock_probe_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F24",
+      "group": "F",
+      "check": "hardlink alias protection retained",
+      "expected_code": "CMV-032",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_14_hardlink_alias_rejected",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_14_hardlink_alias_rejected ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F25",
+      "group": "F",
+      "check": "exclusion guard revalidates lock identity",
+      "expected_code": "CMV-026",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "R-05-lock-inode-drift-rejected",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F26",
+      "group": "F",
+      "check": "plan/execute file identity revalidation retained",
+      "expected_code": "CMV-027",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/durable/store.rs",
+        "symbol": "safe_cleanup_linearized"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F27",
+      "group": "F",
+      "check": "lock probes never mutate",
+      "expected_code": "CMV-024",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/mutation-source-sites.draft.json",
+        "field": "summary.lock_probe_sites"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "F28",
+      "group": "F",
+      "check": "hardlink alias protection retained",
+      "expected_code": "CMV-032",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_f",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_cross_process_race.rs",
+        "function": "xp46_14_hardlink_alias_rejected",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test xp46_14_hardlink_alias_rejected ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G01",
+      "group": "G",
+      "check": "NO_CANDIDATES distinct from CLEANUP_COMPLETED",
+      "expected_code": "CMV-035",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_evidence_provenance.rs",
+        "function": "ev01_runtime_verdict_carries_actual",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test ev01_runtime_verdict_carries_actual ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G02",
+      "group": "G",
+      "check": "noop cannot certify store health",
+      "expected_code": "CMV-033",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_evidence_provenance.rs",
+        "function": "ev12_noop_cannot_be_relabelled_as_health",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test ev12_noop_cannot_be_relabelled_as_health ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G03",
+      "group": "G",
+      "check": "noop cannot certify recovery",
+      "expected_code": "CMV-034",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "R-02-noop-certifies-nothing",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G04",
+      "group": "G",
+      "check": "verdicts never collapse to one OK",
+      "expected_code": "CMV-040",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_evidence_provenance.rs",
+        "function": "ev11_second_pass_reads_current_state",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test ev11_second_pass_reads_current_state ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G05",
+      "group": "G",
+      "check": "NO_CANDIDATES distinct from CLEANUP_COMPLETED",
+      "expected_code": "CMV-035",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_evidence_provenance.rs",
+        "function": "ev01_runtime_verdict_carries_actual",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test ev01_runtime_verdict_carries_actual ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G06",
+      "group": "G",
+      "check": "noop cannot certify store health",
+      "expected_code": "CMV-033",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_evidence_provenance.rs",
+        "function": "ev12_noop_cannot_be_relabelled_as_health",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test ev12_noop_cannot_be_relabelled_as_health ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G07",
+      "group": "G",
+      "check": "noop cannot certify recovery",
+      "expected_code": "CMV-034",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "R-02-noop-certifies-nothing",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G08",
+      "group": "G",
+      "check": "verdicts never collapse to one OK",
+      "expected_code": "CMV-040",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_evidence_provenance.rs",
+        "function": "ev11_second_pass_reads_current_state",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test ev11_second_pass_reads_current_state ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G09",
+      "group": "G",
+      "check": "NO_CANDIDATES distinct from CLEANUP_COMPLETED",
+      "expected_code": "CMV-035",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_evidence_provenance.rs",
+        "function": "ev01_runtime_verdict_carries_actual",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test ev01_runtime_verdict_carries_actual ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G10",
+      "group": "G",
+      "check": "noop cannot certify store health",
+      "expected_code": "CMV-033",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_evidence_provenance.rs",
+        "function": "ev12_noop_cannot_be_relabelled_as_health",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test ev12_noop_cannot_be_relabelled_as_health ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G11",
+      "group": "G",
+      "check": "noop cannot certify recovery",
+      "expected_code": "CMV-034",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "R-02-noop-certifies-nothing",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G12",
+      "group": "G",
+      "check": "verdicts never collapse to one OK",
+      "expected_code": "CMV-040",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_evidence_provenance.rs",
+        "function": "ev11_second_pass_reads_current_state",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test ev11_second_pass_reads_current_state ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G13",
+      "group": "G",
+      "check": "NO_CANDIDATES distinct from CLEANUP_COMPLETED",
+      "expected_code": "CMV-035",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_evidence_provenance.rs",
+        "function": "ev01_runtime_verdict_carries_actual",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test ev01_runtime_verdict_carries_actual ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G14",
+      "group": "G",
+      "check": "noop cannot certify store health",
+      "expected_code": "CMV-033",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_evidence_provenance.rs",
+        "function": "ev12_noop_cannot_be_relabelled_as_health",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test ev12_noop_cannot_be_relabelled_as_health ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G15",
+      "group": "G",
+      "check": "noop cannot certify recovery",
+      "expected_code": "CMV-034",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "R-02-noop-certifies-nothing",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G16",
+      "group": "G",
+      "check": "verdicts never collapse to one OK",
+      "expected_code": "CMV-040",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_evidence_provenance.rs",
+        "function": "ev11_second_pass_reads_current_state",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test ev11_second_pass_reads_current_state ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G17",
+      "group": "G",
+      "check": "NO_CANDIDATES distinct from CLEANUP_COMPLETED",
+      "expected_code": "CMV-035",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_evidence_provenance.rs",
+        "function": "ev01_runtime_verdict_carries_actual",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test ev01_runtime_verdict_carries_actual ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G18",
+      "group": "G",
+      "check": "noop cannot certify store health",
+      "expected_code": "CMV-033",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_evidence_provenance.rs",
+        "function": "ev12_noop_cannot_be_relabelled_as_health",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test ev12_noop_cannot_be_relabelled_as_health ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G19",
+      "group": "G",
+      "check": "noop cannot certify recovery",
+      "expected_code": "CMV-034",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "R-02-noop-certifies-nothing",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G20",
+      "group": "G",
+      "check": "verdicts never collapse to one OK",
+      "expected_code": "CMV-040",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_evidence_provenance.rs",
+        "function": "ev11_second_pass_reads_current_state",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test ev11_second_pass_reads_current_state ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G21",
+      "group": "G",
+      "check": "NO_CANDIDATES distinct from CLEANUP_COMPLETED",
+      "expected_code": "CMV-035",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_evidence_provenance.rs",
+        "function": "ev01_runtime_verdict_carries_actual",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test ev01_runtime_verdict_carries_actual ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G22",
+      "group": "G",
+      "check": "noop cannot certify store health",
+      "expected_code": "CMV-033",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_evidence_provenance.rs",
+        "function": "ev12_noop_cannot_be_relabelled_as_health",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test ev12_noop_cannot_be_relabelled_as_health ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G23",
+      "group": "G",
+      "check": "noop cannot certify recovery",
+      "expected_code": "CMV-034",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "R-02-noop-certifies-nothing",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G24",
+      "group": "G",
+      "check": "verdicts never collapse to one OK",
+      "expected_code": "CMV-040",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_evidence_provenance.rs",
+        "function": "ev11_second_pass_reads_current_state",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test ev11_second_pass_reads_current_state ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G25",
+      "group": "G",
+      "check": "NO_CANDIDATES distinct from CLEANUP_COMPLETED",
+      "expected_code": "CMV-035",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_evidence_provenance.rs",
+        "function": "ev01_runtime_verdict_carries_actual",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test ev01_runtime_verdict_carries_actual ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G26",
+      "group": "G",
+      "check": "noop cannot certify store health",
+      "expected_code": "CMV-033",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_evidence_provenance.rs",
+        "function": "ev12_noop_cannot_be_relabelled_as_health",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test ev12_noop_cannot_be_relabelled_as_health ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G27",
+      "group": "G",
+      "check": "noop cannot certify recovery",
+      "expected_code": "CMV-034",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "GATE_PREDICATE",
+        "gate": "mutation-linearization-evidence-closure",
+        "verdict_id": "R-02-noop-certifies-nothing",
+        "result_log": "docs/implementation/evidence/p46-logs/06-gate-linearization.log"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "G28",
+      "group": "G",
+      "check": "verdicts never collapse to one OK",
+      "expected_code": "CMV-040",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_g",
+      "evidence_ref": {
+        "kind": "RUST_TEST",
+        "file": "crates/af-audit-runtime/tests/p46_evidence_provenance.rs",
+        "function": "ev11_second_pass_reads_current_state",
+        "result_log": "docs/implementation/evidence/p46-logs/03-runtime-tests.log",
+        "result_pattern": "test ev11_second_pass_reads_current_state ... ok"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "H01",
+      "group": "H",
+      "check": "race child role contract is fixed",
+      "expected_code": "CMV-048",
+      "verification_type": "RUNTIME_PROCESS",
+      "experiment": "p46_mutation_race_child",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "assertion_ids": [
+          "xp46_07_unknown_role_refused#1",
+          "xp46_08_missing_arguments_usage_failure#1"
+        ],
+        "launch_ids": [
+          "p46-launch-xp46_07_unknown_role_refused-shell-exec-1",
+          "p46-launch-xp46_08_missing_arguments_usage_failure-cleanup-once-1"
+        ],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "primary_assertion_id": "xp46_07_unknown_role_refused#1"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "H02",
+      "group": "H",
+      "check": "cross-process cleanup rejections are recorded",
+      "expected_code": "CMV-047",
+      "verification_type": "RUNTIME_PROCESS",
+      "experiment": "p46_mutation_race_child",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "assertion_ids": [
+          "xp46_07_unknown_role_refused#1",
+          "xp46_08_missing_arguments_usage_failure#1",
+          "xp46_11_corrupted_genesis_fail_closed#1",
+          "xp46_12_foreign_owner_rejected#1",
+          "xp46_13_unknown_provenance_fail_closed#1",
+          "xp46_14_hardlink_alias_rejected#1"
+        ],
+        "launch_ids": [
+          "p46-launch-xp46_07_unknown_role_refused-shell-exec-1",
+          "p46-launch-xp46_08_missing_arguments_usage_failure-cleanup-once-1",
+          "p46-launch-xp46_11_corrupted_genesis_fail_closed-cleanup-once-1",
+          "p46-launch-xp46_12_foreign_owner_rejected-cleanup-once-1",
+          "p46-launch-xp46_13_unknown_provenance_fail_closed-cleanup-once-1",
+          "p46-launch-xp46_14_hardlink_alias_rejected-cleanup-once-1"
+        ],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "primary_assertion_id": "xp46_08_missing_arguments_usage_failure#1"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "H03",
+      "group": "H",
+      "check": "raw output digests back every launch",
+      "expected_code": "CMV-043",
+      "verification_type": "EVIDENCE",
+      "experiment": "evidence",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "launch_ids": [
+          "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-cleanup-once-2",
+          "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-writer-hold-1",
+          "p46-launch-xp46_02_writer_defers_while_cleanup_holds_domain-cleanup-hold-1",
+          "p46-launch-xp46_02_writer_defers_while_cleanup_holds_domain-writer-hold-2",
+          "p46-launch-xp46_03_inflight_tmp_material_protected-cleanup-once-2",
+          "p46-launch-xp46_03_inflight_tmp_material_protected-writer-hold-1",
+          "p46-launch-xp46_04_unpublished_generation_survives-cleanup-once-2",
+          "p46-launch-xp46_04_unpublished_generation_survives-writer-hold-1",
+          "p46-launch-xp46_05_published_head_protected_under_hold-cleanup-once-2",
+          "p46-launch-xp46_05_published_head_protected_under_hold-writer-hold-1",
+          "p46-launch-xp46_06_cleanup_readmitted_after_writer_exit-cleanup-once-2",
+          "p46-launch-xp46_06_cleanup_readmitted_after_writer_exit-writer-hold-1",
+          "p46-launch-xp46_07_unknown_role_refused-shell-exec-1",
+          "p46-launch-xp46_08_missing_arguments_usage_failure-cleanup-once-1",
+          "p46-launch-xp46_09_cross_process_no_candidates-cleanup-once-1",
+          "p46-launch-xp46_10_cross_process_completed_cleanup-cleanup-once-1",
+          "p46-launch-xp46_11_corrupted_genesis_fail_closed-cleanup-once-1",
+          "p46-launch-xp46_12_foreign_owner_rejected-cleanup-once-1",
+          "p46-launch-xp46_13_unknown_provenance_fail_closed-cleanup-once-1",
+          "p46-launch-xp46_14_hardlink_alias_rejected-cleanup-once-1",
+          "p46-launch-xp46_15_reader_shared_lock_blocks_cleanup-cleanup-once-1",
+          "p46-launch-xp46_16_writer_reenters_after_cleanup-cleanup-once-1",
+          "p46-launch-xp46_16_writer_reenters_after_cleanup-writer-hold-2",
+          "p46-launch-xp46_17_shared_execution_group_disclosed-cleanup-once-1",
+          "p46-launch-xp46_18_sigkill_not_run_without_gate-cleanup-once-1"
+        ],
+        "assertion_ids": [],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "reclassification_reason": "digest recomputation is a ledger-wide evidence property over all 25 captured launches, not one child behavior"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "H04",
+      "group": "H",
+      "check": "shared executions name their group",
+      "expected_code": "CMV-045",
+      "verification_type": "RUNTIME_PROCESS",
+      "experiment": "p46_mutation_race_child",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "assertion_ids": [
+          "xp46_01_cleanup_defers_while_writer_holds_domain#1",
+          "xp46_02_writer_defers_while_cleanup_holds_domain#1",
+          "xp46_03_inflight_tmp_material_protected#1",
+          "xp46_04_unpublished_generation_survives#1",
+          "xp46_05_published_head_protected_under_hold#1",
+          "xp46_06_cleanup_readmitted_after_writer_exit#1",
+          "xp46_16_writer_reenters_after_cleanup#1",
+          "xp46_16_writer_reenters_after_cleanup#2",
+          "xp46_17_shared_execution_group_disclosed#1",
+          "xp46_17_shared_execution_group_disclosed#2"
+        ],
+        "launch_ids": [
+          "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-writer-hold-1",
+          "p46-launch-xp46_02_writer_defers_while_cleanup_holds_domain-cleanup-hold-1",
+          "p46-launch-xp46_03_inflight_tmp_material_protected-writer-hold-1",
+          "p46-launch-xp46_04_unpublished_generation_survives-writer-hold-1",
+          "p46-launch-xp46_05_published_head_protected_under_hold-writer-hold-1",
+          "p46-launch-xp46_06_cleanup_readmitted_after_writer_exit-writer-hold-1",
+          "p46-launch-xp46_16_writer_reenters_after_cleanup-cleanup-once-1",
+          "p46-launch-xp46_16_writer_reenters_after_cleanup-writer-hold-2",
+          "p46-launch-xp46_17_shared_execution_group_disclosed-cleanup-once-1"
+        ],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "primary_assertion_id": "xp46_04_unpublished_generation_survives#1"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "H05",
+      "group": "H",
+      "check": "race child role contract is fixed",
+      "expected_code": "CMV-048",
+      "verification_type": "RUNTIME_PROCESS",
+      "experiment": "p46_mutation_race_child",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "assertion_ids": [
+          "xp46_07_unknown_role_refused#1",
+          "xp46_08_missing_arguments_usage_failure#1"
+        ],
+        "launch_ids": [
+          "p46-launch-xp46_07_unknown_role_refused-shell-exec-1",
+          "p46-launch-xp46_08_missing_arguments_usage_failure-cleanup-once-1"
+        ],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "primary_assertion_id": "xp46_07_unknown_role_refused#1"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "H06",
+      "group": "H",
+      "check": "cross-process cleanup rejections are recorded",
+      "expected_code": "CMV-047",
+      "verification_type": "RUNTIME_PROCESS",
+      "experiment": "p46_mutation_race_child",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "assertion_ids": [
+          "xp46_07_unknown_role_refused#1",
+          "xp46_08_missing_arguments_usage_failure#1",
+          "xp46_11_corrupted_genesis_fail_closed#1",
+          "xp46_12_foreign_owner_rejected#1",
+          "xp46_13_unknown_provenance_fail_closed#1",
+          "xp46_14_hardlink_alias_rejected#1"
+        ],
+        "launch_ids": [
+          "p46-launch-xp46_07_unknown_role_refused-shell-exec-1",
+          "p46-launch-xp46_08_missing_arguments_usage_failure-cleanup-once-1",
+          "p46-launch-xp46_11_corrupted_genesis_fail_closed-cleanup-once-1",
+          "p46-launch-xp46_12_foreign_owner_rejected-cleanup-once-1",
+          "p46-launch-xp46_13_unknown_provenance_fail_closed-cleanup-once-1",
+          "p46-launch-xp46_14_hardlink_alias_rejected-cleanup-once-1"
+        ],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "primary_assertion_id": "xp46_14_hardlink_alias_rejected#1"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "H07",
+      "group": "H",
+      "check": "raw output digests back every launch",
+      "expected_code": "CMV-043",
+      "verification_type": "EVIDENCE",
+      "experiment": "evidence",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "launch_ids": [
+          "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-cleanup-once-2",
+          "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-writer-hold-1",
+          "p46-launch-xp46_02_writer_defers_while_cleanup_holds_domain-cleanup-hold-1",
+          "p46-launch-xp46_02_writer_defers_while_cleanup_holds_domain-writer-hold-2",
+          "p46-launch-xp46_03_inflight_tmp_material_protected-cleanup-once-2",
+          "p46-launch-xp46_03_inflight_tmp_material_protected-writer-hold-1",
+          "p46-launch-xp46_04_unpublished_generation_survives-cleanup-once-2",
+          "p46-launch-xp46_04_unpublished_generation_survives-writer-hold-1",
+          "p46-launch-xp46_05_published_head_protected_under_hold-cleanup-once-2",
+          "p46-launch-xp46_05_published_head_protected_under_hold-writer-hold-1",
+          "p46-launch-xp46_06_cleanup_readmitted_after_writer_exit-cleanup-once-2",
+          "p46-launch-xp46_06_cleanup_readmitted_after_writer_exit-writer-hold-1",
+          "p46-launch-xp46_07_unknown_role_refused-shell-exec-1",
+          "p46-launch-xp46_08_missing_arguments_usage_failure-cleanup-once-1",
+          "p46-launch-xp46_09_cross_process_no_candidates-cleanup-once-1",
+          "p46-launch-xp46_10_cross_process_completed_cleanup-cleanup-once-1",
+          "p46-launch-xp46_11_corrupted_genesis_fail_closed-cleanup-once-1",
+          "p46-launch-xp46_12_foreign_owner_rejected-cleanup-once-1",
+          "p46-launch-xp46_13_unknown_provenance_fail_closed-cleanup-once-1",
+          "p46-launch-xp46_14_hardlink_alias_rejected-cleanup-once-1",
+          "p46-launch-xp46_15_reader_shared_lock_blocks_cleanup-cleanup-once-1",
+          "p46-launch-xp46_16_writer_reenters_after_cleanup-cleanup-once-1",
+          "p46-launch-xp46_16_writer_reenters_after_cleanup-writer-hold-2",
+          "p46-launch-xp46_17_shared_execution_group_disclosed-cleanup-once-1",
+          "p46-launch-xp46_18_sigkill_not_run_without_gate-cleanup-once-1"
+        ],
+        "assertion_ids": [],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "reclassification_reason": "digest recomputation is a ledger-wide evidence property over all 25 captured launches, not one child behavior"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "H08",
+      "group": "H",
+      "check": "shared executions name their group",
+      "expected_code": "CMV-045",
+      "verification_type": "RUNTIME_PROCESS",
+      "experiment": "p46_mutation_race_child",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "assertion_ids": [
+          "xp46_01_cleanup_defers_while_writer_holds_domain#1",
+          "xp46_02_writer_defers_while_cleanup_holds_domain#1",
+          "xp46_03_inflight_tmp_material_protected#1",
+          "xp46_04_unpublished_generation_survives#1",
+          "xp46_05_published_head_protected_under_hold#1",
+          "xp46_06_cleanup_readmitted_after_writer_exit#1",
+          "xp46_16_writer_reenters_after_cleanup#1",
+          "xp46_16_writer_reenters_after_cleanup#2",
+          "xp46_17_shared_execution_group_disclosed#1",
+          "xp46_17_shared_execution_group_disclosed#2"
+        ],
+        "launch_ids": [
+          "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-writer-hold-1",
+          "p46-launch-xp46_02_writer_defers_while_cleanup_holds_domain-cleanup-hold-1",
+          "p46-launch-xp46_03_inflight_tmp_material_protected-writer-hold-1",
+          "p46-launch-xp46_04_unpublished_generation_survives-writer-hold-1",
+          "p46-launch-xp46_05_published_head_protected_under_hold-writer-hold-1",
+          "p46-launch-xp46_06_cleanup_readmitted_after_writer_exit-writer-hold-1",
+          "p46-launch-xp46_16_writer_reenters_after_cleanup-cleanup-once-1",
+          "p46-launch-xp46_16_writer_reenters_after_cleanup-writer-hold-2",
+          "p46-launch-xp46_17_shared_execution_group_disclosed-cleanup-once-1"
+        ],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "primary_assertion_id": "xp46_16_writer_reenters_after_cleanup#2"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "H09",
+      "group": "H",
+      "check": "race child role contract is fixed",
+      "expected_code": "CMV-048",
+      "verification_type": "RUNTIME_PROCESS",
+      "experiment": "p46_mutation_race_child",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "assertion_ids": [
+          "xp46_07_unknown_role_refused#1",
+          "xp46_08_missing_arguments_usage_failure#1"
+        ],
+        "launch_ids": [
+          "p46-launch-xp46_07_unknown_role_refused-shell-exec-1",
+          "p46-launch-xp46_08_missing_arguments_usage_failure-cleanup-once-1"
+        ],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "primary_assertion_id": "xp46_07_unknown_role_refused#1"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "H10",
+      "group": "H",
+      "check": "cross-process cleanup rejections are recorded",
+      "expected_code": "CMV-047",
+      "verification_type": "RUNTIME_PROCESS",
+      "experiment": "p46_mutation_race_child",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "assertion_ids": [
+          "xp46_07_unknown_role_refused#1",
+          "xp46_08_missing_arguments_usage_failure#1",
+          "xp46_11_corrupted_genesis_fail_closed#1",
+          "xp46_12_foreign_owner_rejected#1",
+          "xp46_13_unknown_provenance_fail_closed#1",
+          "xp46_14_hardlink_alias_rejected#1"
+        ],
+        "launch_ids": [
+          "p46-launch-xp46_07_unknown_role_refused-shell-exec-1",
+          "p46-launch-xp46_08_missing_arguments_usage_failure-cleanup-once-1",
+          "p46-launch-xp46_11_corrupted_genesis_fail_closed-cleanup-once-1",
+          "p46-launch-xp46_12_foreign_owner_rejected-cleanup-once-1",
+          "p46-launch-xp46_13_unknown_provenance_fail_closed-cleanup-once-1",
+          "p46-launch-xp46_14_hardlink_alias_rejected-cleanup-once-1"
+        ],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "primary_assertion_id": "xp46_12_foreign_owner_rejected#1"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "H11",
+      "group": "H",
+      "check": "raw output digests back every launch",
+      "expected_code": "CMV-043",
+      "verification_type": "EVIDENCE",
+      "experiment": "evidence",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "launch_ids": [
+          "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-cleanup-once-2",
+          "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-writer-hold-1",
+          "p46-launch-xp46_02_writer_defers_while_cleanup_holds_domain-cleanup-hold-1",
+          "p46-launch-xp46_02_writer_defers_while_cleanup_holds_domain-writer-hold-2",
+          "p46-launch-xp46_03_inflight_tmp_material_protected-cleanup-once-2",
+          "p46-launch-xp46_03_inflight_tmp_material_protected-writer-hold-1",
+          "p46-launch-xp46_04_unpublished_generation_survives-cleanup-once-2",
+          "p46-launch-xp46_04_unpublished_generation_survives-writer-hold-1",
+          "p46-launch-xp46_05_published_head_protected_under_hold-cleanup-once-2",
+          "p46-launch-xp46_05_published_head_protected_under_hold-writer-hold-1",
+          "p46-launch-xp46_06_cleanup_readmitted_after_writer_exit-cleanup-once-2",
+          "p46-launch-xp46_06_cleanup_readmitted_after_writer_exit-writer-hold-1",
+          "p46-launch-xp46_07_unknown_role_refused-shell-exec-1",
+          "p46-launch-xp46_08_missing_arguments_usage_failure-cleanup-once-1",
+          "p46-launch-xp46_09_cross_process_no_candidates-cleanup-once-1",
+          "p46-launch-xp46_10_cross_process_completed_cleanup-cleanup-once-1",
+          "p46-launch-xp46_11_corrupted_genesis_fail_closed-cleanup-once-1",
+          "p46-launch-xp46_12_foreign_owner_rejected-cleanup-once-1",
+          "p46-launch-xp46_13_unknown_provenance_fail_closed-cleanup-once-1",
+          "p46-launch-xp46_14_hardlink_alias_rejected-cleanup-once-1",
+          "p46-launch-xp46_15_reader_shared_lock_blocks_cleanup-cleanup-once-1",
+          "p46-launch-xp46_16_writer_reenters_after_cleanup-cleanup-once-1",
+          "p46-launch-xp46_16_writer_reenters_after_cleanup-writer-hold-2",
+          "p46-launch-xp46_17_shared_execution_group_disclosed-cleanup-once-1",
+          "p46-launch-xp46_18_sigkill_not_run_without_gate-cleanup-once-1"
+        ],
+        "assertion_ids": [],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "reclassification_reason": "digest recomputation is a ledger-wide evidence property over all 25 captured launches, not one child behavior"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "H12",
+      "group": "H",
+      "check": "shared executions name their group",
+      "expected_code": "CMV-045",
+      "verification_type": "RUNTIME_PROCESS",
+      "experiment": "p46_mutation_race_child",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "assertion_ids": [
+          "xp46_01_cleanup_defers_while_writer_holds_domain#1",
+          "xp46_02_writer_defers_while_cleanup_holds_domain#1",
+          "xp46_03_inflight_tmp_material_protected#1",
+          "xp46_04_unpublished_generation_survives#1",
+          "xp46_05_published_head_protected_under_hold#1",
+          "xp46_06_cleanup_readmitted_after_writer_exit#1",
+          "xp46_16_writer_reenters_after_cleanup#1",
+          "xp46_16_writer_reenters_after_cleanup#2",
+          "xp46_17_shared_execution_group_disclosed#1",
+          "xp46_17_shared_execution_group_disclosed#2"
+        ],
+        "launch_ids": [
+          "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-writer-hold-1",
+          "p46-launch-xp46_02_writer_defers_while_cleanup_holds_domain-cleanup-hold-1",
+          "p46-launch-xp46_03_inflight_tmp_material_protected-writer-hold-1",
+          "p46-launch-xp46_04_unpublished_generation_survives-writer-hold-1",
+          "p46-launch-xp46_05_published_head_protected_under_hold-writer-hold-1",
+          "p46-launch-xp46_06_cleanup_readmitted_after_writer_exit-writer-hold-1",
+          "p46-launch-xp46_16_writer_reenters_after_cleanup-cleanup-once-1",
+          "p46-launch-xp46_16_writer_reenters_after_cleanup-writer-hold-2",
+          "p46-launch-xp46_17_shared_execution_group_disclosed-cleanup-once-1"
+        ],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "primary_assertion_id": "xp46_02_writer_defers_while_cleanup_holds_domain#1"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "H13",
+      "group": "H",
+      "check": "race child role contract is fixed",
+      "expected_code": "CMV-048",
+      "verification_type": "RUNTIME_PROCESS",
+      "experiment": "p46_mutation_race_child",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "assertion_ids": [
+          "xp46_07_unknown_role_refused#1",
+          "xp46_08_missing_arguments_usage_failure#1"
+        ],
+        "launch_ids": [
+          "p46-launch-xp46_07_unknown_role_refused-shell-exec-1",
+          "p46-launch-xp46_08_missing_arguments_usage_failure-cleanup-once-1"
+        ],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "primary_assertion_id": "xp46_07_unknown_role_refused#1"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "H14",
+      "group": "H",
+      "check": "cross-process cleanup rejections are recorded",
+      "expected_code": "CMV-047",
+      "verification_type": "RUNTIME_PROCESS",
+      "experiment": "p46_mutation_race_child",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "assertion_ids": [
+          "xp46_07_unknown_role_refused#1",
+          "xp46_08_missing_arguments_usage_failure#1",
+          "xp46_11_corrupted_genesis_fail_closed#1",
+          "xp46_12_foreign_owner_rejected#1",
+          "xp46_13_unknown_provenance_fail_closed#1",
+          "xp46_14_hardlink_alias_rejected#1"
+        ],
+        "launch_ids": [
+          "p46-launch-xp46_07_unknown_role_refused-shell-exec-1",
+          "p46-launch-xp46_08_missing_arguments_usage_failure-cleanup-once-1",
+          "p46-launch-xp46_11_corrupted_genesis_fail_closed-cleanup-once-1",
+          "p46-launch-xp46_12_foreign_owner_rejected-cleanup-once-1",
+          "p46-launch-xp46_13_unknown_provenance_fail_closed-cleanup-once-1",
+          "p46-launch-xp46_14_hardlink_alias_rejected-cleanup-once-1"
+        ],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "primary_assertion_id": "xp46_08_missing_arguments_usage_failure#1"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "H15",
+      "group": "H",
+      "check": "raw output digests back every launch",
+      "expected_code": "CMV-043",
+      "verification_type": "EVIDENCE",
+      "experiment": "evidence",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "launch_ids": [
+          "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-cleanup-once-2",
+          "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-writer-hold-1",
+          "p46-launch-xp46_02_writer_defers_while_cleanup_holds_domain-cleanup-hold-1",
+          "p46-launch-xp46_02_writer_defers_while_cleanup_holds_domain-writer-hold-2",
+          "p46-launch-xp46_03_inflight_tmp_material_protected-cleanup-once-2",
+          "p46-launch-xp46_03_inflight_tmp_material_protected-writer-hold-1",
+          "p46-launch-xp46_04_unpublished_generation_survives-cleanup-once-2",
+          "p46-launch-xp46_04_unpublished_generation_survives-writer-hold-1",
+          "p46-launch-xp46_05_published_head_protected_under_hold-cleanup-once-2",
+          "p46-launch-xp46_05_published_head_protected_under_hold-writer-hold-1",
+          "p46-launch-xp46_06_cleanup_readmitted_after_writer_exit-cleanup-once-2",
+          "p46-launch-xp46_06_cleanup_readmitted_after_writer_exit-writer-hold-1",
+          "p46-launch-xp46_07_unknown_role_refused-shell-exec-1",
+          "p46-launch-xp46_08_missing_arguments_usage_failure-cleanup-once-1",
+          "p46-launch-xp46_09_cross_process_no_candidates-cleanup-once-1",
+          "p46-launch-xp46_10_cross_process_completed_cleanup-cleanup-once-1",
+          "p46-launch-xp46_11_corrupted_genesis_fail_closed-cleanup-once-1",
+          "p46-launch-xp46_12_foreign_owner_rejected-cleanup-once-1",
+          "p46-launch-xp46_13_unknown_provenance_fail_closed-cleanup-once-1",
+          "p46-launch-xp46_14_hardlink_alias_rejected-cleanup-once-1",
+          "p46-launch-xp46_15_reader_shared_lock_blocks_cleanup-cleanup-once-1",
+          "p46-launch-xp46_16_writer_reenters_after_cleanup-cleanup-once-1",
+          "p46-launch-xp46_16_writer_reenters_after_cleanup-writer-hold-2",
+          "p46-launch-xp46_17_shared_execution_group_disclosed-cleanup-once-1",
+          "p46-launch-xp46_18_sigkill_not_run_without_gate-cleanup-once-1"
+        ],
+        "assertion_ids": [],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "reclassification_reason": "digest recomputation is a ledger-wide evidence property over all 25 captured launches, not one child behavior"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "H16",
+      "group": "H",
+      "check": "shared executions name their group",
+      "expected_code": "CMV-045",
+      "verification_type": "RUNTIME_PROCESS",
+      "experiment": "p46_mutation_race_child",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "assertion_ids": [
+          "xp46_01_cleanup_defers_while_writer_holds_domain#1",
+          "xp46_02_writer_defers_while_cleanup_holds_domain#1",
+          "xp46_03_inflight_tmp_material_protected#1",
+          "xp46_04_unpublished_generation_survives#1",
+          "xp46_05_published_head_protected_under_hold#1",
+          "xp46_06_cleanup_readmitted_after_writer_exit#1",
+          "xp46_16_writer_reenters_after_cleanup#1",
+          "xp46_16_writer_reenters_after_cleanup#2",
+          "xp46_17_shared_execution_group_disclosed#1",
+          "xp46_17_shared_execution_group_disclosed#2"
+        ],
+        "launch_ids": [
+          "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-writer-hold-1",
+          "p46-launch-xp46_02_writer_defers_while_cleanup_holds_domain-cleanup-hold-1",
+          "p46-launch-xp46_03_inflight_tmp_material_protected-writer-hold-1",
+          "p46-launch-xp46_04_unpublished_generation_survives-writer-hold-1",
+          "p46-launch-xp46_05_published_head_protected_under_hold-writer-hold-1",
+          "p46-launch-xp46_06_cleanup_readmitted_after_writer_exit-writer-hold-1",
+          "p46-launch-xp46_16_writer_reenters_after_cleanup-cleanup-once-1",
+          "p46-launch-xp46_16_writer_reenters_after_cleanup-writer-hold-2",
+          "p46-launch-xp46_17_shared_execution_group_disclosed-cleanup-once-1"
+        ],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "primary_assertion_id": "xp46_06_cleanup_readmitted_after_writer_exit#1"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "H17",
+      "group": "H",
+      "check": "race child role contract is fixed",
+      "expected_code": "CMV-048",
+      "verification_type": "RUNTIME_PROCESS",
+      "experiment": "p46_mutation_race_child",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "assertion_ids": [
+          "xp46_07_unknown_role_refused#1",
+          "xp46_08_missing_arguments_usage_failure#1"
+        ],
+        "launch_ids": [
+          "p46-launch-xp46_07_unknown_role_refused-shell-exec-1",
+          "p46-launch-xp46_08_missing_arguments_usage_failure-cleanup-once-1"
+        ],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "primary_assertion_id": "xp46_07_unknown_role_refused#1"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "H18",
+      "group": "H",
+      "check": "cross-process cleanup rejections are recorded",
+      "expected_code": "CMV-047",
+      "verification_type": "RUNTIME_PROCESS",
+      "experiment": "p46_mutation_race_child",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "assertion_ids": [
+          "xp46_07_unknown_role_refused#1",
+          "xp46_08_missing_arguments_usage_failure#1",
+          "xp46_11_corrupted_genesis_fail_closed#1",
+          "xp46_12_foreign_owner_rejected#1",
+          "xp46_13_unknown_provenance_fail_closed#1",
+          "xp46_14_hardlink_alias_rejected#1"
+        ],
+        "launch_ids": [
+          "p46-launch-xp46_07_unknown_role_refused-shell-exec-1",
+          "p46-launch-xp46_08_missing_arguments_usage_failure-cleanup-once-1",
+          "p46-launch-xp46_11_corrupted_genesis_fail_closed-cleanup-once-1",
+          "p46-launch-xp46_12_foreign_owner_rejected-cleanup-once-1",
+          "p46-launch-xp46_13_unknown_provenance_fail_closed-cleanup-once-1",
+          "p46-launch-xp46_14_hardlink_alias_rejected-cleanup-once-1"
+        ],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "primary_assertion_id": "xp46_14_hardlink_alias_rejected#1"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "H19",
+      "group": "H",
+      "check": "raw output digests back every launch",
+      "expected_code": "CMV-043",
+      "verification_type": "EVIDENCE",
+      "experiment": "evidence",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "launch_ids": [
+          "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-cleanup-once-2",
+          "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-writer-hold-1",
+          "p46-launch-xp46_02_writer_defers_while_cleanup_holds_domain-cleanup-hold-1",
+          "p46-launch-xp46_02_writer_defers_while_cleanup_holds_domain-writer-hold-2",
+          "p46-launch-xp46_03_inflight_tmp_material_protected-cleanup-once-2",
+          "p46-launch-xp46_03_inflight_tmp_material_protected-writer-hold-1",
+          "p46-launch-xp46_04_unpublished_generation_survives-cleanup-once-2",
+          "p46-launch-xp46_04_unpublished_generation_survives-writer-hold-1",
+          "p46-launch-xp46_05_published_head_protected_under_hold-cleanup-once-2",
+          "p46-launch-xp46_05_published_head_protected_under_hold-writer-hold-1",
+          "p46-launch-xp46_06_cleanup_readmitted_after_writer_exit-cleanup-once-2",
+          "p46-launch-xp46_06_cleanup_readmitted_after_writer_exit-writer-hold-1",
+          "p46-launch-xp46_07_unknown_role_refused-shell-exec-1",
+          "p46-launch-xp46_08_missing_arguments_usage_failure-cleanup-once-1",
+          "p46-launch-xp46_09_cross_process_no_candidates-cleanup-once-1",
+          "p46-launch-xp46_10_cross_process_completed_cleanup-cleanup-once-1",
+          "p46-launch-xp46_11_corrupted_genesis_fail_closed-cleanup-once-1",
+          "p46-launch-xp46_12_foreign_owner_rejected-cleanup-once-1",
+          "p46-launch-xp46_13_unknown_provenance_fail_closed-cleanup-once-1",
+          "p46-launch-xp46_14_hardlink_alias_rejected-cleanup-once-1",
+          "p46-launch-xp46_15_reader_shared_lock_blocks_cleanup-cleanup-once-1",
+          "p46-launch-xp46_16_writer_reenters_after_cleanup-cleanup-once-1",
+          "p46-launch-xp46_16_writer_reenters_after_cleanup-writer-hold-2",
+          "p46-launch-xp46_17_shared_execution_group_disclosed-cleanup-once-1",
+          "p46-launch-xp46_18_sigkill_not_run_without_gate-cleanup-once-1"
+        ],
+        "assertion_ids": [],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "reclassification_reason": "digest recomputation is a ledger-wide evidence property over all 25 captured launches, not one child behavior"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "H20",
+      "group": "H",
+      "check": "shared executions name their group",
+      "expected_code": "CMV-045",
+      "verification_type": "RUNTIME_PROCESS",
+      "experiment": "p46_mutation_race_child",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "assertion_ids": [
+          "xp46_01_cleanup_defers_while_writer_holds_domain#1",
+          "xp46_02_writer_defers_while_cleanup_holds_domain#1",
+          "xp46_03_inflight_tmp_material_protected#1",
+          "xp46_04_unpublished_generation_survives#1",
+          "xp46_05_published_head_protected_under_hold#1",
+          "xp46_06_cleanup_readmitted_after_writer_exit#1",
+          "xp46_16_writer_reenters_after_cleanup#1",
+          "xp46_16_writer_reenters_after_cleanup#2",
+          "xp46_17_shared_execution_group_disclosed#1",
+          "xp46_17_shared_execution_group_disclosed#2"
+        ],
+        "launch_ids": [
+          "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-writer-hold-1",
+          "p46-launch-xp46_02_writer_defers_while_cleanup_holds_domain-cleanup-hold-1",
+          "p46-launch-xp46_03_inflight_tmp_material_protected-writer-hold-1",
+          "p46-launch-xp46_04_unpublished_generation_survives-writer-hold-1",
+          "p46-launch-xp46_05_published_head_protected_under_hold-writer-hold-1",
+          "p46-launch-xp46_06_cleanup_readmitted_after_writer_exit-writer-hold-1",
+          "p46-launch-xp46_16_writer_reenters_after_cleanup-cleanup-once-1",
+          "p46-launch-xp46_16_writer_reenters_after_cleanup-writer-hold-2",
+          "p46-launch-xp46_17_shared_execution_group_disclosed-cleanup-once-1"
+        ],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "primary_assertion_id": "xp46_17_shared_execution_group_disclosed#2"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "H21",
+      "group": "H",
+      "check": "race child role contract is fixed",
+      "expected_code": "CMV-048",
+      "verification_type": "RUNTIME_PROCESS",
+      "experiment": "p46_mutation_race_child",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "assertion_ids": [
+          "xp46_07_unknown_role_refused#1",
+          "xp46_08_missing_arguments_usage_failure#1"
+        ],
+        "launch_ids": [
+          "p46-launch-xp46_07_unknown_role_refused-shell-exec-1",
+          "p46-launch-xp46_08_missing_arguments_usage_failure-cleanup-once-1"
+        ],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "primary_assertion_id": "xp46_07_unknown_role_refused#1"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "H22",
+      "group": "H",
+      "check": "cross-process cleanup rejections are recorded",
+      "expected_code": "CMV-047",
+      "verification_type": "RUNTIME_PROCESS",
+      "experiment": "p46_mutation_race_child",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "assertion_ids": [
+          "xp46_07_unknown_role_refused#1",
+          "xp46_08_missing_arguments_usage_failure#1",
+          "xp46_11_corrupted_genesis_fail_closed#1",
+          "xp46_12_foreign_owner_rejected#1",
+          "xp46_13_unknown_provenance_fail_closed#1",
+          "xp46_14_hardlink_alias_rejected#1"
+        ],
+        "launch_ids": [
+          "p46-launch-xp46_07_unknown_role_refused-shell-exec-1",
+          "p46-launch-xp46_08_missing_arguments_usage_failure-cleanup-once-1",
+          "p46-launch-xp46_11_corrupted_genesis_fail_closed-cleanup-once-1",
+          "p46-launch-xp46_12_foreign_owner_rejected-cleanup-once-1",
+          "p46-launch-xp46_13_unknown_provenance_fail_closed-cleanup-once-1",
+          "p46-launch-xp46_14_hardlink_alias_rejected-cleanup-once-1"
+        ],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "primary_assertion_id": "xp46_12_foreign_owner_rejected#1"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "H23",
+      "group": "H",
+      "check": "raw output digests back every launch",
+      "expected_code": "CMV-043",
+      "verification_type": "EVIDENCE",
+      "experiment": "evidence",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "launch_ids": [
+          "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-cleanup-once-2",
+          "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-writer-hold-1",
+          "p46-launch-xp46_02_writer_defers_while_cleanup_holds_domain-cleanup-hold-1",
+          "p46-launch-xp46_02_writer_defers_while_cleanup_holds_domain-writer-hold-2",
+          "p46-launch-xp46_03_inflight_tmp_material_protected-cleanup-once-2",
+          "p46-launch-xp46_03_inflight_tmp_material_protected-writer-hold-1",
+          "p46-launch-xp46_04_unpublished_generation_survives-cleanup-once-2",
+          "p46-launch-xp46_04_unpublished_generation_survives-writer-hold-1",
+          "p46-launch-xp46_05_published_head_protected_under_hold-cleanup-once-2",
+          "p46-launch-xp46_05_published_head_protected_under_hold-writer-hold-1",
+          "p46-launch-xp46_06_cleanup_readmitted_after_writer_exit-cleanup-once-2",
+          "p46-launch-xp46_06_cleanup_readmitted_after_writer_exit-writer-hold-1",
+          "p46-launch-xp46_07_unknown_role_refused-shell-exec-1",
+          "p46-launch-xp46_08_missing_arguments_usage_failure-cleanup-once-1",
+          "p46-launch-xp46_09_cross_process_no_candidates-cleanup-once-1",
+          "p46-launch-xp46_10_cross_process_completed_cleanup-cleanup-once-1",
+          "p46-launch-xp46_11_corrupted_genesis_fail_closed-cleanup-once-1",
+          "p46-launch-xp46_12_foreign_owner_rejected-cleanup-once-1",
+          "p46-launch-xp46_13_unknown_provenance_fail_closed-cleanup-once-1",
+          "p46-launch-xp46_14_hardlink_alias_rejected-cleanup-once-1",
+          "p46-launch-xp46_15_reader_shared_lock_blocks_cleanup-cleanup-once-1",
+          "p46-launch-xp46_16_writer_reenters_after_cleanup-cleanup-once-1",
+          "p46-launch-xp46_16_writer_reenters_after_cleanup-writer-hold-2",
+          "p46-launch-xp46_17_shared_execution_group_disclosed-cleanup-once-1",
+          "p46-launch-xp46_18_sigkill_not_run_without_gate-cleanup-once-1"
+        ],
+        "assertion_ids": [],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "reclassification_reason": "digest recomputation is a ledger-wide evidence property over all 25 captured launches, not one child behavior"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "H24",
+      "group": "H",
+      "check": "shared executions name their group",
+      "expected_code": "CMV-045",
+      "verification_type": "RUNTIME_PROCESS",
+      "experiment": "p46_mutation_race_child",
+      "evidence_ref": {
+        "kind": "LEDGER",
+        "ledger": "docs/implementation/evidence/p46-logs/process-observation-ledger.json",
+        "assertion_ids": [
+          "xp46_01_cleanup_defers_while_writer_holds_domain#1",
+          "xp46_02_writer_defers_while_cleanup_holds_domain#1",
+          "xp46_03_inflight_tmp_material_protected#1",
+          "xp46_04_unpublished_generation_survives#1",
+          "xp46_05_published_head_protected_under_hold#1",
+          "xp46_06_cleanup_readmitted_after_writer_exit#1",
+          "xp46_16_writer_reenters_after_cleanup#1",
+          "xp46_16_writer_reenters_after_cleanup#2",
+          "xp46_17_shared_execution_group_disclosed#1",
+          "xp46_17_shared_execution_group_disclosed#2"
+        ],
+        "launch_ids": [
+          "p46-launch-xp46_01_cleanup_defers_while_writer_holds_domain-writer-hold-1",
+          "p46-launch-xp46_02_writer_defers_while_cleanup_holds_domain-cleanup-hold-1",
+          "p46-launch-xp46_03_inflight_tmp_material_protected-writer-hold-1",
+          "p46-launch-xp46_04_unpublished_generation_survives-writer-hold-1",
+          "p46-launch-xp46_05_published_head_protected_under_hold-writer-hold-1",
+          "p46-launch-xp46_06_cleanup_readmitted_after_writer_exit-writer-hold-1",
+          "p46-launch-xp46_16_writer_reenters_after_cleanup-cleanup-once-1",
+          "p46-launch-xp46_16_writer_reenters_after_cleanup-writer-hold-2",
+          "p46-launch-xp46_17_shared_execution_group_disclosed-cleanup-once-1"
+        ],
+        "raw_byte_verification": "RAW_VERIFIED",
+        "primary_assertion_id": "xp46_04_unpublished_generation_survives#1"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "I01",
+      "group": "I",
+      "check": "CPV family retained at 56 codes",
+      "expected_code": "CMV-050",
+      "verification_type": "EVIDENCE",
+      "experiment": "independent_artifact",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/cpv.rs",
+        "symbol": "pub enum CleanupProvenanceViolation"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "I02",
+      "group": "I",
+      "check": "DLV vocabulary pinned to 048",
+      "expected_code": "CMV-053",
+      "verification_type": "EVIDENCE",
+      "experiment": "independent_artifact",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/dlv.rs",
+        "symbol": "CleanupMutationEntry"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "I03",
+      "group": "I",
+      "check": "testkit stays outside the release graph",
+      "expected_code": "CMV-051",
+      "verification_type": "EVIDENCE",
+      "experiment": "independent_artifact",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "crates/af-audit-runtime/Cargo.toml",
+        "field": "[dependencies]"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "I04",
+      "group": "I",
+      "check": "testkit stays unpublishable",
+      "expected_code": "CMV-051",
+      "verification_type": "EVIDENCE",
+      "experiment": "independent_artifact",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "crates/af-audit-runtime-testkit/Cargo.toml",
+        "field": "publish"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "I05",
+      "group": "I",
+      "check": "CPV family retained at 56 codes",
+      "expected_code": "CMV-050",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_i",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/cpv.rs",
+        "symbol": "pub enum CleanupProvenanceViolation"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "I06",
+      "group": "I",
+      "check": "DLV vocabulary pinned to 048",
+      "expected_code": "CMV-053",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_i",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/dlv.rs",
+        "symbol": "CleanupMutationEntry"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "I07",
+      "group": "I",
+      "check": "testkit stays outside the release graph",
+      "expected_code": "CMV-051",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_i",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "crates/af-audit-runtime/Cargo.toml",
+        "field": "[dependencies]"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "I08",
+      "group": "I",
+      "check": "testkit stays unpublishable",
+      "expected_code": "CMV-051",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_i",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "crates/af-audit-runtime-testkit/Cargo.toml",
+        "field": "publish"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "I09",
+      "group": "I",
+      "check": "CPV family retained at 56 codes",
+      "expected_code": "CMV-050",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_i",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/cpv.rs",
+        "symbol": "pub enum CleanupProvenanceViolation"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "I10",
+      "group": "I",
+      "check": "DLV vocabulary pinned to 048",
+      "expected_code": "CMV-053",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_i",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/dlv.rs",
+        "symbol": "CleanupMutationEntry"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "I11",
+      "group": "I",
+      "check": "testkit stays outside the release graph",
+      "expected_code": "CMV-051",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_i",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "crates/af-audit-runtime/Cargo.toml",
+        "field": "[dependencies]"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "I12",
+      "group": "I",
+      "check": "testkit stays unpublishable",
+      "expected_code": "CMV-051",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_i",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "crates/af-audit-runtime-testkit/Cargo.toml",
+        "field": "publish"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "I13",
+      "group": "I",
+      "check": "CPV family retained at 56 codes",
+      "expected_code": "CMV-050",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_i",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/cpv.rs",
+        "symbol": "pub enum CleanupProvenanceViolation"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "I14",
+      "group": "I",
+      "check": "DLV vocabulary pinned to 048",
+      "expected_code": "CMV-053",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_i",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/dlv.rs",
+        "symbol": "CleanupMutationEntry"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "I15",
+      "group": "I",
+      "check": "testkit stays outside the release graph",
+      "expected_code": "CMV-051",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_i",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "crates/af-audit-runtime/Cargo.toml",
+        "field": "[dependencies]"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "I16",
+      "group": "I",
+      "check": "testkit stays unpublishable",
+      "expected_code": "CMV-051",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_i",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "crates/af-audit-runtime-testkit/Cargo.toml",
+        "field": "publish"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "I17",
+      "group": "I",
+      "check": "CPV family retained at 56 codes",
+      "expected_code": "CMV-050",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_i",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/cpv.rs",
+        "symbol": "pub enum CleanupProvenanceViolation"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "I18",
+      "group": "I",
+      "check": "DLV vocabulary pinned to 048",
+      "expected_code": "CMV-053",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_i",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/dlv.rs",
+        "symbol": "CleanupMutationEntry"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "I19",
+      "group": "I",
+      "check": "testkit stays outside the release graph",
+      "expected_code": "CMV-051",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_i",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "crates/af-audit-runtime/Cargo.toml",
+        "field": "[dependencies]"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "I20",
+      "group": "I",
+      "check": "testkit stays unpublishable",
+      "expected_code": "CMV-051",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_i",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "crates/af-audit-runtime-testkit/Cargo.toml",
+        "field": "publish"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "I21",
+      "group": "I",
+      "check": "CPV family retained at 56 codes",
+      "expected_code": "CMV-050",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_i",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/cpv.rs",
+        "symbol": "pub enum CleanupProvenanceViolation"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "I22",
+      "group": "I",
+      "check": "DLV vocabulary pinned to 048",
+      "expected_code": "CMV-053",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_i",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/dlv.rs",
+        "symbol": "CleanupMutationEntry"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "I23",
+      "group": "I",
+      "check": "testkit stays outside the release graph",
+      "expected_code": "CMV-051",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_i",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "crates/af-audit-runtime/Cargo.toml",
+        "field": "[dependencies]"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "I24",
+      "group": "I",
+      "check": "testkit stays unpublishable",
+      "expected_code": "CMV-051",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_i",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "crates/af-audit-runtime-testkit/Cargo.toml",
+        "field": "publish"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "J01",
+      "group": "J",
+      "check": "release stays blocked",
+      "expected_code": "CMV-055",
+      "verification_type": "STRUCTURAL",
+      "experiment": "structural",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/approval-readiness.draft.json",
+        "field": "release_readiness"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "J02",
+      "group": "J",
+      "check": "hostile same-UID protection unverified",
+      "expected_code": "CMV-054",
+      "verification_type": "STRUCTURAL",
+      "experiment": "structural",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/approval-readiness.draft.json",
+        "field": "hostile_same_uid_protection_verified"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "J03",
+      "group": "J",
+      "check": "power-loss durability unverified",
+      "expected_code": "CMV-056",
+      "verification_type": "STRUCTURAL",
+      "experiment": "structural",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/approval-readiness.draft.json",
+        "field": "power_loss_durability_verified"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "J04",
+      "group": "J",
+      "check": "SIGKILL remains gated",
+      "expected_code": "CMV-046",
+      "verification_type": "STRUCTURAL",
+      "experiment": "structural",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/durable/crash/mod.rs",
+        "symbol": "AF_P34_ENABLE_CRASH_EXPERIMENT"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "J05",
+      "group": "J",
+      "check": "release stays blocked",
+      "expected_code": "CMV-055",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_j",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/approval-readiness.draft.json",
+        "field": "release_readiness"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "J06",
+      "group": "J",
+      "check": "hostile same-UID protection unverified",
+      "expected_code": "CMV-054",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_j",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/approval-readiness.draft.json",
+        "field": "hostile_same_uid_protection_verified"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "J07",
+      "group": "J",
+      "check": "power-loss durability unverified",
+      "expected_code": "CMV-056",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_j",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/approval-readiness.draft.json",
+        "field": "power_loss_durability_verified"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "J08",
+      "group": "J",
+      "check": "SIGKILL remains gated",
+      "expected_code": "CMV-046",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_j",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/durable/crash/mod.rs",
+        "symbol": "AF_P34_ENABLE_CRASH_EXPERIMENT"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "J09",
+      "group": "J",
+      "check": "release stays blocked",
+      "expected_code": "CMV-055",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_j",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/approval-readiness.draft.json",
+        "field": "release_readiness"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "J10",
+      "group": "J",
+      "check": "hostile same-UID protection unverified",
+      "expected_code": "CMV-054",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_j",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/approval-readiness.draft.json",
+        "field": "hostile_same_uid_protection_verified"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "J11",
+      "group": "J",
+      "check": "power-loss durability unverified",
+      "expected_code": "CMV-056",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_j",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/approval-readiness.draft.json",
+        "field": "power_loss_durability_verified"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "J12",
+      "group": "J",
+      "check": "SIGKILL remains gated",
+      "expected_code": "CMV-046",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_j",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/durable/crash/mod.rs",
+        "symbol": "AF_P34_ENABLE_CRASH_EXPERIMENT"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "J13",
+      "group": "J",
+      "check": "release stays blocked",
+      "expected_code": "CMV-055",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_j",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/approval-readiness.draft.json",
+        "field": "release_readiness"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "J14",
+      "group": "J",
+      "check": "hostile same-UID protection unverified",
+      "expected_code": "CMV-054",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_j",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/approval-readiness.draft.json",
+        "field": "hostile_same_uid_protection_verified"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "J15",
+      "group": "J",
+      "check": "power-loss durability unverified",
+      "expected_code": "CMV-056",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_j",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/approval-readiness.draft.json",
+        "field": "power_loss_durability_verified"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "J16",
+      "group": "J",
+      "check": "SIGKILL remains gated",
+      "expected_code": "CMV-046",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_j",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/durable/crash/mod.rs",
+        "symbol": "AF_P34_ENABLE_CRASH_EXPERIMENT"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "J17",
+      "group": "J",
+      "check": "release stays blocked",
+      "expected_code": "CMV-055",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_j",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/approval-readiness.draft.json",
+        "field": "release_readiness"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "J18",
+      "group": "J",
+      "check": "hostile same-UID protection unverified",
+      "expected_code": "CMV-054",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_j",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/approval-readiness.draft.json",
+        "field": "hostile_same_uid_protection_verified"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "J19",
+      "group": "J",
+      "check": "power-loss durability unverified",
+      "expected_code": "CMV-056",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_j",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/approval-readiness.draft.json",
+        "field": "power_loss_durability_verified"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "J20",
+      "group": "J",
+      "check": "SIGKILL remains gated",
+      "expected_code": "CMV-046",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_j",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/durable/crash/mod.rs",
+        "symbol": "AF_P34_ENABLE_CRASH_EXPERIMENT"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "J21",
+      "group": "J",
+      "check": "release stays blocked",
+      "expected_code": "CMV-055",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_j",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/approval-readiness.draft.json",
+        "field": "release_readiness"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "J22",
+      "group": "J",
+      "check": "hostile same-UID protection unverified",
+      "expected_code": "CMV-054",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_j",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/approval-readiness.draft.json",
+        "field": "hostile_same_uid_protection_verified"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "J23",
+      "group": "J",
+      "check": "power-loss durability unverified",
+      "expected_code": "CMV-056",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_j",
+      "evidence_ref": {
+        "kind": "ARTIFACT",
+        "path": "docs/implementation/drafts/runtime-mutation-linearization-evidence/approval-readiness.draft.json",
+        "field": "power_loss_durability_verified"
+      },
+      "passed": true
+    },
+    {
+      "case_id": "J24",
+      "group": "J",
+      "check": "SIGKILL remains gated",
+      "expected_code": "CMV-046",
+      "verification_type": "RUNTIME",
+      "experiment": "mutation_linearization_j",
+      "evidence_ref": {
+        "kind": "SOURCE_SYMBOL",
+        "file": "crates/af-audit-runtime/src/durable/crash/mod.rs",
+        "symbol": "AF_P34_ENABLE_CRASH_EXPERIMENT"
+      },
+      "passed": true
+    }
+  ]
+}

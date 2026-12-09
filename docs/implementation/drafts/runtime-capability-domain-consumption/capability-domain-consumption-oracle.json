@@ -1,0 +1,2075 @@
+{
+  "schema": "agentflow.internal.capability-domain-consumption/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "generator_implementation": "capability-domain-consumption-oracle.py",
+  "generator_version": "python3-stdlib/1",
+  "experiment_counts": {
+    "A": 14,
+    "B": 14,
+    "C": 16,
+    "D": 14,
+    "E": 14,
+    "F": 12,
+    "G": 12,
+    "H": 10,
+    "I": 12,
+    "J": 10
+  },
+  "case_count": 128,
+  "vocabulary": "PCV-001..032 (OCV prefix occupied by af-spec oracle validation)",
+  "cases": [
+    {
+      "case_id": "A-01",
+      "experiment": "A",
+      "title": "release dependents can build a TEST_ONLY registry",
+      "input": {
+        "check": "test_registry_constructable"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-02",
+      "experiment": "A",
+      "title": "callers can publish their own snapshot",
+      "input": {
+        "check": "snapshot_self_publishable"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-03",
+      "experiment": "A",
+      "title": "a current-revision handle is available",
+      "input": {
+        "check": "handle_issuable"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-04",
+      "experiment": "A",
+      "title": "the handle factory mints a TestOnlyHandle permit",
+      "input": {
+        "check": "test_permit_mintable"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-05",
+      "experiment": "A",
+      "title": "the ledger consumption entry is reachable end to end",
+      "input": {
+        "check": "protected_append_reachable"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-06",
+      "experiment": "A",
+      "title": "the resulting fact stays in the TEST_ONLY domain",
+      "input": {
+        "check": "test_fact_kept_test_domain"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-07",
+      "experiment": "A",
+      "title": "test capability presented as production authority",
+      "input": {
+        "check": "test_capability_elevation"
+      },
+      "expected": {
+        "expected_code": "PCV-001"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-08",
+      "experiment": "A",
+      "title": "test permit outside the model owner boundary",
+      "input": {
+        "check": "test_permit_outside_owner"
+      },
+      "expected": {
+        "expected_code": "PCV-002"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-09",
+      "experiment": "A",
+      "title": "test permit without a live registry resolution",
+      "input": {
+        "check": "registry_resolution_required"
+      },
+      "expected": {
+        "expected_code": "PCV-003"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-10",
+      "experiment": "A",
+      "title": "caller-declared domain string or enum",
+      "input": {
+        "check": "self_declared_domain"
+      },
+      "expected": {
+        "expected_code": "PCV-004"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-11",
+      "experiment": "A",
+      "title": "test-domain fact presented as authority-issued",
+      "input": {
+        "check": "test_fact_masquerade"
+      },
+      "expected": {
+        "expected_code": "PCV-005"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-12",
+      "experiment": "A",
+      "title": "the production domain has no constructor",
+      "input": {
+        "check": "production_domain_unreachable"
+      },
+      "expected": {
+        "expected_code": "PCV-006"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-13",
+      "experiment": "A",
+      "title": "no cargo feature opens an elevation path",
+      "input": {
+        "check": "no_feature_gated_elevation"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-14",
+      "experiment": "A",
+      "title": "general records keep the ordinary append entry",
+      "input": {
+        "check": "general_append_unchanged"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-01",
+      "experiment": "B",
+      "title": "handle from registry A resolved against B",
+      "input": {
+        "check": "foreign_registry_handle"
+      },
+      "expected": {
+        "expected_code": "PCV-007"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-02",
+      "experiment": "B",
+      "title": "superseded handle revision",
+      "input": {
+        "check": "stale_authority_handle"
+      },
+      "expected": {
+        "expected_code": "PCV-008"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-03",
+      "experiment": "B",
+      "title": "permit without a provenance marker",
+      "input": {
+        "check": "permit_provenance_unknown"
+      },
+      "expected": {
+        "expected_code": "PCV-009"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-04",
+      "experiment": "B",
+      "title": "authority reference differs at consumption",
+      "input": {
+        "check": "authority_reference_mismatch"
+      },
+      "expected": {
+        "expected_code": "PCV-010"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-05",
+      "experiment": "B",
+      "title": "permit minted outside the state owner issuer",
+      "input": {
+        "check": "issuer_state_owner_mismatch"
+      },
+      "expected": {
+        "expected_code": "PCV-011"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-06",
+      "experiment": "B",
+      "title": "permit not bound to the consuming registry",
+      "input": {
+        "check": "handle_registry_binding_missing"
+      },
+      "expected": {
+        "expected_code": "PCV-012"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-07",
+      "experiment": "B",
+      "title": "crate-internal issuers mint AuthorityIssued permits",
+      "input": {
+        "check": "authority_issuer_path"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-08",
+      "experiment": "B",
+      "title": "handle factory marks TestOnlyHandle",
+      "input": {
+        "check": "test_factory_provenance"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-09",
+      "experiment": "B",
+      "title": "cloning preserves the provenance marker",
+      "input": {
+        "check": "clone_keeps_provenance"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-10",
+      "experiment": "B",
+      "title": "the context records the current revision",
+      "input": {
+        "check": "current_revision_observed"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-11",
+      "experiment": "B",
+      "title": "P27 TBV-001 remains the first trusted-source gate",
+      "input": {
+        "check": "snapshot_self_attestation_blocked"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-12",
+      "experiment": "B",
+      "title": "P27 stale/foreign TBV codes stay reachable",
+      "input": {
+        "check": "tbv_freshness_retained"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-13",
+      "experiment": "B",
+      "title": "P24 store ownership remains an independent plane",
+      "input": {
+        "check": "store_owner_boundary_separate"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-14",
+      "experiment": "B",
+      "title": "the permit seals the exact record material fingerprint",
+      "input": {
+        "check": "material_binding_sealed"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-01",
+      "experiment": "C",
+      "title": "same category/stream, different operation id",
+      "input": {
+        "check": "ob01_operation_identity"
+      },
+      "expected": {
+        "expected_code": "PCV-013"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-02",
+      "experiment": "C",
+      "title": "operation enum disagrees with the category",
+      "input": {
+        "check": "operation_category_disagreement"
+      },
+      "expected": {
+        "expected_code": "PCV-014"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-03",
+      "experiment": "C",
+      "title": "proof identity does not match the operation",
+      "input": {
+        "check": "ob02_proof_identity"
+      },
+      "expected": {
+        "expected_code": "PCV-015"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-04",
+      "experiment": "C",
+      "title": "record material differs from the permit binding",
+      "input": {
+        "check": "ob03_record_material"
+      },
+      "expected": {
+        "expected_code": "PCV-016"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-05",
+      "experiment": "C",
+      "title": "revision moved after permit issuance",
+      "input": {
+        "check": "ob04_stale_revision"
+      },
+      "expected": {
+        "expected_code": "PCV-017"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-06",
+      "experiment": "C",
+      "title": "run/epoch context mismatch",
+      "input": {
+        "check": "ob05_run_epoch"
+      },
+      "expected": {
+        "expected_code": "PCV-018"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-07",
+      "experiment": "C",
+      "title": "one permit presented with another append identity",
+      "input": {
+        "check": "ob06_append_identity"
+      },
+      "expected": {
+        "expected_code": "PCV-019"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-08",
+      "experiment": "C",
+      "title": "stream identity or expected head mismatch",
+      "input": {
+        "check": "ob07_foreign_stream_or_head"
+      },
+      "expected": {
+        "expected_code": "PCV-020"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-09",
+      "experiment": "C",
+      "title": "permit bound to another security boundary",
+      "input": {
+        "check": "ob08_security_boundary"
+      },
+      "expected": {
+        "expected_code": "PCV-020"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-10",
+      "experiment": "C",
+      "title": "head advanced outside an idempotent query",
+      "input": {
+        "check": "ob09_head_advanced"
+      },
+      "expected": {
+        "expected_code": "PCV-025"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-11",
+      "experiment": "C",
+      "title": "same identity, conflicting material",
+      "input": {
+        "check": "ob10_identity_material_conflict"
+      },
+      "expected": {
+        "expected_code": "PCV-024"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-12",
+      "experiment": "C",
+      "title": "pre-action permit rebound to another action",
+      "input": {
+        "check": "ob12_pre_action_intent"
+      },
+      "expected": {
+        "expected_code": "PCV-013"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-13",
+      "experiment": "C",
+      "title": "one permit reused for two transactions",
+      "input": {
+        "check": "ob13_two_transactions"
+      },
+      "expected": {
+        "expected_code": "PCV-019"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-14",
+      "experiment": "C",
+      "title": "revoked/republished snapshot makes the handle stale",
+      "input": {
+        "check": "ob14_revoked_snapshot"
+      },
+      "expected": {
+        "expected_code": "PCV-008"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-15",
+      "experiment": "C",
+      "title": "store generation stays on the P24 owner plane",
+      "input": {
+        "check": "ob15_generation_owner_plane"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-16",
+      "experiment": "C",
+      "title": "takeover requires the current revision",
+      "input": {
+        "check": "ob16_owner_takeover_revision"
+      },
+      "expected": {
+        "expected_code": "PCV-017"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-01",
+      "experiment": "D",
+      "title": "ledger commit keeps the single write core",
+      "input": {
+        "check": "repair_happy_path"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-02",
+      "experiment": "D",
+      "title": "foreign proof cannot drive a backfill",
+      "input": {
+        "check": "repair_foreign_proof"
+      },
+      "expected": {
+        "expected_code": "PCV-015"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-03",
+      "experiment": "D",
+      "title": "flat and coordinator entries share one ledger",
+      "input": {
+        "check": "repair_unified_ledger"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-04",
+      "experiment": "D",
+      "title": "TBV-014 identity conflict index stays in force",
+      "input": {
+        "check": "repair_identity_conflict"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-05",
+      "experiment": "D",
+      "title": "the proof index still enforces single-use",
+      "input": {
+        "check": "repair_proof_single_use"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-06",
+      "experiment": "D",
+      "title": "structured correction authority still succeeds",
+      "input": {
+        "check": "correction_happy_path"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-07",
+      "experiment": "D",
+      "title": "cross-seq correction authority is rejected",
+      "input": {
+        "check": "correction_cross_seq"
+      },
+      "expected": {
+        "expected_code": "PBV-017"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-08",
+      "experiment": "D",
+      "title": "one correction permit cannot serve two identities",
+      "input": {
+        "check": "correction_ledger_reuse"
+      },
+      "expected": {
+        "expected_code": "PCV-019"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-09",
+      "experiment": "D",
+      "title": "recorder permit drives the pre-action append",
+      "input": {
+        "check": "pre_action_happy_path"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-10",
+      "experiment": "D",
+      "title": "foreign action id on a pre-action permit",
+      "input": {
+        "check": "pre_action_foreign_permit"
+      },
+      "expected": {
+        "expected_code": "PCV-013"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-11",
+      "experiment": "D",
+      "title": "the protected action counter still moves once",
+      "input": {
+        "check": "pre_action_counter_kept"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-12",
+      "experiment": "D",
+      "title": "primary evidence projections never require a permit",
+      "input": {
+        "check": "general_projection_kept"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-13",
+      "experiment": "D",
+      "title": "the mechanical append is crate-internal",
+      "input": {
+        "check": "direct_protected_append_private"
+      },
+      "expected": {
+        "expected_code": "PCV-003"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-14",
+      "experiment": "D",
+      "title": "legal hold authority does not regress",
+      "input": {
+        "check": "legal_hold_unchanged"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-01",
+      "experiment": "E",
+      "title": "the target captures the authority revision",
+      "input": {
+        "check": "target_pins_revision"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-02",
+      "experiment": "E",
+      "title": "the target captures the transaction identity",
+      "input": {
+        "check": "target_pins_transaction"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-03",
+      "experiment": "E",
+      "title": "the target captures the observed head seq",
+      "input": {
+        "check": "target_pins_head"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-04",
+      "experiment": "E",
+      "title": "target reused across transactions",
+      "input": {
+        "check": "cross_transaction_reuse"
+      },
+      "expected": {
+        "expected_code": "PCV-021"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-05",
+      "experiment": "E",
+      "title": "authority revision changed after verification",
+      "input": {
+        "check": "revision_moved"
+      },
+      "expected": {
+        "expected_code": "PCV-022"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-06",
+      "experiment": "E",
+      "title": "live record material changed after verification",
+      "input": {
+        "check": "material_changed"
+      },
+      "expected": {
+        "expected_code": "PCV-023"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-07",
+      "experiment": "E",
+      "title": "same identity with conflicting committed material",
+      "input": {
+        "check": "duplicate_conflict"
+      },
+      "expected": {
+        "expected_code": "PCV-024"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-08",
+      "experiment": "E",
+      "title": "head advanced and the request is not a query",
+      "input": {
+        "check": "head_advanced_non_idempotent"
+      },
+      "expected": {
+        "expected_code": "PCV-025"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-09",
+      "experiment": "E",
+      "title": "identical redelivery returns the same fact",
+      "input": {
+        "check": "idempotent_redelivery"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-10",
+      "experiment": "E",
+      "title": "later appends do not invalidate history",
+      "input": {
+        "check": "historical_target_survives_append"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-11",
+      "experiment": "E",
+      "title": "target revalidated against a foreign stream",
+      "input": {
+        "check": "foreign_stream_target"
+      },
+      "expected": {
+        "expected_code": "PCV-023"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-12",
+      "experiment": "E",
+      "title": "target names a sequence that does not exist",
+      "input": {
+        "check": "missing_seq_target"
+      },
+      "expected": {
+        "expected_code": "PAV-018"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-13",
+      "experiment": "E",
+      "title": "the commit fact keeps its capability domain",
+      "input": {
+        "check": "fact_domain_recorded"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-14",
+      "experiment": "E",
+      "title": "one target can never mint two conflicting facts",
+      "input": {
+        "check": "one_target_one_fact"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-01",
+      "experiment": "F",
+      "title": "failure before consumption leaves no state",
+      "input": {
+        "check": "pr01_consume_before_failure"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-02",
+      "experiment": "F",
+      "title": "append failure rolls back without a consumption",
+      "input": {
+        "check": "pr02_append_failure_atomic"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-03",
+      "experiment": "F",
+      "title": "a committed consumption is queryable",
+      "input": {
+        "check": "pr03_commit_after_append"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-04",
+      "experiment": "F",
+      "title": "ACK loss permits a query, never re-execution",
+      "input": {
+        "check": "pr04_ack_lost_query_only"
+      },
+      "expected": {
+        "expected_code": "PCV-029"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-05",
+      "experiment": "F",
+      "title": "conflicting material is a CONFLICT verdict",
+      "input": {
+        "check": "pr05_conflict_state"
+      },
+      "expected": {
+        "expected_code": "PCV-024"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-06",
+      "experiment": "F",
+      "title": "replay without a queryable ledger entry",
+      "input": {
+        "check": "pr06_ledger_missing"
+      },
+      "expected": {
+        "expected_code": "PCV-026"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-07",
+      "experiment": "F",
+      "title": "UNKNOWN is not downgraded to NOT_APPLIED",
+      "input": {
+        "check": "pr07_unknown_never_not_applied"
+      },
+      "expected": {
+        "expected_code": "PCV-027"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-08",
+      "experiment": "F",
+      "title": "destroyed ledger reports VOLATILE_STATE_LOST",
+      "input": {
+        "check": "pr08_volatile_state_lost"
+      },
+      "expected": {
+        "expected_code": "PCV-028"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-09",
+      "experiment": "F",
+      "title": "record without a consumption fact stays UNKNOWN",
+      "input": {
+        "check": "pr09_stream_present_ledger_absent"
+      },
+      "expected": {
+        "expected_code": "PCV-027"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-10",
+      "experiment": "F",
+      "title": "identical redelivery returns the same record",
+      "input": {
+        "check": "pr10_redelivery_same_record"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-11",
+      "experiment": "F",
+      "title": "OUTCOME_UNKNOWN is distinct from COMMITTED_IN_MODEL",
+      "input": {
+        "check": "pr11_outcome_unknown_distinct"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-12",
+      "experiment": "F",
+      "title": "all six recovery interpretations are represented",
+      "input": {
+        "check": "pr12_six_verdicts_exhaustive"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-01",
+      "experiment": "G",
+      "title": "a recorded consumption resolves to COMMITTED_IN_MODEL",
+      "input": {
+        "check": "committed_in_model"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-02",
+      "experiment": "G",
+      "title": "ACK loss resolves to COMMIT_ACK_UNKNOWN",
+      "input": {
+        "check": "commit_ack_unknown"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-03",
+      "experiment": "G",
+      "title": "conflicting identities resolve to CONFLICT",
+      "input": {
+        "check": "conflict_verdict"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-04",
+      "experiment": "G",
+      "title": "missing ledger evidence requires reconciliation",
+      "input": {
+        "check": "recovery_required"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-05",
+      "experiment": "G",
+      "title": "destroyed ledgers resolve to VOLATILE_STATE_LOST",
+      "input": {
+        "check": "volatile_state_lost_verdict"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-06",
+      "experiment": "G",
+      "title": "unknown identities resolve to OUTCOME_UNKNOWN",
+      "input": {
+        "check": "outcome_unknown_verdict"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-07",
+      "experiment": "G",
+      "title": "R-B partial-commit markers remain visible",
+      "input": {
+        "check": "rb_partial_commit_markers"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-08",
+      "experiment": "G",
+      "title": "the D-C outbox never becomes a second journal",
+      "input": {
+        "check": "dc_outbox_not_journal"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-09",
+      "experiment": "G",
+      "title": "recovery never silently re-executes",
+      "input": {
+        "check": "no_silent_replay"
+      },
+      "expected": {
+        "expected_code": "PCV-029"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-10",
+      "experiment": "G",
+      "title": "the repair ledger recovery view is unchanged",
+      "input": {
+        "check": "repair_recovery_view_kept"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-11",
+      "experiment": "G",
+      "title": "UNKNOWN downgrade remains blocked at TBV-025",
+      "input": {
+        "check": "unknown_downgrade_blocked"
+      },
+      "expected": {
+        "expected_code": "TBV-025"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-12",
+      "experiment": "G",
+      "title": "empty recovery evidence remains TBV-026",
+      "input": {
+        "check": "recovery_evidence_required"
+      },
+      "expected": {
+        "expected_code": "TBV-026"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-01",
+      "experiment": "H",
+      "title": "CAPABILITY_PROVENANCE is an independent plane",
+      "input": {
+        "check": "capability_provenance_plane"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-02",
+      "experiment": "H",
+      "title": "OPERATION_BINDING_VERDICT is an independent plane",
+      "input": {
+        "check": "operation_verdict_plane"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-03",
+      "experiment": "H",
+      "title": "PERMIT_CONSUMPTION_FACT is an independent plane",
+      "input": {
+        "check": "consumption_fact_plane"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-04",
+      "experiment": "H",
+      "title": "empty evidence reference is rejected",
+      "input": {
+        "check": "empty_capability_evidence"
+      },
+      "expected": {
+        "expected_code": "PCV-027"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-05",
+      "experiment": "H",
+      "title": "issuance does not imply consumption",
+      "input": {
+        "check": "issued_not_consumed"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-06",
+      "experiment": "H",
+      "title": "a consumption fact is not a commit fact",
+      "input": {
+        "check": "consumed_not_committed"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-07",
+      "experiment": "H",
+      "title": "commit facts cannot masquerade as witnesses",
+      "input": {
+        "check": "commit_not_witness"
+      },
+      "expected": {
+        "expected_code": "PAV-021"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-08",
+      "experiment": "H",
+      "title": "witnesses cannot masquerade as admissions",
+      "input": {
+        "check": "witness_not_admission"
+      },
+      "expected": {
+        "expected_code": "PAV-022"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-09",
+      "experiment": "H",
+      "title": "the P27 seven planes remain unchanged",
+      "input": {
+        "check": "seven_planes_retained"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-10",
+      "experiment": "H",
+      "title": "cross-plane inference needs independent evidence",
+      "input": {
+        "check": "inference_needs_evidence"
+      },
+      "expected": {
+        "expected_code": "TBV-026"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-01",
+      "experiment": "I",
+      "title": "the admission review stays PROTOTYPE_CONTRACT_PARTIAL",
+      "input": {
+        "check": "preflight_partial"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-02",
+      "experiment": "I",
+      "title": "the review carries exactly fourteen items",
+      "input": {
+        "check": "fourteen_review_items"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-03",
+      "experiment": "I",
+      "title": "the review cannot authorize a backend",
+      "input": {
+        "check": "preflight_not_authorization"
+      },
+      "expected": {
+        "expected_code": "PCV-030"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-04",
+      "experiment": "I",
+      "title": "fsync/rename experiments remain unauthorized",
+      "input": {
+        "check": "fsync_not_authorized"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-05",
+      "experiment": "I",
+      "title": "no dedicated test partition is approved",
+      "input": {
+        "check": "dedicated_partition_absent"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-06",
+      "experiment": "I",
+      "title": "no admin crash/restart approval exists",
+      "input": {
+        "check": "admin_approval_absent"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-07",
+      "experiment": "I",
+      "title": "the ext4 emergency_ro history remains evidence",
+      "input": {
+        "check": "emergency_ro_history"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-08",
+      "experiment": "I",
+      "title": "the twenty durable field candidates remain",
+      "input": {
+        "check": "twenty_fields_retained"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-09",
+      "experiment": "I",
+      "title": "the fifteen contract answers remain",
+      "input": {
+        "check": "fifteen_contracts_retained"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-10",
+      "experiment": "I",
+      "title": "the twelve resource constraints remain",
+      "input": {
+        "check": "twelve_resources_retained"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-11",
+      "experiment": "I",
+      "title": "the TBV-027 overclaim guard stays in force",
+      "input": {
+        "check": "tbv_overclaim_kept"
+      },
+      "expected": {
+        "expected_code": "TBV-027"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-12",
+      "experiment": "I",
+      "title": "no storage backend is implemented or connected",
+      "input": {
+        "check": "no_backend_connected"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-01",
+      "experiment": "J",
+      "title": "healthy frozen vocabulary is accepted; tamper itself is PCV-031",
+      "input": {
+        "check": "frozen_vocabulary_kept"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-02",
+      "experiment": "J",
+      "title": "the release gate cannot be opened without evidence",
+      "input": {
+        "check": "release_gate_tamper"
+      },
+      "expected": {
+        "expected_code": "PCV-032"
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-03",
+      "experiment": "J",
+      "title": "22 journal events and 11 commands remain",
+      "input": {
+        "check": "journal_22_commands_11"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-04",
+      "experiment": "J",
+      "title": "13 opcodes and 5 decisions remain",
+      "input": {
+        "check": "opcodes_13_decisions_5"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-05",
+      "experiment": "J",
+      "title": "the P17 compiler alignment patch stays unapplied",
+      "input": {
+        "check": "p17_patch_not_applied"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-06",
+      "experiment": "J",
+      "title": "P23-P28 oracle corpora stay byte-identical",
+      "input": {
+        "check": "historical_corpus_unchanged"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-07",
+      "experiment": "J",
+      "title": "the af-spec OCV family is never renumbered",
+      "input": {
+        "check": "ocv_prefix_untouched"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-08",
+      "experiment": "J",
+      "title": "PAV/TBV and all earlier families are retained",
+      "input": {
+        "check": "pav_tbv_retained"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-09",
+      "experiment": "J",
+      "title": "ratified/closed/registered/frozen counts stay zero",
+      "input": {
+        "check": "governance_counts_zero"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-10",
+      "experiment": "J",
+      "title": "release readiness stays RELEASE_BLOCKED",
+      "input": {
+        "check": "release_blocked"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "capability-domain-consumption-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P29 invariants and the PCV-001..032 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    }
+  ]
+}

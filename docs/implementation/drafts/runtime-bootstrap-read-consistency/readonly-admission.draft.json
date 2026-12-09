@@ -1,0 +1,26 @@
+{
+  "actual_test": "RO-01..RO-12, gate Q-08/Q-09",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "commit_capability_code": "BOV-029",
+    "maintenance_capability_code": "BOV-030",
+    "no_lock_creation": true,
+    "permission_denied_code": "BOV-026",
+    "readonly_mode": "BOOTSTRAP_LOCK_READONLY_EXISTING",
+    "store_access_denied_code": "BOV-027",
+    "unlocked_fallback_code": "BOV-028"
+  },
+  "evidence_level": "LOCAL_READONLY_LOCK_ADMISSION_VERIFIED",
+  "evidence_type": "permission_matrix",
+  "previous_draft": null,
+  "projection": "readonly-admission",
+  "residual_blocker": "hostile same-UID writers remain outside the advisory contract",
+  "source_rule": "INV-P39-05 least-privilege read-only lock admission",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

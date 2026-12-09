@@ -1,0 +1,934 @@
+{
+  "envelope_fields": [
+    {
+      "acceptance_assigned": true,
+      "blocker": "record-id derivation algorithm and wire form not frozen",
+      "cardinality": "SINGLE",
+      "digest_inclusion": "UNDECIDED",
+      "field_name": "event_id",
+      "identity_role": "EVENT_ID",
+      "internal_type": "String",
+      "requiredness": "REQUIRED",
+      "v6_order": 1
+    },
+    {
+      "acceptance_assigned": false,
+      "blocker": "key construction vocabulary is per-service, not a frozen derivation",
+      "cardinality": "SINGLE",
+      "digest_inclusion": "EXCLUDED",
+      "field_name": "event_key",
+      "identity_role": "EVENT_KEY",
+      "internal_type": "String",
+      "requiredness": "REQUIRED",
+      "v6_order": 2
+    },
+    {
+      "acceptance_assigned": false,
+      "blocker": "Run identity wire bytes not frozen",
+      "cardinality": "SINGLE",
+      "digest_inclusion": "UNDECIDED",
+      "field_name": "run_id",
+      "identity_role": "RUN_EPOCH_BINDING",
+      "internal_type": "String",
+      "requiredness": "REQUIRED",
+      "v6_order": 3
+    },
+    {
+      "acceptance_assigned": false,
+      "blocker": "epoch manifest AFIDL missing; internal newtype only",
+      "cardinality": "SINGLE",
+      "digest_inclusion": "UNDECIDED",
+      "field_name": "execution_epoch",
+      "identity_role": "RUN_EPOCH_BINDING",
+      "internal_type": "u64",
+      "requiredness": "REQUIRED",
+      "v6_order": 4
+    },
+    {
+      "acceptance_assigned": true,
+      "blocker": "per-Run contiguous ordering has no wire encoding yet",
+      "cardinality": "SINGLE",
+      "digest_inclusion": "EXCLUDED",
+      "field_name": "journal_seq",
+      "identity_role": "JOURNAL_SEQ",
+      "internal_type": "u64",
+      "requiredness": "REQUIRED",
+      "v6_order": 5
+    },
+    {
+      "acceptance_assigned": false,
+      "blocker": "name closure frozen; payload case numbering not allocated",
+      "cardinality": "SINGLE",
+      "digest_inclusion": "INCLUDED_INTERNALLY",
+      "field_name": "event_type",
+      "identity_role": "NONE",
+      "internal_type": "&'static str (22-name closure)",
+      "requiredness": "REQUIRED",
+      "v6_order": 6
+    },
+    {
+      "acceptance_assigned": false,
+      "blocker": "formal payload schema version policy missing",
+      "cardinality": "SINGLE",
+      "digest_inclusion": "UNDECIDED",
+      "field_name": "payload_schema_version",
+      "identity_role": "NONE",
+      "internal_type": "u32 (internal const 1-draft)",
+      "requiredness": "REQUIRED",
+      "v6_order": 7
+    },
+    {
+      "acceptance_assigned": true,
+      "blocker": "logical time semantics and canonical encoding undecided; never wall clock",
+      "cardinality": "OPTIONAL_SINGLE",
+      "digest_inclusion": "UNDECIDED",
+      "field_name": "logical_time",
+      "identity_role": "NONE",
+      "internal_type": "Option<u64>",
+      "requiredness": "OPTIONAL",
+      "v6_order": 8
+    },
+    {
+      "acceptance_assigned": false,
+      "blocker": "source identity vocabulary not frozen",
+      "cardinality": "SINGLE",
+      "digest_inclusion": "UNDECIDED",
+      "field_name": "source",
+      "identity_role": "NONE",
+      "internal_type": "String",
+      "requiredness": "REQUIRED",
+      "v6_order": 9
+    },
+    {
+      "acceptance_assigned": false,
+      "blocker": "target binding vocabulary not frozen",
+      "cardinality": "SINGLE",
+      "digest_inclusion": "UNDECIDED",
+      "field_name": "target",
+      "identity_role": "NONE",
+      "internal_type": "String",
+      "requiredness": "REQUIRED",
+      "v6_order": 10
+    },
+    {
+      "acceptance_assigned": false,
+      "blocker": "causation linkage encoding undecided",
+      "cardinality": "OPTIONAL_SINGLE",
+      "digest_inclusion": "UNDECIDED",
+      "field_name": "causation",
+      "identity_role": "NONE",
+      "internal_type": "Option<String>",
+      "requiredness": "OPTIONAL",
+      "v6_order": 11
+    },
+    {
+      "acceptance_assigned": false,
+      "blocker": "payload AFIDL for all 22 variants missing; Debug encoding is internal only",
+      "cardinality": "SINGLE",
+      "digest_inclusion": "INCLUDED_INTERNALLY",
+      "field_name": "payload",
+      "identity_role": "NONE",
+      "internal_type": "EventPayload (22-variant enum)",
+      "requiredness": "REQUIRED",
+      "v6_order": 12
+    },
+    {
+      "acceptance_assigned": false,
+      "blocker": "must migrate to HashV1 journal-event-payload over canonical ACE1 bytes",
+      "cardinality": "SINGLE",
+      "digest_inclusion": "INCLUDED_INTERNALLY",
+      "field_name": "payload_digest",
+      "identity_role": "NONE",
+      "internal_type": "[u8; 32] internal SHA-256",
+      "requiredness": "REQUIRED",
+      "v6_order": 13
+    },
+    {
+      "acceptance_assigned": false,
+      "blocker": "production dedupe byte layout undefined (P5 explicit non-claim)",
+      "cardinality": "SINGLE",
+      "digest_inclusion": "EXCLUDED",
+      "field_name": "dedupe_digest",
+      "identity_role": "NONE",
+      "internal_type": "[u8; 32] internal SHA-256",
+      "requiredness": "REQUIRED",
+      "v6_order": 14
+    },
+    {
+      "acceptance_assigned": true,
+      "blocker": "commit-order placeholder; normative time semantics undecided; never wall clock",
+      "cardinality": "OPTIONAL_SINGLE",
+      "digest_inclusion": "UNDECIDED",
+      "field_name": "committed_at",
+      "identity_role": "NONE",
+      "internal_type": "Option<u64>",
+      "requiredness": "OPTIONAL",
+      "v6_order": 15
+    }
+  ],
+  "event_payloads": [
+    {
+      "acceptance_precondition": "fixed at journal_seq 1; only pre-owner canonical event",
+      "blocker": "unit payload wire marker not frozen",
+      "conformance_cases": "af-durability journal_gate/fencing",
+      "event_name": "RunStarted",
+      "family_position": 1,
+      "fields_known": [],
+      "fields_missing": [
+        "normative unit/empty-payload schema marker"
+      ],
+      "prose_alias": null,
+      "related_opcode": "run lifecycle (no opcode)",
+      "replay_implication": "bootstraps run state; exactly one per run",
+      "schema_status": "REFERENCE_TYPE_ONLY",
+      "source_sections": [
+        "v6 §22.5",
+        "v6 §24.5",
+        "P5 §D"
+      ]
+    },
+    {
+      "acceptance_precondition": "owner-gated external request",
+      "blocker": "unit payload wire marker not frozen; NAMING-1 alias",
+      "conformance_cases": "reference interpreter reducer",
+      "event_name": "RunPauseRequested",
+      "family_position": 2,
+      "fields_known": [],
+      "fields_missing": [
+        "normative unit/empty-payload schema marker"
+      ],
+      "prose_alias": "PauseRequested",
+      "related_opcode": "run control",
+      "replay_implication": "sets pause request state cooperatively",
+      "schema_status": "REFERENCE_TYPE_ONLY",
+      "source_sections": [
+        "v6 §22.5",
+        "v6 §24.5"
+      ]
+    },
+    {
+      "acceptance_precondition": "owner-gated external request",
+      "blocker": "unit payload wire marker not frozen; NAMING-1 alias",
+      "conformance_cases": "reference interpreter reducer",
+      "event_name": "RunResumeRequested",
+      "family_position": 3,
+      "fields_known": [],
+      "fields_missing": [
+        "normative unit/empty-payload schema marker"
+      ],
+      "prose_alias": "ResumeRequested",
+      "related_opcode": "run control",
+      "replay_implication": "clears pause request state",
+      "schema_status": "REFERENCE_TYPE_ONLY",
+      "source_sections": [
+        "v6 §22.5",
+        "v6 §24.5"
+      ]
+    },
+    {
+      "acceptance_precondition": "owner-gated; cooperative, not an external undo",
+      "blocker": "unit payload wire marker not frozen; NAMING-1 alias",
+      "conformance_cases": "reference interpreter invariant groups",
+      "event_name": "RunCancelRequested",
+      "family_position": 4,
+      "fields_known": [],
+      "fields_missing": [
+        "normative unit/empty-payload schema marker"
+      ],
+      "prose_alias": "CancelRequested",
+      "related_opcode": "run control",
+      "replay_implication": "latches cancel request; cancellation sweep follows",
+      "schema_status": "REFERENCE_TYPE_ONLY",
+      "source_sections": [
+        "v6 §22.5",
+        "v6 §24.5",
+        "SPEC §3.4"
+      ]
+    },
+    {
+      "acceptance_precondition": "only legal path to a new ExecutionEpoch",
+      "blocker": "migration payload schema fully missing",
+      "conformance_cases": "reference interpreter reducer",
+      "event_name": "MigrationApplied",
+      "family_position": 5,
+      "fields_known": [],
+      "fields_missing": [
+        "epoch manifest reference field",
+        "migration rationale field"
+      ],
+      "prose_alias": null,
+      "related_opcode": "migration boundary",
+      "replay_implication": "reference reducer accepts as semantic no-op marker",
+      "schema_status": "MISSING",
+      "source_sections": [
+        "v6 §24.4",
+        "SPEC §3.6"
+      ]
+    },
+    {
+      "acceptance_precondition": "canonical gate acceptance only",
+      "blocker": "two reference fields lack wire types; NAMING-1 alias",
+      "conformance_cases": "reference semantics; opcode scenario corpus",
+      "event_name": "InvocationPreparationOutcome",
+      "family_position": 6,
+      "fields_known": [
+        {
+          "cardinality": "SINGLE",
+          "field_name": "occurrence",
+          "missing_machine_reason": "ComputationOccurrence key derivation has no wire representation",
+          "reference_type": "ComputationOccurrence",
+          "requiredness": "REQUIRED"
+        },
+        {
+          "cardinality": "SINGLE",
+          "field_name": "ready",
+          "missing_machine_reason": "wire type, cardinality and ACE1 encoding not frozen",
+          "reference_type": "bool",
+          "requiredness": "REQUIRED"
+        }
+      ],
+      "fields_missing": [
+        "obligation detail references"
+      ],
+      "prose_alias": "InvocationPreparationResolved",
+      "related_opcode": "invoke",
+      "replay_implication": "moves invocation preparation phase",
+      "schema_status": "REFERENCE_TYPE_ONLY",
+      "source_sections": [
+        "v6 §22.5",
+        "v6 §24.9"
+      ]
+    },
+    {
+      "acceptance_precondition": "the Started Barrier fact; permit issuance follows",
+      "blocker": "worker protocol AFIDL missing",
+      "conformance_cases": "P6 started_barrier (5 tests)",
+      "event_name": "TaskAttemptStarted",
+      "family_position": 7,
+      "fields_known": [
+        {
+          "cardinality": "SINGLE",
+          "field_name": "occurrence",
+          "missing_machine_reason": "ComputationOccurrence key derivation has no wire representation",
+          "reference_type": "ComputationOccurrence",
+          "requiredness": "REQUIRED"
+        },
+        {
+          "cardinality": "SINGLE",
+          "field_name": "attempt",
+          "missing_machine_reason": "wire type, cardinality and ACE1 encoding not frozen",
+          "reference_type": "u32",
+          "requiredness": "REQUIRED"
+        }
+      ],
+      "fields_missing": [
+        "worker/lease reference (deliberately not in semantic state)"
+      ],
+      "prose_alias": null,
+      "related_opcode": "invoke/retry",
+      "replay_implication": "attempt phase -> Started; no effect before it",
+      "schema_status": "REFERENCE_TYPE_ONLY",
+      "source_sections": [
+        "v6 §22.9",
+        "v6 §24.12",
+        "P6 §E"
+      ]
+    },
+    {
+      "acceptance_precondition": "canonical gate; terminal observation",
+      "blocker": "five reference fields; failure vocabulary open",
+      "conformance_cases": "reference semantics; P6 outcome ledger",
+      "event_name": "TaskAttemptOutcome",
+      "family_position": 8,
+      "fields_known": [
+        {
+          "cardinality": "SINGLE",
+          "field_name": "occurrence",
+          "missing_machine_reason": "ComputationOccurrence key derivation has no wire representation",
+          "reference_type": "ComputationOccurrence",
+          "requiredness": "REQUIRED"
+        },
+        {
+          "cardinality": "SINGLE",
+          "field_name": "attempt",
+          "missing_machine_reason": "wire type, cardinality and ACE1 encoding not frozen",
+          "reference_type": "u32",
+          "requiredness": "REQUIRED"
+        },
+        {
+          "cardinality": "SINGLE",
+          "field_name": "outcome",
+          "missing_machine_reason": "terminal outcome enum wire cases not numbered",
+          "reference_type": "TerminalOutcome (4 variants)",
+          "requiredness": "REQUIRED"
+        },
+        {
+          "cardinality": "OPTIONAL_SINGLE",
+          "field_name": "output",
+          "missing_machine_reason": "canonical semantic Value wire encoding for this slot not frozen",
+          "reference_type": "Option<Value>",
+          "requiredness": "OPTIONAL"
+        },
+        {
+          "cardinality": "OPTIONAL_SINGLE",
+          "field_name": "failure",
+          "missing_machine_reason": "failure row value set is an open sheet field",
+          "reference_type": "Option<String> schema id",
+          "requiredness": "OPTIONAL"
+        }
+      ],
+      "fields_missing": [
+        "failure-row structured payload"
+      ],
+      "prose_alias": null,
+      "related_opcode": "invoke/retry",
+      "replay_implication": "latches forward outcome; terminal still needs child/recovery closure",
+      "schema_status": "REFERENCE_TYPE_ONLY",
+      "source_sections": [
+        "v6 §22.9",
+        "v6 §24.21"
+      ]
+    },
+    {
+      "acceptance_precondition": "post-start loss; no transparent rerun of the same attempt",
+      "blocker": "loss taxonomy not frozen",
+      "conformance_cases": "P6 replacement_recovery",
+      "event_name": "TaskAttemptLost",
+      "family_position": 9,
+      "fields_known": [
+        {
+          "cardinality": "SINGLE",
+          "field_name": "occurrence",
+          "missing_machine_reason": "ComputationOccurrence key derivation has no wire representation",
+          "reference_type": "ComputationOccurrence",
+          "requiredness": "REQUIRED"
+        },
+        {
+          "cardinality": "SINGLE",
+          "field_name": "attempt",
+          "missing_machine_reason": "wire type, cardinality and ACE1 encoding not frozen",
+          "reference_type": "u32",
+          "requiredness": "REQUIRED"
+        }
+      ],
+      "fields_missing": [
+        "loss reason classification"
+      ],
+      "prose_alias": null,
+      "related_opcode": "invoke/retry",
+      "replay_implication": "drives recovery-open/retry decisions",
+      "schema_status": "REFERENCE_TYPE_ONLY",
+      "source_sections": [
+        "v6 §22.9",
+        "P6 §F"
+      ]
+    },
+    {
+      "acceptance_precondition": "dispatch record committed before provider call",
+      "blocker": "secure-runtime receipt AFIDL missing",
+      "conformance_cases": "P8 receipt_recovery/e2e_security",
+      "event_name": "EffectReceiptRecorded",
+      "family_position": 10,
+      "fields_known": [
+        {
+          "cardinality": "SINGLE",
+          "field_name": "effect_id",
+          "missing_machine_reason": "wire type, cardinality and ACE1 encoding not frozen",
+          "reference_type": "String",
+          "requiredness": "REQUIRED"
+        },
+        {
+          "cardinality": "SINGLE",
+          "field_name": "state",
+          "missing_machine_reason": "receipt state enum wire cases not numbered",
+          "reference_type": "EffectReceiptState (4 variants)",
+          "requiredness": "REQUIRED"
+        },
+        {
+          "cardinality": "OPTIONAL_SINGLE",
+          "field_name": "compensation_for_seq",
+          "missing_machine_reason": "wire type, cardinality and ACE1 encoding not frozen",
+          "reference_type": "Option<u64>",
+          "requiredness": "OPTIONAL"
+        }
+      ],
+      "fields_missing": [
+        "receipt evidence reference",
+        "provider dispatch reference"
+      ],
+      "prose_alias": null,
+      "related_opcode": "compensation_scope/effect path",
+      "replay_implication": "updates effect ledger; UNKNOWN blocks unsafe retry",
+      "schema_status": "REFERENCE_TYPE_ONLY",
+      "source_sections": [
+        "v6 §22.10",
+        "v6 §24.13",
+        "P8 §H"
+      ]
+    },
+    {
+      "acceptance_precondition": "explicit reconciliation purpose only",
+      "blocker": "reconciliation AFIDL missing",
+      "conformance_cases": "P8 receipt_recovery",
+      "event_name": "EffectReconciliationResolved",
+      "family_position": 11,
+      "fields_known": [
+        {
+          "cardinality": "SINGLE",
+          "field_name": "effect_id",
+          "missing_machine_reason": "wire type, cardinality and ACE1 encoding not frozen",
+          "reference_type": "String",
+          "requiredness": "REQUIRED"
+        },
+        {
+          "cardinality": "SINGLE",
+          "field_name": "state",
+          "missing_machine_reason": "receipt state enum wire cases not numbered",
+          "reference_type": "EffectReceiptState (4 variants)",
+          "requiredness": "REQUIRED"
+        }
+      ],
+      "fields_missing": [
+        "reconciliation intent reference",
+        "manual resolution provenance"
+      ],
+      "prose_alias": null,
+      "related_opcode": "compensation_scope/recovery",
+      "replay_implication": "closes UNKNOWN; releases compensation blocking",
+      "schema_status": "REFERENCE_TYPE_ONLY",
+      "source_sections": [
+        "v6 §22.10",
+        "P8 §I"
+      ]
+    },
+    {
+      "acceptance_precondition": "ingress validation + durable acceptance before ACK",
+      "blocker": "cross-epoch correlation rules blocked",
+      "conformance_cases": "P7 signal_await (11 tests)",
+      "event_name": "SignalAccepted",
+      "family_position": 12,
+      "fields_known": [
+        {
+          "cardinality": "SINGLE",
+          "field_name": "correlation",
+          "missing_machine_reason": "canonical semantic Value wire encoding for this slot not frozen",
+          "reference_type": "Value",
+          "requiredness": "REQUIRED"
+        }
+      ],
+      "fields_missing": [
+        "interaction/correlation-handle wire fields"
+      ],
+      "prose_alias": null,
+      "related_opcode": "await",
+      "replay_implication": "mailbox single-consumption; early-signal race resolved by journal order",
+      "schema_status": "REFERENCE_TYPE_ONLY",
+      "source_sections": [
+        "v6 §3.5",
+        "v6 §24.9",
+        "P7 §D"
+      ]
+    },
+    {
+      "acceptance_precondition": "only through the canonical gate; services produce candidates",
+      "blocker": "timer service durability blocked",
+      "conformance_cases": "P7 timer_virtual (10 tests)",
+      "event_name": "TimerFired",
+      "family_position": 13,
+      "fields_known": [
+        {
+          "cardinality": "SINGLE",
+          "field_name": "timer_slot",
+          "missing_machine_reason": "wire type, cardinality and ACE1 encoding not frozen",
+          "reference_type": "String",
+          "requiredness": "REQUIRED"
+        }
+      ],
+      "fields_missing": [
+        "timer identity/schedule reference"
+      ],
+      "prose_alias": null,
+      "related_opcode": "timeout",
+      "replay_implication": "timer-vs-child winner decided by journal order",
+      "schema_status": "REFERENCE_TYPE_ONLY",
+      "source_sections": [
+        "v6 §24.9",
+        "P7 §E"
+      ]
+    },
+    {
+      "acceptance_precondition": "runtime obligation evaluation only",
+      "blocker": "obligation template AFIDL is a PlanCore publish blocker",
+      "conformance_cases": "P8 policy_obligation",
+      "event_name": "ObligationResolved",
+      "family_position": 14,
+      "fields_known": [
+        {
+          "cardinality": "SINGLE",
+          "field_name": "obligation_id",
+          "missing_machine_reason": "wire type, cardinality and ACE1 encoding not frozen",
+          "reference_type": "String",
+          "requiredness": "REQUIRED"
+        },
+        {
+          "cardinality": "SINGLE",
+          "field_name": "satisfied",
+          "missing_machine_reason": "wire type, cardinality and ACE1 encoding not frozen",
+          "reference_type": "bool",
+          "requiredness": "REQUIRED"
+        }
+      ],
+      "fields_missing": [
+        "obligation template reference",
+        "evidence binding"
+      ],
+      "prose_alias": null,
+      "related_opcode": "invoke obligations",
+      "replay_implication": "closes preparation waits",
+      "schema_status": "REFERENCE_TYPE_ONLY",
+      "source_sections": [
+        "v6 §22.14",
+        "P8 §E"
+      ]
+    },
+    {
+      "acceptance_precondition": "only the ChildStarted fact moves child phase to Started",
+      "blocker": "subflow wire binding missing; NAMING-1 alias",
+      "conformance_cases": "P7 child_lifecycle (11 tests)",
+      "event_name": "ChildStarted",
+      "family_position": 15,
+      "fields_known": [
+        {
+          "cardinality": "SINGLE",
+          "field_name": "child_run",
+          "missing_machine_reason": "wire type, cardinality and ACE1 encoding not frozen",
+          "reference_type": "String",
+          "requiredness": "REQUIRED"
+        }
+      ],
+      "fields_missing": [
+        "subflow invocation binding"
+      ],
+      "prose_alias": "ChildExecutionStarted",
+      "related_opcode": "parallel/race/scope/call_subflow",
+      "replay_implication": "ACK never equals Started; single parent ownership",
+      "schema_status": "REFERENCE_TYPE_ONLY",
+      "source_sections": [
+        "v6 §24.9",
+        "P7 §F"
+      ]
+    },
+    {
+      "acceptance_precondition": "Started/CancelRequested children only; irreversible",
+      "blocker": "subflow wire binding missing; NAMING-1 alias",
+      "conformance_cases": "P7 child_lifecycle",
+      "event_name": "ChildTerminal",
+      "family_position": 16,
+      "fields_known": [
+        {
+          "cardinality": "SINGLE",
+          "field_name": "child_run",
+          "missing_machine_reason": "wire type, cardinality and ACE1 encoding not frozen",
+          "reference_type": "String",
+          "requiredness": "REQUIRED"
+        },
+        {
+          "cardinality": "SINGLE",
+          "field_name": "outcome",
+          "missing_machine_reason": "terminal outcome enum wire cases not numbered",
+          "reference_type": "TerminalOutcome (4 variants)",
+          "requiredness": "REQUIRED"
+        },
+        {
+          "cardinality": "OPTIONAL_SINGLE",
+          "field_name": "output",
+          "missing_machine_reason": "canonical semantic Value wire encoding for this slot not frozen",
+          "reference_type": "Option<Value>",
+          "requiredness": "OPTIONAL"
+        }
+      ],
+      "fields_missing": [
+        "terminal evidence reference"
+      ],
+      "prose_alias": "ChildExecutionTerminal",
+      "related_opcode": "parallel/race/scope/call_subflow",
+      "replay_implication": "parent terminal waits on owned-child closure",
+      "schema_status": "REFERENCE_TYPE_ONLY",
+      "source_sections": [
+        "v6 §24.9",
+        "P7 §F"
+      ]
+    },
+    {
+      "acceptance_precondition": "internal decision event of an AppendTurn",
+      "blocker": "decision payload AFIDL missing",
+      "conformance_cases": "reference semantics; scenario corpus",
+      "event_name": "SelectCaseChosen",
+      "family_position": 17,
+      "fields_known": [
+        {
+          "cardinality": "SINGLE",
+          "field_name": "occurrence",
+          "missing_machine_reason": "ComputationOccurrence key derivation has no wire representation",
+          "reference_type": "ComputationOccurrence",
+          "requiredness": "REQUIRED"
+        },
+        {
+          "cardinality": "SINGLE",
+          "field_name": "ordinal",
+          "missing_machine_reason": "wire type, cardinality and ACE1 encoding not frozen",
+          "reference_type": "u32",
+          "requiredness": "REQUIRED"
+        }
+      ],
+      "fields_missing": [
+        "selector value encoding"
+      ],
+      "prose_alias": null,
+      "related_opcode": "select",
+      "replay_implication": "live compute -> record; replay exact-compare, fail closed",
+      "schema_status": "REFERENCE_TYPE_ONLY",
+      "source_sections": [
+        "v6 §24.6",
+        "v6 §24.21"
+      ]
+    },
+    {
+      "acceptance_precondition": "internal decision event; canonical journal order",
+      "blocker": "decision payload AFIDL missing",
+      "conformance_cases": "high-risk scenario loser-effect-preserved",
+      "event_name": "RaceWinnerChosen",
+      "family_position": 18,
+      "fields_known": [
+        {
+          "cardinality": "SINGLE",
+          "field_name": "occurrence",
+          "missing_machine_reason": "ComputationOccurrence key derivation has no wire representation",
+          "reference_type": "ComputationOccurrence",
+          "requiredness": "REQUIRED"
+        },
+        {
+          "cardinality": "SINGLE",
+          "field_name": "branch",
+          "missing_machine_reason": "wire type, cardinality and ACE1 encoding not frozen",
+          "reference_type": "u32",
+          "requiredness": "REQUIRED"
+        }
+      ],
+      "fields_missing": [
+        "loser cancellation binding"
+      ],
+      "prose_alias": null,
+      "related_opcode": "race",
+      "replay_implication": "single winner; loser effects preserved",
+      "schema_status": "REFERENCE_TYPE_ONLY",
+      "source_sections": [
+        "v6 §24.6",
+        "v6 §24.21"
+      ]
+    },
+    {
+      "acceptance_precondition": "pure guard; every evaluation recorded",
+      "blocker": "decision payload AFIDL missing",
+      "conformance_cases": "reference semantics WHILE cases",
+      "event_name": "IterationGuardDecision",
+      "family_position": 19,
+      "fields_known": [
+        {
+          "cardinality": "SINGLE",
+          "field_name": "occurrence",
+          "missing_machine_reason": "ComputationOccurrence key derivation has no wire representation",
+          "reference_type": "ComputationOccurrence",
+          "requiredness": "REQUIRED"
+        },
+        {
+          "cardinality": "SINGLE",
+          "field_name": "iteration",
+          "missing_machine_reason": "wire type, cardinality and ACE1 encoding not frozen",
+          "reference_type": "u64",
+          "requiredness": "REQUIRED"
+        },
+        {
+          "cardinality": "SINGLE",
+          "field_name": "proceed",
+          "missing_machine_reason": "wire type, cardinality and ACE1 encoding not frozen",
+          "reference_type": "bool",
+          "requiredness": "REQUIRED"
+        }
+      ],
+      "fields_missing": [
+        "guard expression snapshot reference"
+      ],
+      "prose_alias": null,
+      "related_opcode": "iterate",
+      "replay_implication": "guard history is part of replay verification",
+      "schema_status": "REFERENCE_TYPE_ONLY",
+      "source_sections": [
+        "v6 §24.6",
+        "v6 §24.21"
+      ]
+    },
+    {
+      "acceptance_precondition": "mandatory recovery closed before next occurrence",
+      "blocker": "decision payload AFIDL missing; event name is the confirmed asymmetric mapping",
+      "conformance_cases": "high-risk computation-retry scenario",
+      "event_name": "RetryDecision",
+      "family_position": 20,
+      "fields_known": [
+        {
+          "cardinality": "SINGLE",
+          "field_name": "occurrence",
+          "missing_machine_reason": "ComputationOccurrence key derivation has no wire representation",
+          "reference_type": "ComputationOccurrence",
+          "requiredness": "REQUIRED"
+        },
+        {
+          "cardinality": "SINGLE",
+          "field_name": "proceed",
+          "missing_machine_reason": "wire type, cardinality and ACE1 encoding not frozen",
+          "reference_type": "bool",
+          "requiredness": "REQUIRED"
+        }
+      ],
+      "fields_missing": [
+        "recovery-closure evidence reference"
+      ],
+      "prose_alias": null,
+      "related_opcode": "retry",
+      "replay_implication": "computation-level retry, not a task-attempt retry",
+      "schema_status": "REFERENCE_TYPE_ONLY",
+      "source_sections": [
+        "v6 §24.6",
+        "v6 §24.21",
+        "P2 §C"
+      ]
+    },
+    {
+      "acceptance_precondition": "internal decision; contiguous attempt ordinals",
+      "blocker": "decision payload AFIDL missing",
+      "conformance_cases": "reference semantics; P6 controller",
+      "event_name": "AttemptRetryDecision",
+      "family_position": 21,
+      "fields_known": [
+        {
+          "cardinality": "SINGLE",
+          "field_name": "occurrence",
+          "missing_machine_reason": "ComputationOccurrence key derivation has no wire representation",
+          "reference_type": "ComputationOccurrence",
+          "requiredness": "REQUIRED"
+        },
+        {
+          "cardinality": "SINGLE",
+          "field_name": "attempt",
+          "missing_machine_reason": "wire type, cardinality and ACE1 encoding not frozen",
+          "reference_type": "u32",
+          "requiredness": "REQUIRED"
+        },
+        {
+          "cardinality": "SINGLE",
+          "field_name": "proceed",
+          "missing_machine_reason": "wire type, cardinality and ACE1 encoding not frozen",
+          "reference_type": "bool",
+          "requiredness": "REQUIRED"
+        }
+      ],
+      "fields_missing": [
+        "attempt budget snapshot reference"
+      ],
+      "prose_alias": null,
+      "related_opcode": "invoke task retry",
+      "replay_implication": "drives attempt scheduling, never workflow retry",
+      "schema_status": "REFERENCE_TYPE_ONLY",
+      "source_sections": [
+        "v6 §24.6",
+        "v6 §24.21"
+      ]
+    },
+    {
+      "acceptance_precondition": "privileged manual resolution with evidence",
+      "blocker": "audit plane (v6 §24.20) not materialized",
+      "conformance_cases": "P8 receipt_recovery",
+      "event_name": "ManualRecoveryResolution",
+      "family_position": 22,
+      "fields_known": [
+        {
+          "cardinality": "SINGLE",
+          "field_name": "occurrence",
+          "missing_machine_reason": "ComputationOccurrence key derivation has no wire representation",
+          "reference_type": "ComputationOccurrence",
+          "requiredness": "REQUIRED"
+        },
+        {
+          "cardinality": "SINGLE",
+          "field_name": "attempt",
+          "missing_machine_reason": "wire type, cardinality and ACE1 encoding not frozen",
+          "reference_type": "u32",
+          "requiredness": "REQUIRED"
+        },
+        {
+          "cardinality": "SINGLE",
+          "field_name": "closed",
+          "missing_machine_reason": "wire type, cardinality and ACE1 encoding not frozen",
+          "reference_type": "bool",
+          "requiredness": "REQUIRED"
+        }
+      ],
+      "fields_missing": [
+        "operator/provenance reference",
+        "audit binding"
+      ],
+      "prose_alias": null,
+      "related_opcode": "manual recovery path",
+      "replay_implication": "closes recovery blocks deterministically",
+      "schema_status": "REFERENCE_TYPE_ONLY",
+      "source_sections": [
+        "v6 §22.12",
+        "P8 §I"
+      ]
+    }
+  ],
+  "naming_aliases": [
+    {
+      "machine_name": "RunPauseRequested",
+      "prose_name": "PauseRequested",
+      "wire_alias_authorized": false
+    },
+    {
+      "machine_name": "RunResumeRequested",
+      "prose_name": "ResumeRequested",
+      "wire_alias_authorized": false
+    },
+    {
+      "machine_name": "RunCancelRequested",
+      "prose_name": "CancelRequested",
+      "wire_alias_authorized": false
+    },
+    {
+      "machine_name": "InvocationPreparationOutcome",
+      "prose_name": "InvocationPreparationResolved",
+      "wire_alias_authorized": false
+    },
+    {
+      "machine_name": "ChildStarted",
+      "prose_name": "ChildExecutionStarted",
+      "wire_alias_authorized": false
+    },
+    {
+      "machine_name": "ChildTerminal",
+      "prose_name": "ChildExecutionTerminal",
+      "wire_alias_authorized": false
+    },
+    {
+      "machine_name": "RetryDecision",
+      "prose_name": "ComputationRetryDecision",
+      "wire_alias_authorized": false
+    }
+  ],
+  "proposed_family": "agentflow.runtime.journal@1",
+  "schema": "agentflow.internal.runtime-plan-journal-drafts/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ]
+}

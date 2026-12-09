@@ -1,0 +1,388 @@
+{
+  "case_count": 21,
+  "oracle_cases": [
+    {
+      "assertion": "STATIC",
+      "blocker": "plan payload layout is still an implementation DRAFT",
+      "case_id": "OC-PLAN-STATIC-01",
+      "contract_draft_id": "PLAN-DRAFT-PLAN-CORE-DIGEST",
+      "expected_assertion": "DigestDomain::PlanCore registry name == 'plan-core'",
+      "freeze_eligibility": "BLOCKED",
+      "has_expected_bytes": false,
+      "input_description": "domain registry membership query for plan-core",
+      "input_schema_version": "hash-v1/1",
+      "proposed_family": "agentflow.runtime.plan@1",
+      "provenance": "FROZEN_CORPUS_REUSE",
+      "reviewer_status": "INDEPENDENT_DRAFT",
+      "source_sections": [
+        "v6 §24.1",
+        "spec/tables/hash-domains.json"
+      ]
+    },
+    {
+      "assertion": "STATIC",
+      "blocker": "lock-graph payload layout is still an implementation DRAFT",
+      "case_id": "OC-PLAN-STATIC-02",
+      "contract_draft_id": "PLAN-DRAFT-LOCK-GRAPH-DIGEST",
+      "expected_assertion": "DigestDomain::LockGraph registry name == 'lock-graph'",
+      "freeze_eligibility": "BLOCKED",
+      "has_expected_bytes": false,
+      "input_description": "domain registry membership query for lock-graph",
+      "input_schema_version": "hash-v1/1",
+      "proposed_family": "agentflow.runtime.plan@1",
+      "provenance": "FROZEN_CORPUS_REUSE",
+      "reviewer_status": "INDEPENDENT_DRAFT",
+      "source_sections": [
+        "v6 §24.1",
+        "spec/tables/hash-domains.json"
+      ]
+    },
+    {
+      "assertion": "STATIC",
+      "blocker": "edition tags must be replaced by a normative payload freeze",
+      "case_id": "OC-PLAN-STATIC-03",
+      "contract_draft_id": "PLAN-DRAFT-SEMANTIC-INPUTS",
+      "expected_assertion": "plan/lockgraph edition tags are distinct and version-suffixed",
+      "freeze_eligibility": "BLOCKED",
+      "has_expected_bytes": false,
+      "input_description": "edition tag constants emitted by the payload builder",
+      "input_schema_version": "af-compiler/plan-core-payload@1",
+      "proposed_family": "agentflow.runtime.plan@1",
+      "provenance": "NORMATIVE_DERIVATION",
+      "reviewer_status": "INDEPENDENT_DRAFT",
+      "source_sections": [
+        "P3 §C",
+        "P11 §5.3"
+      ]
+    },
+    {
+      "assertion": "STATIC",
+      "blocker": "each blocker needs its own authorized artifact phase",
+      "case_id": "OC-PLAN-STATIC-04",
+      "contract_draft_id": "PLAN-DRAFT-PUBLICATION-CONSTRAINTS",
+      "expected_assertion": "publishable() always returns the three named blockers",
+      "freeze_eligibility": "ELIGIBLE_WHEN_DEPENDENCY_LANDS",
+      "has_expected_bytes": false,
+      "input_description": "the three P3 PublishBlocker identifiers",
+      "input_schema_version": "af-compiler/plan",
+      "proposed_family": "agentflow.runtime.plan@1",
+      "provenance": "NORMATIVE_DERIVATION",
+      "reviewer_status": "INDEPENDENT_DRAFT",
+      "source_sections": [
+        "v6 §25.8",
+        "P3 §E"
+      ]
+    },
+    {
+      "assertion": "STATIC",
+      "blocker": "field types/cardinality lack a wire AFIDL",
+      "case_id": "OC-JRN-STATIC-01",
+      "contract_draft_id": "JOURNAL-DRAFT-ENVELOPE",
+      "expected_assertion": "exactly 15 fields in the normative order; struct matches one-to-one",
+      "freeze_eligibility": "BLOCKED",
+      "has_expected_bytes": false,
+      "input_description": "the v6 §22.5 envelope field list",
+      "input_schema_version": "runtime-journal-drafts/1-draft",
+      "proposed_family": "agentflow.runtime.journal@1",
+      "provenance": "NORMATIVE_DERIVATION",
+      "reviewer_status": "INDEPENDENT_DRAFT",
+      "source_sections": [
+        "v6 §22.5",
+        "P11 §6"
+      ]
+    },
+    {
+      "assertion": "STATIC",
+      "blocker": "payload shapes are reference-only",
+      "case_id": "OC-JRN-STATIC-02",
+      "contract_draft_id": "JOURNAL-DRAFT-EVENT-PAYLOADS",
+      "expected_assertion": "exactly 22 machine event names; a 23rd is impossible",
+      "freeze_eligibility": "BLOCKED",
+      "has_expected_bytes": false,
+      "input_description": "the frozen JOURNAL_EVENT_FAMILY constant",
+      "input_schema_version": "runtime-journal-drafts/1-draft",
+      "proposed_family": "agentflow.runtime.journal@1",
+      "provenance": "FROZEN_CORPUS_REUSE",
+      "reviewer_status": "INDEPENDENT_DRAFT",
+      "source_sections": [
+        "v6 §22.5",
+        "v6 §24.5"
+      ]
+    },
+    {
+      "assertion": "STATIC",
+      "blocker": "prose reconciliation needs normative retrieval",
+      "case_id": "OC-JRN-STATIC-03",
+      "contract_draft_id": "JOURNAL-DRAFT-NAMING",
+      "expected_assertion": "seven aliases map to frozen names with no wire alias authorization",
+      "freeze_eligibility": "BLOCKED",
+      "has_expected_bytes": false,
+      "input_description": "the seven NAMING-1 prose/machine pairs",
+      "input_schema_version": "runtime-journal-drafts/1-draft",
+      "proposed_family": "agentflow.runtime.journal@1",
+      "provenance": "NORMATIVE_DERIVATION",
+      "reviewer_status": "INDEPENDENT_DRAFT",
+      "source_sections": [
+        "v6 §24.5",
+        "P2 §C",
+        "P11 §7.2"
+      ]
+    },
+    {
+      "assertion": "NEGATIVE",
+      "blocker": "negative case structure only; runtime wire rejection unbuilt",
+      "case_id": "OC-JRN-NEG-01",
+      "contract_draft_id": "JOURNAL-DRAFT-EVENT-PAYLOADS",
+      "expected_assertion": "DCV-008 EventClosureDrift",
+      "freeze_eligibility": "BLOCKED",
+      "has_expected_bytes": false,
+      "input_description": "a candidate 23rd event name injected into the closure",
+      "input_schema_version": "runtime-journal-drafts/1-draft",
+      "proposed_family": "agentflow.runtime.journal@1",
+      "provenance": "NORMATIVE_DERIVATION",
+      "reviewer_status": "INDEPENDENT_DRAFT",
+      "source_sections": [
+        "v6 §24.5",
+        "P11 §7.3"
+      ]
+    },
+    {
+      "assertion": "NEGATIVE",
+      "blocker": "mapping is not an alias grant",
+      "case_id": "OC-JRN-NEG-02",
+      "contract_draft_id": "JOURNAL-DRAFT-NAMING",
+      "expected_assertion": "DCV-009 UnauthorizedWireAlias",
+      "freeze_eligibility": "BLOCKED",
+      "has_expected_bytes": false,
+      "input_description": "a prose alias presented as a wire event",
+      "input_schema_version": "runtime-journal-drafts/1-draft",
+      "proposed_family": "agentflow.runtime.journal@1",
+      "provenance": "NORMATIVE_DERIVATION",
+      "reviewer_status": "INDEPENDENT_DRAFT",
+      "source_sections": [
+        "P11 §7.2"
+      ]
+    },
+    {
+      "assertion": "NEGATIVE",
+      "blocker": "durable ingress wire schema missing",
+      "case_id": "OC-JRN-NEG-03",
+      "contract_draft_id": "JOURNAL-DRAFT-CANDIDATE",
+      "expected_assertion": "DCV-012 CandidateForgery for each canonical-only field",
+      "freeze_eligibility": "BLOCKED",
+      "has_expected_bytes": false,
+      "input_description": "a candidate carrying event_id/journal_seq/committed_at",
+      "input_schema_version": "runtime-journal-drafts/1-draft",
+      "proposed_family": "agentflow.runtime.journal@1",
+      "provenance": "NORMATIVE_DERIVATION",
+      "reviewer_status": "INDEPENDENT_DRAFT",
+      "source_sections": [
+        "v6 §24.5",
+        "P11 §6.2"
+      ]
+    },
+    {
+      "assertion": "NEGATIVE",
+      "blocker": "formal field numbering still required",
+      "case_id": "OC-JRN-NEG-04",
+      "contract_draft_id": "JOURNAL-DRAFT-ENVELOPE",
+      "expected_assertion": "parse rejection (deny_unknown_fields) -> DCV-001",
+      "freeze_eligibility": "BLOCKED",
+      "has_expected_bytes": false,
+      "input_description": "an envelope with an undeclared durable field",
+      "input_schema_version": "runtime-journal-drafts/1-draft",
+      "proposed_family": "agentflow.runtime.journal@1",
+      "provenance": "NORMATIVE_DERIVATION",
+      "reviewer_status": "INDEPENDENT_DRAFT",
+      "source_sections": [
+        "v6 §22.7",
+        "P11 §8.1"
+      ]
+    },
+    {
+      "assertion": "NEGATIVE",
+      "blocker": "identity wire encoding missing",
+      "case_id": "OC-JRN-NEG-05",
+      "contract_draft_id": "JOURNAL-DRAFT-ENVELOPE",
+      "expected_assertion": "DCV-013 IdentityConflation",
+      "freeze_eligibility": "BLOCKED",
+      "has_expected_bytes": false,
+      "input_description": "an envelope assigning two fields the same identity role",
+      "input_schema_version": "runtime-journal-drafts/1-draft",
+      "proposed_family": "agentflow.runtime.journal@1",
+      "provenance": "NORMATIVE_DERIVATION",
+      "reviewer_status": "INDEPENDENT_DRAFT",
+      "source_sections": [
+        "v6 §24.5",
+        "P11 §6.1"
+      ]
+    },
+    {
+      "assertion": "NEGATIVE",
+      "blocker": "ACK remains outbox bookkeeping",
+      "case_id": "OC-JRN-NEG-06",
+      "contract_draft_id": "JOURNAL-DRAFT-EVENT-PAYLOADS",
+      "expected_assertion": "name outside the 22 closure -> DCV-008",
+      "freeze_eligibility": "BLOCKED",
+      "has_expected_bytes": false,
+      "input_description": "a Command ACK/heartbeat/progress marker as a journal event",
+      "input_schema_version": "runtime-journal-drafts/1-draft",
+      "proposed_family": "agentflow.runtime.journal@1",
+      "provenance": "NORMATIVE_DERIVATION",
+      "reviewer_status": "INDEPENDENT_DRAFT",
+      "source_sections": [
+        "v6 §22.5",
+        "P11 §7.3"
+      ]
+    },
+    {
+      "assertion": "NEGATIVE",
+      "blocker": "inclusion list must be normatively frozen first",
+      "case_id": "OC-PLAN-NEG-01",
+      "contract_draft_id": "PLAN-DRAFT-SEMANTIC-INPUTS",
+      "expected_assertion": "DCV-014 NonSemanticPlanInput",
+      "freeze_eligibility": "BLOCKED",
+      "has_expected_bytes": false,
+      "input_description": "a SourceMap/build-report field injected into digest inputs",
+      "input_schema_version": "af-compiler/plan-core-payload@1",
+      "proposed_family": "agentflow.runtime.plan@1",
+      "provenance": "NORMATIVE_DERIVATION",
+      "reviewer_status": "INDEPENDENT_DRAFT",
+      "source_sections": [
+        "P11 §5.2"
+      ]
+    },
+    {
+      "assertion": "NEGATIVE",
+      "blocker": "plan physical-field exclusion must be encoded in the AFIDL",
+      "case_id": "OC-PLAN-NEG-02",
+      "contract_draft_id": "PLAN-DRAFT-PLAN-CORE",
+      "expected_assertion": "DCV-014 NonSemanticPlanInput",
+      "freeze_eligibility": "BLOCKED",
+      "has_expected_bytes": false,
+      "input_description": "a worker/region/credential field injected into PlanCore",
+      "input_schema_version": "af-compiler/plan",
+      "proposed_family": "agentflow.runtime.plan@1",
+      "provenance": "NORMATIVE_DERIVATION",
+      "reviewer_status": "INDEPENDENT_DRAFT",
+      "source_sections": [
+        "v6 §24.3",
+        "P11 §5.2"
+      ]
+    },
+    {
+      "assertion": "INVARIANT",
+      "blocker": "identity derivations not frozen",
+      "case_id": "OC-JRN-INV-01",
+      "contract_draft_id": "JOURNAL-DRAFT-ENVELOPE",
+      "expected_assertion": "EventId != EventKey != JournalSeq as distinct fields/roles",
+      "freeze_eligibility": "BLOCKED",
+      "has_expected_bytes": false,
+      "input_description": "identity role assignment across the 15 fields",
+      "input_schema_version": "runtime-journal-drafts/1-draft",
+      "proposed_family": "agentflow.runtime.journal@1",
+      "provenance": "NORMATIVE_DERIVATION",
+      "reviewer_status": "INDEPENDENT_DRAFT",
+      "source_sections": [
+        "v6 §24.5",
+        "P11 §6.1"
+      ]
+    },
+    {
+      "assertion": "INVARIANT",
+      "blocker": "decision payload AFIDL missing",
+      "case_id": "OC-JRN-INV-02",
+      "contract_draft_id": "JOURNAL-DRAFT-EVENT-PAYLOADS",
+      "expected_assertion": "DECISION_EVENT_MAP maps all five concepts onto family events",
+      "freeze_eligibility": "BLOCKED",
+      "has_expected_bytes": false,
+      "input_description": "the five internal decisions and their event names",
+      "input_schema_version": "runtime-journal-drafts/1-draft",
+      "proposed_family": "agentflow.runtime.journal@1",
+      "provenance": "FROZEN_CORPUS_REUSE",
+      "reviewer_status": "INDEPENDENT_DRAFT",
+      "source_sections": [
+        "v6 §24.6",
+        "v6 §24.21"
+      ]
+    },
+    {
+      "assertion": "INVARIANT",
+      "blocker": "candidate ingress AFIDL missing",
+      "case_id": "OC-JRN-INV-03",
+      "contract_draft_id": "JOURNAL-DRAFT-CANDIDATE",
+      "expected_assertion": "all four canonical-only fields are acceptance-assigned",
+      "freeze_eligibility": "BLOCKED",
+      "has_expected_bytes": false,
+      "input_description": "candidate vs canonical field authority split",
+      "input_schema_version": "runtime-journal-drafts/1-draft",
+      "proposed_family": "agentflow.runtime.journal@1",
+      "provenance": "NORMATIVE_DERIVATION",
+      "reviewer_status": "INDEPENDENT_DRAFT",
+      "source_sections": [
+        "v6 §24.5",
+        "v6 §24.6"
+      ]
+    },
+    {
+      "assertion": "INVARIANT",
+      "blocker": "closure wire layout still DRAFT",
+      "case_id": "OC-PLAN-INV-01",
+      "contract_draft_id": "PLAN-DRAFT-DEPENDENCY-CLOSURE",
+      "expected_assertion": "no unresolved latest reference can enter a plan",
+      "freeze_eligibility": "ELIGIBLE_WHEN_DEPENDENCY_LANDS",
+      "has_expected_bytes": false,
+      "input_description": "pinned semantic dependencies under a mutable latest pointer",
+      "input_schema_version": "af-compiler/plan",
+      "proposed_family": "agentflow.runtime.plan@1",
+      "provenance": "FROZEN_CORPUS_REUSE",
+      "reviewer_status": "INDEPENDENT_DRAFT",
+      "source_sections": [
+        "v6 §24.2",
+        "P3 §D"
+      ]
+    },
+    {
+      "assertion": "EXACT_DRAFT",
+      "blocker": "canonical journal payload bytes are not defined; no digest golden",
+      "case_id": "OC-JRN-EXACT-01",
+      "contract_draft_id": "JOURNAL-DRAFT-ENVELOPE",
+      "expected_assertion": "formula SHA256(AF\\0domain\\0payload) with domain separation",
+      "freeze_eligibility": "BLOCKED",
+      "has_expected_bytes": false,
+      "input_description": "HashV1 preimage formula over a journal-event-payload placeholder",
+      "input_schema_version": "hash-v1/1",
+      "proposed_family": "agentflow.runtime.journal@1",
+      "provenance": "FROZEN_CORPUS_REUSE",
+      "reviewer_status": "INDEPENDENT_DRAFT",
+      "source_sections": [
+        "v6 §24.1",
+        "spec/conformance/digest/hash-v1-golden.json"
+      ]
+    },
+    {
+      "assertion": "EXACT_DRAFT",
+      "blocker": "payload freeze needed before per-object expected values",
+      "case_id": "OC-PLAN-EXACT-01",
+      "contract_draft_id": "PLAN-DRAFT-PLAN-CORE-DIGEST",
+      "expected_assertion": "same payload under different domains yields different digests",
+      "freeze_eligibility": "BLOCKED",
+      "has_expected_bytes": false,
+      "input_description": "domain separation between plan-core and lock-graph",
+      "input_schema_version": "hash-v1/1",
+      "proposed_family": "agentflow.runtime.plan@1",
+      "provenance": "FROZEN_CORPUS_REUSE",
+      "reviewer_status": "INDEPENDENT_DRAFT",
+      "source_sections": [
+        "v6 §24.1",
+        "spec/conformance/digest/domain-separation.json"
+      ]
+    }
+  ],
+  "schema": "agentflow.internal.runtime-oracle-drafts/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ]
+}

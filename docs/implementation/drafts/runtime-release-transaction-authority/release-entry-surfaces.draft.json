@@ -1,0 +1,75 @@
+{
+  "entries": [
+    {
+      "disposition": "SINGLE_SWAP_MODEL_VERIFIED",
+      "publication": "single aggregate swap",
+      "symbol": "ProtectedAppendState::commit",
+      "visibility": "pub"
+    },
+    {
+      "disposition": "SINGLE_SWAP_MODEL_VERIFIED",
+      "publication": "delegates to ProtectedAppendState",
+      "symbol": "ProtectedAppendTransactionCoordinator::commit",
+      "visibility": "pub"
+    },
+    {
+      "disposition": "RESTRICTED_SUCCESS_PARTIAL",
+      "publication": "compat shim -> transient aggregate -> two external owners",
+      "symbol": "PermitConsumptionLedger::consume_and_append",
+      "visibility": "pub"
+    },
+    {
+      "disposition": "RESTRICTED_SUCCESS_PARTIAL",
+      "publication": "via consume_and_append shim",
+      "symbol": "AuditRecorder::pre_action_durable_permitted",
+      "visibility": "pub"
+    },
+    {
+      "disposition": "RESTRICTED_SUCCESS_PARTIAL",
+      "publication": "via consume_and_append shim",
+      "symbol": "repair::append_correction_authorized",
+      "visibility": "pub"
+    },
+    {
+      "disposition": "RESTRICTED_SUCCESS_PARTIAL",
+      "publication": "compatibility shim, not a release-visible symbol",
+      "symbol": "publish_protected_append",
+      "visibility": "pub(crate)"
+    },
+    {
+      "disposition": "SINGLE_SWAP_MODEL_VERIFIED",
+      "publication": "single self clone-and-swap",
+      "symbol": "RepairTransactionLedger::commit",
+      "visibility": "pub"
+    },
+    {
+      "disposition": "NOT_RELEASE_REACHABLE",
+      "publication": "candidate-only at every call site",
+      "symbol": "AuditStream::append_protected",
+      "visibility": "pub(crate)"
+    }
+  ],
+  "entry_count": 17,
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive LIV-001..036 and PBV-022; TIV/PCV/PBV/TBV and all earlier families retained and never renumbered; the historical two-&mut append entry is retained as a restricted-success compatibility shim, not removed",
+    "directory": "docs/implementation/drafts/runtime-transaction-integrity-recovery",
+    "draft_version": "P31 release transaction authority closure over P30 transaction integrity",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P30",
+    "security_rationale": "one formal state publication on the aggregate path; protected facts cannot witness without a capability domain through any entry; stale authority cannot cross the final commit fence",
+    "semantic_difference": "a single ProtectedAppendState aggregate replaces the two-reference writeback on the primary path; witness issuance is unified behind one fail-closed guard; a final current-revision fence runs immediately before the working-set swap",
+    "test_reference": "release_p31_surface / witness cf11 cf12 / authority_revision / p31_matrix"
+  },
+  "ratified": false,
+  "schema": "agentflow.internal.release-transaction-authority/1-draft",
+  "single_aggregate_owner": "ProtectedAppendState (stream, ledger, both indexes)",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Release-reachable protected entry surface inventory",
+  "unexplained_protected_success_entries": 0
+}

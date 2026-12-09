@@ -1,0 +1,28 @@
+{
+  "actual_test": "GL-01..GL-16/E-01/E-02",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "business_generations_still_reclaimable": true,
+    "genesis_only_root_reclaimable": false,
+    "plan_time_guard": "guard_plan_for_genesis strips the proof from eligible paths",
+    "raw_p37_plan_exposes_gap": true,
+    "retention_root": "generations/gen-1.snap",
+    "reused_p37_engine": true,
+    "second_gc_engine_built": false,
+    "stale_plan_rejection": "HRV-011",
+    "unlink_time_guard": "assert_genesis_unlink_safe refuses gen-1 (GHV-029)"
+  },
+  "evidence_level": "LOCAL_GC_SAFE_GENESIS_REPLAY_VERIFIED",
+  "evidence_type": "RUNTIME",
+  "previous_draft": null,
+  "projection": "gc-retention-roots",
+  "residual_blocker": "none-within-local-cooperative-scope",
+  "source_rule": "INV-P42-05 the unique genesis proof is never reclaimed",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

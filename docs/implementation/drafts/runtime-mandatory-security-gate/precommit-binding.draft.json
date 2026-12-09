@@ -1,0 +1,39 @@
+{
+  "commitment_chain": [
+    "PreCommitActionBinding",
+    "length-prefixed frame commitment",
+    "bound idempotency key",
+    "audit record digest (P18 framing unchanged)",
+    "model commit fact",
+    "bound AuditCommitWitness",
+    "mandatory admission"
+  ],
+  "post_commit_rebinding": {
+    "other_action": "MGV-007",
+    "other_intent": "MGV-007",
+    "other_revision": "MGV-007",
+    "other_run_epoch": "MGV-007",
+    "staged_as_committed": "MGV-008",
+    "unbound_record_witness": "MGV-007"
+  },
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "legacy request_start/pre_action_durable removed; callers migrated to permit APIs",
+    "directory": "docs/implementation/drafts/runtime-audit-proof-binding",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P20",
+    "relationship": "P21 closes legacy bypasses and adds pre-commit binding; P20 projections remain byte-pinned",
+    "security_rationale": "single release-reachable admission boundary with sealed permits",
+    "semantic_difference": "mandatory permit-gated admission replaces free-form start entries"
+  },
+  "ratified": false,
+  "schema": "agentflow.internal.mandatory-security-gate/1-draft",
+  "schema_draft_version": "agentflow.internal.precommit-action-binding/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Pre-commit action evidence binding"
+}

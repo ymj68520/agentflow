@@ -1,0 +1,2379 @@
+{
+  "schema": "agentflow.internal.release-transaction-authority-oracle/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "generator_implementation": "release-transaction-authority-oracle.py",
+  "generator_version": "python3-stdlib/1",
+  "case_count": 144,
+  "group_targets": {
+    "A": 14,
+    "B": 14,
+    "C": 16,
+    "D": 16,
+    "E": 16,
+    "F": 14,
+    "G": 14,
+    "H": 12,
+    "I": 14,
+    "J": 14
+  },
+  "tamper_negative_coverage": {
+    "expected_code_tampered": [
+      "C-stage_publish_model_state",
+      "D-legacy_issuer_guards_protected_fact"
+    ],
+    "provenance_replaced": [
+      "J-conformance_frozen_zero_and_blocked"
+    ],
+    "golden_frozen_impersonation": [
+      "J-conformance_frozen_zero_and_blocked"
+    ],
+    "two_state_writeback_claimed_single_commit": [
+      "B-no_two_deref_assignments_on_aggregate_path",
+      "B-legacy_shim_not_claimed_single_aggregate"
+    ],
+    "legacy_witness_bypasses_domain": [
+      "D-legacy_issuer_guards_protected_fact",
+      "D-protected_index_survives_domain_removal"
+    ],
+    "domainless_fact_judged_valid": [
+      "D-protected_issuer_requires_domain",
+      "D-fact_without_domain_rejected"
+    ],
+    "stale_revision_judged_fresh": [
+      "E-registry_advanced_after_prepare",
+      "E-validate_publish_window_change"
+    ],
+    "foreign_registry_accepted": [
+      "E-foreign_registry_revision",
+      "E-foreign_handle_resolution"
+    ],
+    "ack_lost_judged_not_applied": [
+      "G-ack_lost_not_not_applied",
+      "F-ack_lost_redelivery_keeps_sequence"
+    ],
+    "recovery_missing_judged_not_committed": [
+      "G-recovery_required_on_missing_plane",
+      "G-lineage_broken_code"
+    ],
+    "in_memory_store_judged_durable": [
+      "H-in_memory_masquerades_durable",
+      "I-durable_overclaim_rejected"
+    ],
+    "release_readiness_illegally_opened": [
+      "J-conformance_frozen_zero_and_blocked",
+      "I-admission_verdict_stays_partial"
+    ]
+  },
+  "freeze_eligibility_default": "BLOCKED",
+  "cases": [
+    {
+      "case_id": "A-01",
+      "experiment": "A",
+      "title": "ProtectedAppendState owns stream, ledger and indexes",
+      "input": {
+        "check": "aggregate_is_named_single_owner"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-02",
+      "experiment": "A",
+      "title": "coordinator commits through the aggregate swap",
+      "input": {
+        "check": "coordinator_delegates_to_aggregate"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-03",
+      "experiment": "A",
+      "title": "two-ref entry routes through the transient aggregate",
+      "input": {
+        "check": "legacy_consume_and_append_is_compat_shim"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-04",
+      "experiment": "A",
+      "title": "pre-action recorder cannot bypass the boundary",
+      "input": {
+        "check": "recorder_uses_shared_aggregate_algorithm"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-05",
+      "experiment": "A",
+      "title": "correction cannot bypass the boundary",
+      "input": {
+        "check": "correction_uses_shared_aggregate_algorithm"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-06",
+      "experiment": "A",
+      "title": "AuditStream::append_protected remains pub(crate)",
+      "input": {
+        "check": "mechanical_append_stays_crate_internal"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-07",
+      "experiment": "A",
+      "title": "general append cannot mint a protected record",
+      "input": {
+        "check": "general_append_rejects_protected_category"
+      },
+      "expected": {
+        "expected_code": "TBV-018"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-08",
+      "experiment": "A",
+      "title": "RepairTransactionLedger keeps clone-and-swap ownership",
+      "input": {
+        "check": "repair_keeps_single_aggregate_swap"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-09",
+      "experiment": "A",
+      "title": "authority-issued permit constructors stay pub(crate)",
+      "input": {
+        "check": "no_new_pub_constructor_for_sealed_permit"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-10",
+      "experiment": "A",
+      "title": "one run_protected_append algorithm backs every entry",
+      "input": {
+        "check": "all_protected_entries_share_one_driver"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-11",
+      "experiment": "A",
+      "title": "every protected success entry is dispositioned",
+      "input": {
+        "check": "entry_inventory_leaves_no_unexplained_success"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-12",
+      "experiment": "A",
+      "title": "test handle provenance cannot elevate",
+      "input": {
+        "check": "test_only_handle_cannot_become_authority_issued"
+      },
+      "expected": {
+        "expected_code": "PCV-001"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-13",
+      "experiment": "A",
+      "title": "run_protected_append is invisible to release crates",
+      "input": {
+        "check": "external_crate_cannot_name_internal_driver"
+      },
+      "expected": {
+        "expected_code": "E0603"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-14",
+      "experiment": "A",
+      "title": "96 denied compile probes guard the private surface",
+      "input": {
+        "check": "release_probe_denied_surface_grows_to_96"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-01",
+      "experiment": "B",
+      "title": "one self.clone precedes the single assignment",
+      "input": {
+        "check": "aggregate_clones_once_before_swap"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-02",
+      "experiment": "B",
+      "title": "*state = ProtectedAppendState is one publication",
+      "input": {
+        "check": "single_swap_publishes_stream_and_ledger"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-03",
+      "experiment": "B",
+      "title": "coordinator path has no split two-write tail",
+      "input": {
+        "check": "no_two_deref_assignments_on_aggregate_path"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-04",
+      "experiment": "B",
+      "title": "legacy split runs after the aggregate commit",
+      "input": {
+        "check": "legacy_shim_materialization_is_fault_free"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-05",
+      "experiment": "B",
+      "title": "shim documents Result::Err-only atomicity",
+      "input": {
+        "check": "legacy_shim_not_claimed_single_aggregate"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-06",
+      "experiment": "B",
+      "title": "no Drop/catch_unwind; panic safety honestly UNVERIFIED",
+      "input": {
+        "check": "panic_unwind_atomicity_marked_unverified"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-07",
+      "experiment": "B",
+      "title": "pre-swap publication rejection vocabulary",
+      "input": {
+        "check": "publication_rejected_code"
+      },
+      "expected": {
+        "expected_code": "TIV-004"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-08",
+      "experiment": "B",
+      "title": "aggregate candidate validation vocabulary",
+      "input": {
+        "check": "candidate_validation_code"
+      },
+      "expected": {
+        "expected_code": "TIV-003"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-09",
+      "experiment": "B",
+      "title": "LIV-001 names the split-owner condition",
+      "input": {
+        "check": "split_owner_publication_liv"
+      },
+      "expected": {
+        "expected_code": "LIV-001"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-10",
+      "experiment": "B",
+      "title": "LIV-008 names a multiple-publication violation",
+      "input": {
+        "check": "single_publication_boundary_liv"
+      },
+      "expected": {
+        "expected_code": "LIV-008"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-11",
+      "experiment": "B",
+      "title": "permit and idempotency indexes are ledger fields",
+      "input": {
+        "check": "indexes_live_inside_the_aggregate"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-12",
+      "experiment": "B",
+      "title": "both use one owner, one clone, one swap",
+      "input": {
+        "check": "repair_and_append_share_ownership_principle"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-13",
+      "experiment": "B",
+      "title": "LIV-007 names a non-linear candidate swap",
+      "input": {
+        "check": "candidate_swap_linearity_liv"
+      },
+      "expected": {
+        "expected_code": "LIV-007"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-14",
+      "experiment": "B",
+      "title": "LIV-005 names aggregate corruption",
+      "input": {
+        "check": "aggregate_state_corruption_liv"
+      },
+      "expected": {
+        "expected_code": "LIV-005"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-01",
+      "experiment": "C",
+      "title": "VALIDATE_REQUEST fault rejects before state",
+      "input": {
+        "check": "stage_validate_request"
+      },
+      "expected": {
+        "expected_code": "TIV-003"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-02",
+      "experiment": "C",
+      "title": "RESOLVE_AUTHORITY fault rejects before state",
+      "input": {
+        "check": "stage_resolve_authority"
+      },
+      "expected": {
+        "expected_code": "TIV-003"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-03",
+      "experiment": "C",
+      "title": "VERIFY_PERMIT fault rejects before state",
+      "input": {
+        "check": "stage_verify_permit"
+      },
+      "expected": {
+        "expected_code": "TIV-003"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-04",
+      "experiment": "C",
+      "title": "PREPARE_CANDIDATE fault leaves formal state untouched",
+      "input": {
+        "check": "stage_prepare_candidate"
+      },
+      "expected": {
+        "expected_code": "TIV-004"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-05",
+      "experiment": "C",
+      "title": "RECORD_CONSUMPTION fault leaves zero mutation",
+      "input": {
+        "check": "stage_record_consumption"
+      },
+      "expected": {
+        "expected_code": "TIV-004"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-06",
+      "experiment": "C",
+      "title": "APPEND_RECORD fault simulates head CAS conflict",
+      "input": {
+        "check": "stage_append_record"
+      },
+      "expected": {
+        "expected_code": "TIV-005"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-07",
+      "experiment": "C",
+      "title": "PUBLISH_MODEL_STATE fault prevents the swap",
+      "input": {
+        "check": "stage_publish_model_state"
+      },
+      "expected": {
+        "expected_code": "TIV-004"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-08",
+      "experiment": "C",
+      "title": "every pre-publication fault leaves both planes unchanged",
+      "input": {
+        "check": "pre_publication_zero_mutation"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-09",
+      "experiment": "C",
+      "title": "RETURN_ACK withholds ACK but retains the committed fact",
+      "input": {
+        "check": "return_ack_keeps_commit"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-10",
+      "experiment": "C",
+      "title": "consumption observable without append rejected",
+      "input": {
+        "check": "consumption_without_append_code"
+      },
+      "expected": {
+        "expected_code": "TIV-001"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-11",
+      "experiment": "C",
+      "title": "append without consumption index rejected",
+      "input": {
+        "check": "append_without_consumption_index_code"
+      },
+      "expected": {
+        "expected_code": "TIV-002"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-12",
+      "experiment": "C",
+      "title": "head CAS conflict vocabulary",
+      "input": {
+        "check": "head_cas_conflict_code"
+      },
+      "expected": {
+        "expected_code": "TIV-005"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-13",
+      "experiment": "C",
+      "title": "permit across transaction identity rejected",
+      "input": {
+        "check": "permit_reuse_across_transaction"
+      },
+      "expected": {
+        "expected_code": "TIV-007"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-14",
+      "experiment": "C",
+      "title": "permit across record material rejected",
+      "input": {
+        "check": "permit_reuse_across_record"
+      },
+      "expected": {
+        "expected_code": "TIV-006"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-15",
+      "experiment": "C",
+      "title": "append working set corruption vocabulary",
+      "input": {
+        "check": "working_set_corruption_code"
+      },
+      "expected": {
+        "expected_code": "TIV-008"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-16",
+      "experiment": "C",
+      "title": "consumption, record and indexes agree before swap",
+      "input": {
+        "check": "complete_candidate_cross_plane_check"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-01",
+      "experiment": "D",
+      "title": "issue_test_witness rejects a domainless protected fact",
+      "input": {
+        "check": "legacy_issuer_guards_protected_fact"
+      },
+      "expected": {
+        "expected_code": "PBV-022"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-02",
+      "experiment": "D",
+      "title": "issue_protected_test_witness domain vocabulary",
+      "input": {
+        "check": "protected_issuer_requires_domain"
+      },
+      "expected": {
+        "expected_code": "TIV-013"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-03",
+      "experiment": "D",
+      "title": "domain present: legacy issuer keeps historical capability",
+      "input": {
+        "check": "healthy_protected_fact_still_witnessable"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-04",
+      "experiment": "D",
+      "title": "non-protected facts are absent from protected_index",
+      "input": {
+        "check": "general_fact_uses_general_path"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-05",
+      "experiment": "D",
+      "title": "commit fact without domain rejected at commit",
+      "input": {
+        "check": "fact_without_domain_rejected"
+      },
+      "expected": {
+        "expected_code": "TIV-009"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-06",
+      "experiment": "D",
+      "title": "protected index pointing at missing fact rejected",
+      "input": {
+        "check": "protected_index_foreign_fact"
+      },
+      "expected": {
+        "expected_code": "TIV-012"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-07",
+      "experiment": "D",
+      "title": "domain/fact generation mismatch vocabulary",
+      "input": {
+        "check": "domain_generation_mismatch"
+      },
+      "expected": {
+        "expected_code": "TIV-011"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-08",
+      "experiment": "D",
+      "title": "bound witness binding mismatch vocabulary",
+      "input": {
+        "check": "binding_incomplete_rejected"
+      },
+      "expected": {
+        "expected_code": "MGV-007"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-09",
+      "experiment": "D",
+      "title": "witness reused across transactions rejected",
+      "input": {
+        "check": "cross_transaction_witness_rejected"
+      },
+      "expected": {
+        "expected_code": "LIV-013"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-10",
+      "experiment": "D",
+      "title": "one fact cannot back another action's witness",
+      "input": {
+        "check": "cross_action_witness_rejected"
+      },
+      "expected": {
+        "expected_code": "MGV-007"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-11",
+      "experiment": "D",
+      "title": "TEST_ONLY witness cannot reach production",
+      "input": {
+        "check": "test_only_fails_production_gate"
+      },
+      "expected": {
+        "expected_code": "PBV-013"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-12",
+      "experiment": "D",
+      "title": "production_durable_witness always errors",
+      "input": {
+        "check": "production_durable_constructor_absent"
+      },
+      "expected": {
+        "expected_code": "PBV-013"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-13",
+      "experiment": "D",
+      "title": "mandatory gate blocks admission without a witness",
+      "input": {
+        "check": "no_admission_without_guarded_witness"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-14",
+      "experiment": "D",
+      "title": "a rejected issuance never starts the action",
+      "input": {
+        "check": "witness_failure_grows_no_admission"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-15",
+      "experiment": "D",
+      "title": "the unified guard still fires after domain corruption",
+      "input": {
+        "check": "protected_index_survives_domain_removal"
+      },
+      "expected": {
+        "expected_code": "PBV-022"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-16",
+      "experiment": "D",
+      "title": "LIV-009 names the legacy protected-witness entry",
+      "input": {
+        "check": "liv_witness_guard_family"
+      },
+      "expected": {
+        "expected_code": "LIV-009"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-01",
+      "experiment": "E",
+      "title": "stale CurrentAuthorityRevision at the fence",
+      "input": {
+        "check": "registry_advanced_after_prepare"
+      },
+      "expected": {
+        "expected_code": "TIV-017"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-02",
+      "experiment": "E",
+      "title": "revoked grant cannot commit",
+      "input": {
+        "check": "grant_revoked_after_prepare"
+      },
+      "expected": {
+        "expected_code": "TIV-017"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-03",
+      "experiment": "E",
+      "title": "narrowed policy cannot commit",
+      "input": {
+        "check": "policy_narrowed_after_prepare"
+      },
+      "expected": {
+        "expected_code": "TIV-017"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-04",
+      "experiment": "E",
+      "title": "foreign registry handle at commit rejected",
+      "input": {
+        "check": "foreign_registry_revision"
+      },
+      "expected": {
+        "expected_code": "TIV-018"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-05",
+      "experiment": "E",
+      "title": "authority source replacement vocabulary",
+      "input": {
+        "check": "source_identity_replaced"
+      },
+      "expected": {
+        "expected_code": "TIV-019"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-06",
+      "experiment": "E",
+      "title": "store owner generation takeover vocabulary",
+      "input": {
+        "check": "store_generation_changed"
+      },
+      "expected": {
+        "expected_code": "LIV-020"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-07",
+      "experiment": "E",
+      "title": "store owner fence/CAS rejection",
+      "input": {
+        "check": "owner_takeover_rejected"
+      },
+      "expected": {
+        "expected_code": "ECV-004"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-08",
+      "experiment": "E",
+      "title": "a second sealed resolution equals the first on the happy path",
+      "input": {
+        "check": "fence_re_resolves_before_swap"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-09",
+      "experiment": "E",
+      "title": "a moved revision in the window fails the fence",
+      "input": {
+        "check": "validate_publish_window_change"
+      },
+      "expected": {
+        "expected_code": "TIV-017"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-10",
+      "experiment": "E",
+      "title": "target reused across transaction identity",
+      "input": {
+        "check": "credential_cross_transaction"
+      },
+      "expected": {
+        "expected_code": "PCV-021"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-11",
+      "experiment": "E",
+      "title": "target pinned revision moved vocabulary",
+      "input": {
+        "check": "target_revision_moved"
+      },
+      "expected": {
+        "expected_code": "PCV-022"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-12",
+      "experiment": "E",
+      "title": "target record material changed vocabulary",
+      "input": {
+        "check": "target_material_changed"
+      },
+      "expected": {
+        "expected_code": "PCV-023"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-13",
+      "experiment": "E",
+      "title": "foreign handle resolution vocabulary",
+      "input": {
+        "check": "foreign_handle_resolution"
+      },
+      "expected": {
+        "expected_code": "TBV-006"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-14",
+      "experiment": "E",
+      "title": "no sealed current revision at commit",
+      "input": {
+        "check": "missing_current_revision"
+      },
+      "expected": {
+        "expected_code": "TIV-021"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-15",
+      "experiment": "E",
+      "title": "bare caller number cannot be a current revision",
+      "input": {
+        "check": "caller_supplied_revision"
+      },
+      "expected": {
+        "expected_code": "TIV-016"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-16",
+      "experiment": "E",
+      "title": "freshness is in-process linearization, not distributed",
+      "input": {
+        "check": "single_owner_serialization_documented"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-01",
+      "experiment": "F",
+      "title": "same identity and material returns the same consumption",
+      "input": {
+        "check": "identical_redelivery_idempotent"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-02",
+      "experiment": "F",
+      "title": "conflicting material for one identity rejected",
+      "input": {
+        "check": "different_material_same_identity"
+      },
+      "expected": {
+        "expected_code": "TIV-006"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-03",
+      "experiment": "F",
+      "title": "single-use permit identity conflict",
+      "input": {
+        "check": "same_permit_new_identity"
+      },
+      "expected": {
+        "expected_code": "TIV-007"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-04",
+      "experiment": "F",
+      "title": "duplicate commit fact conflict vocabulary",
+      "input": {
+        "check": "commit_same_tx_different_record"
+      },
+      "expected": {
+        "expected_code": "PCV-024"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-05",
+      "experiment": "F",
+      "title": "foreign transaction target vocabulary",
+      "input": {
+        "check": "commit_foreign_tx"
+      },
+      "expected": {
+        "expected_code": "PCV-021"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-06",
+      "experiment": "F",
+      "title": "transaction index prevents a second protected fact",
+      "input": {
+        "check": "transaction_index_dedups_facts"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-07",
+      "experiment": "F",
+      "title": "stream/seq/identity index enforces one fact",
+      "input": {
+        "check": "protected_index_dedups_locations"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-08",
+      "experiment": "F",
+      "title": "redelivery never appends a second stream record",
+      "input": {
+        "check": "idempotent_redelivery_no_second_record"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-09",
+      "experiment": "F",
+      "title": "conflict is classified, never silently overwritten",
+      "input": {
+        "check": "conflict_is_explicit_recovery_state"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-10",
+      "experiment": "F",
+      "title": "draft hash framing is deterministic",
+      "input": {
+        "check": "material_fingerprint_deterministic"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-11",
+      "experiment": "F",
+      "title": "append identity/idempotency key mismatch rejected",
+      "input": {
+        "check": "append_identity_must_equal_key"
+      },
+      "expected": {
+        "expected_code": "PCV-019"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-12",
+      "experiment": "F",
+      "title": "UNKNOWN outcomes are queried, not re-executed",
+      "input": {
+        "check": "no_blind_retry_on_unknown"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-13",
+      "experiment": "F",
+      "title": "ACK-lost replay keeps the original sequence",
+      "input": {
+        "check": "ack_lost_redelivery_keeps_sequence"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-14",
+      "experiment": "F",
+      "title": "the permit index remains the single-use authority",
+      "input": {
+        "check": "single_use_index_authoritative"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-01",
+      "experiment": "G",
+      "title": "recovery states stay distinct and never collapse",
+      "input": {
+        "check": "state_not_prepared_distinct"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-02",
+      "experiment": "G",
+      "title": "a committed fact is queryable by identity",
+      "input": {
+        "check": "committed_in_model_queryable"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-03",
+      "experiment": "G",
+      "title": "ACK unknown is an explicit state",
+      "input": {
+        "check": "commit_ack_unknown_classified"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-04",
+      "experiment": "G",
+      "title": "conflicting material is a CONFLICT verdict",
+      "input": {
+        "check": "conflict_classified"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-05",
+      "experiment": "G",
+      "title": "missing evidence requires recovery",
+      "input": {
+        "check": "recovery_required_on_missing_plane"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-06",
+      "experiment": "G",
+      "title": "destroyed volatile plane is VOLATILE_STATE_LOST",
+      "input": {
+        "check": "volatile_state_lost_classified"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-07",
+      "experiment": "G",
+      "title": "unknown identity is OUTCOME_UNKNOWN, not NOT_APPLIED",
+      "input": {
+        "check": "outcome_unknown_never_not_applied"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-08",
+      "experiment": "G",
+      "title": "ACK loss misclassification vocabulary",
+      "input": {
+        "check": "ack_lost_not_not_applied"
+      },
+      "expected": {
+        "expected_code": "TIV-022"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-09",
+      "experiment": "G",
+      "title": "broken recovery lineage vocabulary",
+      "input": {
+        "check": "lineage_broken_code"
+      },
+      "expected": {
+        "expected_code": "TIV-023"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-10",
+      "experiment": "G",
+      "title": "stale recovery snapshot vocabulary",
+      "input": {
+        "check": "snapshot_stale_code"
+      },
+      "expected": {
+        "expected_code": "TIV-024"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-11",
+      "experiment": "G",
+      "title": "inconsistent snapshot vocabulary",
+      "input": {
+        "check": "snapshot_inconsistent_code"
+      },
+      "expected": {
+        "expected_code": "TIV-025"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-12",
+      "experiment": "G",
+      "title": "volatile loss as durable recovery rejected",
+      "input": {
+        "check": "volatile_claimed_durable"
+      },
+      "expected": {
+        "expected_code": "TIV-026"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-13",
+      "experiment": "G",
+      "title": "blind UNKNOWN retry vocabulary",
+      "input": {
+        "check": "blind_retry_unknown"
+      },
+      "expected": {
+        "expected_code": "TIV-027"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-14",
+      "experiment": "G",
+      "title": "one plane's fact never implies another plane's fact",
+      "input": {
+        "check": "no_implication_chain_inference"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-01",
+      "experiment": "H",
+      "title": "in-memory store keeps conditional commits",
+      "input": {
+        "check": "in_memory_store_conditional_commit"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-02",
+      "experiment": "H",
+      "title": "store revision CAS conflict vocabulary",
+      "input": {
+        "check": "cas_conflict_code"
+      },
+      "expected": {
+        "expected_code": "TIV-030"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-03",
+      "experiment": "H",
+      "title": "store owner fence rejection vocabulary",
+      "input": {
+        "check": "owner_fence_rejected_code"
+      },
+      "expected": {
+        "expected_code": "TIV-031"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-04",
+      "experiment": "H",
+      "title": "unsupported durability capability vocabulary",
+      "input": {
+        "check": "unsupported_durability_code"
+      },
+      "expected": {
+        "expected_code": "TIV-029"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-05",
+      "experiment": "H",
+      "title": "in-memory commit as durable rejected",
+      "input": {
+        "check": "in_memory_masquerades_durable"
+      },
+      "expected": {
+        "expected_code": "TIV-032"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-06",
+      "experiment": "H",
+      "title": "second workflow state machine rejected",
+      "input": {
+        "check": "duplicate_state_machine_code"
+      },
+      "expected": {
+        "expected_code": "TIV-033"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-07",
+      "experiment": "H",
+      "title": "the store never redefines the journal",
+      "input": {
+        "check": "no_second_canonical_journal"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-08",
+      "experiment": "H",
+      "title": "the store never redefines opcodes or the reducer",
+      "input": {
+        "check": "no_second_opcode_or_reducer"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-09",
+      "experiment": "H",
+      "title": "the 20 durable state field candidates stay reviewed",
+      "input": {
+        "check": "twenty_candidate_fields_reviewed"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-10",
+      "experiment": "H",
+      "title": "the 15 transaction contracts stay answered",
+      "input": {
+        "check": "fifteen_transaction_contracts_reviewed"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-11",
+      "experiment": "H",
+      "title": "the 12 resource/isolation constraints stay documented",
+      "input": {
+        "check": "twelve_resource_constraints_reviewed"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-12",
+      "experiment": "H",
+      "title": "fsync/ACK/restart/linearization durability stay rejected",
+      "input": {
+        "check": "four_durable_claims_rejected"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-01",
+      "experiment": "I",
+      "title": "prototype admission remains PROTOTYPE_CONTRACT_PARTIAL",
+      "input": {
+        "check": "admission_verdict_stays_partial"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-02",
+      "experiment": "I",
+      "title": "durable recovery overclaim vocabulary",
+      "input": {
+        "check": "durable_overclaim_rejected"
+      },
+      "expected": {
+        "expected_code": "FTV-020"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-03",
+      "experiment": "I",
+      "title": "the overclaim guard accepts the honest false claim",
+      "input": {
+        "check": "honest_false_claim_accepted"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-04",
+      "experiment": "I",
+      "title": "unauthorized backend approval vocabulary",
+      "input": {
+        "check": "backend_approval_overclaim"
+      },
+      "expected": {
+        "expected_code": "TIV-034"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-05",
+      "experiment": "I",
+      "title": "no SQLite/RocksDB/filesystem adapter exists",
+      "input": {
+        "check": "no_backend_implemented"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-06",
+      "experiment": "I",
+      "title": "no filesystem durability experiment is run",
+      "input": {
+        "check": "no_fsync_or_rename_experiment"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-07",
+      "experiment": "I",
+      "title": "no kill/restart is used to claim durable recovery",
+      "input": {
+        "check": "no_process_kill_recovery_claim"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-08",
+      "experiment": "I",
+      "title": "a real prototype needs a new independent authorization",
+      "input": {
+        "check": "candidate_needs_separate_approval"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-09",
+      "experiment": "I",
+      "title": "only the current Linux host environment is examined",
+      "input": {
+        "check": "local_environment_only_reviewed"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-10",
+      "experiment": "I",
+      "title": "a dedicated isolated test directory is required",
+      "input": {
+        "check": "dedicated_directory_required"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-11",
+      "experiment": "I",
+      "title": "write budget, file cap and cleanup are documented",
+      "input": {
+        "check": "disk_budget_and_cleanup_documented"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-12",
+      "experiment": "I",
+      "title": "the prototype adds no unpinned external dependency",
+      "input": {
+        "check": "no_external_dependency_added"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-13",
+      "experiment": "I",
+      "title": "the effect provider outcome remains UNKNOWN",
+      "input": {
+        "check": "provider_outcome_stays_unknown"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-14",
+      "experiment": "I",
+      "title": "external exactly-once remains UNVERIFIED",
+      "input": {
+        "check": "external_idempotency_unverified"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-01",
+      "experiment": "J",
+      "title": "22 journal events remain frozen",
+      "input": {
+        "check": "journal_events_22"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-02",
+      "experiment": "J",
+      "title": "11 runtime commands remain frozen",
+      "input": {
+        "check": "runtime_commands_11"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-03",
+      "experiment": "J",
+      "title": "13 kernel opcodes remain frozen",
+      "input": {
+        "check": "frozen_opcodes_13"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-04",
+      "experiment": "J",
+      "title": "5 internal decisions remain frozen",
+      "input": {
+        "check": "internal_decisions_5"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-05",
+      "experiment": "J",
+      "title": "14 HashV1 domains remain frozen",
+      "input": {
+        "check": "hashv1_domains_14"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-06",
+      "experiment": "J",
+      "title": "ABI active count stays 775",
+      "input": {
+        "check": "abi_775_unchanged"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-07",
+      "experiment": "J",
+      "title": "specification count stays 74",
+      "input": {
+        "check": "specifications_74_unchanged"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-08",
+      "experiment": "J",
+      "title": "normative rule count stays 531",
+      "input": {
+        "check": "rules_531_unchanged"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-09",
+      "experiment": "J",
+      "title": "the new LIV family spans exactly 001..036",
+      "input": {
+        "check": "liv_family_spans_001_036"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-10",
+      "experiment": "J",
+      "title": "PBV-022 extends without renumbering PBV-001..021",
+      "input": {
+        "check": "pbv022_is_additive_only"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-11",
+      "experiment": "J",
+      "title": "ratified decisions stay zero",
+      "input": {
+        "check": "ratified_decisions_zero"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-12",
+      "experiment": "J",
+      "title": "field-closed count stays zero",
+      "input": {
+        "check": "field_closed_zero"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-13",
+      "experiment": "J",
+      "title": "machine-registered count stays zero",
+      "input": {
+        "check": "machine_registered_zero"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-14",
+      "experiment": "J",
+      "title": "conformance frozen stays zero; readiness RELEASE_BLOCKED",
+      "input": {
+        "check": "conformance_frozen_zero_and_blocked"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "release-transaction-authority-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six INV-P31 invariants and the live diagnostic vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    }
+  ]
+}

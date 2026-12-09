@@ -1,0 +1,772 @@
+{
+  "schema": "agentflow.internal.audit-hardening-oracle/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "generator_implementation": "tools/audit-hardening-oracle.py",
+  "generator_dependencies": [
+    "python3-stdlib"
+  ],
+  "case_count": 36,
+  "cases": [
+    {
+      "case_id": "SURF-01",
+      "case_type": "surface",
+      "experiment": "A",
+      "title": "fault hooks are absent from release surface",
+      "source": "P19 task §3.2 doc(hidden) is not isolation",
+      "input": {
+        "check": "fault_hook_private"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SURF-02",
+      "case_type": "surface",
+      "experiment": "A",
+      "title": "no mutable audit-history accessor is public",
+      "source": "P19 task §3.4 compile-fail probe",
+      "input": {
+        "check": "no_mutable_history"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SURF-03",
+      "case_type": "surface",
+      "experiment": "A",
+      "title": "string-label anchor constructor is removed",
+      "source": "P19 task §8.2 independent expected head",
+      "input": {
+        "check": "no_string_anchor"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SURF-04",
+      "case_type": "surface",
+      "experiment": "A",
+      "title": "append and pure verify APIs remain available",
+      "source": "P19 task §3.4 allowed probe must build",
+      "input": {
+        "check": "public_append_verify_present"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SURF-05",
+      "case_type": "surface",
+      "experiment": "A",
+      "title": "registered HashV1 domain claims are refused",
+      "source": "14-domain registry unchanged",
+      "input": {
+        "check": "digest_class_separation"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "RES-01",
+      "case_type": "resolution",
+      "experiment": "B",
+      "title": "self-consistent ref without an authoritative object",
+      "source": "P19 task §4.3 resolver checks",
+      "input": {
+        "check": "unregistered_reference"
+      },
+      "expected": {
+        "expected_code": "AHV-003"
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AHV-003",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "RES-02",
+      "case_type": "resolution",
+      "experiment": "B",
+      "title": "self-computed digest proves only self-consistency",
+      "source": "P19 task §4.3 resolver checks",
+      "input": {
+        "check": "self_consistent_not_authority"
+      },
+      "expected": {
+        "expected_code": "AHV-003"
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AHV-003",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "RES-03",
+      "case_type": "resolution",
+      "experiment": "B",
+      "title": "registered active object with matching context verifies",
+      "source": "P19 task §4.3 resolver checks",
+      "input": {
+        "check": "resolved_object"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "RES-04",
+      "case_type": "resolution",
+      "experiment": "B",
+      "title": "caller snapshot revision differs from the trusted revision",
+      "source": "P19 task §4.3 resolver checks",
+      "input": {
+        "check": "stale_snapshot"
+      },
+      "expected": {
+        "expected_code": "AHV-007"
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AHV-007",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "RES-05",
+      "case_type": "resolution",
+      "experiment": "B",
+      "title": "revoked objects cannot support authority decisions",
+      "source": "P19 task §4.3 resolver checks",
+      "input": {
+        "check": "revoked_authority"
+      },
+      "expected": {
+        "expected_code": "AHV-007"
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AHV-007",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "RES-06",
+      "case_type": "resolution",
+      "experiment": "B",
+      "title": "run/epoch/scope binding differs from the object",
+      "source": "P19 task §4.3 resolver checks",
+      "input": {
+        "check": "context_mismatch"
+      },
+      "expected": {
+        "expected_code": "AHV-006"
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AHV-006",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "ACT-01",
+      "case_type": "action",
+      "experiment": "C",
+      "title": "audit idempotency key equals the action id",
+      "source": "P19 task §6 action lifecycle",
+      "input": {
+        "check": "identity_conflation"
+      },
+      "expected": {
+        "expected_code": "AHV-008"
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AHV-008",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "ACT-02",
+      "case_type": "action",
+      "experiment": "C",
+      "title": "policy denial records REJECTED without any start",
+      "source": "P19 task §6 action lifecycle",
+      "input": {
+        "check": "denied_keeps_counter_zero"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "ACT-03",
+      "case_type": "action",
+      "experiment": "C",
+      "title": "pre-action durability gate fails operationally",
+      "source": "P19 task §6 action lifecycle",
+      "input": {
+        "check": "recorder_down_blocks"
+      },
+      "expected": {
+        "expected_code": "AHV-010"
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AHV-010",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "ACT-04",
+      "case_type": "action",
+      "experiment": "C",
+      "title": "redelivery with a new delivery id reuses the logical action",
+      "source": "P19 task §6 action lifecycle",
+      "input": {
+        "check": "full_lifecycle_dedup"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "ACT-05",
+      "case_type": "action",
+      "experiment": "C",
+      "title": "ACTION_OUTCOME_UNKNOWN forbids blind retry",
+      "source": "P19 task §6 action lifecycle",
+      "input": {
+        "check": "unknown_blocks_retry"
+      },
+      "expected": {
+        "expected_code": "AHV-009"
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AHV-009",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "HEAD-01",
+      "case_type": "trust",
+      "experiment": "D",
+      "title": "zero sequence reference cannot be constructed",
+      "source": "P19 task §8 assurance levels",
+      "input": {
+        "check": "anchor_requires_expected_head"
+      },
+      "expected": {
+        "expected_code": "AHV-012"
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AHV-012",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "HEAD-02",
+      "case_type": "trust",
+      "experiment": "D",
+      "title": "independent head digest and sequence match",
+      "source": "P19 task §8 assurance levels",
+      "input": {
+        "check": "matching_reference"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "HEAD-03",
+      "case_type": "trust",
+      "experiment": "D",
+      "title": "reference bound to another stream is rejected",
+      "source": "P19 task §8 assurance levels",
+      "input": {
+        "check": "wrong_stream"
+      },
+      "expected": {
+        "expected_code": "AHV-012"
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AHV-012",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "HEAD-04",
+      "case_type": "trust",
+      "experiment": "D",
+      "title": "truncated chain cannot match the independent reference",
+      "source": "P19 task §8 assurance levels",
+      "input": {
+        "check": "truncation_detected"
+      },
+      "expected": {
+        "expected_code": "AHV-012"
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AHV-012",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "HEAD-05",
+      "case_type": "trust",
+      "experiment": "D",
+      "title": "no trust root exists for authenticated head verification",
+      "source": "P19 task §8 assurance levels",
+      "input": {
+        "check": "authenticated_unreachable"
+      },
+      "expected": {
+        "expected_code": "AHV-013"
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AHV-013",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "HOLD-01",
+      "case_type": "authority",
+      "experiment": "E",
+      "title": "unregistered hold credential is rejected",
+      "source": "P19 task §10/§11 authority hardening",
+      "input": {
+        "check": "forged_hold_string"
+      },
+      "expected": {
+        "expected_code": "AUV-015"
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AUV-015",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "HOLD-02",
+      "case_type": "authority",
+      "experiment": "E",
+      "title": "active hold blocks retention cleanup (AUV-015 is the expected block)",
+      "source": "P19 task §10/§11 authority hardening",
+      "input": {
+        "check": "resolved_hold_then_cleanup_blocked"
+      },
+      "expected": {
+        "expected_code": "AUV-015"
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AUV-015",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "HOLD-03",
+      "case_type": "authority",
+      "experiment": "E",
+      "title": "credential target stream differs from the request",
+      "source": "P19 task §10/§11 authority hardening",
+      "input": {
+        "check": "scope_mismatch"
+      },
+      "expected": {
+        "expected_code": "AUV-015"
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AUV-015",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "REP-02",
+      "case_type": "authority",
+      "experiment": "E",
+      "title": "repair requires authority-sufficient evidence",
+      "source": "P19 task §10/§11 authority hardening",
+      "input": {
+        "check": "unresolved_repair_blocked"
+      },
+      "expected": {
+        "expected_code": "AHV-016"
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AHV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "INC-01",
+      "case_type": "incident",
+      "experiment": "F",
+      "title": "incidents occupy runtime/platform planes, never semantic failure",
+      "source": "P19 task §12.3 cause evidence levels",
+      "input": {
+        "check": "incident_not_failure"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "INC-02",
+      "case_type": "incident",
+      "experiment": "F",
+      "title": "a well-formed digest never auto-verifies the cause",
+      "source": "P19 task §12.3 cause evidence levels",
+      "input": {
+        "check": "unverified_cause_default"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "INC-03",
+      "case_type": "incident",
+      "experiment": "F",
+      "title": "cause verification needs resolved primary evidence",
+      "source": "P19 task §12.3 cause evidence levels",
+      "input": {
+        "check": "cause_requires_resolved_authority"
+      },
+      "expected": {
+        "expected_code": "AHV-016"
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AHV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "INC-04",
+      "case_type": "incident",
+      "experiment": "F",
+      "title": "RecoveryBlocked/WaitingQuota stay outside the incident plane",
+      "source": "P19 task §12.3 cause evidence levels",
+      "input": {
+        "check": "operational_condition_separated"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "INC-05",
+      "case_type": "incident",
+      "experiment": "F",
+      "title": "STILL_UNKNOWN cannot be closed by audit repair",
+      "source": "P19 task §12.3 cause evidence levels",
+      "input": {
+        "check": "unknown_not_rewritten"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "XPL-01",
+      "case_type": "cross-plane",
+      "experiment": "G",
+      "title": "audit material never drives the reducer",
+      "source": "v6 §24.20 hard boundaries",
+      "input": {
+        "check": "no_reducer_input"
+      },
+      "expected": {
+        "expected_code": "AUV-017"
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AUV-017",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "XPL-02",
+      "case_type": "cross-plane",
+      "experiment": "G",
+      "title": "audit references cannot issue EffectGrant",
+      "source": "v6 §24.20 hard boundaries",
+      "input": {
+        "check": "no_grant_issuance"
+      },
+      "expected": {
+        "expected_code": "AUV-002"
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AUV-002",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "XPL-03",
+      "case_type": "cross-plane",
+      "experiment": "G",
+      "title": "incidents never synthesize workflow failures",
+      "source": "v6 §24.20 hard boundaries",
+      "input": {
+        "check": "no_synthetic_failure"
+      },
+      "expected": {
+        "expected_code": "AUV-016"
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AUV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "XPL-04",
+      "case_type": "cross-plane",
+      "experiment": "G",
+      "title": "ownership change preserves evidence identity",
+      "source": "v6 §24.20 hard boundaries",
+      "input": {
+        "check": "takeover_no_authority"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "XPL-05",
+      "case_type": "cross-plane",
+      "experiment": "G",
+      "title": "22 events / 11 commands / 5 decisions remain frozen",
+      "source": "v6 §24.20 hard boundaries",
+      "input": {
+        "check": "frozen_vocabulary"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "XPL-06",
+      "case_type": "cross-plane",
+      "experiment": "G",
+      "title": "the alignment patch stays review-only",
+      "source": "v6 §24.20 hard boundaries",
+      "input": {
+        "check": "p17_blockers_preserved"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/audit-hardening-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from v6 §24.20 authority boundaries and the P19 hardening rules; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    }
+  ]
+}

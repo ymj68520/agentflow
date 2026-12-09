@@ -1,0 +1,1818 @@
+{
+  "schema": "agentflow.internal.trusted-boundary-transaction/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "generator_implementation": "trusted-boundary-transaction-oracle.py",
+  "generator_version": "python3-stdlib/1",
+  "experiment_counts": {
+    "A": 12,
+    "B": 12,
+    "C": 10,
+    "D": 12,
+    "E": 12,
+    "F": 10,
+    "G": 10,
+    "H": 10,
+    "I": 12,
+    "J": 12
+  },
+  "total_cases": 112,
+  "cases": [
+    {
+      "case_id": "A-01",
+      "experiment": "A",
+      "title": "self-built snapshot is material not authority",
+      "input": {
+        "check": "caller_snapshot_untrusted"
+      },
+      "expected": {
+        "expected_code": "TBV-001"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-02",
+      "experiment": "A",
+      "title": "equal self-made fields prove nothing",
+      "input": {
+        "check": "self_consistent_not_authoritative"
+      },
+      "expected": {
+        "expected_code": "TBV-002"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-03",
+      "experiment": "A",
+      "title": "no published snapshot means no handle",
+      "input": {
+        "check": "unregistered_snapshot"
+      },
+      "expected": {
+        "expected_code": "TBV-003"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-04",
+      "experiment": "A",
+      "title": "caller cannot advance the source revision",
+      "input": {
+        "check": "revision_self_bump"
+      },
+      "expected": {
+        "expected_code": "TBV-004"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-05",
+      "experiment": "A",
+      "title": "a held handle is stale after republish",
+      "input": {
+        "check": "stale_clone_commit"
+      },
+      "expected": {
+        "expected_code": "TBV-005"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-06",
+      "experiment": "A",
+      "title": "handle source identity must match the registry",
+      "input": {
+        "check": "foreign_registry"
+      },
+      "expected": {
+        "expected_code": "TBV-006"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-07",
+      "experiment": "A",
+      "title": "production authority root is uninhabited",
+      "input": {
+        "check": "production_root"
+      },
+      "expected": {
+        "expected_code": "TBV-007"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-08",
+      "experiment": "A",
+      "title": "handle issuance before publish fails",
+      "input": {
+        "check": "empty_registry_handle"
+      },
+      "expected": {
+        "expected_code": "TBV-003"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-09",
+      "experiment": "A",
+      "title": "handles cannot be silently duplicated",
+      "input": {
+        "check": "handle_not_clone"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-10",
+      "experiment": "A",
+      "title": "four provenance levels keep strict order",
+      "input": {
+        "check": "provenance_levels_ordered"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-11",
+      "experiment": "A",
+      "title": "current handle resolves the published snapshot",
+      "input": {
+        "check": "trusted_handle_resolves"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-12",
+      "experiment": "A",
+      "title": "caller-supplied binding fails the source guard",
+      "input": {
+        "check": "untrusted_binding_rejected"
+      },
+      "expected": {
+        "expected_code": "TBV-001"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-01",
+      "experiment": "B",
+      "title": "publishing advances the monotonic source revision",
+      "input": {
+        "check": "publish_bumps_revision"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-02",
+      "experiment": "B",
+      "title": "prepared revision loses to a newer source",
+      "input": {
+        "check": "current_revision_advanced"
+      },
+      "expected": {
+        "expected_code": "TBV-008"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-03",
+      "experiment": "B",
+      "title": "replaced source cannot inherit authority",
+      "input": {
+        "check": "source_identity_changed"
+      },
+      "expected": {
+        "expected_code": "TBV-009"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-04",
+      "experiment": "B",
+      "title": "handle store binding must match the commit store",
+      "input": {
+        "check": "store_source_binding_mismatch"
+      },
+      "expected": {
+        "expected_code": "TBV-010"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-05",
+      "experiment": "B",
+      "title": "store-scoped commit requires a bound handle",
+      "input": {
+        "check": "unbound_store_handle"
+      },
+      "expected": {
+        "expected_code": "TBV-010"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-06",
+      "experiment": "B",
+      "title": "well-formed proof without a handle is rejected",
+      "input": {
+        "check": "proof_without_trusted_source"
+      },
+      "expected": {
+        "expected_code": "TBV-011"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-07",
+      "experiment": "B",
+      "title": "absent normative source is an explicit block",
+      "input": {
+        "check": "missing_machine_contract"
+      },
+      "expected": {
+        "expected_code": "TBV-012"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-08",
+      "experiment": "B",
+      "title": "revocation is a new current revision",
+      "input": {
+        "check": "revocation_publishes_new_revision"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-09",
+      "experiment": "B",
+      "title": "old handle sees the revoked current state",
+      "input": {
+        "check": "stale_handle_cannot_bypass_revocation"
+      },
+      "expected": {
+        "expected_code": "TBV-005"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-10",
+      "experiment": "B",
+      "title": "registry A handle is foreign to registry B",
+      "input": {
+        "check": "cross_registry_rejected"
+      },
+      "expected": {
+        "expected_code": "TBV-006"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-11",
+      "experiment": "B",
+      "title": "trusted handles carry the TEST_ONLY marker",
+      "input": {
+        "check": "handle_carries_test_marker"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-12",
+      "experiment": "B",
+      "title": "bare snapshots stay at or below self-consistent",
+      "input": {
+        "check": "classify_bare_snapshot"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-01",
+      "experiment": "C",
+      "title": "the full freshness chain stays usable",
+      "input": {
+        "check": "fresh_commit_uses_current_revision"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-02",
+      "experiment": "C",
+      "title": "live grant object checks remain in force",
+      "input": {
+        "check": "ecv_revocation_still_observed"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-03",
+      "experiment": "C",
+      "title": "source revision moves between prepare and commit",
+      "input": {
+        "check": "revision_advance_before_commit"
+      },
+      "expected": {
+        "expected_code": "TBV-008"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-04",
+      "experiment": "C",
+      "title": "source identity change fails closed",
+      "input": {
+        "check": "identity_change_rejected"
+      },
+      "expected": {
+        "expected_code": "TBV-009"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-05",
+      "experiment": "C",
+      "title": "store owner/fence is not bound to the source",
+      "input": {
+        "check": "fence_store_mismatch"
+      },
+      "expected": {
+        "expected_code": "TBV-010"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-06",
+      "experiment": "C",
+      "title": "a proof is not an authority source",
+      "input": {
+        "check": "proof_alone_insufficient"
+      },
+      "expected": {
+        "expected_code": "TBV-011"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-07",
+      "experiment": "C",
+      "title": "test constants cannot replace machine contracts",
+      "input": {
+        "check": "normative_source_missing"
+      },
+      "expected": {
+        "expected_code": "TBV-012"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-08",
+      "experiment": "C",
+      "title": "trusted source gate precedes the ECV grant gate",
+      "input": {
+        "check": "grant_still_checked_after_source"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-09",
+      "experiment": "C",
+      "title": "22/11/13/5 vocabulary and ABI 775 stay fixed",
+      "input": {
+        "check": "frozen_vocabulary_untouched"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-10",
+      "experiment": "C",
+      "title": "the model commit stays single-owner, not linearized",
+      "input": {
+        "check": "single_owner_commit"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-01",
+      "experiment": "D",
+      "title": "one repair commit yields one committed fact",
+      "input": {
+        "check": "coordinator_happy_path"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-02",
+      "experiment": "D",
+      "title": "repair without an identity is refused",
+      "input": {
+        "check": "empty_identity_rejected"
+      },
+      "expected": {
+        "expected_code": "TBV-013"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-03",
+      "experiment": "D",
+      "title": "identity redelivery with other material conflicts",
+      "input": {
+        "check": "same_identity_conflict"
+      },
+      "expected": {
+        "expected_code": "TBV-014"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-04",
+      "experiment": "D",
+      "title": "identical redelivery appends nothing",
+      "input": {
+        "check": "same_identity_idempotent"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-05",
+      "experiment": "D",
+      "title": "one proof cannot serve two identities",
+      "input": {
+        "check": "proof_reused_across_transaction"
+      },
+      "expected": {
+        "expected_code": "TBV-015"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-06",
+      "experiment": "D",
+      "title": "flat and coordinator entries share one index",
+      "input": {
+        "check": "committed_index_shared"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-07",
+      "experiment": "D",
+      "title": "no write core bypasses the committed index",
+      "input": {
+        "check": "index_bypass_blocked"
+      },
+      "expected": {
+        "expected_code": "TBV-016"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-08",
+      "experiment": "D",
+      "title": "record_use alone creates no repair fact",
+      "input": {
+        "check": "direct_proof_use_without_commit"
+      },
+      "expected": {
+        "expected_code": "TBV-017"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-09",
+      "experiment": "D",
+      "title": "general append cannot emit AUDIT_BACKFILL",
+      "input": {
+        "check": "direct_backfill_append"
+      },
+      "expected": {
+        "expected_code": "TBV-018"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-10",
+      "experiment": "D",
+      "title": "ACK loss never triggers a second backfill",
+      "input": {
+        "check": "ack_lost_is_query_only"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-11",
+      "experiment": "D",
+      "title": "an unknown id is volatile loss, not not-applied",
+      "input": {
+        "check": "unknown_identity_volatile"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-12",
+      "experiment": "D",
+      "title": "the flat entry delegates with an explicit identity",
+      "input": {
+        "check": "flat_entry_uses_ledger"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-01",
+      "experiment": "E",
+      "title": "one ledger assignment publishes the whole working set",
+      "input": {
+        "check": "single_aggregate_swap"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-02",
+      "experiment": "E",
+      "title": "a failed prepare leaves the proof unconsumed",
+      "input": {
+        "check": "failed_commit_no_consumption"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-03",
+      "experiment": "E",
+      "title": "the proof->transaction index is queryable",
+      "input": {
+        "check": "proof_index_records_identity"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-04",
+      "experiment": "E",
+      "title": "operation/backfill/proof fingerprint conflicts",
+      "input": {
+        "check": "conflict_fingerprint_stable"
+      },
+      "expected": {
+        "expected_code": "TBV-014"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-05",
+      "experiment": "E",
+      "title": "cross-identity proof reuse is blocked",
+      "input": {
+        "check": "cross_temporary_proof_reuse"
+      },
+      "expected": {
+        "expected_code": "TBV-015"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-06",
+      "experiment": "E",
+      "title": "protected categories require a sealed permit",
+      "input": {
+        "check": "protected_permit_required"
+      },
+      "expected": {
+        "expected_code": "TBV-018"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-07",
+      "experiment": "E",
+      "title": "a permit cannot back a different category",
+      "input": {
+        "check": "permit_category_mismatch"
+      },
+      "expected": {
+        "expected_code": "TBV-018"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-08",
+      "experiment": "E",
+      "title": "non-protected records use the ordinary entry",
+      "input": {
+        "check": "general_append_still_available"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-09",
+      "experiment": "E",
+      "title": "the committed fact is the single recovery source",
+      "input": {
+        "check": "recovery_fact_queryable"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-10",
+      "experiment": "E",
+      "title": "R-B reconciliation markers stay explicit",
+      "input": {
+        "check": "rb_partial_markers_retained"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-11",
+      "experiment": "E",
+      "title": "the ledger can hand back the owned stream",
+      "input": {
+        "check": "stream_recoverable_from_ledger"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-12",
+      "experiment": "E",
+      "title": "legacy free-form repair/correction entries stay errors",
+      "input": {
+        "check": "legacy_shims_stay_closed"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-01",
+      "experiment": "F",
+      "title": "legal material seals into a verified pre-commit record",
+      "input": {
+        "check": "verified_record_seals"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-02",
+      "experiment": "F",
+      "title": "non-canonical key fails before any commit fact",
+      "input": {
+        "check": "noncanonical_pre_commit"
+      },
+      "expected": {
+        "expected_code": "TBV-019"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-03",
+      "experiment": "F",
+      "title": "truncated commitment cannot authorize",
+      "input": {
+        "check": "legacy_pre_commit_authorization"
+      },
+      "expected": {
+        "expected_code": "TBV-020"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-04",
+      "experiment": "F",
+      "title": "unknown versions fail closed",
+      "input": {
+        "check": "unknown_pre_commit_version"
+      },
+      "expected": {
+        "expected_code": "TBV-021"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-05",
+      "experiment": "F",
+      "title": "core and key disagreement is rejected pre-commit",
+      "input": {
+        "check": "record_key_mismatch"
+      },
+      "expected": {
+        "expected_code": "TBV-022"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-06",
+      "experiment": "F",
+      "title": "a new context cannot attach to an old record",
+      "input": {
+        "check": "post_commit_rebinding"
+      },
+      "expected": {
+        "expected_code": "TBV-023"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-07",
+      "experiment": "F",
+      "title": "the authorization commit cross-checks the record",
+      "input": {
+        "check": "commit_fact_requires_verified_record"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-08",
+      "experiment": "F",
+      "title": "general entry cannot sneak in protected material",
+      "input": {
+        "check": "general_commit_blocks_noncanonical"
+      },
+      "expected": {
+        "expected_code": "TBV-019"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-09",
+      "experiment": "F",
+      "title": "the P26 witness parser gate still exists",
+      "input": {
+        "check": "witness_gate_remains_second_layer"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-10",
+      "experiment": "F",
+      "title": "the pre-commit gate serves protected categories only",
+      "input": {
+        "check": "general_category_rejected_by_gate"
+      },
+      "expected": {
+        "expected_code": "TBV-018"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-01",
+      "experiment": "G",
+      "title": "seven fact planes need separate evidence",
+      "input": {
+        "check": "seven_planes_distinct"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-02",
+      "experiment": "G",
+      "title": "an audit fact is not an admission fact",
+      "input": {
+        "check": "audit_masquerades_admission"
+      },
+      "expected": {
+        "expected_code": "TBV-024"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-03",
+      "experiment": "G",
+      "title": "UNKNOWN never becomes NOT_APPLIED",
+      "input": {
+        "check": "unknown_downgraded_to_not_applied"
+      },
+      "expected": {
+        "expected_code": "TBV-025"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-04",
+      "experiment": "G",
+      "title": "missing receipts require recovery evidence",
+      "input": {
+        "check": "missing_receipt_without_recovery"
+      },
+      "expected": {
+        "expected_code": "TBV-026"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-05",
+      "experiment": "G",
+      "title": "witness and provider planes stay independent",
+      "input": {
+        "check": "witness_is_not_provider_invocation"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-06",
+      "experiment": "G",
+      "title": "fact rows require independent references",
+      "input": {
+        "check": "empty_evidence_reference_rejected"
+      },
+      "expected": {
+        "expected_code": "TBV-026"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-07",
+      "experiment": "G",
+      "title": "the admission plane needs its own fact row",
+      "input": {
+        "check": "admission_requires_own_evidence"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-08",
+      "experiment": "G",
+      "title": "action start is its own plane",
+      "input": {
+        "check": "action_start_separate_from_admission"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-09",
+      "experiment": "G",
+      "title": "outcome observation is independent of invocation",
+      "input": {
+        "check": "outcome_unknown_distinct_plane"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-10",
+      "experiment": "G",
+      "title": "binding verification is not an audit commit",
+      "input": {
+        "check": "binding_verification_separate_plane"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-01",
+      "experiment": "H",
+      "title": "destroyed in-memory state reports VOLATILE_STATE_LOST",
+      "input": {
+        "check": "volatile_loss_honest"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-02",
+      "experiment": "H",
+      "title": "a missing receipt is never an automatic no-op",
+      "input": {
+        "check": "no_not_applied_inference"
+      },
+      "expected": {
+        "expected_code": "TBV-025"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-03",
+      "experiment": "H",
+      "title": "UNKNOWN stays UNKNOWN without evidence",
+      "input": {
+        "check": "insufficient_recovery_evidence"
+      },
+      "expected": {
+        "expected_code": "TBV-026"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-04",
+      "experiment": "H",
+      "title": "audit/admission/invocation/outcome planes stay separate",
+      "input": {
+        "check": "four_planes_retained"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-05",
+      "experiment": "H",
+      "title": "commit ACK loss is a query path",
+      "input": {
+        "check": "ack_query_not_retry"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-06",
+      "experiment": "H",
+      "title": "the D-C outbox is never a second canonical journal",
+      "input": {
+        "check": "outbox_not_journal"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-07",
+      "experiment": "H",
+      "title": "D-B partial commit keeps reconciliation markers",
+      "input": {
+        "check": "db_partial_markers"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-08",
+      "experiment": "H",
+      "title": "a destroyed proof index cannot be rebuilt",
+      "input": {
+        "check": "restart_cannot_reconstruct_index"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-09",
+      "experiment": "H",
+      "title": "repair recovery still resolves a trusted handle",
+      "input": {
+        "check": "recovery_requires_current_handle"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-10",
+      "experiment": "H",
+      "title": "failure before swap leaves every state untouched",
+      "input": {
+        "check": "crash_before_consumption_clean"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-01",
+      "experiment": "I",
+      "title": "the review uses six explicit evidence labels",
+      "input": {
+        "check": "six_evidence_labels"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-02",
+      "experiment": "I",
+      "title": "all twenty durable fields keep review rows",
+      "input": {
+        "check": "twenty_state_fields"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-03",
+      "experiment": "I",
+      "title": "all fifteen contract questions are reviewed",
+      "input": {
+        "check": "fifteen_contract_questions"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-04",
+      "experiment": "I",
+      "title": "twelve resource/isolation constraints are reviewed",
+      "input": {
+        "check": "twelve_resource_constraints"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-05",
+      "experiment": "I",
+      "title": "the P25 filesystem fault keeps environment evidence missing",
+      "input": {
+        "check": "emergency_ro_history_open"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-06",
+      "experiment": "I",
+      "title": "a writable mount is not crash/restart evidence",
+      "input": {
+        "check": "current_rw_not_reliability"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-07",
+      "experiment": "I",
+      "title": "no fsync/rename experiment is authorized",
+      "input": {
+        "check": "fsync_remains_unauthorized"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-08",
+      "experiment": "I",
+      "title": "the admission verdict cannot improve beyond PARTIAL",
+      "input": {
+        "check": "verdict_stays_partial"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-09",
+      "experiment": "I",
+      "title": "no isolated test partition is approved",
+      "input": {
+        "check": "dedicated_partition_missing"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-10",
+      "experiment": "I",
+      "title": "production evidence is structurally blocked",
+      "input": {
+        "check": "production_evidence_blocked"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-11",
+      "experiment": "I",
+      "title": "prototype review cannot claim production durability",
+      "input": {
+        "check": "overclaim_rejected"
+      },
+      "expected": {
+        "expected_code": "TBV-027"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-12",
+      "experiment": "I",
+      "title": "the review prepares approval inputs, it builds nothing",
+      "input": {
+        "check": "no_backend_implemented"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-01",
+      "experiment": "J",
+      "title": "ratified decisions stay at zero",
+      "input": {
+        "check": "ratified_zero"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-02",
+      "experiment": "J",
+      "title": "field-closed count stays zero",
+      "input": {
+        "check": "field_closed_zero"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-03",
+      "experiment": "J",
+      "title": "machine-registered count stays zero",
+      "input": {
+        "check": "machine_registered_zero"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-04",
+      "experiment": "J",
+      "title": "conformance-frozen count stays zero",
+      "input": {
+        "check": "conformance_frozen_zero"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-05",
+      "experiment": "J",
+      "title": "release readiness stays RELEASE_BLOCKED",
+      "input": {
+        "check": "release_blocked"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-06",
+      "experiment": "J",
+      "title": "the compiler alignment patch stays review-only",
+      "input": {
+        "check": "p17_patch_unapplied"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-07",
+      "experiment": "J",
+      "title": "AUV/AHV/PBV/MGV/CPC/SAV/AEV/FTV/ECV stay valid",
+      "input": {
+        "check": "historical_families_retained"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-08",
+      "experiment": "J",
+      "title": "P18-P26 oracle bytes are never rewritten",
+      "input": {
+        "check": "historical_oracles_untouched"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-09",
+      "experiment": "J",
+      "title": "22/11/13/5 vocabulary stays frozen",
+      "input": {
+        "check": "journal_vocabulary_frozen"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-10",
+      "experiment": "J",
+      "title": "no V3 commitment is introduced",
+      "input": {
+        "check": "no_v3_commitment"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-11",
+      "experiment": "J",
+      "title": "gate/readiness tamper fails closed",
+      "input": {
+        "check": "gate_tamper_detected"
+      },
+      "expected": {
+        "expected_code": "TBV-028"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-12",
+      "experiment": "J",
+      "title": "non-Python provenance is rejected by the gate",
+      "input": {
+        "check": "oracle_provenance_independent"
+      },
+      "expected": {
+        "expected_code": "TBV-028"
+      },
+      "generator_implementation": "trusted-boundary-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the four P27 invariants and the TBV-001..028 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "aggregate_codes": {
+    "dangling_index": "TIV-012",
+    "fact_without_domain": "TIV-009",
+    "fact_without_index": "TIV-010",
+    "generation_mismatch": "TIV-011",
+    "publication_rejected": "TIV-014",
+    "witness_domain_missing": "TIV-013",
+    "working_set_corrupted": "TIV-015"
+  },
+  "fault_matrix_total": 32,
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive TIV vocabulary; PCV/TBV and all earlier families retained and never renumbered; internal commit/append APIs tightened with migration mapping",
+    "directory": "docs/implementation/drafts/runtime-capability-domain-consumption",
+    "draft_version": "P30 transaction integrity and recovery over P29 capability consumption",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P29",
+    "security_rationale": "no half-transaction is observable, caller numbers cannot prove current authority, missing planes are explicit recovery verdicts rather than inferred successes",
+    "semantic_difference": "protected appends and commit facts gain candidate-swap single publication; current revision becomes a sealed registry verdict; recovery gets one eight-state lineage vocabulary",
+    "test_reference": "protected_transaction / commit_aggregate / authority_revision / recovery_lineage / storage_contract"
+  },
+  "ratified": false,
+  "schema": "agentflow.internal.transaction-integrity-recovery/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Commit fact, domain and index aggregate integrity",
+  "working_set_fields": [
+    "facts",
+    "generation",
+    "staged",
+    "fact_domains",
+    "protected_index",
+    "transaction_index"
+  ]
+}

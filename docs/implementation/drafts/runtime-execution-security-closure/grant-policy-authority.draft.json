@@ -1,0 +1,35 @@
+{
+  "binding": "GrantAuthorityBinding is a mandatory expectation field",
+  "live_checks": [
+    "snapshot revision match",
+    "object presence",
+    "Active/Revoked/Expired state",
+    "object revision match",
+    "required scope coverage"
+  ],
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive ECV vocabulary; historical String/flat APIs retained read-only or as delegating shims",
+    "directory": "docs/implementation/drafts/runtime-authority-freshness-repair-transaction",
+    "draft_version": "P26 mandatory closure over P25 optional freshness",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P25",
+    "security_rationale": "no release-reachable protected commit can bypass freshness, the transactional repair core or canonical commitment",
+    "semantic_difference": "freshness becomes mandatory, repair has one write path, commitment is canonical, grant/policy checked at commit"
+  },
+  "ratified": false,
+  "rejection_codes": {
+    "machine_source_missing": "ECV-010",
+    "narrowed_or_expired": "ECV-009",
+    "revoked": "ECV-008",
+    "source_missing": "ECV-007"
+  },
+  "schema": "agentflow.internal.execution-security-closure/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Commit-time grant/policy authority"
+}

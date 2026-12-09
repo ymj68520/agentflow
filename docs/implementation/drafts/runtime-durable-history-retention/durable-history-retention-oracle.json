@@ -1,0 +1,1730 @@
+[
+  {
+    "case_id": "A01",
+    "group": "A",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rt_inventory_classifies_metadata_and_temp",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "A02",
+    "group": "A",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rt01_current_generation_never_reclaimable",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "A03",
+    "group": "A",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rt01_current_generation_never_reclaimable",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "A04",
+    "group": "A",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rt02_previous_generation_requires_inheritance_proof",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "A05",
+    "group": "A",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rt03_reader_pinned_generation_rejected",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "A06",
+    "group": "A",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rt04_unknown_file_blocks_reclamation_plan",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "A07",
+    "group": "A",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rt05_foreign_store_and_owner_rejected",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "A08",
+    "group": "A",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rt06_pending_transaction_dependency_blocks",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "A09",
+    "group": "A",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rt07_lock_identity_invalid_for_maintenance",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "A10",
+    "group": "A",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:gc_unmaintained_plan_always_rejected",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "A11",
+    "group": "A",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:gc01_legal_historical_generation_reclaimed",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "A12",
+    "group": "A",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ugc02_unknown_owner_file_is_preserved",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "A13",
+    "group": "A",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ugc03_reader_pinned_generation_preserved",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "A14",
+    "group": "A",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ugc01_deleting_current_generation_breaks_recovery",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "A15",
+    "group": "A",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-01-inventory-and-root-set",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "A16",
+    "group": "A",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-02-current-generation-protected",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "A17",
+    "group": "A",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rt_inventory_classifies_metadata_and_temp",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "A18",
+    "group": "A",
+    "verification_type": "STRUCTURAL",
+    "evidence_ref": "src:retention-module-private",
+    "expected_code": "OK",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "B01",
+    "group": "B",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:gc02_multiple_generations_reclaimed_together",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "B02",
+    "group": "B",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:gc04_repeated_maintenance_is_idempotent",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "B03",
+    "group": "B",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rt08_stale_plan_rejected_on_disk_head_drift",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "B04",
+    "group": "B",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rp08_v0_history_is_not_upgraded_or_reclaimed",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "B05",
+    "group": "B",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ugc04_maintenance_does_not_touch_business_state",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "B06",
+    "group": "B",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:gc08_reopen_after_reclamation_preserves_history",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "B07",
+    "group": "B",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-03-ten-predicate-eligibility",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "B08",
+    "group": "B",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-04-physical-reclamation-observed",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "B09",
+    "group": "B",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:b01-files-classification",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "B10",
+    "group": "B",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:b02-gc-plan-eligible",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "B11",
+    "group": "B",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:b03-head-survives-gc",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "B12",
+    "group": "B",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:b04-query-after-gc",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "B13",
+    "group": "B",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:b05-foreign-store",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "B14",
+    "group": "B",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:b06-unknown-blocks",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "B15",
+    "group": "B",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-11-stale-plan-rejected",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "B16",
+    "group": "B",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-13-guardless-maintenance-rejected",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "B17",
+    "group": "B",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:gc_unmaintained_plan_always_rejected",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "B18",
+    "group": "B",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rt08_stale_plan_rejected_on_disk_head_drift",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "B19",
+    "group": "B",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:hrv_codes_are_contiguous_and_unique",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "B20",
+    "group": "B",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:mf_fault_point_table_is_complete_and_stable",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "C01",
+    "group": "C",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rp01_same_tx_same_material_replays_after_gc",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "C02",
+    "group": "C",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rp02_different_material_conflicts_after_gc",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "C03",
+    "group": "C",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rp03_cross_transaction_permit_reuse_rejected_after_gc",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "C04",
+    "group": "C",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rp04_historical_receipt_query_after_gc",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "C05",
+    "group": "C",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rp05_ack_unknown_stays_unknown_after_gc",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "C06",
+    "group": "C",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rp06_damaged_head_fails_closed_after_gc",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "C07",
+    "group": "C",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rp07_index_digest_tamper_fails_closed",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "C08",
+    "group": "C",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:hrv_codes_are_contiguous_and_unique",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "C09",
+    "group": "C",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:c01-query-tx1",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "C10",
+    "group": "C",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:c02-query-tx2",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "C11",
+    "group": "C",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:c03-query-tx3",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "C12",
+    "group": "C",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:c04-query-tx4",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "C13",
+    "group": "C",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:c05-replay-idempotent",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "C14",
+    "group": "C",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:c06-replay-storm",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "C15",
+    "group": "C",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:c07-conflict",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "C16",
+    "group": "C",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:c08-unknown",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "C17",
+    "group": "C",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:c09-historical-zero",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "C18",
+    "group": "C",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:c10-head-stable",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "C19",
+    "group": "C",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-06-replay-after-gc-no-new-fact",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "C20",
+    "group": "C",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-20-business-state-unchanged",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "D01",
+    "group": "D",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:gc03_partial_removal_is_classified_and_recoverable",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "D02",
+    "group": "D",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:gc07_takeover_after_partial_maintenance_converges",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "D03",
+    "group": "D",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:gc05_directory_sync_failure_fails_closed",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "D04",
+    "group": "D",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:gc06_maintenance_ack_loss_keeps_completed_state",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "D05",
+    "group": "D",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:mf01_to_04_plan_faults_change_nothing",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "D06",
+    "group": "D",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:mf05_to_09_execution_removal_faults",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "D07",
+    "group": "D",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:mf10_to_14_sync_and_ack_faults",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "D08",
+    "group": "D",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:mf15_recovery_during_partial_maintenance",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "D09",
+    "group": "D",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:mf_fault_point_table_is_complete_and_stable",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "D10",
+    "group": "D",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:gc03_partial_removal_is_classified_and_recoverable",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "D11",
+    "group": "D",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d01-partial-fault",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "D12",
+    "group": "D",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d02-partial-inventory",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "D13",
+    "group": "D",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d03-rerun-converges",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "D14",
+    "group": "D",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d04-head-after-convergence",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "D15",
+    "group": "D",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d05-sync-fault",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "D16",
+    "group": "D",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d06-ack-loss",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "D17",
+    "group": "D",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d07-before-first",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "D18",
+    "group": "D",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d08-removal-failure",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "D19",
+    "group": "D",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-12-partial-then-idempotent-convergence",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "D20",
+    "group": "D",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-21-cross-process-reclamation",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "E01",
+    "group": "E",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rp04_historical_receipt_query_after_gc",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "E02",
+    "group": "E",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rp05_ack_unknown_stays_unknown_after_gc",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "E03",
+    "group": "E",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rb11_normal_old_receipt_query_remains_found",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "E04",
+    "group": "E",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rp03_cross_transaction_permit_reuse_rejected_after_gc",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "E05",
+    "group": "E",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-08-ack-unknown-after-gc",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "E06",
+    "group": "E",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-19-v0-store-refuses-maintenance",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "E07",
+    "group": "E",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:e01-receipt-tx1",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "E08",
+    "group": "E",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:e02-receipt-tx2",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "E09",
+    "group": "E",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:e03-receipt-tx3",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "E10",
+    "group": "E",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:e04-receipt-tx4",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "E11",
+    "group": "E",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:e05-unknown",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "E12",
+    "group": "E",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:e06-rev-stable",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "E13",
+    "group": "E",
+    "verification_type": "EVIDENCE",
+    "evidence_ref": "artifact:probe-independent-168",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "E14",
+    "group": "E",
+    "verification_type": "EVIDENCE",
+    "evidence_ref": "artifact:probe-semantic-168",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "E15",
+    "group": "E",
+    "verification_type": "EVIDENCE",
+    "evidence_ref": "artifact:probe-self-check",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "E16",
+    "group": "E",
+    "verification_type": "EVIDENCE",
+    "evidence_ref": "artifact:verify-sh",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "E17",
+    "group": "E",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rp05_ack_unknown_stays_unknown_after_gc",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "E18",
+    "group": "E",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:gc06_maintenance_ack_loss_keeps_completed_state",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "F01",
+    "group": "F",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:cp01_file_budget_approached_with_real_counters",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "F02",
+    "group": "F",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:cp02_file_budget_exhaustion_fails_closed",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "F03",
+    "group": "F",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:cp03_snapshot_approaches_effective_byte_ceiling",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "F04",
+    "group": "F",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:cp04_snapshot_over_limit_rejected",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "F05",
+    "group": "F",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:cp08_rejection_causes_zero_growth_then_legal_commit_succeeds",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "F06",
+    "group": "F",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:cp07_no_reclaimable_candidate_fails_closed",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "F07",
+    "group": "F",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-14-file-budget-fail-closed",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "F08",
+    "group": "F",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-15-snapshot-budget-hrv-025",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "F09",
+    "group": "F",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:cp05_cp06_transaction_budget_enforced_in_evaluator",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "F10",
+    "group": "F",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:cp_sandbox_total_budget_is_hrv_026",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "F11",
+    "group": "F",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:healthy_counters_reserve_successfully",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "F12",
+    "group": "F",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:forbidden_path_keeps_hrv_030_stable",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "F13",
+    "group": "F",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:cp_sandbox_total_budget_is_hrv_026",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "F14",
+    "group": "F",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:cp04_snapshot_over_limit_rejected",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "F15",
+    "group": "F",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:cp02_file_budget_exhaustion_fails_closed",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "F16",
+    "group": "F",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:cp05_cp06_transaction_budget_enforced_in_evaluator",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "F17",
+    "group": "F",
+    "verification_type": "EVIDENCE",
+    "evidence_ref": "artifact:probe-independent-168",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "F18",
+    "group": "F",
+    "verification_type": "EVIDENCE",
+    "evidence_ref": "artifact:probe-semantic-168",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "F19",
+    "group": "F",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:fault_matrix_has_56_unique_rows_matching_hrv",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "F20",
+    "group": "F",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:threat_matrix_has_32_unique_rows",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "G01",
+    "group": "G",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:mf01_to_04_plan_faults_change_nothing",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "G02",
+    "group": "G",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:mf05_to_09_execution_removal_faults",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "G03",
+    "group": "G",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:mf10_to_14_sync_and_ack_faults",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "G04",
+    "group": "G",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:mf15_recovery_during_partial_maintenance",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "G05",
+    "group": "G",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:mf16_unknown_file_encountered",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "G06",
+    "group": "G",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:mf17_foreign_owner_encountered",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "G07",
+    "group": "G",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:mf18_reader_reference_present",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "G08",
+    "group": "G",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:mf19_transaction_index_integrity_failure",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "G09",
+    "group": "G",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:mf20_capacity_exhausted",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "G10",
+    "group": "G",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:mf_fault_point_table_is_complete_and_stable",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "G11",
+    "group": "G",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:g01-plan-fault",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "G12",
+    "group": "G",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:g02-stale-fault",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "G13",
+    "group": "G",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:g03-unknown-fault",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "G14",
+    "group": "G",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:g04-continuity",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "G15",
+    "group": "G",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:S-08-maintenance-fault-points",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "G16",
+    "group": "G",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:S-02-matrix-dimensions",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "G17",
+    "group": "G",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:mf_fault_point_table_is_complete_and_stable",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "G18",
+    "group": "G",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:mf_fault_point_table_is_complete_and_stable",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "G19",
+    "group": "G",
+    "verification_type": "STRUCTURAL",
+    "evidence_ref": "src:fault-no-fs-damage",
+    "expected_code": "OK",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "G20",
+    "group": "G",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:gc03_partial_removal_is_classified_and_recoverable",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "H01",
+    "group": "H",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rb01_corrupted_snapshot_rejected",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "H02",
+    "group": "H",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rb02_pointer_snapshot_missing",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "H03",
+    "group": "H",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rb03_rb04_observed_head_regression_detected",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "H04",
+    "group": "H",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rb05_self_consistent_replacement_undetectable_without_trust_root",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "H05",
+    "group": "H",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rb06_valid_bytes_but_incomplete_history",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "H06",
+    "group": "H",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rb07_pointer_and_index_both_rolled_back",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "H07",
+    "group": "H",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rb08_foreign_store_identity_rejected",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "H08",
+    "group": "H",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rb09_post_rollback_identity_retake_classification",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "H09",
+    "group": "H",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rb10_forbidden_rollback_claims_remain_unreachable",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "H10",
+    "group": "H",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rb11_normal_old_receipt_query_remains_found",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "H11",
+    "group": "H",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rb12_insufficient_evidence_verdict",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "H12",
+    "group": "H",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:valid_bytes_with_missing_known_transaction_is_incomplete",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "H13",
+    "group": "H",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:h01-continuity-baseline",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "H14",
+    "group": "H",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:h02-pointer-rollback",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "H15",
+    "group": "H",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-16-observed-head-regression",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "H16",
+    "group": "H",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-17-undetectable-without-trust-root",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "H17",
+    "group": "H",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-18-forbidden-claims-unproduced",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "H18",
+    "group": "H",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rb10_forbidden_rollback_claims_remain_unreachable",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "I01",
+    "group": "I",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rp08_v0_history_is_not_upgraded_or_reclaimed",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "I02",
+    "group": "I",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ugc01_deleting_current_generation_breaks_recovery",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "I03",
+    "group": "I",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ugc02_unknown_owner_file_is_preserved",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "I04",
+    "group": "I",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ugc03_reader_pinned_generation_preserved",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "I05",
+    "group": "I",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:hrv_family_does_not_collide_with_dti_range",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "I06",
+    "group": "I",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:mf19_transaction_index_integrity_failure",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "I07",
+    "group": "I",
+    "verification_type": "EVIDENCE",
+    "evidence_ref": "artifact:probe-independent-168",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "I08",
+    "group": "I",
+    "verification_type": "EVIDENCE",
+    "evidence_ref": "artifact:probe-semantic-168",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "I09",
+    "group": "I",
+    "verification_type": "EVIDENCE",
+    "evidence_ref": "artifact:probe-self-check",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "I10",
+    "group": "I",
+    "verification_type": "EVIDENCE",
+    "evidence_ref": "artifact:verify-sh",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "I11",
+    "group": "I",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rp08_v0_history_is_not_upgraded_or_reclaimed",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "I12",
+    "group": "I",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rp08_v0_history_is_not_upgraded_or_reclaimed",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "I13",
+    "group": "I",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rp08_v0_history_is_not_upgraded_or_reclaimed",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "I14",
+    "group": "I",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ugc02_unknown_owner_file_is_preserved",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "I15",
+    "group": "I",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:S-01-hrv-registry",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "I16",
+    "group": "I",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:S-03-fault-table-recognized",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "I17",
+    "group": "I",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:S-04-frozen-surface",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "I18",
+    "group": "I",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:S-05-msrv-declaration",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "J01",
+    "group": "J",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rb10_forbidden_rollback_claims_remain_unreachable",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "J02",
+    "group": "J",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:forbidden_path_keeps_hrv_030_stable",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "J03",
+    "group": "J",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:gc_unmaintained_plan_always_rejected",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "J04",
+    "group": "J",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:mf_fault_point_table_is_complete_and_stable",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "J05",
+    "group": "J",
+    "verification_type": "EVIDENCE",
+    "evidence_ref": "artifact:probe-independent-168",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "J06",
+    "group": "J",
+    "verification_type": "EVIDENCE",
+    "evidence_ref": "artifact:probe-semantic-168",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "J07",
+    "group": "J",
+    "verification_type": "EVIDENCE",
+    "evidence_ref": "artifact:oracle-report",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "J08",
+    "group": "J",
+    "verification_type": "EVIDENCE",
+    "evidence_ref": "artifact:historical-corpora",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "J09",
+    "group": "J",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rb10_forbidden_rollback_claims_remain_unreachable",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "J10",
+    "group": "J",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rb10_forbidden_rollback_claims_remain_unreachable",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "J11",
+    "group": "J",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:mf_fault_point_table_is_complete_and_stable",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "J12",
+    "group": "J",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:S-06-governance-codes",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "J13",
+    "group": "J",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rb10_forbidden_rollback_claims_remain_unreachable",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "J14",
+    "group": "J",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rb10_forbidden_rollback_claims_remain_unreachable",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "J15",
+    "group": "J",
+    "verification_type": "STRUCTURAL",
+    "evidence_ref": "src:power-loss-unverified",
+    "expected_code": "OK",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "J16",
+    "group": "J",
+    "verification_type": "STRUCTURAL",
+    "evidence_ref": "src:governance-zero",
+    "expected_code": "OK",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "J17",
+    "group": "J",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:S-06-governance-codes",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "J18",
+    "group": "J",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:S-07-capacity-constants",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "J19",
+    "group": "J",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-18-forbidden-claims-unproduced",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  },
+  {
+    "case_id": "J20",
+    "group": "J",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:E-04-python-oracle-tamper",
+    "expected_code": "PASS",
+    "actual": true,
+    "passed": true
+  }
+]

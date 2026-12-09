@@ -1,0 +1,33 @@
+{
+  "db_markers": [
+    "PARTIAL_COMMIT_DETECTED",
+    "RECONCILIATION_REQUIRED"
+  ],
+  "outbox_rules": [
+    "not a canonical journal",
+    "issues no grant",
+    "redelivery reuses the logical action id",
+    "redelivery blocked without a provider idempotency contract"
+  ],
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "issue_proof closed behind resolver; unbound transition stores reject CAS; parser splits at the last colon",
+    "directory": "docs/implementation/drafts/runtime-store-authority-durable-preflight",
+    "draft_version": "P24 enforcement over P23 provenance",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P23",
+    "security_rationale": "identity digest is not ownership; self-supplied repair context is not authority; model transaction is not durable production",
+    "semantic_difference": "mandatory registry ownership, resolver-backed repair issuer, commitment colon compatibility, D-A model transaction"
+  },
+  "provider_idempotency_code": "AEV-023",
+  "ratified": false,
+  "schema": "agentflow.internal.authority-enforcement-transaction/1-draft",
+  "split_overclaim_code": "AEV-022",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "D-B split-store and D-C outbox compatibility"
+}

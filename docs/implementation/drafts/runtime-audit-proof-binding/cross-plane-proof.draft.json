@@ -1,0 +1,33 @@
+{
+  "guards": {
+    "grant_issuance": "cross-plane guard",
+    "proof_escalation": "PBV-002",
+    "reducer_input": "AUV-017",
+    "synthetic_failure": "AUV-016"
+  },
+  "identity_separation": {
+    "audit_append_identity": "stream idempotency key",
+    "audit_seq": "per-stream AuditSeq, no journal conversion",
+    "protected_action_identity": "action_id + delivery_id"
+  },
+  "previous_draft": {
+    "directory": "docs/implementation/drafts/runtime-audit-hardening",
+    "phase": "P19",
+    "relationship": "P20 binds authority to concrete actions and commits; P19 byte-pinned projections remain validated by the audit-hardening gate"
+  },
+  "proof_cannot": [
+    "issue an EffectGrant",
+    "expand a DelegationGrant ceiling",
+    "create a journal fact or drive the reducer",
+    "skip an owner/fence check",
+    "clear RecoveryBlock or close an Incident",
+    "rewrite STILL_UNKNOWN into NOT_APPLIED"
+  ],
+  "ratified": false,
+  "schema": "agentflow.internal.proof-binding-cross-plane/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ]
+}

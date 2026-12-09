@@ -1,0 +1,43 @@
+{
+  "admission_verdict": "LOCAL_SANDBOX_ADMITTED",
+  "allowed_faults": "deterministic LocalDurableFaultPoint only",
+  "allowed_syscalls": [
+    "create",
+    "write",
+    "fsync",
+    "rename",
+    "read",
+    "mkdir"
+  ],
+  "cleanup_policy": "per-file ownership-verified removal, no broad recursive delete",
+  "local_sandbox_admitted": true,
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive DLV-001..048; all earlier diagnostic families retained; no new external dependency and Cargo.lock byte-identical",
+    "directory": "docs/implementation/drafts/runtime-legacy-state-ownership-closure",
+    "draft_version": "P33 local durable prototype over P32 legacy state ownership",
+    "evidence_level": "LOCAL_FILE_IO_OBSERVED",
+    "phase": "P32",
+    "security_rationale": "all writes confined to an admitted sandbox; ACK follows the full sync sequence; corruption fails closed; local observation is never power-loss or production durability",
+    "semantic_difference": "adds the first sandbox-confined real file-I/O durable prototype with versioned snapshots, atomic commit pointers, deterministic I/O faults and explicit recovery verdicts",
+    "test_reference": "local_durable_prototype / p33_matrix / gate25"
+  },
+  "ratified": false,
+  "resource_limits": {
+    "concurrent_writers": 1,
+    "files_per_run": 128,
+    "sandbox_bytes": 67108864,
+    "snapshot_bytes": 4194304,
+    "write_transactions": 1000
+  },
+  "sandbox_root": "target/p33-local-durable/<run-id>/ (contained, owner-marked)",
+  "schema": "agentflow.internal.local-durable-prototype/1-draft",
+  "single_writer_contract": "one LocalFileTransactionStorePrototype per sandbox",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Local durable machine admission"
+}

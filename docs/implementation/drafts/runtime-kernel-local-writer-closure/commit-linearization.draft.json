@@ -1,0 +1,25 @@
+{
+  "actual_test": "CL-01..08, KL-11..13, SC-01..10, gate R-01/R-02/R-03",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "double_validation": [
+      "entry validate_commit",
+      "pre-publish revalidate_identity"
+    ],
+    "guardless_success_entries": 0,
+    "legacy_commit_disposition": "DLV-006 fail closed, no side effects"
+  },
+  "evidence_level": "RUNTIME",
+  "evidence_type": "runtime_commit_observation",
+  "previous_draft": null,
+  "projection": "commit-linearization",
+  "residual_blocker": "in-memory commits are intentionally outside the file-lock scope",
+  "source_rule": "INV-P35-01/03 every protected file commit requires a held kernel guard",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

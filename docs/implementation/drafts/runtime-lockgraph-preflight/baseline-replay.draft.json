@@ -1,0 +1,220 @@
+{
+  "cross_contract_checks": [
+    {
+      "check_id": "CC17-01",
+      "evidence": "LOCKGRAPH_ENTRY_SURFACES E1-E10 carry explicit reachability classes",
+      "requirement": "LockGraph entries are known and classifiable",
+      "status": "PASS"
+    },
+    {
+      "check_id": "CC17-02",
+      "evidence": "snapshot/universe construction routes expose no edge-injection API",
+      "requirement": "direct input cannot silently bypass conflict checks",
+      "status": "PASS"
+    },
+    {
+      "check_id": "CC17-03",
+      "evidence": "edge_identity_complete() stays false; three components blocked",
+      "requirement": "unclosed edge identity blocks a formal NORMALIZE ABI",
+      "status": "PASS"
+    },
+    {
+      "check_id": "CC17-04",
+      "evidence": "DirectInputEvidence class guard LEV-005",
+      "requirement": "actual P3 digests and simulation digests are type-separated",
+      "status": "PASS"
+    },
+    {
+      "check_id": "CC17-05",
+      "evidence": "formal RunManifest/ExecutionEpochManifest AFIDL unmaterialized",
+      "requirement": "family version has a trusted baseline source",
+      "status": "BLOCKED_MISSING_MACHINE_CONTRACT"
+    },
+    {
+      "check_id": "CC17-06",
+      "evidence": "V-A/V-B/V-C rows name locations; all marked WIRE_LOCATION_UNDECIDED",
+      "requirement": "envelope version candidate persistence locations are explicit",
+      "status": "PASS"
+    },
+    {
+      "check_id": "CC17-07",
+      "evidence": "payload_schema_version stays scope-limited since P15",
+      "requirement": "payload version interprets only that event payload",
+      "status": "PASS"
+    },
+    {
+      "check_id": "CC17-08",
+      "evidence": "reject_mutable_latest_baseline LEV-010",
+      "requirement": "historical replay uses pinned version bindings",
+      "status": "PASS"
+    },
+    {
+      "check_id": "CC17-09",
+      "evidence": "simulate_migration keeps old_history_rewritten=false",
+      "requirement": "migration never mixes version history across epochs",
+      "status": "PASS"
+    },
+    {
+      "check_id": "CC17-10",
+      "evidence": "simulate_owner_takeover LEV-011",
+      "requirement": "owner takeover does not change the version binding",
+      "status": "PASS"
+    },
+    {
+      "check_id": "CC17-11",
+      "evidence": "recovery table R3 HARD_FAIL",
+      "requirement": "unknown journal versions fail closed",
+      "status": "PASS"
+    },
+    {
+      "check_id": "CC17-12",
+      "evidence": "recovery table R2 CHECKPOINT_REJECTED_FALLBACK",
+      "requirement": "unknown checkpoint versions fall back safely",
+      "status": "PASS"
+    },
+    {
+      "check_id": "CC17-13",
+      "evidence": "eight forgery scenarios refused with LEV-013",
+      "requirement": "candidates cannot gain canonical version authority",
+      "status": "PASS"
+    },
+    {
+      "check_id": "CC17-14",
+      "evidence": "verify_eventkey_review LEV-014 incl. owner_generation",
+      "requirement": "EventKey is not polluted by delivery context",
+      "status": "PASS"
+    },
+    {
+      "check_id": "CC17-15",
+      "evidence": "recovery table R9 MISSING_CONTEXT_REJECTED",
+      "requirement": "missing version context is never filled from mutable latest",
+      "status": "PASS"
+    },
+    {
+      "check_id": "CC17-16",
+      "evidence": "publishable three blockers + readiness RELEASE_BLOCKED evaluated live by spec-check",
+      "requirement": "P3/P10 release gates stay closed",
+      "status": "PASS"
+    }
+  ],
+  "example_epoch_binding": {
+    "baseline_reference": "baseline:pinned@1",
+    "envelope_schema_version": 1,
+    "execution_epoch": 0,
+    "family_version": 1,
+    "payload_schema_version": 1,
+    "payload_type": "TaskAttemptStarted",
+    "run_id": "run-example"
+  },
+  "example_migration": {
+    "new_epoch_binding": {
+      "baseline_reference": "baseline:pinned@2",
+      "envelope_schema_version": 2,
+      "execution_epoch": 1,
+      "family_version": 2,
+      "payload_schema_version": 1,
+      "payload_type": "TaskAttemptStarted",
+      "run_id": "run-example"
+    },
+    "old_epoch_binding": {
+      "baseline_reference": "baseline:pinned@1",
+      "envelope_schema_version": 1,
+      "execution_epoch": 0,
+      "family_version": 1,
+      "payload_schema_version": 1,
+      "payload_type": "TaskAttemptStarted",
+      "run_id": "run-example"
+    },
+    "old_history_rewritten": false
+  },
+  "example_takeover_recovered_binding": {
+    "baseline_reference": "baseline:pinned@1",
+    "envelope_schema_version": 1,
+    "execution_epoch": 0,
+    "family_version": 1,
+    "payload_schema_version": 1,
+    "payload_type": "TaskAttemptStarted",
+    "run_id": "run-example"
+  },
+  "owner_generation_separate_from_execution_epoch": true,
+  "ratified": false,
+  "recovery_evidence_limit": "MODEL_VERIFIED/INVARIANT_VERIFIED only — no durable backend, no DURABLE_VERIFIED claim",
+  "recovery_scenarios": [
+    {
+      "artifact": "checkpoint+journal",
+      "expected_verdict": "REPLAY_PROCEED",
+      "rationale": "pinned versions resolve and the cache matches the baseline",
+      "scenario": "R1",
+      "title": "legal checkpoint plus legal journal tail"
+    },
+    {
+      "artifact": "checkpoint",
+      "expected_verdict": "CHECKPOINT_REJECTED_FALLBACK",
+      "rationale": "refuse the cache and rebuild from the canonical journal",
+      "scenario": "R2",
+      "title": "unknown checkpoint schema version"
+    },
+    {
+      "artifact": "journal",
+      "expected_verdict": "HARD_FAIL",
+      "rationale": "unknown journal facts cannot be skipped or ignored",
+      "scenario": "R3",
+      "title": "unknown journal event version"
+    },
+    {
+      "artifact": "checkpoint",
+      "expected_verdict": "CHECKPOINT_REJECTED",
+      "rationale": "a decodable cache for the wrong baseline is still refused",
+      "scenario": "R4",
+      "title": "checkpoint version legal but plan/baseline mismatch"
+    },
+    {
+      "artifact": "journal",
+      "expected_verdict": "HARD_FAIL",
+      "rationale": "no silent conversion without an explicit registered upcaster",
+      "scenario": "R5",
+      "title": "old payload needs an upcaster but none is registered"
+    },
+    {
+      "artifact": "journal",
+      "expected_verdict": "UPCAST_PATH_ENTERED",
+      "rationale": "controlled conversion path only; no real Upcaster Registry is claimed",
+      "scenario": "R6",
+      "title": "explicit legal candidate upcaster reference"
+    },
+    {
+      "artifact": "checkpoint+journal",
+      "expected_verdict": "REPLAY_PROCEED",
+      "rationale": "the version binding is unchanged by ownership transfer",
+      "scenario": "R7",
+      "title": "recovery after owner takeover"
+    },
+    {
+      "artifact": "journal",
+      "expected_verdict": "EPOCH_ISOLATED_REPLAY",
+      "rationale": "each epoch's history is interpreted with that epoch's binding",
+      "scenario": "R8",
+      "title": "different epoch baselines before/after migration"
+    },
+    {
+      "artifact": "journal",
+      "expected_verdict": "MISSING_CONTEXT_REJECTED",
+      "rationale": "never auto-fill from the newest compatible configuration",
+      "scenario": "R9",
+      "title": "version context missing"
+    },
+    {
+      "artifact": "journal",
+      "expected_verdict": "CONFLICT_REJECTED",
+      "rationale": "refuse to choose either context arbitrarily",
+      "scenario": "R10",
+      "title": "version contexts conflict"
+    }
+  ],
+  "schema": "agentflow.internal.baseline-replay/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ]
+}

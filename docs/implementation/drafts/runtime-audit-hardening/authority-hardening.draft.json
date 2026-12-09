@@ -1,0 +1,31 @@
+{
+  "hold_credential_fields": [
+    "authority_id",
+    "security_boundary",
+    "retention_scope",
+    "target_stream_category",
+    "operation",
+    "revision",
+    "hold_state"
+  ],
+  "hold_request_levels": [
+    "HOLD_REQUEST_WELL_FORMED",
+    "HOLD_AUTHORITY_RESOLVED",
+    "HOLD_SCOPE_VERIFIED",
+    "HOLD_ACTION_AUTHORIZED"
+  ],
+  "previous_draft": {
+    "directory": "docs/implementation/drafts/runtime-audit-evidence",
+    "phase": "P18",
+    "relationship": "P19 hardens the P18 model; P18 byte-pinned projections remain validated by the audit-evidence gate"
+  },
+  "ratified": false,
+  "repair_authority": "require_resolved_evidence; self-consistent refs rejected (AHV-016)",
+  "schema": "agentflow.internal.hardening-authority/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ],
+  "string_as_authority": "rejected with AHV-015/AUV-015"
+}

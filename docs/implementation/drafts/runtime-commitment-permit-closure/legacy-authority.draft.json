@@ -1,0 +1,51 @@
+{
+  "authority_entries": [
+    {
+      "bypass_diagnostic": "PBV-016/CPC-013",
+      "entry_class": "LEGAL_HOLD",
+      "release_reachability": "pub but structurally guarded",
+      "required_authority": "issue_hold_operation proof",
+      "state_mutation": "append-only audit history"
+    },
+    {
+      "bypass_diagnostic": "CPC-012",
+      "entry_class": "AUDIT_CORRECTION",
+      "release_reachability": "pub but structurally guarded",
+      "required_authority": "CorrectionAuthority mandatory",
+      "state_mutation": "append-only audit history"
+    },
+    {
+      "bypass_diagnostic": "AHV-016/CPC-015",
+      "entry_class": "AUDIT_REPAIR",
+      "release_reachability": "pub but structurally guarded",
+      "required_authority": "authority-sufficient verdict",
+      "state_mutation": "append-only audit history"
+    },
+    {
+      "bypass_diagnostic": "CPC-014",
+      "entry_class": "INCIDENT_CAUSE_VERIFICATION",
+      "release_reachability": "pub but structurally guarded",
+      "required_authority": "IncidentCauseBinding identity",
+      "state_mutation": "append-only audit history"
+    }
+  ],
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "legacy correction entry closed; V1 truncated keys read-only; V2 full-width mandatory",
+    "directory": "docs/implementation/drafts/runtime-mandatory-security-gate",
+    "draft_version": "P22 closure over P21 mandatory gate",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P21",
+    "security_rationale": "close truncation, foreign-store, legacy bypass and fact-conflation gaps",
+    "semantic_difference": "full-width commitment, store-scoped permits, legacy authority closure, fact separation"
+  },
+  "ratified": false,
+  "schema": "agentflow.internal.commitment-permit-closure/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Legacy authority closure matrix"
+}

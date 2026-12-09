@@ -1,0 +1,32 @@
+{
+  "legacy_dual_owner_success_entries": 0,
+  "p32_fault_rows": 40,
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive LSV-001..040; all earlier diagnostic families retained and never renumbered; general audit appends and read-only recovery helpers are unchanged",
+    "directory": "docs/implementation/drafts/runtime-release-transaction-authority",
+    "draft_version": "P32 legacy state ownership over P31 release transaction authority",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P31",
+    "security_rationale": "no dual-owner protected success remains reachable; unclassifiable facts never default to general; in-process unwind cannot leave a half-published aggregate",
+    "semantic_difference": "the historical two-&mut protected entry now refuses protected writes (LSV-001); all protected success publishes through the single ProtectedAppendState owner; facts carry an authoritative three-state class with UNKNOWN fail-closed; unwind safety bounded to the pre-publication model",
+    "test_reference": "release_p31_surface / unwind_boundary / witness FC tests / p32_matrix"
+  },
+  "publication_statement": "*state = ProtectedAppendState { stream, ledger } (one clone, one swap)",
+  "ratified": false,
+  "residual_boundary": {
+    "durable_crash": "BLOCKED",
+    "ownership_closure": "MODEL_CLOSED",
+    "panic_unwind": "PRE_PUBLICATION_UNWIND_MODEL_VERIFIED only",
+    "process_abort": "UNVERIFIED"
+  },
+  "schema": "agentflow.internal.legacy-state-ownership/1-draft",
+  "single_publication_fully_closed_across_all_entries": true,
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Single authoritative publication"
+}

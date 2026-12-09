@@ -1,0 +1,23 @@
+{
+  "actual_test": "DH-09/DH-10/DH-16, PX-07, gate R-12/R-17",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "epoch_regression": "rejected by KLV-017",
+    "foreign_store": "rejected by KLV-018",
+    "history_after_sigkill": "cumulative index recovered",
+    "power_loss_claim": "absent"
+  },
+  "evidence_level": "LOCAL_CROSS_PROCESS_REVALIDATION_VERIFIED",
+  "evidence_type": "cross_process_recovery_observation",
+  "previous_draft": null,
+  "projection": "writer-takeover",
+  "residual_blocker": "controlled SIGKILL is process lifecycle, not power loss",
+  "source_rule": "takeover never resets generation, epoch or durable history",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "dependency_cycle": null,
+  "edges": [
+    {
+      "blocking": true,
+      "from": "ND-11",
+      "reason": "version scope (envelope vs payload-type vs family) needs the envelope shape first",
+      "to": "ND-03"
+    },
+    {
+      "blocking": true,
+      "from": "ND-09",
+      "reason": "formal payload digest requires the formal payload schema/variants",
+      "to": "ND-04"
+    },
+    {
+      "blocking": true,
+      "from": "ND-05",
+      "reason": "event-id derivation rule needs the committed envelope shape",
+      "to": "ND-03"
+    },
+    {
+      "blocking": true,
+      "from": "ND-06",
+      "reason": "key material lives on the candidate/envelope boundary",
+      "to": "ND-03"
+    },
+    {
+      "blocking": true,
+      "from": "ND-10",
+      "reason": "dedupe digest material cannot be fixed before the key record decision",
+      "to": "ND-06"
+    },
+    {
+      "blocking": true,
+      "from": "ND-08",
+      "reason": "committed_at boundary is linked to the logical_time semantics ruling",
+      "to": "ND-07"
+    }
+  ],
+  "external_gates": [
+    "AFIDL_NUMBERING",
+    "GOLDEN_FREEZE",
+    "NORMATIVE_RETRIEVAL",
+    "domain-registry-authorization",
+    "TODO-ARTIFACT-006"
+  ],
+  "schema": "agentflow.internal.runtime-approval-dependency/1-draft",
+  "splittability": [
+    {
+      "basis": "no hard inter-decision edge; shared AFIDL_NUMBERING authorization makes one batch cheaper",
+      "items": [
+        "ND-01",
+        "ND-02"
+      ],
+      "question": "can ND-01/ND-02 form a Plan encoding batch",
+      "verdict": "JOINT_BATCH_RECOMMENDED"
+    },
+    {
+      "basis": "ND-11 has a blocking edge to ND-03; joint review or ND-03 first, never ND-11 alone",
+      "items": [
+        "ND-03",
+        "ND-11"
+      ],
+      "question": "can ND-03/ND-11 confirm the schema framework first",
+      "verdict": "JOINT_BATCH_RECOMMENDED"
+    },
+    {
+      "basis": "blocking edge ND-09 -> ND-04; payload digest needs the formal payload schema",
+      "items": [
+        "ND-09",
+        "ND-04"
+      ],
+      "question": "must ND-09 wait for ND-04",
+      "verdict": "MUST_WAIT"
+    },
+    {
+      "basis": "blocking edge ND-10 -> ND-06; dedupe material needs the key record decision",
+      "items": [
+        "ND-10",
+        "ND-06"
+      ],
+      "question": "must ND-10 wait for ND-06",
+      "verdict": "MUST_WAIT"
+    },
+    {
+      "basis": "blocking edge ND-08 -> ND-07; both stay BLOCKED_MISSING_SOURCE meanwhile",
+      "items": [
+        "ND-08",
+        "ND-07"
+      ],
+      "question": "must ND-08 wait for ND-07",
+      "verdict": "MUST_WAIT"
+    },
+    {
+      "basis": "NORMATIVE_RETRIEVAL and TODO-ARTIFACT-006 are external prerequisites, not ND edges",
+      "items": [
+        "ND-12"
+      ],
+      "question": "must ND-12 complete NORMATIVE_RETRIEVAL first",
+      "verdict": "EXTERNAL_GATE_FIRST"
+    }
+  ],
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ]
+}

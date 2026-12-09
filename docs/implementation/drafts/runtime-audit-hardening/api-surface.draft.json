@@ -1,0 +1,36 @@
+{
+  "compile_fail_evidence": [
+    "crate compile_fail doctests (3)",
+    "tools/release-probe/verify.sh (allowed builds, denied E0603/E0624/E0599/E0605)"
+  ],
+  "previous_draft": {
+    "directory": "docs/implementation/drafts/runtime-audit-evidence",
+    "phase": "P18",
+    "relationship": "P19 hardens the P18 model; P18 byte-pinned projections remain validated by the audit-evidence gate"
+  },
+  "ratified": false,
+  "release_reachable": [
+    "af_audit_runtime::evidence::PrimaryEvidenceRef",
+    "af_audit_runtime::stream::AuditStream::append",
+    "af_audit_runtime::stream::AuditStream::verify_chain",
+    "af_audit_runtime::stream::AuditStream::verify_record_material",
+    "af_audit_runtime::stream::AuditStream::records",
+    "af_audit_runtime::resolver::SnapshotEvidenceResolver",
+    "af_audit_runtime::resolver::AuthoritySnapshot",
+    "af_audit_runtime::action::ProtectedActionMachine",
+    "af_audit_runtime::trust::TrustedHeadReference::new_test_reference",
+    "af_audit_runtime::repair::LegalHoldAuthorityResolver",
+    "af_audit_runtime::segment::SegmentSealCandidate::with_test_reference"
+  ],
+  "release_unreachable": [
+    "af_audit_runtime::fault_injection (#[cfg(test)] private module)",
+    "AuditStream::records_mut_internal (#[cfg(test)] pub(crate))",
+    "SegmentSealCandidate::with_test_anchor (removed; replaced by with_test_reference)"
+  ],
+  "schema": "agentflow.internal.hardening-api-surface/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ]
+}

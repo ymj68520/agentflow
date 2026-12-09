@@ -1,0 +1,33 @@
+{
+  "actual_test": "CG-01..CG-12/E-01/E-02/GI-10",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "crash_experiment_gate": "AF_P34_ENABLE_CRASH_EXPERIMENT",
+    "deterministic_fault_barriers": 20,
+    "forbidden_inference_codes": [
+      "GNV-026",
+      "GNV-027",
+      "GNV-028",
+      "GNV-029",
+      "GNV-030",
+      "GNV-031",
+      "GNV-043"
+    ],
+    "forbidden_inferences": 7,
+    "partial_namespace_fresh": false,
+    "sigkill_skipped_honestly_without_gate": true
+  },
+  "evidence_level": "CONTROLLED_GENESIS_CHILD_RECOVERY_OBSERVED",
+  "evidence_type": "RUNTIME",
+  "previous_draft": null,
+  "projection": "partial-genesis-recovery",
+  "residual_blocker": "none-within-local-cooperative-scope",
+  "source_rule": "INV-P41-05 an interrupted init is recovery, never a fresh rebuild",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

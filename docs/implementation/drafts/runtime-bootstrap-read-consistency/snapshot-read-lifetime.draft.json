@@ -1,0 +1,24 @@
+{
+  "actual_test": "BO-01/BO-14, RG-04/RG-11, gate Q-03/Q-16",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "decode_after_unlock_code": "BOV-038",
+    "raw_file_escape": false,
+    "released_session_code": "BOV-007",
+    "self_contained_observation": true,
+    "v1_handle_authority": "commit still requires a kernel writer guard and disk-head CAS"
+  },
+  "evidence_level": "LOCAL_POINTER_SNAPSHOT_OBSERVATION_VERIFIED",
+  "evidence_type": "raii_guard_lifetime",
+  "previous_draft": null,
+  "projection": "snapshot-read-lifetime",
+  "residual_blocker": "the observation is not a future-current-head guarantee (BOV-042)",
+  "source_rule": "INV-P39-06 only owned decoded values leave the protected boundary",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

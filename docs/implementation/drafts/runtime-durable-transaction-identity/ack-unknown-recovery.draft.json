@@ -1,0 +1,26 @@
+{
+  "actual_test": "AR-01..AR-12, TI-08, gate R-10/R-11",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "ack_lost_stage": "ACK_LOST_AFTER_LOCAL_COMMIT",
+    "forbidden_inferences": [
+      "ACK_MISSING => NOT_APPLIED",
+      "POINTER_EXISTS => VALID_TRANSACTION",
+      "LOCK_RELEASED => SAFE_TO_RETRY"
+    ],
+    "unknown_query": "HISTORY_UNKNOWN"
+  },
+  "evidence_level": "LOCAL_TRANSACTION_REPLAY_VERIFIED",
+  "evidence_type": "runtime_recovery_classification",
+  "previous_draft": null,
+  "projection": "ack-unknown-recovery",
+  "residual_blocker": "provider/network ACK outcomes remain external",
+  "source_rule": "INV-P36-05 ACK unknown resolves through durable facts, never NOT_APPLIED",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

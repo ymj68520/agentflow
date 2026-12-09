@@ -1,0 +1,42 @@
+{
+  "actual_test": "gate26 governance arms",
+  "approval_status": "INTERNAL_DRAFT",
+  "conformance_frozen": 0,
+  "evidence_level": "STRUCTURAL_VERIFIED",
+  "experiment_type": "governance",
+  "field_closed": 0,
+  "freeze_eligibility": "BLOCKED",
+  "machine_registered": 0,
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive LCR-001..048; DLV and all earlier families retained; no new external dependency and Cargo.lock byte-identical",
+    "directory": "docs/implementation/drafts/runtime-local-durable-prototype",
+    "draft_version": "P34 controlled crash recovery over P33 local durable prototype",
+    "evidence_level": "CONTROLLED_CHILD_TERMINATION_OBSERVED",
+    "phase": "P33",
+    "security_rationale": "only owned supervised children are signalled; recovery never invents facts; same-UID hostile processes remain an open threat",
+    "semantic_difference": "adds supervised child termination, deterministic phase barriers, commit/ACK uncertainty classification and cooperative single-writer epoch fencing",
+    "test_reference": "gate26 governance arms"
+  },
+  "production_authority_linearization_verified": false,
+  "production_durable_backend_approved": false,
+  "ratified": false,
+  "ratified_decisions": 0,
+  "release_gate_opened_early_rejected": "LCR-048",
+  "release_readiness": "RELEASE_BLOCKED",
+  "schema": "agentflow.internal.local-crash-recovery/1-draft",
+  "source_rule": "P34 spec §20/§21.3",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Approval and release readiness",
+  "unsupported_claims": [
+    "production durable backend",
+    "production authority root",
+    "distributed permit single-use",
+    "external exactly-once"
+  ]
+}

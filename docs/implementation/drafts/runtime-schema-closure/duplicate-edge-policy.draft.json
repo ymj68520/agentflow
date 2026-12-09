@@ -1,0 +1,432 @@
+{
+  "candidate_id": "ND-02/C-B",
+  "conflicting_record_fixture": [
+    {
+      "identity_hex": "",
+      "policy": "REJECT",
+      "verdict": "REJECTED_CONFLICTING_RECORDS"
+    },
+    {
+      "identity_hex": "",
+      "policy": "NORMALIZE",
+      "verdict": "REJECTED_CONFLICTING_RECORDS"
+    },
+    {
+      "identity_hex": "",
+      "policy": "PRESERVE",
+      "verdict": "REJECTED_CONFLICTING_RECORDS"
+    }
+  ],
+  "decision_id": "ND-02",
+  "direction_authorization": "ON_HOLD (AUTH-HOLD-02)",
+  "divergence_demo": {
+    "lock_identities_differ": true,
+    "normalized_dependency_counts": [
+      0,
+      0,
+      2
+    ],
+    "plan_closure_identity": "7902a3f2ac65c69a044b2d837d589ce5abe0bedc97ea9bd876851ec15f697579",
+    "plan_closure_invariant_under_policy": true,
+    "preserved_dependency_counts": [
+      0,
+      0,
+      3
+    ],
+    "reject_verdict": "REJECTED_DUPLICATE_EDGE"
+  },
+  "edge_identity_taxonomy": [
+    {
+      "label": "exact duplicate edge",
+      "prerequisite": "none for identity; policy choice still open",
+      "same_normative_identity": true
+    },
+    {
+      "label": "same target, different dependency digest",
+      "prerequisite": "edge record field_no allocation",
+      "same_normative_identity": false
+    },
+    {
+      "label": "same target, different constraints",
+      "prerequisite": "constraint vocabulary has no machine definition",
+      "same_normative_identity": false
+    },
+    {
+      "label": "same dependency from different source records",
+      "prerequisite": "provenance field not part of the current edge record",
+      "same_normative_identity": false
+    },
+    {
+      "label": "same content, different input ordering",
+      "prerequisite": "canonical ordering already observed in P3 sort",
+      "same_normative_identity": true
+    },
+    {
+      "label": "conflicting dependency declarations",
+      "prerequisite": "conflict diagnostic code needs normative definition",
+      "same_normative_identity": false
+    },
+    {
+      "label": "self dependency",
+      "prerequisite": "acyclicity rule is frozen; rejection token needs numbering",
+      "same_normative_identity": false
+    },
+    {
+      "label": "cyclic dependency",
+      "prerequisite": "acyclicity rule frozen; cycle path reporting is internal",
+      "same_normative_identity": false
+    }
+  ],
+  "fixtures": [
+    {
+      "fixture": "G1_EMPTY_GRAPH",
+      "plan_closure": {
+        "dependency_counts": [
+          0
+        ],
+        "edge_count": 0,
+        "identity_hex": "65bd8cb6cce61c9daf5069e4cb7130618e8b8335854cf766b7da783daae43ed7",
+        "verdict": "MATERIALIZED"
+      },
+      "policies": [
+        {
+          "dependency_counts": [],
+          "edge_count": 0,
+          "identity_hex": "b41283ae1a3d896fac0c814be6259ee13ba8463647bc46acde79d4f95c6f12d9",
+          "policy": "REJECT",
+          "verdict": "MATERIALIZED"
+        },
+        {
+          "dependency_counts": [],
+          "edge_count": 0,
+          "identity_hex": "b41283ae1a3d896fac0c814be6259ee13ba8463647bc46acde79d4f95c6f12d9",
+          "policy": "NORMALIZE",
+          "verdict": "MATERIALIZED"
+        },
+        {
+          "dependency_counts": [],
+          "edge_count": 0,
+          "identity_hex": "b41283ae1a3d896fac0c814be6259ee13ba8463647bc46acde79d4f95c6f12d9",
+          "policy": "PRESERVE",
+          "verdict": "MATERIALIZED"
+        }
+      ]
+    },
+    {
+      "fixture": "G2_EXACT_DUPLICATE",
+      "plan_closure": {
+        "dependency_counts": [
+          3
+        ],
+        "edge_count": 3,
+        "identity_hex": "7902a3f2ac65c69a044b2d837d589ce5abe0bedc97ea9bd876851ec15f697579",
+        "verdict": "MATERIALIZED"
+      },
+      "policies": [
+        {
+          "dependency_counts": [],
+          "edge_count": 0,
+          "identity_hex": "",
+          "policy": "REJECT",
+          "verdict": "REJECTED_DUPLICATE_EDGE"
+        },
+        {
+          "dependency_counts": [
+            0,
+            0,
+            2
+          ],
+          "edge_count": 3,
+          "identity_hex": "50eaa13259aee13e8b81cc725a9881b2de71b7ec92926fab831488081a7cb54b",
+          "policy": "NORMALIZE",
+          "verdict": "MATERIALIZED"
+        },
+        {
+          "dependency_counts": [
+            0,
+            0,
+            3
+          ],
+          "edge_count": 3,
+          "identity_hex": "59d8a12a2f0bd8a0e04f47874e3285f12e0c73918c69f70455d21e6ccf937356",
+          "policy": "PRESERVE",
+          "verdict": "MATERIALIZED"
+        }
+      ]
+    },
+    {
+      "fixture": "G3_SAME_TARGET_DIFFERENT_DIGEST",
+      "plan_closure": {
+        "dependency_counts": [
+          3
+        ],
+        "edge_count": 3,
+        "identity_hex": "7902a3f2ac65c69a044b2d837d589ce5abe0bedc97ea9bd876851ec15f697579",
+        "verdict": "MATERIALIZED"
+      },
+      "policies": [
+        {
+          "dependency_counts": [
+            0,
+            0,
+            2
+          ],
+          "edge_count": 3,
+          "identity_hex": "50eaa13259aee13e8b81cc725a9881b2de71b7ec92926fab831488081a7cb54b",
+          "policy": "REJECT",
+          "verdict": "MATERIALIZED"
+        },
+        {
+          "dependency_counts": [
+            0,
+            0,
+            2
+          ],
+          "edge_count": 3,
+          "identity_hex": "50eaa13259aee13e8b81cc725a9881b2de71b7ec92926fab831488081a7cb54b",
+          "policy": "NORMALIZE",
+          "verdict": "MATERIALIZED"
+        },
+        {
+          "dependency_counts": [
+            0,
+            0,
+            2
+          ],
+          "edge_count": 3,
+          "identity_hex": "50eaa13259aee13e8b81cc725a9881b2de71b7ec92926fab831488081a7cb54b",
+          "policy": "PRESERVE",
+          "verdict": "MATERIALIZED"
+        }
+      ]
+    },
+    {
+      "fixture": "G3_PRIME_ALTERNATIVE_DIGEST",
+      "plan_closure": {
+        "dependency_counts": [
+          3
+        ],
+        "edge_count": 3,
+        "identity_hex": "15fbbde7961f4e92d32297fe84a40c8c9e32e11735fbc4a07647ceabb7314f1c",
+        "verdict": "MATERIALIZED"
+      },
+      "policies": [
+        {
+          "dependency_counts": [
+            0,
+            0,
+            2
+          ],
+          "edge_count": 3,
+          "identity_hex": "ecc982838447a0493a4980b1cbd07a354760ece264c2293da807fbbd406b9fdf",
+          "policy": "REJECT",
+          "verdict": "MATERIALIZED"
+        },
+        {
+          "dependency_counts": [
+            0,
+            0,
+            2
+          ],
+          "edge_count": 3,
+          "identity_hex": "ecc982838447a0493a4980b1cbd07a354760ece264c2293da807fbbd406b9fdf",
+          "policy": "NORMALIZE",
+          "verdict": "MATERIALIZED"
+        },
+        {
+          "dependency_counts": [
+            0,
+            0,
+            2
+          ],
+          "edge_count": 3,
+          "identity_hex": "ecc982838447a0493a4980b1cbd07a354760ece264c2293da807fbbd406b9fdf",
+          "policy": "PRESERVE",
+          "verdict": "MATERIALIZED"
+        }
+      ]
+    },
+    {
+      "fixture": "G5_REORDERED_SAME_SET",
+      "plan_closure": {
+        "dependency_counts": [
+          3
+        ],
+        "edge_count": 3,
+        "identity_hex": "7902a3f2ac65c69a044b2d837d589ce5abe0bedc97ea9bd876851ec15f697579",
+        "verdict": "MATERIALIZED"
+      },
+      "policies": [
+        {
+          "dependency_counts": [],
+          "edge_count": 0,
+          "identity_hex": "",
+          "policy": "REJECT",
+          "verdict": "REJECTED_DUPLICATE_EDGE"
+        },
+        {
+          "dependency_counts": [
+            0,
+            0,
+            2
+          ],
+          "edge_count": 3,
+          "identity_hex": "50eaa13259aee13e8b81cc725a9881b2de71b7ec92926fab831488081a7cb54b",
+          "policy": "NORMALIZE",
+          "verdict": "MATERIALIZED"
+        },
+        {
+          "dependency_counts": [
+            0,
+            0,
+            3
+          ],
+          "edge_count": 3,
+          "identity_hex": "59d8a12a2f0bd8a0e04f47874e3285f12e0c73918c69f70455d21e6ccf937356",
+          "policy": "PRESERVE",
+          "verdict": "MATERIALIZED"
+        }
+      ]
+    },
+    {
+      "fixture": "G6_SELF_DEPENDENCY",
+      "plan_closure": {
+        "dependency_counts": [
+          1
+        ],
+        "edge_count": 1,
+        "identity_hex": "153d69ae4418ff55c5a6de05544822214a792a5b609adf5220ceff4618d133f4",
+        "verdict": "MATERIALIZED"
+      },
+      "policies": [
+        {
+          "dependency_counts": [],
+          "edge_count": 0,
+          "identity_hex": "",
+          "policy": "REJECT",
+          "verdict": "REJECTED_CYCLE"
+        },
+        {
+          "dependency_counts": [],
+          "edge_count": 0,
+          "identity_hex": "",
+          "policy": "NORMALIZE",
+          "verdict": "REJECTED_CYCLE"
+        },
+        {
+          "dependency_counts": [],
+          "edge_count": 0,
+          "identity_hex": "",
+          "policy": "PRESERVE",
+          "verdict": "REJECTED_CYCLE"
+        }
+      ]
+    },
+    {
+      "fixture": "G7_TWO_NODE_CYCLE",
+      "plan_closure": {
+        "dependency_counts": [
+          2
+        ],
+        "edge_count": 2,
+        "identity_hex": "a3c4032208423711b662e417631aff069cc3a3df0908c098ce7ce11369000c25",
+        "verdict": "MATERIALIZED"
+      },
+      "policies": [
+        {
+          "dependency_counts": [],
+          "edge_count": 0,
+          "identity_hex": "",
+          "policy": "REJECT",
+          "verdict": "REJECTED_CYCLE"
+        },
+        {
+          "dependency_counts": [],
+          "edge_count": 0,
+          "identity_hex": "",
+          "policy": "NORMALIZE",
+          "verdict": "REJECTED_CYCLE"
+        },
+        {
+          "dependency_counts": [],
+          "edge_count": 0,
+          "identity_hex": "",
+          "policy": "PRESERVE",
+          "verdict": "REJECTED_CYCLE"
+        }
+      ]
+    }
+  ],
+  "formal_closure_claimed": false,
+  "identity_hash_note": "plain simulator SHA-256 over length-framed bytes; not a HashV1 domain digest",
+  "impact_matrix": [
+    {
+      "NORMALIZE": "multiplicity removed before digest",
+      "PRESERVE": "multiplicity enters the digest (current behavior)",
+      "REJECT": "no digest produced on duplicate input",
+      "dimension": "LockGraph Identity"
+    },
+    {
+      "NORMALIZE": "closure dedup makes duplicates invisible (current PlanCore behavior)",
+      "PRESERVE": "closure dedup still makes duplicates invisible",
+      "REJECT": "plan build blocked",
+      "dimension": "PlanCore Identity"
+    },
+    {
+      "NORMALIZE": "first equivalent edge wins deterministically",
+      "PRESERVE": "resolver must define repeated-edge meaning",
+      "REJECT": "ambiguous resolution surfaced as an error",
+      "dimension": "Dependency Resolution"
+    },
+    {
+      "NORMALIZE": "deterministic across rebuilds",
+      "PRESERVE": "deterministic only if input ordering is itself deterministic",
+      "REJECT": "deterministic failure",
+      "dimension": "Rebuild Determinism"
+    },
+    {
+      "NORMALIZE": "validity accepts redundant input",
+      "PRESERVE": "validity silently retains redundancy",
+      "REJECT": "validity rule explicit",
+      "dimension": "Static Compiler Validity"
+    },
+    {
+      "NORMALIZE": "target digest-key sort after dedup",
+      "PRESERVE": "target digest-key sort retains repeats",
+      "REJECT": "no canonical output on rejection",
+      "dimension": "Canonical Ordering"
+    },
+    {
+      "NORMALIZE": "duplicate is redundant",
+      "PRESERVE": "duplicate is meaningful multiplicity",
+      "REJECT": "duplicate is illegal",
+      "dimension": "Duplicate Dependency Semantics"
+    },
+    {
+      "NORMALIZE": "conflicts must be detected before dedup",
+      "PRESERVE": "conflicts can be hidden by multiplicity",
+      "REJECT": "conflicts and duplicates share the failure path",
+      "dimension": "Dependency Conflict Detection"
+    },
+    {
+      "NORMALIZE": "changes LockGraph; matches PlanCore closure today",
+      "PRESERVE": "no change to LockGraph; divergence with PlanCore remains",
+      "REJECT": "changes current observed LockGraph outcomes",
+      "dimension": "Compatibility"
+    },
+    {
+      "NORMALIZE": "replay converges duplicates",
+      "PRESERVE": "replay must reproduce multiplicity exactly",
+      "REJECT": "replay rejects historical duplicates",
+      "dimension": "Future Runtime Replay"
+    }
+  ],
+  "p3_behavior_modified": false,
+  "ratified": false,
+  "schema": "agentflow.internal.duplicate-edge-policy/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ]
+}

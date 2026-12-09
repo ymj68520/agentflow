@@ -1,0 +1,25 @@
+{
+  "actual_test": "GI-01..GI-16/F-02/F-03/F-04",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "concurrent_initializer_excluded": "GNV-037",
+    "corrupt_generation": "GNV-048",
+    "different_request_same_store": "GNV-036",
+    "duplicate_genesis_identity": "GNV-033",
+    "same_request_same_material": "returns identical genesis, no new generation",
+    "same_slot_different_material": "GNV-034"
+  },
+  "evidence_level": "LOCAL_GENESIS_REPLAY_VERIFIED",
+  "evidence_type": "RUNTIME",
+  "previous_draft": null,
+  "projection": "replay-conflict",
+  "residual_blocker": "none-within-local-cooperative-scope",
+  "source_rule": "INV-P41-06 idempotent replay, same-slot/different-material conflict",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

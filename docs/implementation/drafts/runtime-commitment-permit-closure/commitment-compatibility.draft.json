@@ -1,0 +1,40 @@
+{
+  "impersonation_code": "CPC-003",
+  "no_production_history_note": "unpublished internal draft; no production consumers exist, but history is preserved read-only",
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "legacy correction entry closed; V1 truncated keys read-only; V2 full-width mandatory",
+    "directory": "docs/implementation/drafts/runtime-mandatory-security-gate",
+    "draft_version": "P22 closure over P21 mandatory gate",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P21",
+    "security_rationale": "close truncation, foreign-store, legacy bypass and fact-conflation gaps",
+    "semantic_difference": "full-width commitment, store-scoped permits, legacy authority closure, fact separation"
+  },
+  "ratified": false,
+  "schema": "agentflow.internal.commitment-permit-closure/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Commitment version compatibility",
+  "versions": [
+    {
+      "historical_read": true,
+      "new_action_witness": false,
+      "version": "P21_TRUNCATED_OR_LEGACY_DRAFT"
+    },
+    {
+      "historical_read": true,
+      "new_action_witness": true,
+      "version": "P22_FULL_WIDTH_DRAFT"
+    },
+    {
+      "historical_read": false,
+      "new_action_witness": false,
+      "version": "UNKNOWN_COMMITMENT_VERSION"
+    }
+  ]
+}

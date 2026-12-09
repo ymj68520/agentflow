@@ -1,0 +1,35 @@
+{
+  "designs": [
+    {
+      "design": "D_A_MODEL_VERIFIED"
+    },
+    {
+      "design": "D_B_NON_ATOMIC_WINDOWS_IDENTIFIED"
+    },
+    {
+      "design": "D_C_OUTBOX_MODEL_VERIFIED"
+    }
+  ],
+  "overclaim_code": "CPC-019/CPC-020",
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "legacy correction entry closed; V1 truncated keys read-only; V2 full-width mandatory",
+    "directory": "docs/implementation/drafts/runtime-mandatory-security-gate",
+    "draft_version": "P22 closure over P21 mandatory gate",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P21",
+    "security_rationale": "close truncation, foreign-store, legacy bypass and fact-conflation gaps",
+    "semantic_difference": "full-width commitment, store-scoped permits, legacy authority closure, fact separation"
+  },
+  "production_status": "BLOCKED_MISSING_MACHINE_CONTRACT",
+  "ratified": false,
+  "schema": "agentflow.internal.commitment-permit-closure/1-draft",
+  "simulation_outcome_count": 72,
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Durable transaction candidate simulation"
+}

@@ -1,0 +1,36 @@
+{
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "issue_proof closed behind resolver; unbound transition stores reject CAS; parser splits at the last colon",
+    "directory": "docs/implementation/drafts/runtime-store-authority-durable-preflight",
+    "draft_version": "P24 enforcement over P23 provenance",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P23",
+    "security_rationale": "identity digest is not ownership; self-supplied repair context is not authority; model transaction is not durable production",
+    "semantic_difference": "mandatory registry ownership, resolver-backed repair issuer, commitment colon compatibility, D-A model transaction"
+  },
+  "production_status": "PRODUCTION_STORE_AUTHORITY_BLOCKED",
+  "ratified": false,
+  "rejection_codes": {
+    "ledger_owner_mismatch": "AEV-005",
+    "not_enforced": "AEV-001",
+    "shared_identity_without_ownership": "AEV-002",
+    "stale_fence": "AEV-006",
+    "stale_generation": "AEV-004",
+    "test_only_overreach": "AEV-007"
+  },
+  "schema": "agentflow.internal.authority-enforcement-transaction/1-draft",
+  "sealed_types": [
+    "StoreOwnershipToken",
+    "VerifiedStoreOwnershipContext",
+    "StoreOwnershipBindingView"
+  ],
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "supported_claim": "SINGLE_PROCESS_STORE_OWNED_CONSUMPTION_VERIFIED",
+  "title": "Mandatory store-authority enforcement"
+}

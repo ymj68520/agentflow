@@ -1,0 +1,52 @@
+{
+  "approval_rows": [
+    {
+      "decision": "ND-02 NORMALIZE",
+      "evidence": "entry surfaces E1-E10 audited; direct-input D1-D10 classified; patch preflight computed PATCH_PARTIAL",
+      "packet": "AP-01",
+      "still_blocked": "three edge-identity components, isolated digest causality, compatibility edge, ratification"
+    },
+    {
+      "decision": "ND-11 three scopes",
+      "evidence": "V-A/V-B/V-C thirteen-attribute comparison; 15-field envelope guard; R1-R10 recovery model",
+      "packet": "AP-02",
+      "still_blocked": "WIRE_LOCATION_UNDECIDED, manifest AFIDL, registered compatibility matrix, upcaster registry"
+    },
+    {
+      "decision": "ND-06 EventKey",
+      "evidence": "P16 boundary retained; owner_generation added to exclusions; nine idempotency invariants executable",
+      "packet": "AP-03",
+      "still_blocked": "final derivation rules await ND-03 closure; ND-10 stays OPEN"
+    },
+    {
+      "decision": "ND-09 payload digest",
+      "evidence": "no new evidence; block unchanged",
+      "packet": "AP-04",
+      "still_blocked": "ND-04 payload schema source"
+    },
+    {
+      "decision": "ND-04/05/07/08",
+      "evidence": "no normative source located in P17; missing-source list preserved",
+      "packet": "AP-05",
+      "still_blocked": "normative sources for payload shape, EventId and time semantics"
+    },
+    {
+      "decision": "ND-12 naming",
+      "evidence": "seven prose mappings stay wire_alias_authorized=false",
+      "packet": "AP-06",
+      "still_blocked": "NAMING-1 external gate"
+    }
+  ],
+  "field_closed": 0,
+  "machine_registered": 0,
+  "patch_admission_status": "PATCH_PARTIAL",
+  "ratified_decisions": 0,
+  "release_readiness": "RELEASE_BLOCKED",
+  "schema": "agentflow.internal.approval-evidence-p17/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ],
+  "wire_location_status": "WIRE_LOCATION_UNDECIDED"
+}

@@ -1,0 +1,77 @@
+{
+  "derivation_rules_frozen": false,
+  "excluded_physical_and_coordination_fields": [
+    "delivery_id",
+    "transport_attempt",
+    "dispatcher",
+    "region",
+    "received_at",
+    "routing_metadata",
+    "owner_generation"
+  ],
+  "idempotency_invariants": [
+    {
+      "change": "same logical candidate redelivered",
+      "expected_effect": "EVENT_KEY_STABLE",
+      "invariant": "IK-01"
+    },
+    {
+      "change": "delivery_id changes",
+      "expected_effect": "EVENT_KEY_STABLE",
+      "invariant": "IK-02"
+    },
+    {
+      "change": "dispatcher changes",
+      "expected_effect": "EVENT_KEY_STABLE",
+      "invariant": "IK-03"
+    },
+    {
+      "change": "region changes",
+      "expected_effect": "EVENT_KEY_STABLE",
+      "invariant": "IK-04"
+    },
+    {
+      "change": "owner takeover (owner_generation changes)",
+      "expected_effect": "EVENT_KEY_STABLE",
+      "invariant": "IK-05"
+    },
+    {
+      "change": "same key + same dedupe material",
+      "expected_effect": "DUPLICATE",
+      "invariant": "IK-06"
+    },
+    {
+      "change": "same key + different dedupe material",
+      "expected_effect": "CONFLICT",
+      "invariant": "IK-07"
+    },
+    {
+      "change": "different key",
+      "expected_effect": "EVENT_SPECIFIC_SEMANTIC_UNIQUENESS_STILL_ENFORCED",
+      "invariant": "IK-08"
+    },
+    {
+      "change": "committed EventId offered as key substitute",
+      "expected_effect": "REJECTED_EVENT_ID_IS_NOT_EVENT_KEY",
+      "invariant": "IK-09"
+    }
+  ],
+  "logical_event_key_fields": [
+    "run_id",
+    "execution_epoch",
+    "logical_occurrence_binding",
+    "producer_identity",
+    "semantic_uniqueness_slot",
+    "event_specific_correlation"
+  ],
+  "nd10_status": "OPEN",
+  "owner_generation_classification": "coordination authority, not EventKey derivation material",
+  "p16_projection_modified": false,
+  "ratified": false,
+  "schema": "agentflow.internal.eventkey-review/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ]
+}

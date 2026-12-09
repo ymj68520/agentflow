@@ -1,0 +1,55 @@
+{
+  "allowed_claims": [
+    "TEST_CAPABILITY_DOMAIN_MODEL_VERIFIED",
+    "TEST_ONLY_AUTHORITY_BOUNDARY_VERIFIED",
+    "PERMIT_ISSUER_PROVENANCE_VERIFIED",
+    "OPERATION_BOUND_CONSUMPTION_VERIFIED",
+    "PROTECTED_APPEND_CONSUMPTION_MODEL_VERIFIED",
+    "COMMIT_TARGET_FRESHNESS_VERIFIED",
+    "PERMIT_REPLAY_RECOVERY_MODEL_VERIFIED",
+    "SECURITY_FACT_SEPARATION_VERIFIED",
+    "DURABLE_PROTOTYPE_PREFLIGHT_REVIEWED",
+    "RELEASE_SECURITY_SURFACE_TESTED"
+  ],
+  "conformance_frozen": 0,
+  "field_closed": 0,
+  "forbidden_claims": [
+    "PRODUCTION_AUTHORITY_ROOT_VERIFIED",
+    "PRODUCTION_DURABLE_ATOMICITY_VERIFIED",
+    "PRODUCTION_AUTHORITY_LINEARIZATION_VERIFIED",
+    "DISTRIBUTED_SINGLE_USE_PERMIT_VERIFIED",
+    "EXTERNAL_EXACTLY_ONCE_VERIFIED",
+    "CRYPTOGRAPHIC_ANCHOR_VERIFIED",
+    "DURABLE_BACKEND_APPROVED",
+    "PRODUCTION_SECURITY_CONFORMANCE_VERIFIED",
+    "RUNTIME_WIRE_FROZEN"
+  ],
+  "machine_registered": 0,
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive PCV vocabulary; OCV prefix retained for af-spec oracle validation; mechanical append_protected becomes crate-internal",
+    "directory": "docs/implementation/drafts/runtime-protected-append-binding-closure",
+    "draft_version": "P29 capability domains and operation-bound consumption over P28 permit closure",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P28",
+    "security_rationale": "test-only capability cannot elevate, operation binding is enforced at consumption, targets stay fresh and facts become idempotent",
+    "semantic_difference": "protected appends now require a typed request, live context, single-use ledger and sealed capability domain; commit targets pin revision/transaction/head",
+    "test_reference": "capability_domain / operation_consumption / rebind_matrix / commit_freshness"
+  },
+  "ratified": false,
+  "ratified_decisions": 0,
+  "release_readiness": "RELEASE_BLOCKED",
+  "schema": "agentflow.internal.capability-domain-consumption/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "P29 approval readiness",
+  "vocabulary_range": {
+    "first": "PCV-001",
+    "last": "PCV-032",
+    "ocv_note": "OCV retained by af-spec oracle validation; PCV registered after collision check"
+  }
+}

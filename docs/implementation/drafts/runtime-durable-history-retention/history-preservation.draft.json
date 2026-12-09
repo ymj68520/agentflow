@@ -1,0 +1,24 @@
+{
+  "actual_test": "RP-01..RP-08, gate R-05/R-06/R-07/R-08/R-20",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "ack_discipline": "HISTORY_UNKNOWN, never NOT_APPLIED",
+    "conflict_successes_after_gc": 0,
+    "duplicate_facts_after_gc": 0,
+    "index_pruning": "HRV-017",
+    "tombstone_forgotten": "HRV-018"
+  },
+  "evidence_level": "LOCAL_REPLAY_AFTER_GC_VERIFIED",
+  "evidence_type": "replay_after_gc_observation",
+  "previous_draft": null,
+  "projection": "history-preservation",
+  "residual_blocker": "full cumulative index must fit the snapshot budget",
+  "source_rule": "INV-P37-01/02 physical reclamation never forgets a logical transaction",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

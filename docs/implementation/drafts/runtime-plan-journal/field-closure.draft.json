@@ -1,0 +1,2107 @@
+{
+  "candidate_authority_matrix": [
+    {
+      "forbidden_behavior": "candidate self-assigns canonical journal_seq",
+      "rejection": {
+        "code": "DCV-012"
+      },
+      "rule_id": "AM-1"
+    },
+    {
+      "forbidden_behavior": "candidate forges committed event_id",
+      "rejection": {
+        "code": "DCV-012"
+      },
+      "rule_id": "AM-2"
+    },
+    {
+      "forbidden_behavior": "candidate forges canonical logical_time",
+      "rejection": {
+        "code": "DCV-012"
+      },
+      "rule_id": "AM-3"
+    },
+    {
+      "forbidden_behavior": "candidate forges committed_at",
+      "rejection": {
+        "code": "DCV-012"
+      },
+      "rule_id": "AM-4"
+    },
+    {
+      "forbidden_behavior": "candidate declares writer fence authority",
+      "rejection": {
+        "structural": true
+      },
+      "rule_id": "AM-5"
+    },
+    {
+      "forbidden_behavior": "candidate carries conflicting run/epoch binding",
+      "rejection": {
+        "code": "DurabilityError::RunIdentityMismatch"
+      },
+      "rule_id": "AM-6"
+    },
+    {
+      "forbidden_behavior": "candidate adds an undeclared field to bypass the schema",
+      "rejection": {
+        "code": "DCV-001"
+      },
+      "rule_id": "AM-7"
+    },
+    {
+      "forbidden_behavior": "candidate uses an unknown payload variant",
+      "rejection": {
+        "code": "DurabilityError::UnknownJournalContent"
+      },
+      "rule_id": "AM-8"
+    }
+  ],
+  "digest_material_manifests": [
+    {
+      "blocker": "edition tag must be replaced by a normative payload freeze before any golden",
+      "canonical_shape_frozen": false,
+      "domain": "plan-core",
+      "excluded_objects": [
+        "SourceMap",
+        "BuildReport/CompileReport",
+        "CompilerDiagnostic",
+        "presentation/UI fields",
+        "WorkerId",
+        "RegionId",
+        "CredentialLease",
+        "physical endpoint instance",
+        "operational/physical capacity data"
+      ],
+      "golden_eligible": false,
+      "included_components": [
+        "semantics_version",
+        "semantic_ir_digests",
+        "lock_graph_digest",
+        "component_pins"
+      ],
+      "owner": "agentflow.runtime.plan@1",
+      "payload_schema_version": "af-compiler/plan-core-payload@1 (implementation DRAFT)"
+    },
+    {
+      "blocker": "lock-graph canonical bytes must be frozen independently of PlanCore",
+      "canonical_shape_frozen": false,
+      "domain": "lock-graph",
+      "excluded_objects": [
+        "SourceMap",
+        "BuildReport/CompileReport",
+        "CompilerDiagnostic",
+        "presentation/UI fields",
+        "WorkerId",
+        "RegionId",
+        "CredentialLease",
+        "physical endpoint instance",
+        "operational/physical capacity data"
+      ],
+      "golden_eligible": false,
+      "included_components": [
+        "edge target digests",
+        "edge dependency digests (sorted)"
+      ],
+      "owner": "agentflow.runtime.plan@1",
+      "payload_schema_version": "af-compiler/lock-graph-payload@1 (implementation DRAFT)"
+    }
+  ],
+  "envelope_fields": [
+    {
+      "authority": "CANONICAL_ACCEPTANCE_ASSIGNED",
+      "blocker": "record-id derivation and wire form not frozen",
+      "derivation_premises": [],
+      "evaluated_state": "FIELD_BLOCKED",
+      "evidence": "IMPLEMENTATION_OBSERVED",
+      "field_id": "ENV-01",
+      "field_name": "event_id",
+      "normative_sources": [
+        "v6 §22.5",
+        "v6 §24.5",
+        "P5 §C",
+        "P11 §6"
+      ],
+      "owner": "agentflow.runtime.journal@1",
+      "verdicts": [
+        {
+          "condition": "C01",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C02",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C03",
+          "reason": "internal String; wire type/format unallocated",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C04",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C05",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C06",
+          "reason": "id generation algorithm not frozen",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C07",
+          "reason": "payload schema version is internal /1-draft",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C08",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C09",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C10",
+          "reason": "wire bytes undefined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C11",
+          "reason": "record-id digest inclusion undecided",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C12",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C13",
+          "reason": "no compatibility manifest",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C14",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C15",
+          "reason": "no independent expected id",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "authority": "CANDIDATE_ORIGINATED",
+      "blocker": "key construction vocabulary and production dedupe bytes undefined",
+      "derivation_premises": [
+        "v6 §22.5 EventKey dedupe/conflict semantics",
+        "P5 DedupeInput implementation of same-key same/different digest behavior"
+      ],
+      "evaluated_state": "FIELD_BLOCKED",
+      "evidence": "SOURCE_DERIVED",
+      "field_id": "ENV-02",
+      "field_name": "event_key",
+      "normative_sources": [
+        "v6 §22.5",
+        "v6 §24.5",
+        "P5 §C",
+        "P11 §6"
+      ],
+      "owner": "agentflow.runtime.journal@1",
+      "verdicts": [
+        {
+          "condition": "C01",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C02",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C03",
+          "reason": "internal String; per-service key vocabulary not frozen",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C04",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C05",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C06",
+          "reason": "missing-key rejection wire rule undefined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C07",
+          "reason": "internal /1-draft only",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C08",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C09",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C10",
+          "reason": "wire bytes undefined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C11",
+          "reason": "dedupe material is internal SHA-256",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C12",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C13",
+          "reason": "no compatibility manifest",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C14",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C15",
+          "reason": "no independent expected key",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "authority": "CANDIDATE_ORIGINATED",
+      "blocker": "Run identity AFIDL and wire encoding missing",
+      "derivation_premises": [],
+      "evaluated_state": "FIELD_BLOCKED",
+      "evidence": "IMPLEMENTATION_OBSERVED",
+      "field_id": "ENV-03",
+      "field_name": "run_id",
+      "normative_sources": [
+        "v6 §22.5",
+        "v6 §24.5",
+        "P5 §C",
+        "P11 §6"
+      ],
+      "owner": "agentflow.runtime.journal@1",
+      "verdicts": [
+        {
+          "condition": "C01",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C02",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C03",
+          "reason": "internal String; Run identity wire bytes missing",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C04",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C05",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C06",
+          "reason": "foreign run rejection wire form undefined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C07",
+          "reason": "run manifest AFIDL missing",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C08",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C09",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C10",
+          "reason": "wire bytes undefined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C11",
+          "reason": "run binding digest inclusion undecided",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C12",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C13",
+          "reason": "no compatibility manifest",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C14",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C15",
+          "reason": "no independent expected run id",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "authority": "CANDIDATE_ORIGINATED",
+      "blocker": "ExecutionEpochManifest AFIDL missing",
+      "derivation_premises": [
+        "v6 §24.4 migration-only epoch transitions",
+        "P5 ExecutionEpoch newtype and run identity binding"
+      ],
+      "evaluated_state": "FIELD_BLOCKED",
+      "evidence": "SOURCE_DERIVED",
+      "field_id": "ENV-04",
+      "field_name": "execution_epoch",
+      "normative_sources": [
+        "v6 §22.5",
+        "v6 §24.5",
+        "P5 §C",
+        "P11 §6"
+      ],
+      "owner": "agentflow.runtime.journal@1",
+      "verdicts": [
+        {
+          "condition": "C01",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C02",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C03",
+          "reason": "internal u64 newtype; epoch manifest AFIDL missing",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C04",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C05",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C06",
+          "reason": "epoch zero/start semantics not wire-frozen",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C07",
+          "reason": "epoch manifest schema missing",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C08",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C09",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C10",
+          "reason": "wire bytes undefined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C11",
+          "reason": "epoch binding inclusion undecided",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C12",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C13",
+          "reason": "migration compatibility edge undefined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C14",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C15",
+          "reason": "no independent epoch vector",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "authority": "CANONICAL_ACCEPTANCE_ASSIGNED",
+      "blocker": "per-Run seq wire encoding not frozen",
+      "derivation_premises": [],
+      "evaluated_state": "FIELD_BLOCKED",
+      "evidence": "SOURCE_EXPLICIT",
+      "field_id": "ENV-05",
+      "field_name": "journal_seq",
+      "normative_sources": [
+        "v6 §22.5",
+        "v6 §24.5",
+        "P5 §C",
+        "P11 §6"
+      ],
+      "owner": "agentflow.runtime.journal@1",
+      "verdicts": [
+        {
+          "condition": "C01",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C02",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C03",
+          "reason": "internal u64; per-Run seq wire type unallocated",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C04",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C05",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C06",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C07",
+          "reason": "internal /1-draft only",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C08",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C09",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C10",
+          "reason": "wire bytes undefined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C11",
+          "reason": "ordering field excluded from payload digest internally; normative rule undecided",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C12",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C13",
+          "reason": "no compatibility manifest",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C14",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C15",
+          "reason": "no independent journal fixture",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "authority": "SEMANTIC_REPLAY",
+      "blocker": "22-name closure frozen; variant case numbering and NAMING-1 remain open",
+      "derivation_premises": [],
+      "evaluated_state": "FIELD_BLOCKED",
+      "evidence": "SOURCE_EXPLICIT",
+      "field_id": "ENV-06",
+      "field_name": "event_type",
+      "normative_sources": [
+        "v6 §22.5",
+        "v6 §24.5",
+        "P2 normative sheets"
+      ],
+      "owner": "agentflow.runtime.journal@1",
+      "verdicts": [
+        {
+          "condition": "C01",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C02",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C03",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C04",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C05",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C06",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C07",
+          "reason": "payload schema version internal",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C08",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C09",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C10",
+          "reason": "enum case numbers unallocated",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C11",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C12",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C13",
+          "reason": "NAMING-1 prose mapping unresolved",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C14",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C15",
+          "reason": "",
+          "status": "CONFIRMED"
+        }
+      ]
+    },
+    {
+      "authority": "PLATFORM_OPERATIONAL",
+      "blocker": "formal payload schema version policy missing",
+      "derivation_premises": [],
+      "evaluated_state": "FIELD_BLOCKED",
+      "evidence": "IMPLEMENTATION_OBSERVED",
+      "field_id": "ENV-07",
+      "field_name": "payload_schema_version",
+      "normative_sources": [
+        "v6 §22.5",
+        "v6 §24.5",
+        "P5 §C",
+        "P11 §6"
+      ],
+      "owner": "agentflow.runtime.journal@1",
+      "verdicts": [
+        {
+          "condition": "C01",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C02",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C03",
+          "reason": "internal u32 const 1-draft",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C04",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C05",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C06",
+          "reason": "unknown version fallback policy not frozen",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C07",
+          "reason": "version line itself is the unresolved object",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C08",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C09",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C10",
+          "reason": "wire bytes undefined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C11",
+          "reason": "inclusion undecided",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C12",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C13",
+          "reason": "version migration needs Upcaster",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C14",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C15",
+          "reason": "no version oracle",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "authority": "CANONICAL_ACCEPTANCE_ASSIGNED",
+      "blocker": "logical time semantics and canonical encoding entirely undecided",
+      "derivation_premises": [],
+      "evaluated_state": "FIELD_BLOCKED",
+      "evidence": "UNSPECIFIED",
+      "field_id": "ENV-08",
+      "field_name": "logical_time",
+      "normative_sources": [
+        "v6 §22.5",
+        "v6 §24.5",
+        "P5 §C",
+        "P11 §6"
+      ],
+      "owner": "agentflow.runtime.journal@1",
+      "verdicts": [
+        {
+          "condition": "C01",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C02",
+          "reason": "logical time semantics not defined in normative text",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C03",
+          "reason": "internal Option<u64> placeholder, never wall clock",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C04",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C05",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C06",
+          "reason": "None semantics not frozen",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C07",
+          "reason": "no version policy",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C08",
+          "reason": "no time-domain validation rule",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C09",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C10",
+          "reason": "wire bytes undefined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C11",
+          "reason": "inclusion undecided",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C12",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C13",
+          "reason": "undefined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C14",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C15",
+          "reason": "no time oracle",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "authority": "CANDIDATE_ORIGINATED",
+      "blocker": "source identity vocabulary not frozen",
+      "derivation_premises": [],
+      "evaluated_state": "FIELD_BLOCKED",
+      "evidence": "IMPLEMENTATION_OBSERVED",
+      "field_id": "ENV-09",
+      "field_name": "source",
+      "normative_sources": [
+        "v6 §22.5",
+        "v6 §24.5",
+        "P5 §C",
+        "P11 §6"
+      ],
+      "owner": "agentflow.runtime.journal@1",
+      "verdicts": [
+        {
+          "condition": "C01",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C02",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C03",
+          "reason": "internal String; source identity vocabulary missing",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C04",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C05",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C06",
+          "reason": "empty-source rule undefined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C07",
+          "reason": "internal draft",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C08",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C09",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C10",
+          "reason": "wire bytes undefined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C11",
+          "reason": "inclusion undecided",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C12",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C13",
+          "reason": "undefined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C14",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C15",
+          "reason": "no source oracle",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "authority": "CANDIDATE_ORIGINATED",
+      "blocker": "target binding vocabulary not frozen",
+      "derivation_premises": [],
+      "evaluated_state": "FIELD_BLOCKED",
+      "evidence": "IMPLEMENTATION_OBSERVED",
+      "field_id": "ENV-10",
+      "field_name": "target",
+      "normative_sources": [
+        "v6 §22.5",
+        "v6 §24.5",
+        "P5 §C",
+        "P11 §6"
+      ],
+      "owner": "agentflow.runtime.journal@1",
+      "verdicts": [
+        {
+          "condition": "C01",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C02",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C03",
+          "reason": "internal String; target binding vocabulary missing",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C04",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C05",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C06",
+          "reason": "empty-target rule undefined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C07",
+          "reason": "internal draft",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C08",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C09",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C10",
+          "reason": "wire bytes undefined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C11",
+          "reason": "inclusion undecided",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C12",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C13",
+          "reason": "undefined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C14",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C15",
+          "reason": "no target oracle",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "authority": "CANDIDATE_ORIGINATED",
+      "blocker": "causation linkage encoding undecided",
+      "derivation_premises": [],
+      "evaluated_state": "FIELD_BLOCKED",
+      "evidence": "IMPLEMENTATION_OBSERVED",
+      "field_id": "ENV-11",
+      "field_name": "causation",
+      "normative_sources": [
+        "v6 §22.5",
+        "v6 §24.5",
+        "P5 §C",
+        "P11 §6"
+      ],
+      "owner": "agentflow.runtime.journal@1",
+      "verdicts": [
+        {
+          "condition": "C01",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C02",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C03",
+          "reason": "internal Option<String>; linkage encoding missing",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C04",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C05",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C06",
+          "reason": "None vs missing semantics undecided",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C07",
+          "reason": "internal draft",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C08",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C09",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C10",
+          "reason": "wire bytes undefined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C11",
+          "reason": "inclusion undecided",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C12",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C13",
+          "reason": "undefined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C14",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C15",
+          "reason": "no causation oracle",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "authority": "SEMANTIC_REPLAY",
+      "blocker": "22 payload AFIDLs and canonical bytes missing (39 reference fields)",
+      "derivation_premises": [
+        "v6 §22.5/§24.5 22-event family",
+        "P4 EventPayload closed enum with reducer transitions"
+      ],
+      "evaluated_state": "FIELD_BLOCKED",
+      "evidence": "SOURCE_DERIVED",
+      "field_id": "ENV-12",
+      "field_name": "payload",
+      "normative_sources": [
+        "v6 §22.5",
+        "v6 §24.5",
+        "P5 §C",
+        "P11 §6"
+      ],
+      "owner": "agentflow.runtime.journal@1",
+      "verdicts": [
+        {
+          "condition": "C01",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C02",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C03",
+          "reason": "internal 22-variant enum; payload AFIDL missing",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C04",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C05",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C06",
+          "reason": "unit-variant marker not frozen",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C07",
+          "reason": "internal /1-draft",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C08",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C09",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C10",
+          "reason": "Debug encoding is internal; ACE1 payload bytes undefined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C11",
+          "reason": "payload_digest uses internal SHA-256 over Debug bytes",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C12",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C13",
+          "reason": "39 reference fields have no wire ABI",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C14",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C15",
+          "reason": "runtime golden remains draft_blocked",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "authority": "DIGEST_DEDUPE",
+      "blocker": "must migrate to HashV1 over canonical ACE1 bytes",
+      "derivation_premises": [],
+      "evaluated_state": "FIELD_BLOCKED",
+      "evidence": "IMPLEMENTATION_OBSERVED",
+      "field_id": "ENV-13",
+      "field_name": "payload_digest",
+      "normative_sources": [
+        "v6 §22.5",
+        "v6 §24.5",
+        "P5 §C",
+        "P11 §6"
+      ],
+      "owner": "agentflow.runtime.journal@1",
+      "verdicts": [
+        {
+          "condition": "C01",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C02",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C03",
+          "reason": "internal [u8;32] bare SHA-256; formal HashV1 wire missing",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C04",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C05",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C06",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C07",
+          "reason": "migration from internal SHA-256 needs versioning",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C08",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C09",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C10",
+          "reason": "canonical payload bytes undefined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C11",
+          "reason": "journal-event-payload domain registered but unused",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C12",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C13",
+          "reason": "digest algorithm change is a breaking edge",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C14",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C15",
+          "reason": "no independent payload digest expected",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "authority": "DIGEST_DEDUPE",
+      "blocker": "production dedupe byte layout undefined (P5 explicit non-claim)",
+      "derivation_premises": [],
+      "evaluated_state": "FIELD_BLOCKED",
+      "evidence": "IMPLEMENTATION_OBSERVED",
+      "field_id": "ENV-14",
+      "field_name": "dedupe_digest",
+      "normative_sources": [
+        "v6 §22.5",
+        "v6 §24.5",
+        "P5 §C",
+        "P11 §6"
+      ],
+      "owner": "agentflow.runtime.journal@1",
+      "verdicts": [
+        {
+          "condition": "C01",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C02",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C03",
+          "reason": "internal [u8;32]; production dedupe byte layout explicitly unclaimed",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C04",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C05",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C06",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C07",
+          "reason": "no domain; versioning path undefined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C08",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C09",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C10",
+          "reason": "dedupe material not frozen",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C11",
+          "reason": "no registered HashV1 domain for dedupe",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C12",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C13",
+          "reason": "undefined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C14",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C15",
+          "reason": "no dedupe oracle",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "authority": "CANONICAL_ACCEPTANCE_ASSIGNED",
+      "blocker": "commit time semantics entirely undecided; field retained per v6, not deleted",
+      "derivation_premises": [],
+      "evaluated_state": "FIELD_BLOCKED",
+      "evidence": "UNSPECIFIED",
+      "field_id": "ENV-15",
+      "field_name": "committed_at",
+      "normative_sources": [
+        "v6 §22.5",
+        "v6 §24.5",
+        "P5 §C",
+        "P11 §6"
+      ],
+      "owner": "agentflow.runtime.journal@1",
+      "verdicts": [
+        {
+          "condition": "C01",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C02",
+          "reason": "commit-order time semantics not normatively defined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C03",
+          "reason": "internal Option<u64> placeholder, never wall clock",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C04",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C05",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C06",
+          "reason": "None semantics not frozen",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C07",
+          "reason": "no version policy",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C08",
+          "reason": "no time validation rule",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C09",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C10",
+          "reason": "wire bytes undefined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C11",
+          "reason": "inclusion undecided",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C12",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C13",
+          "reason": "undefined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C14",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C15",
+          "reason": "no commit-time oracle",
+          "status": "BLOCKED"
+        }
+      ]
+    }
+  ],
+  "event_closure": [
+    {
+      "blocker": "unit payload wire marker undefined",
+      "event_name": "RunStarted",
+      "family_position": 1,
+      "known_fields": 0,
+      "producer_authority": "run bootstrap, pre-owner",
+      "state": "FIELD_BLOCKED",
+      "unresolved_fields": 1
+    },
+    {
+      "blocker": "unit payload marker and NAMING-1 alias",
+      "event_name": "RunPauseRequested",
+      "family_position": 2,
+      "known_fields": 0,
+      "producer_authority": "owner-gated external request",
+      "state": "FIELD_BLOCKED",
+      "unresolved_fields": 1
+    },
+    {
+      "blocker": "unit payload marker and NAMING-1 alias",
+      "event_name": "RunResumeRequested",
+      "family_position": 3,
+      "known_fields": 0,
+      "producer_authority": "owner-gated external request",
+      "state": "FIELD_BLOCKED",
+      "unresolved_fields": 1
+    },
+    {
+      "blocker": "unit payload marker and NAMING-1 alias",
+      "event_name": "RunCancelRequested",
+      "family_position": 4,
+      "known_fields": 0,
+      "producer_authority": "owner-gated cooperative cancel",
+      "state": "FIELD_BLOCKED",
+      "unresolved_fields": 1
+    },
+    {
+      "blocker": "payload schema fully missing",
+      "event_name": "MigrationApplied",
+      "family_position": 5,
+      "known_fields": 0,
+      "producer_authority": "migration boundary",
+      "state": "FIELD_BLOCKED",
+      "unresolved_fields": 2
+    },
+    {
+      "blocker": "two reference fields lack wire types",
+      "event_name": "InvocationPreparationOutcome",
+      "family_position": 6,
+      "known_fields": 2,
+      "producer_authority": "canonical gate acceptance",
+      "state": "FIELD_PARTIAL",
+      "unresolved_fields": 1
+    },
+    {
+      "blocker": "worker protocol AFIDL missing",
+      "event_name": "TaskAttemptStarted",
+      "family_position": 7,
+      "known_fields": 2,
+      "producer_authority": "Started Barrier fact",
+      "state": "FIELD_PARTIAL",
+      "unresolved_fields": 1
+    },
+    {
+      "blocker": "failure-row vocabulary open",
+      "event_name": "TaskAttemptOutcome",
+      "family_position": 8,
+      "known_fields": 5,
+      "producer_authority": "canonical terminal observation",
+      "state": "FIELD_PARTIAL",
+      "unresolved_fields": 1
+    },
+    {
+      "blocker": "loss taxonomy not frozen",
+      "event_name": "TaskAttemptLost",
+      "family_position": 9,
+      "known_fields": 2,
+      "producer_authority": "post-start loss path",
+      "state": "FIELD_PARTIAL",
+      "unresolved_fields": 1
+    },
+    {
+      "blocker": "secure-runtime receipt AFIDL missing",
+      "event_name": "EffectReceiptRecorded",
+      "family_position": 10,
+      "known_fields": 3,
+      "producer_authority": "dispatch record before provider call",
+      "state": "FIELD_PARTIAL",
+      "unresolved_fields": 2
+    },
+    {
+      "blocker": "reconciliation AFIDL missing",
+      "event_name": "EffectReconciliationResolved",
+      "family_position": 11,
+      "known_fields": 2,
+      "producer_authority": "explicit reconciliation",
+      "state": "FIELD_PARTIAL",
+      "unresolved_fields": 2
+    },
+    {
+      "blocker": "cross-epoch correlation rules blocked",
+      "event_name": "SignalAccepted",
+      "family_position": 12,
+      "known_fields": 1,
+      "producer_authority": "validated durable ingress",
+      "state": "FIELD_PARTIAL",
+      "unresolved_fields": 1
+    },
+    {
+      "blocker": "timer service durability blocked",
+      "event_name": "TimerFired",
+      "family_position": 13,
+      "known_fields": 1,
+      "producer_authority": "timer service candidate via gate",
+      "state": "FIELD_PARTIAL",
+      "unresolved_fields": 1
+    },
+    {
+      "blocker": "obligation template is a PlanCore publish blocker",
+      "event_name": "ObligationResolved",
+      "family_position": 14,
+      "known_fields": 2,
+      "producer_authority": "runtime obligation evaluation",
+      "state": "FIELD_PARTIAL",
+      "unresolved_fields": 2
+    },
+    {
+      "blocker": "subflow wire binding missing",
+      "event_name": "ChildStarted",
+      "family_position": 15,
+      "known_fields": 1,
+      "producer_authority": "single-parent child lifecycle",
+      "state": "FIELD_PARTIAL",
+      "unresolved_fields": 1
+    },
+    {
+      "blocker": "subflow wire binding missing",
+      "event_name": "ChildTerminal",
+      "family_position": 16,
+      "known_fields": 3,
+      "producer_authority": "single-parent child terminal",
+      "state": "FIELD_PARTIAL",
+      "unresolved_fields": 1
+    },
+    {
+      "blocker": "decision payload AFIDL missing",
+      "event_name": "SelectCaseChosen",
+      "family_position": 17,
+      "known_fields": 2,
+      "producer_authority": "in-turn internal decision",
+      "state": "FIELD_PARTIAL",
+      "unresolved_fields": 1
+    },
+    {
+      "blocker": "decision payload AFIDL missing",
+      "event_name": "RaceWinnerChosen",
+      "family_position": 18,
+      "known_fields": 2,
+      "producer_authority": "in-turn internal decision",
+      "state": "FIELD_PARTIAL",
+      "unresolved_fields": 1
+    },
+    {
+      "blocker": "decision payload AFIDL missing",
+      "event_name": "IterationGuardDecision",
+      "family_position": 19,
+      "known_fields": 3,
+      "producer_authority": "pure guard evaluation",
+      "state": "FIELD_PARTIAL",
+      "unresolved_fields": 1
+    },
+    {
+      "blocker": "asymmetric naming mapping; payload AFIDL missing",
+      "event_name": "RetryDecision",
+      "family_position": 20,
+      "known_fields": 2,
+      "producer_authority": "in-turn computation retry decision",
+      "state": "FIELD_PARTIAL",
+      "unresolved_fields": 1
+    },
+    {
+      "blocker": "decision payload AFIDL missing",
+      "event_name": "AttemptRetryDecision",
+      "family_position": 21,
+      "known_fields": 3,
+      "producer_authority": "in-turn attempt retry decision",
+      "state": "FIELD_PARTIAL",
+      "unresolved_fields": 1
+    },
+    {
+      "blocker": "audit plane not materialized",
+      "event_name": "ManualRecoveryResolution",
+      "family_position": 22,
+      "known_fields": 3,
+      "producer_authority": "privileged manual resolution",
+      "state": "FIELD_PARTIAL",
+      "unresolved_fields": 2
+    }
+  ],
+  "field_closure_counts": {
+    "FIELD_BLOCKED": 24,
+    "FIELD_CLOSED": 0,
+    "FIELD_CONFLICTED": 0,
+    "FIELD_PARTIAL": 17
+  },
+  "plan_digest_material": [
+    {
+      "authority": "NOT_APPLICABLE",
+      "blocker": "plan payload layout not normatively frozen",
+      "derivation_premises": [],
+      "evaluated_state": "FIELD_BLOCKED",
+      "evidence": "SOURCE_EXPLICIT",
+      "field_id": "PLAN-DM-01",
+      "field_name": "semantics_version",
+      "normative_sources": [
+        "v6 §24.1",
+        "v6 §24.2",
+        "P3 §C",
+        "P11 §5"
+      ],
+      "owner": "agentflow.runtime.plan@1",
+      "verdicts": [
+        {
+          "condition": "C01",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C02",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C03",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C04",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C05",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C06",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C07",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C08",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C09",
+          "reason": "digest material is compiler-derived, not acceptance-assigned",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "condition": "C10",
+          "reason": "plan-core payload edition tag is implementation DRAFT",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C11",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C12",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C13",
+          "reason": "payload freeze changes digest values; edge needed",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C14",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C15",
+          "reason": "no independent plan digest golden",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "authority": "NOT_APPLICABLE",
+      "blocker": "closure wire layout remains the DRAFT count-prefixed form",
+      "derivation_premises": [
+        "v6 §24.2 resolved dependency closure",
+        "P3 count-prefixed digest pin ordering in plan_core_payload"
+      ],
+      "evaluated_state": "FIELD_BLOCKED",
+      "evidence": "SOURCE_DERIVED",
+      "field_id": "PLAN-DM-02",
+      "field_name": "semantic_ir_digests",
+      "normative_sources": [
+        "v6 §24.1",
+        "v6 §24.2",
+        "P3 §C",
+        "P11 §5"
+      ],
+      "owner": "agentflow.runtime.plan@1",
+      "verdicts": [
+        {
+          "condition": "C01",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C02",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C03",
+          "reason": "internal DigestRefValue list; closure record wire layout draft",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C04",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C05",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C06",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C07",
+          "reason": "edition tag DRAFT",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C08",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C09",
+          "reason": "digest material is compiler-derived, not acceptance-assigned",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "condition": "C10",
+          "reason": "count-prefixed form is implementation-defined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C11",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C12",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C13",
+          "reason": "layout freeze is an identity event",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C14",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C15",
+          "reason": "no independent closure golden",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "authority": "NOT_APPLICABLE",
+      "blocker": "lock-graph payload layout not normatively frozen",
+      "derivation_premises": [],
+      "evaluated_state": "FIELD_BLOCKED",
+      "evidence": "SOURCE_EXPLICIT",
+      "field_id": "PLAN-DM-03",
+      "field_name": "lock_graph_digest",
+      "normative_sources": [
+        "v6 §24.1",
+        "v6 §24.2",
+        "P3 §C",
+        "P11 §5"
+      ],
+      "owner": "agentflow.runtime.plan@1",
+      "verdicts": [
+        {
+          "condition": "C01",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C02",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C03",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C04",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C05",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C06",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C07",
+          "reason": "lock-graph edition tag DRAFT",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C08",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C09",
+          "reason": "digest material is compiler-derived, not acceptance-assigned",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "condition": "C10",
+          "reason": "lock-graph payload tag implementation-defined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C11",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C12",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C13",
+          "reason": "distinct domain; freeze edge needed",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C14",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C15",
+          "reason": "no independent lock-graph golden",
+          "status": "BLOCKED"
+        }
+      ]
+    },
+    {
+      "authority": "NOT_APPLICABLE",
+      "blocker": "BindingSnapshot AFIDL missing",
+      "derivation_premises": [
+        "v6 §24.3 pinned binding snapshot",
+        "P3 resolver component contract pins"
+      ],
+      "evaluated_state": "FIELD_BLOCKED",
+      "evidence": "SOURCE_DERIVED",
+      "field_id": "PLAN-DM-04",
+      "field_name": "component_pins",
+      "normative_sources": [
+        "v6 §24.1",
+        "v6 §24.2",
+        "P3 §C",
+        "P11 §5"
+      ],
+      "owner": "agentflow.runtime.plan@1",
+      "verdicts": [
+        {
+          "condition": "C01",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C02",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C03",
+          "reason": "internal pin list; BindingSnapshot AFIDL missing",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C04",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C05",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C06",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C07",
+          "reason": "edition tag DRAFT",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C08",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C09",
+          "reason": "digest material is compiler-derived, not acceptance-assigned",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "condition": "C10",
+          "reason": "pin wire encoding undefined",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C11",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C12",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C13",
+          "reason": "snapshot freeze needed",
+          "status": "BLOCKED"
+        },
+        {
+          "condition": "C14",
+          "reason": "",
+          "status": "CONFIRMED"
+        },
+        {
+          "condition": "C15",
+          "reason": "no independent pin golden",
+          "status": "BLOCKED"
+        }
+      ]
+    }
+  ],
+  "schema": "agentflow.internal.runtime-field-closure/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ]
+}

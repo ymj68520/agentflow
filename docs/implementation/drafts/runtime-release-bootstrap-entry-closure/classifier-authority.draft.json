@@ -1,0 +1,26 @@
+{
+  "actual_test": "CT-01..CT-12, gate Q-07/Q-08",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "classifier_result_grants_recovery_authority": false,
+    "classifier_result_grants_write_authority": false,
+    "concurrent_initialization_split": "EBV-024",
+    "empty_to_safe_initialize": "REJECTED",
+    "lock_available_to_writer_authority": "REJECTED",
+    "ready_to_recovery_authority": "REJECTED",
+    "revalidation": "authoritative decision re-runs under the reader guard"
+  },
+  "evidence_level": "CLASSIFIER_TOCTOU_REVALIDATION_VERIFIED",
+  "evidence_type": "classifier_toctou",
+  "previous_draft": null,
+  "projection": "classifier-authority",
+  "residual_blocker": "none-within-local-cooperative-scope",
+  "source_rule": "INV-P40-04 unlocked classifiers are observational only",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

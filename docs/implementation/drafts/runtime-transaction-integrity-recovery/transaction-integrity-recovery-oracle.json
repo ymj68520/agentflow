@@ -1,0 +1,2246 @@
+{
+  "schema": "agentflow.internal.transaction-integrity-recovery-oracle/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "generator_implementation": "transaction-integrity-recovery-oracle.py",
+  "generator_version": "python3-stdlib/1",
+  "case_count": 136,
+  "group_targets": {
+    "A": 14,
+    "B": 16,
+    "C": 16,
+    "D": 14,
+    "E": 14,
+    "F": 14,
+    "G": 12,
+    "H": 12,
+    "I": 12,
+    "J": 12
+  },
+  "tamper_negative_coverage": {
+    "committed_but_no_append_misjudged_success": [
+      "B-pre_publication_leaves_zero_mutation",
+      "B-stage_record_consumption"
+    ],
+    "append_but_no_consumption_index_misjudged_valid": [
+      "B-stage_append_record",
+      "F-snapshot_inconsistent_code"
+    ],
+    "commit_fact_lacks_domain_misjudged_valid": [
+      "C-fact_without_domain_code",
+      "C-witness_domain_missing_code"
+    ],
+    "index_lacks_fact_misjudged_valid": [
+      "C-dangling_index_code"
+    ],
+    "self_supplied_revision_misjudged_current": [
+      "D-caller_supplied_current_code",
+      "D-bare_u64_removed_from_commit_signature"
+    ],
+    "ack_loss_misjudged_not_applied": [
+      "F-ack_lost_not_not_applied_code"
+    ],
+    "stale_snapshot_misjudged_current": [
+      "F-snapshot_stale_code"
+    ],
+    "corrupted_snapshot_misjudged_consistent": [
+      "F-snapshot_inconsistent_code"
+    ],
+    "volatile_loss_misjudged_durable": [
+      "F-volatile_claimed_durable_code"
+    ],
+    "provider_unknown_misjudged_auto_retry": [
+      "F-blind_retry_unknown_code"
+    ],
+    "in_memory_commit_misjudged_durable": [
+      "H-in_memory_durable_masquerade_code",
+      "H-all_four_durability_claims_rejected"
+    ],
+    "release_readiness_misjudged_open": [
+      "J-release_stays_blocked"
+    ]
+  },
+  "freeze_eligibility_default": "BLOCKED",
+  "cases": [
+    {
+      "case_id": "A-01",
+      "experiment": "A",
+      "title": "one aggregate owns both append planes",
+      "input": {
+        "check": "coordinator_owns_stream_and_ledger"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-02",
+      "experiment": "A",
+      "title": "repair keeps its clone-and-swap ledger",
+      "input": {
+        "check": "repair_ledger_remains_single_aggregate"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-03",
+      "experiment": "A",
+      "title": "D-A backend keeps TransactionStateSet",
+      "input": {
+        "check": "da_backend_remains_single_state_machine"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-04",
+      "experiment": "A",
+      "title": "P30 adds no journal or authority registry",
+      "input": {
+        "check": "no_second_journal_or_registry"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-05",
+      "experiment": "A",
+      "title": "one driver backs coordinator and legacy entry",
+      "input": {
+        "check": "protected_append_is_single_algorithm"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-06",
+      "experiment": "A",
+      "title": "correction routes through the shared driver",
+      "input": {
+        "check": "correction_uses_shared_driver"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-07",
+      "experiment": "A",
+      "title": "pre-action routes through the shared driver",
+      "input": {
+        "check": "recorder_uses_shared_driver"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-08",
+      "experiment": "A",
+      "title": "append_protected stays pub(crate)",
+      "input": {
+        "check": "mechanical_append_stays_crate_internal"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-09",
+      "experiment": "A",
+      "title": "inventory documents all seventeen entries",
+      "input": {
+        "check": "state_owner_documented_per_entry"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-10",
+      "experiment": "A",
+      "title": "six P30 gaps are registered and closed",
+      "input": {
+        "check": "gap_inventory_has_six_closures"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-11",
+      "experiment": "A",
+      "title": "reference patterns use single publication",
+      "input": {
+        "check": "reference_patterns_are_swap_based"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-12",
+      "experiment": "A",
+      "title": "general records bypass protected indexes",
+      "input": {
+        "check": "general_projection_path_unaffected"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-13",
+      "experiment": "A",
+      "title": "D-C outbox never becomes a journal",
+      "input": {
+        "check": "outbox_remains_distinct_from_journal"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-14",
+      "experiment": "A",
+      "title": "repair keeps proof index separate by design",
+      "input": {
+        "check": "no_duplicate_consumption_index"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-01",
+      "experiment": "B",
+      "title": "VALIDATE_REQUEST fault rejects before state",
+      "input": {
+        "check": "stage_validate_request"
+      },
+      "expected": {
+        "expected_code": "TIV-003"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-02",
+      "experiment": "B",
+      "title": "RESOLVE_AUTHORITY fault rejects before state",
+      "input": {
+        "check": "stage_resolve_authority"
+      },
+      "expected": {
+        "expected_code": "TIV-003"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-03",
+      "experiment": "B",
+      "title": "VERIFY_PERMIT fault rejects before state",
+      "input": {
+        "check": "stage_verify_permit"
+      },
+      "expected": {
+        "expected_code": "TIV-003"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-04",
+      "experiment": "B",
+      "title": "PREPARE_CANDIDATE fault rejects before publication",
+      "input": {
+        "check": "stage_prepare_candidate"
+      },
+      "expected": {
+        "expected_code": "TIV-004"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-05",
+      "experiment": "B",
+      "title": "RECORD_CONSUMPTION fault leaves zero mutation",
+      "input": {
+        "check": "stage_record_consumption"
+      },
+      "expected": {
+        "expected_code": "TIV-004"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-06",
+      "experiment": "B",
+      "title": "APPEND_RECORD fault simulates CAS conflict",
+      "input": {
+        "check": "stage_append_record"
+      },
+      "expected": {
+        "expected_code": "TIV-005"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-07",
+      "experiment": "B",
+      "title": "PUBLISH_MODEL_STATE fault prevents the swap",
+      "input": {
+        "check": "stage_publish_model_state"
+      },
+      "expected": {
+        "expected_code": "TIV-004"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-08",
+      "experiment": "B",
+      "title": "all pre-publication faults are no-mutation",
+      "input": {
+        "check": "pre_publication_leaves_zero_mutation"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-09",
+      "experiment": "B",
+      "title": "RETURN_ACK withholds ACK but keeps the commit",
+      "input": {
+        "check": "return_ack_commits_state"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-10",
+      "experiment": "B",
+      "title": "head CAS conflict vocabulary",
+      "input": {
+        "check": "head_cas_conflict_code"
+      },
+      "expected": {
+        "expected_code": "TIV-005"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-11",
+      "experiment": "B",
+      "title": "permit across transactions rejected",
+      "input": {
+        "check": "permit_reuse_across_transaction_code"
+      },
+      "expected": {
+        "expected_code": "TIV-007"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-12",
+      "experiment": "B",
+      "title": "permit across record material rejected",
+      "input": {
+        "check": "permit_reuse_across_record_code"
+      },
+      "expected": {
+        "expected_code": "TIV-006"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-13",
+      "experiment": "B",
+      "title": "append working set corruption vocabulary",
+      "input": {
+        "check": "working_set_corruption_code"
+      },
+      "expected": {
+        "expected_code": "TIV-008"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-14",
+      "experiment": "B",
+      "title": "publication rejection vocabulary",
+      "input": {
+        "check": "publication_rejected_code"
+      },
+      "expected": {
+        "expected_code": "TIV-004"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-15",
+      "experiment": "B",
+      "title": "candidate validation vocabulary",
+      "input": {
+        "check": "candidate_validation_code"
+      },
+      "expected": {
+        "expected_code": "TIV-003"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-16",
+      "experiment": "B",
+      "title": "healthy commit yields one record and one consumption",
+      "input": {
+        "check": "healthy_commit_publishes_once"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-01",
+      "experiment": "C",
+      "title": "fact candidate without domain rejected",
+      "input": {
+        "check": "fact_without_domain_code"
+      },
+      "expected": {
+        "expected_code": "TIV-009"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-02",
+      "experiment": "C",
+      "title": "fact candidate without index rejected",
+      "input": {
+        "check": "fact_without_index_code"
+      },
+      "expected": {
+        "expected_code": "TIV-010"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-03",
+      "experiment": "C",
+      "title": "domain/fact generation mismatch vocabulary",
+      "input": {
+        "check": "generation_mismatch_code"
+      },
+      "expected": {
+        "expected_code": "TIV-011"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-04",
+      "experiment": "C",
+      "title": "index pointing at missing fact vocabulary",
+      "input": {
+        "check": "dangling_index_code"
+      },
+      "expected": {
+        "expected_code": "TIV-012"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-05",
+      "experiment": "C",
+      "title": "protected witness requires domain entry",
+      "input": {
+        "check": "witness_domain_missing_code"
+      },
+      "expected": {
+        "expected_code": "TIV-013"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-06",
+      "experiment": "C",
+      "title": "aggregate swap rejection vocabulary",
+      "input": {
+        "check": "aggregate_publication_rejected_code"
+      },
+      "expected": {
+        "expected_code": "TIV-014"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-07",
+      "experiment": "C",
+      "title": "commit working set corruption vocabulary",
+      "input": {
+        "check": "working_set_corrupted_code"
+      },
+      "expected": {
+        "expected_code": "TIV-015"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-08",
+      "experiment": "C",
+      "title": "working set unifies the six mutable structures",
+      "input": {
+        "check": "working_set_has_six_fields"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-09",
+      "experiment": "C",
+      "title": "tx index covers protected commits",
+      "input": {
+        "check": "transaction_index_records_every_protected_commit"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-10",
+      "experiment": "C",
+      "title": "integrity scan is queryable by gates",
+      "input": {
+        "check": "aggregate_scan_is_public"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-11",
+      "experiment": "C",
+      "title": "redelivery returns the same generation",
+      "input": {
+        "check": "idempotent_redelivery_same_generation"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-12",
+      "experiment": "C",
+      "title": "conflicting material keeps PCV-024",
+      "input": {
+        "check": "conflicting_material_pcv024"
+      },
+      "expected": {
+        "expected_code": "PCV-024"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-13",
+      "experiment": "C",
+      "title": "cross-transaction target keeps PCV-021",
+      "input": {
+        "check": "cross_transaction_pcv021"
+      },
+      "expected": {
+        "expected_code": "PCV-021"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-14",
+      "experiment": "C",
+      "title": "general facts never carry capability domains",
+      "input": {
+        "check": "general_facts_have_no_domain"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-15",
+      "experiment": "C",
+      "title": "protected/general facts do not collide",
+      "input": {
+        "check": "protected_and_general_key_spaces_distinct"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-16",
+      "experiment": "C",
+      "title": "corruption simulation is cfg(test) only",
+      "input": {
+        "check": "corruption_hooks_are_test_only"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-01",
+      "experiment": "D",
+      "title": "bare caller current revision vocabulary",
+      "input": {
+        "check": "caller_supplied_current_code"
+      },
+      "expected": {
+        "expected_code": "TIV-016"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-02",
+      "experiment": "D",
+      "title": "registry advanced after prepare vocabulary",
+      "input": {
+        "check": "current_advanced_code"
+      },
+      "expected": {
+        "expected_code": "TIV-017"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-03",
+      "experiment": "D",
+      "title": "foreign registry at commit vocabulary",
+      "input": {
+        "check": "foreign_authority_code"
+      },
+      "expected": {
+        "expected_code": "TIV-018"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-04",
+      "experiment": "D",
+      "title": "authority source replaced vocabulary",
+      "input": {
+        "check": "source_replaced_code"
+      },
+      "expected": {
+        "expected_code": "TIV-019"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-05",
+      "experiment": "D",
+      "title": "store owner takeover vocabulary",
+      "input": {
+        "check": "store_owner_takeover_code"
+      },
+      "expected": {
+        "expected_code": "TIV-020"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-06",
+      "experiment": "D",
+      "title": "missing sealed current revision vocabulary",
+      "input": {
+        "check": "resolution_missing_code"
+      },
+      "expected": {
+        "expected_code": "TIV-021"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-07",
+      "experiment": "D",
+      "title": "sealed verdict is registry-minted only",
+      "input": {
+        "check": "sealed_verdict_has_no_public_constructor"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-08",
+      "experiment": "D",
+      "title": "stale handle resolves to TIV-017",
+      "input": {
+        "check": "registry_advances_invalidate_old_handle"
+      },
+      "expected": {
+        "expected_code": "TIV-017"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-09",
+      "experiment": "D",
+      "title": "foreign handle resolves to TIV-018",
+      "input": {
+        "check": "foreign_handle_resolution_code"
+      },
+      "expected": {
+        "expected_code": "TIV-018"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-10",
+      "experiment": "D",
+      "title": "commit signature takes the sealed verdict",
+      "input": {
+        "check": "bare_u64_removed_from_commit_signature"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-11",
+      "experiment": "D",
+      "title": "verdict carries TEST_ONLY marker",
+      "input": {
+        "check": "marker_is_test_only_authority_source"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-12",
+      "experiment": "D",
+      "title": "ProductionAuthorityRoot cannot exist",
+      "input": {
+        "check": "production_root_stays_uninhabited"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-13",
+      "experiment": "D",
+      "title": "revalidate requires the sealed verdict",
+      "input": {
+        "check": "target_revalidate_requires_sealed_verdict"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-14",
+      "experiment": "D",
+      "title": "TBV codes remain valid through the boundary map",
+      "input": {
+        "check": "tbv_family_retained"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-01",
+      "experiment": "E",
+      "title": "identical redelivery is idempotent",
+      "input": {
+        "check": "identical_redelivery_returns_same_consumption"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-02",
+      "experiment": "E",
+      "title": "same identity new material conflicts",
+      "input": {
+        "check": "different_material_same_identity_code"
+      },
+      "expected": {
+        "expected_code": "TIV-006"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-03",
+      "experiment": "E",
+      "title": "single-use permit identity conflict",
+      "input": {
+        "check": "same_permit_new_identity_code"
+      },
+      "expected": {
+        "expected_code": "TIV-007"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-04",
+      "experiment": "E",
+      "title": "commit conflict keeps PCV-024",
+      "input": {
+        "check": "commit_same_tx_different_record_pcv024"
+      },
+      "expected": {
+        "expected_code": "PCV-024"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-05",
+      "experiment": "E",
+      "title": "foreign transaction keeps PCV-021",
+      "input": {
+        "check": "commit_foreign_tx_pcv021"
+      },
+      "expected": {
+        "expected_code": "PCV-021"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-06",
+      "experiment": "E",
+      "title": "store redelivery keeps revision",
+      "input": {
+        "check": "store_same_payload_is_idempotent"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-07",
+      "experiment": "E",
+      "title": "store reports IDENTITY_CONFLICT outcome",
+      "input": {
+        "check": "store_conflicting_payload_code"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-08",
+      "experiment": "E",
+      "title": "ACK-lost redelivery keeps sequence",
+      "input": {
+        "check": "ack_lost_redelivery_keeps_sequence"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-09",
+      "experiment": "E",
+      "title": "UNKNOWN outcomes never auto-retry",
+      "input": {
+        "check": "no_auto_retry_on_unknown"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-10",
+      "experiment": "E",
+      "title": "single-use index stays authoritative",
+      "input": {
+        "check": "single_use_index_enforced"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-11",
+      "experiment": "E",
+      "title": "transaction index prevents duplicate facts",
+      "input": {
+        "check": "transaction_index_dedup"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-12",
+      "experiment": "E",
+      "title": "draft hash frames are deterministic",
+      "input": {
+        "check": "material_fingerprint_stable"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-13",
+      "experiment": "E",
+      "title": "conflict is an explicit recovery state",
+      "input": {
+        "check": "identity_conflict_is_explicit_state"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-14",
+      "experiment": "E",
+      "title": "classifier resolves conflict first",
+      "input": {
+        "check": "conflict_takes_precedence_in_classifier"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-01",
+      "experiment": "F",
+      "title": "eight recovery states stay distinct",
+      "input": {
+        "check": "eight_distinct_state_tokens"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-02",
+      "experiment": "F",
+      "title": "four evidence levels stay distinct",
+      "input": {
+        "check": "four_evidence_levels"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-03",
+      "experiment": "F",
+      "title": "ACK loss is never NOT_APPLIED",
+      "input": {
+        "check": "ack_lost_not_not_applied_code"
+      },
+      "expected": {
+        "expected_code": "TIV-022"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-04",
+      "experiment": "F",
+      "title": "broken lineage vocabulary",
+      "input": {
+        "check": "lineage_broken_code"
+      },
+      "expected": {
+        "expected_code": "TIV-023"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-05",
+      "experiment": "F",
+      "title": "stale recovery snapshot vocabulary",
+      "input": {
+        "check": "snapshot_stale_code"
+      },
+      "expected": {
+        "expected_code": "TIV-024"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-06",
+      "experiment": "F",
+      "title": "inconsistent snapshot vocabulary",
+      "input": {
+        "check": "snapshot_inconsistent_code"
+      },
+      "expected": {
+        "expected_code": "TIV-025"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-07",
+      "experiment": "F",
+      "title": "volatile loss as durable recovery rejected",
+      "input": {
+        "check": "volatile_claimed_durable_code"
+      },
+      "expected": {
+        "expected_code": "TIV-026"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-08",
+      "experiment": "F",
+      "title": "blind UNKNOWN retry vocabulary",
+      "input": {
+        "check": "blind_retry_unknown_code"
+      },
+      "expected": {
+        "expected_code": "TIV-027"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-09",
+      "experiment": "F",
+      "title": "insufficient evidence vocabulary",
+      "input": {
+        "check": "evidence_insufficient_code"
+      },
+      "expected": {
+        "expected_code": "TIV-028"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-10",
+      "experiment": "F",
+      "title": "volatile level cannot back success",
+      "input": {
+        "check": "volatile_loss_blocks_committed_verdict"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-11",
+      "experiment": "F",
+      "title": "fact without domain requires recovery",
+      "input": {
+        "check": "fact_without_domain_is_recovery_required"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-12",
+      "experiment": "F",
+      "title": "unknown identity stays OUTCOME_UNKNOWN",
+      "input": {
+        "check": "unknown_identity_is_outcome_unknown"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-13",
+      "experiment": "F",
+      "title": "append fact implies no consumption fact",
+      "input": {
+        "check": "record_does_not_imply_consumption"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-14",
+      "experiment": "F",
+      "title": "consumption implies no witness fact",
+      "input": {
+        "check": "consumption_does_not_imply_witness"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-01",
+      "experiment": "G",
+      "title": "32 deterministic fault rows",
+      "input": {
+        "check": "fault_matrix_has_32_rows"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-02",
+      "experiment": "G",
+      "title": "20 deterministic threat rows",
+      "input": {
+        "check": "threat_matrix_has_20_rows"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-03",
+      "experiment": "G",
+      "title": "ten pipeline stages defined",
+      "input": {
+        "check": "ten_pipeline_stages"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-04",
+      "experiment": "G",
+      "title": "only the ACK stage may leave committed state",
+      "input": {
+        "check": "only_return_ack_may_commit"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-05",
+      "experiment": "G",
+      "title": "faults are enum injections, never timing",
+      "input": {
+        "check": "no_sleep_or_thread_timing"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-06",
+      "experiment": "G",
+      "title": "corruption hooks are deterministic",
+      "input": {
+        "check": "corruption_is_deterministic"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-07",
+      "experiment": "G",
+      "title": "fault rows name executable tests",
+      "input": {
+        "check": "every_fault_row_has_test_reference"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-08",
+      "experiment": "G",
+      "title": "threat rows name mitigations",
+      "input": {
+        "check": "every_threat_row_has_mitigation"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-09",
+      "experiment": "G",
+      "title": "in-process code execution stays undefended",
+      "input": {
+        "check": "t17_is_explicitly_out_of_scope"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-10",
+      "experiment": "G",
+      "title": "all rows are MODEL_VERIFIED",
+      "input": {
+        "check": "evidence_levels_are_model_verified"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-11",
+      "experiment": "G",
+      "title": "fault ids are sequential and unique",
+      "input": {
+        "check": "fault_ids_sequential"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-12",
+      "experiment": "G",
+      "title": "threat ids are sequential and unique",
+      "input": {
+        "check": "threat_ids_sequential"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-01",
+      "experiment": "H",
+      "title": "exactly two durability classes implemented",
+      "input": {
+        "check": "only_two_classes_implemented"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-02",
+      "experiment": "H",
+      "title": "store commit advances the CAS revision",
+      "input": {
+        "check": "commit_advances_revision"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-03",
+      "experiment": "H",
+      "title": "store CAS conflict vocabulary",
+      "input": {
+        "check": "cas_conflict_code"
+      },
+      "expected": {
+        "expected_code": "TIV-030"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-04",
+      "experiment": "H",
+      "title": "owner fence rejection vocabulary",
+      "input": {
+        "check": "fence_rejected_code"
+      },
+      "expected": {
+        "expected_code": "TIV-031"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-05",
+      "experiment": "H",
+      "title": "unsupported durability vocabulary",
+      "input": {
+        "check": "unsupported_durability_code"
+      },
+      "expected": {
+        "expected_code": "TIV-029"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-06",
+      "experiment": "H",
+      "title": "in-memory durable masquerade vocabulary",
+      "input": {
+        "check": "in_memory_durable_masquerade_code"
+      },
+      "expected": {
+        "expected_code": "TIV-032"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-07",
+      "experiment": "H",
+      "title": "duplicate state machine vocabulary",
+      "input": {
+        "check": "duplicate_state_machine_code"
+      },
+      "expected": {
+        "expected_code": "TIV-033"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-08",
+      "experiment": "H",
+      "title": "fsync/ACK/restart/linearization rejected",
+      "input": {
+        "check": "all_four_durability_claims_rejected"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-09",
+      "experiment": "H",
+      "title": "unknown store query stays OUTCOME_UNKNOWN",
+      "input": {
+        "check": "query_unknown_is_outcome_unknown"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-10",
+      "experiment": "H",
+      "title": "stale expected revision returns CAS_CONFLICT",
+      "input": {
+        "check": "stale_revision_returns_cas_conflict"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-11",
+      "experiment": "H",
+      "title": "contract covers the twelve capabilities",
+      "input": {
+        "check": "trait_has_twelve_contract_capabilities"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-12",
+      "experiment": "H",
+      "title": "snapshot class still rejects durable claims",
+      "input": {
+        "check": "snapshot_class_is_in_process_only"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-01",
+      "experiment": "I",
+      "title": "admission review keeps fourteen items",
+      "input": {
+        "check": "fourteen_review_items"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-02",
+      "experiment": "I",
+      "title": "verdict remains PARTIAL",
+      "input": {
+        "check": "verdict_stays_partial"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-03",
+      "experiment": "I",
+      "title": "machine/directory/resource approvals stay false",
+      "input": {
+        "check": "three_approvals_false"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-04",
+      "experiment": "I",
+      "title": "candidate directory is outside the repository",
+      "input": {
+        "check": "candidate_directory_outside_repo"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-05",
+      "experiment": "I",
+      "title": "candidate directory does not exist",
+      "input": {
+        "check": "candidate_never_created"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-06",
+      "experiment": "I",
+      "title": "administrator approval remains required",
+      "input": {
+        "check": "admin_approval_required"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-07",
+      "experiment": "I",
+      "title": "backend approval overclaim rejected",
+      "input": {
+        "check": "overclaim_rejected_tiv034"
+      },
+      "expected": {
+        "expected_code": "TIV-034"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-08",
+      "experiment": "I",
+      "title": "guard accepts the honest false claim",
+      "input": {
+        "check": "overclaim_guard_passes_on_false"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-09",
+      "experiment": "I",
+      "title": "PCV-030 preflight guard retained",
+      "input": {
+        "check": "pcv030_preflight_guard_retained"
+      },
+      "expected": {
+        "expected_code": "PCV-030"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-10",
+      "experiment": "I",
+      "title": "file and byte caps are documented",
+      "input": {
+        "check": "resource_caps_are_documented"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-11",
+      "experiment": "I",
+      "title": "environment facts are read-only",
+      "input": {
+        "check": "observed_filesystem_is_read_only_evidence"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-12",
+      "experiment": "I",
+      "title": "no fsync experiment is performed",
+      "input": {
+        "check": "no_fsync_experiment"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-01",
+      "experiment": "J",
+      "title": "22 journal events frozen",
+      "input": {
+        "check": "journal_events_22"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-02",
+      "experiment": "J",
+      "title": "11 runtime commands frozen",
+      "input": {
+        "check": "runtime_commands_11"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-03",
+      "experiment": "J",
+      "title": "13 opcodes frozen",
+      "input": {
+        "check": "frozen_opcodes_13"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-04",
+      "experiment": "J",
+      "title": "5 internal decisions frozen",
+      "input": {
+        "check": "internal_decisions_5"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-05",
+      "experiment": "J",
+      "title": "TIV family spans 001..036",
+      "input": {
+        "check": "tiv_family_has_36_codes"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-06",
+      "experiment": "J",
+      "title": "PCV-001..032 retained",
+      "input": {
+        "check": "pcv_family_retained_32"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-07",
+      "experiment": "J",
+      "title": "release readiness stays RELEASE_BLOCKED",
+      "input": {
+        "check": "release_stays_blocked"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-08",
+      "experiment": "J",
+      "title": "ratified decisions stay zero",
+      "input": {
+        "check": "ratified_decisions_zero"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-09",
+      "experiment": "J",
+      "title": "machine registrations stay zero",
+      "input": {
+        "check": "machine_registered_zero"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-10",
+      "experiment": "J",
+      "title": "no AFIDL/ABI is allocated",
+      "input": {
+        "check": "no_afidl_or_abi_allocation"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-11",
+      "experiment": "J",
+      "title": "P17 alignment patch stays unapplied",
+      "input": {
+        "check": "frozen_patch_not_applied"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-12",
+      "experiment": "J",
+      "title": "PCV-031/032 and TIV-035/036 coexist",
+      "input": {
+        "check": "governance_tamper_codes_retained"
+      },
+      "expected": {
+        "expected_code": "OK"
+      },
+      "generator_implementation": "transaction-integrity-recovery-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the six P30 invariants and the TIV-001..036 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "binding_fields": [
+    "family_version",
+    "envelope_schema_version",
+    "payload_type",
+    "payload_schema_version",
+    "baseline_reference",
+    "compatibility_evidence",
+    "upcaster_reference_if_any"
+  ],
+  "direction_authorization": "THREE_SCOPES_SEPARATED (DESIGN_DIRECTION_AUTHORIZED, not RATIFIED)",
+  "formal_compatibility_matrix_registered": false,
+  "ratified": false,
+  "replay_scenarios": [
+    {
+      "expected_verdict": "REPLAY_PROCEED",
+      "rationale": "pinned binding resolves KNOWN_SCHEMA",
+      "scenario": "R1",
+      "title": "all versions match"
+    },
+    {
+      "expected_verdict": "HARD_FAIL",
+      "rationale": "unknown journal payload version fails closed",
+      "scenario": "R2",
+      "title": "unknown payload type version"
+    },
+    {
+      "expected_verdict": "REJECT_CONFLICT",
+      "rationale": "family/envelope compatibility table rejects the combination",
+      "scenario": "R3",
+      "title": "known payload version, incompatible envelope"
+    },
+    {
+      "expected_verdict": "REJECT_UNSUPPORTED_FAMILY",
+      "rationale": "unsupported specification history cannot be opened",
+      "scenario": "R4",
+      "title": "unknown family version"
+    },
+    {
+      "expected_verdict": "UPCAST_REQUIRED",
+      "rationale": "explicit upcast path, never a silent in-place conversion",
+      "scenario": "R5",
+      "title": "old version with a registered upcaster"
+    },
+    {
+      "expected_verdict": "HARD_FAIL",
+      "rationale": "no silent conversion without a registered upcaster (ACV-011)",
+      "scenario": "R6",
+      "title": "old version without an upcaster"
+    },
+    {
+      "expected_verdict": "CHECKPOINT_REJECTED_FALLBACK",
+      "rationale": "reject the cache and rebuild from the canonical journal",
+      "scenario": "R7",
+      "title": "unknown checkpoint schema version"
+    },
+    {
+      "expected_verdict": "HARD_FAIL",
+      "rationale": "cache miss never authorizes skipping an unknown journal event",
+      "scenario": "R8",
+      "title": "unknown journal payload despite checkpoint fallback"
+    },
+    {
+      "expected_verdict": "REPLAY_PROCEED",
+      "rationale": "takeover changes ownership, never the recorded version binding",
+      "scenario": "R9",
+      "title": "owner takeover"
+    },
+    {
+      "expected_verdict": "DRAFT_TOKEN_REJECTED",
+      "rationale": "draft tokens never become formal @1 (SCV-010 guard retained)",
+      "scenario": "R10",
+      "title": "draft token 0-draft/1-draft"
+    }
+  ],
+  "schema": "agentflow.internal.version-replay/1-draft",
+  "scopes": [
+    "SPECIFICATION_FAMILY",
+    "ENVELOPE",
+    "PAYLOAD_TYPE"
+  ],
+  "scopes_merged": false,
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ],
+  "upcaster_registry_implemented": false,
+  "wire_locations_frozen": false
+}

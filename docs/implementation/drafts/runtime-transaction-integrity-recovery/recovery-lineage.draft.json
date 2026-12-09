@@ -1,0 +1,47 @@
+{
+  "evidence_levels": [
+    "PROCESS_LOCAL_MODEL",
+    "TEST_ONLY_SNAPSHOT",
+    "VOLATILE_STATE_LOST",
+    "PRODUCTION_DURABLE_UNVERIFIED"
+  ],
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive TIV vocabulary; PCV/TBV and all earlier families retained and never renumbered; internal commit/append APIs tightened with migration mapping",
+    "directory": "docs/implementation/drafts/runtime-capability-domain-consumption",
+    "draft_version": "P30 transaction integrity and recovery over P29 capability consumption",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P29",
+    "security_rationale": "no half-transaction is observable, caller numbers cannot prove current authority, missing planes are explicit recovery verdicts rather than inferred successes",
+    "semantic_difference": "protected appends and commit facts gain candidate-swap single publication; current revision becomes a sealed registry verdict; recovery gets one eight-state lineage vocabulary",
+    "test_reference": "protected_transaction / commit_aggregate / authority_revision / recovery_lineage / storage_contract"
+  },
+  "ratified": false,
+  "rejection_codes": {
+    "ack_lost_not_not_applied": "TIV-022",
+    "blind_retry_unknown": "TIV-027",
+    "evidence_insufficient": "TIV-028",
+    "lineage_broken": "TIV-023",
+    "snapshot_inconsistent": "TIV-025",
+    "snapshot_stale": "TIV-024",
+    "volatile_claimed_durable": "TIV-026"
+  },
+  "schema": "agentflow.internal.transaction-integrity-recovery/1-draft",
+  "states": [
+    "NOT_PREPARED",
+    "PREPARED_ONLY",
+    "COMMITTED_IN_MODEL",
+    "COMMIT_ACK_UNKNOWN",
+    "CONFLICT",
+    "RECOVERY_REQUIRED",
+    "VOLATILE_STATE_LOST",
+    "OUTCOME_UNKNOWN"
+  ],
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Unified recovery lineage"
+}

@@ -1,0 +1,40 @@
+{
+  "durable_recovery": "UNVERIFIED",
+  "forbidden_implications": [
+    "Audit Append => Permit Consumed",
+    "Permit Consumed => Commit Fact Exists",
+    "Commit Fact Exists => Witness Issued",
+    "Witness Issued => Admission Committed",
+    "Missing ACK => NOT_APPLIED"
+  ],
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive LIV-001..036 and PBV-022; TIV/PCV/PBV/TBV and all earlier families retained and never renumbered; the historical two-&mut append entry is retained as a restricted-success compatibility shim, not removed",
+    "directory": "docs/implementation/drafts/runtime-transaction-integrity-recovery",
+    "draft_version": "P31 release transaction authority closure over P30 transaction integrity",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P30",
+    "security_rationale": "one formal state publication on the aggregate path; protected facts cannot witness without a capability domain through any entry; stale authority cannot cross the final commit fence",
+    "semantic_difference": "a single ProtectedAppendState aggregate replaces the two-reference writeback on the primary path; witness issuance is unified behind one fail-closed guard; a final current-revision fence runs immediately before the working-set swap",
+    "test_reference": "release_p31_surface / witness cf11 cf12 / authority_revision / p31_matrix"
+  },
+  "ratified": false,
+  "schema": "agentflow.internal.release-transaction-authority/1-draft",
+  "states": [
+    "NOT_PREPARED",
+    "PREPARED_ONLY",
+    "COMMITTED_IN_MODEL",
+    "COMMIT_ACK_UNKNOWN",
+    "CONFLICT",
+    "RECOVERY_REQUIRED",
+    "VOLATILE_STATE_LOST",
+    "OUTCOME_UNKNOWN"
+  ],
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Recovery lineage and forbidden inferences"
+}

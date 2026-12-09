@@ -1,0 +1,46 @@
+{
+  "commit_status_levels": [
+    "RECORDER_AVAILABLE",
+    "AUDIT_APPEND_ACCEPTED",
+    "AUDIT_COMMITTED_IN_MODEL",
+    "TEST_COMMIT_WITNESSED",
+    "PRODUCTION_DURABLE_COMMIT_VERIFIED"
+  ],
+  "previous_draft": {
+    "directory": "docs/implementation/drafts/runtime-audit-hardening",
+    "phase": "P19",
+    "relationship": "P20 binds authority to concrete actions and commits; P19 byte-pinned projections remain validated by the audit-hardening gate"
+  },
+  "production_status": "PRODUCTION_DURABLE_COMMIT_BLOCKED",
+  "ratified": false,
+  "schema": "agentflow.internal.proof-binding-commit-witness/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ],
+  "unreachable_level": "PRODUCTION_DURABLE_COMMIT_VERIFIED",
+  "witness_diagnostics": {
+    "action_intent_run": "PBV-010",
+    "availability_as_commit": "PBV-011",
+    "missing": "PBV-008",
+    "model_as_durable": "PBV-012",
+    "stream_seq_digest_generation": "PBV-009",
+    "test_as_production": "PBV-013"
+  },
+  "witness_fields": [
+    "stream",
+    "seq",
+    "record_digest",
+    "audit_append_identity",
+    "action_id",
+    "exact_intent_digest",
+    "authority_proof_reference",
+    "authority_revision",
+    "run_id",
+    "execution_epoch",
+    "commit_generation",
+    "status",
+    "provenance"
+  ]
+}

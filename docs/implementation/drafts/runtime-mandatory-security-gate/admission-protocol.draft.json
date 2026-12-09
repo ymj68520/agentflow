@@ -1,0 +1,40 @@
+{
+  "atomicity_claim": "SINGLE_PROCESS_MODEL_ATOMICITY",
+  "permit_rules": {
+    "construction": "private fields, single MandatoryActionGate constructor",
+    "cross_action": "MGV-004",
+    "double_consumption": "MGV-005",
+    "grant_capability": "none; permits never mint EffectGrant or journal facts",
+    "stale_fence": "MGV-011",
+    "ttl": "no invented TTL; revision/fence/policy changes drive invalidation",
+    "unknown_retry": "MGV-012"
+  },
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "legacy request_start/pre_action_durable removed; callers migrated to permit APIs",
+    "directory": "docs/implementation/drafts/runtime-audit-proof-binding",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P20",
+    "relationship": "P21 closes legacy bypasses and adds pre-commit binding; P20 projections remain byte-pinned",
+    "security_rationale": "single release-reachable admission boundary with sealed permits",
+    "semantic_difference": "mandatory permit-gated admission replaces free-form start entries"
+  },
+  "ratified": false,
+  "schema": "agentflow.internal.mandatory-security-gate/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Mandatory admission protocol and permit rules",
+  "transition_chain": [
+    "PROOF_VALIDATED",
+    "CONSUMPTION_RESERVED",
+    "ADMISSION_GRANTED",
+    "TRANSITION_COMMITTED",
+    "START_AUTHORIZED",
+    "INVOCATION_STARTED",
+    "OUTCOME_OBSERVED/OUTCOME_UNKNOWN"
+  ]
+}

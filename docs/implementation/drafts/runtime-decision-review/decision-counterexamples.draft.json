@@ -1,0 +1,338 @@
+{
+  "schema": "agentflow.internal.decision-review-oracle/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "draft_shape_version": "experimental-draft/1",
+  "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+  "generator_implementation": "tools/decision-review-oracle.py",
+  "generator_dependencies": "python3-stdlib-only",
+  "case_count": 12,
+  "cases": [
+    {
+      "case_id": "DR-MUT-01",
+      "case_type": "ace1",
+      "description": "base semantic record; independently encoded ACE1 expected bytes",
+      "shape": {
+        "shape_id": "DR-MUT-01",
+        "version": "experimental-draft/1",
+        "fields": [
+          {
+            "name": "attempt",
+            "shape_token": "uint32",
+            "value": "3"
+          },
+          {
+            "name": "outcome",
+            "shape_token": "string",
+            "value": "started"
+          }
+        ]
+      },
+      "expected_ace1_utf8": "{\"attempt\":\"3\",\"outcome\":\"started\"}",
+      "expected_error": null,
+      "provenance": {
+        "input": "independently authored P14 counterexample vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "candidate_shape_source": "P13 runtime_preflight ExperimentalDraftShape",
+        "generator_implementation": "tools/decision-review-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "note": "base vector for mutation detection"
+      }
+    },
+    {
+      "case_id": "DR-MUT-02",
+      "case_type": "ace1",
+      "description": "mutant: one determined semantic field changes; bytes must differ",
+      "shape": {
+        "shape_id": "DR-MUT-02",
+        "version": "experimental-draft/1",
+        "fields": [
+          {
+            "name": "attempt",
+            "shape_token": "uint32",
+            "value": "4"
+          },
+          {
+            "name": "outcome",
+            "shape_token": "string",
+            "value": "started"
+          }
+        ]
+      },
+      "expected_ace1_utf8": "{\"attempt\":\"4\",\"outcome\":\"started\"}",
+      "expected_error": null,
+      "provenance": {
+        "input": "independently authored P14 counterexample vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "candidate_shape_source": "P13 runtime_preflight ExperimentalDraftShape",
+        "generator_implementation": "tools/decision-review-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "note": "mutant vector; distinct expected bytes asserted on the Rust side"
+      }
+    },
+    {
+      "case_id": "DR-DEDUP-01",
+      "case_type": "dedupe",
+      "description": "same_key=True material_equal=True",
+      "inputs": {
+        "same_key": true,
+        "material_equal": true
+      },
+      "expected_verdict": "DUPLICATE",
+      "provenance": {
+        "input": "independently authored P14 counterexample vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "candidate_shape_source": "P13 runtime_preflight ExperimentalDraftShape",
+        "generator_implementation": "tools/decision-review-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "note": "independent three-rule dedupe verdict"
+      }
+    },
+    {
+      "case_id": "DR-DEDUP-02",
+      "case_type": "dedupe",
+      "description": "same_key=True material_equal=False",
+      "inputs": {
+        "same_key": true,
+        "material_equal": false
+      },
+      "expected_verdict": "CONFLICT",
+      "provenance": {
+        "input": "independently authored P14 counterexample vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "candidate_shape_source": "P13 runtime_preflight ExperimentalDraftShape",
+        "generator_implementation": "tools/decision-review-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "note": "independent three-rule dedupe verdict"
+      }
+    },
+    {
+      "case_id": "DR-DEDUP-03",
+      "case_type": "dedupe",
+      "description": "same_key=False material_equal=True",
+      "inputs": {
+        "same_key": false,
+        "material_equal": true
+      },
+      "expected_verdict": "INDEPENDENTLY_EVALUATED",
+      "provenance": {
+        "input": "independently authored P14 counterexample vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "candidate_shape_source": "P13 runtime_preflight ExperimentalDraftShape",
+        "generator_implementation": "tools/decision-review-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "note": "independent three-rule dedupe verdict"
+      }
+    },
+    {
+      "case_id": "DR-CONF-01",
+      "case_type": "concat",
+      "description": "naive concat of (ab,c) and (a,bc) collides",
+      "inputs": {
+        "pair_one": [
+          "ab",
+          "c"
+        ],
+        "pair_two": [
+          "a",
+          "bc"
+        ]
+      },
+      "expected_verdict": "CONCAT_COLLISION",
+      "provenance": {
+        "input": "independently authored P14 counterexample vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "candidate_shape_source": "P13 runtime_preflight ExperimentalDraftShape",
+        "generator_implementation": "tools/decision-review-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "note": "string concatenation is not an unambiguous boundary"
+      }
+    },
+    {
+      "case_id": "DR-CONF-02",
+      "case_type": "concat",
+      "description": "length-prefixed tagged material keeps the same pairs distinct",
+      "inputs": {
+        "pair_one": [
+          "ab",
+          "c"
+        ],
+        "pair_two": [
+          "a",
+          "bc"
+        ]
+      },
+      "expected_verdict": "TAGGED_DISTINCT",
+      "provenance": {
+        "input": "independently authored P14 counterexample vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "candidate_shape_source": "P13 runtime_preflight ExperimentalDraftShape",
+        "generator_implementation": "tools/decision-review-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "note": "u64 BE length prefix removes the collision class"
+      }
+    },
+    {
+      "case_id": "DR-ID-01",
+      "case_type": "identity",
+      "description": "EventKey material presented in the EventId slot is rejected",
+      "inputs": {
+        "claimed": "EVENT_ID",
+        "actual": "EVENT_KEY"
+      },
+      "expected_error": "ADV-008",
+      "provenance": {
+        "input": "independently authored P14 counterexample vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "candidate_shape_source": "P13 runtime_preflight ExperimentalDraftShape",
+        "generator_implementation": "tools/decision-review-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "note": "identity slot confusion counterexample"
+      }
+    },
+    {
+      "case_id": "DR-ID-02",
+      "case_type": "identity",
+      "description": "matching claimed/actual slots are accepted",
+      "inputs": {
+        "claimed": "EVENT_KEY",
+        "actual": "EVENT_KEY"
+      },
+      "expected_error": null,
+      "provenance": {
+        "input": "independently authored P14 counterexample vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "candidate_shape_source": "P13 runtime_preflight ExperimentalDraftShape",
+        "generator_implementation": "tools/decision-review-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "note": "positive identity-slot guard vector"
+      }
+    },
+    {
+      "case_id": "DR-EDGE-01",
+      "case_type": "edge",
+      "description": "reject/normalize/preserve are observably distinct on one duplicate edge",
+      "inputs": {
+        "dependency_list": [
+          "dep-a",
+          "dep-a",
+          "dep-b"
+        ]
+      },
+      "expected_normalized_count": 2,
+      "expected_preserved_count": 3,
+      "expected_observably_distinct": true,
+      "provenance": {
+        "input": "independently authored P14 counterexample vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "candidate_shape_source": "P13 runtime_preflight ExperimentalDraftShape",
+        "generator_implementation": "tools/decision-review-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "note": "duplicate-edge policy outcomes computed independently"
+      }
+    },
+    {
+      "case_id": "DR-VER-01",
+      "case_type": "ace1",
+      "description": "unknown payload schema version is rejected before encoding",
+      "shape": {
+        "shape_id": "DR-VER-01",
+        "version": "experimental-draft/9",
+        "fields": [
+          {
+            "name": "v",
+            "shape_token": "uint32",
+            "value": "1"
+          }
+        ]
+      },
+      "expected_ace1_utf8": null,
+      "expected_error": "DRAFT_VERSION_MISMATCH",
+      "provenance": {
+        "input": "independently authored P14 counterexample vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "candidate_shape_source": "P13 runtime_preflight ExperimentalDraftShape",
+        "generator_implementation": "tools/decision-review-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "note": "unknown version fail-closed (EPV-005 class)"
+      }
+    },
+    {
+      "case_id": "DR-VAR-01",
+      "case_type": "ace1",
+      "description": "composite unsupported variant token cannot be encoded",
+      "shape": {
+        "shape_id": "DR-VAR-01",
+        "version": "experimental-draft/1",
+        "fields": [
+          {
+            "name": "event",
+            "shape_token": "TaskAttemptStarted",
+            "value": "x"
+          }
+        ]
+      },
+      "expected_ace1_utf8": null,
+      "expected_error": "non-primitive/unknown shape token",
+      "provenance": {
+        "input": "independently authored P14 counterexample vector",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "candidate_shape_source": "P13 runtime_preflight ExperimentalDraftShape",
+        "generator_implementation": "tools/decision-review-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "note": "unsupported variant fail-closed (EPV-003 class)"
+      }
+    }
+  ],
+  "hashv1_prefix_probe": {
+    "domain": "journal-event-payload",
+    "payload_hex": "7031342d6465647570652d7072656669782d70726f6265",
+    "prefix_a_hex": "6465647570652d763100",
+    "prefix_b_hex": "7061796c6f61642d763100",
+    "expected": {
+      "a": "83d3496d1eb865fe22e39f9a49abb742a68c172fe0a1c9a258b5235ca1722434",
+      "b": "70130f41c8d6b200fbe6f3dff6e44bcc53536ff040e649696bc6cbd3829b14a4"
+    },
+    "note": "independent hashlib evidence; same domain, different prefixed material"
+  }
+}

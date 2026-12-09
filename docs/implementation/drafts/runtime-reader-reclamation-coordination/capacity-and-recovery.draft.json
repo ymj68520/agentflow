@@ -1,0 +1,29 @@
+{
+  "actual_test": "RC-01..RC-12, RR-01..RR-09, FU-01..FU-08, gate Q-12/Q-13/Q-14/Q-15",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "ack_unknown": "RQV-049",
+    "capacity_with_reader": "RQV-044",
+    "file_budget": 128,
+    "matrix_fault_rows": 56,
+    "pressure_forbidden_path": "RQV-046",
+    "reopen_after_unlink": "RQV-052",
+    "sandbox_budget_bytes": 67108864,
+    "snapshot_budget_bytes": 4194304,
+    "transaction_budget": 1000,
+    "unavailable_generation": "RQV-022"
+  },
+  "evidence_level": "LOCAL_CAPACITY_FAILURE_VERIFIED",
+  "evidence_type": "capacity_and_replay_observation",
+  "previous_draft": null,
+  "projection": "capacity-and-recovery",
+  "residual_blocker": "the 1 MiB index sub-limit and 4 MiB snapshot cap are independent of lock state",
+  "source_rule": "reader pressure never deletes protected history; replay semantics survive GC",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

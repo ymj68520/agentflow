@@ -1,0 +1,32 @@
+{
+  "actual_test": "RQ-01..RQ-07, gate Q-08/Q-09/Q-10/Q-11",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "empty_pins_with_lock": "RQV-029",
+    "lock_identity_invalid": "RQV-043",
+    "predicates": [
+      "reader_quiescence",
+      "shared_lock_conflict_absent",
+      "lock_object_identity_stable",
+      "no_unprotected_release_readers",
+      "generation_handle_lifetime_safe",
+      "reclamation_plan_current"
+    ],
+    "reader_active": "RQV-041",
+    "wait_policy": "non-blocking probes only, no unbounded wait",
+    "writer_active": "RQV-042"
+  },
+  "evidence_level": "LOCAL_READER_GC_QUIESCENCE_VERIFIED",
+  "evidence_type": "quiescence_evidence",
+  "previous_draft": null,
+  "projection": "maintenance-quiescence",
+  "residual_blocker": "an empty pin set never proves quiescence by itself",
+  "source_rule": "INV-P38-04 maintenance requires proven reader quiescence",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

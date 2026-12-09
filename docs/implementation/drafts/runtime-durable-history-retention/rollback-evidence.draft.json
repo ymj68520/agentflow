@@ -1,0 +1,37 @@
+{
+  "actual_test": "RB-01..RB-12, gate R-16/R-17/R-18",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "forbidden_claims": [
+      "HOSTILE_ROLLBACK_PROTECTION_VERIFIED",
+      "CRYPTOGRAPHIC_AUTHENTICITY_VERIFIED",
+      "PRODUCTION_ANTI_ROLLBACK_VERIFIED"
+    ],
+    "hash_overclaim": "HRV-048",
+    "regression_code": "HRV-041",
+    "undetectable_code": "HRV-045",
+    "verdicts": [
+      "CORRUPTED_SNAPSHOT_REJECTED",
+      "ROLLBACK_POINTER_SNAPSHOT_MISSING",
+      "LOCAL_OBSERVED_HEAD_REGRESSION_DETECTED",
+      "VALID_BYTES_BUT_HISTORY_INCOMPLETE",
+      "COMPLETE_STORE_REPLACEMENT_UNDETECTABLE",
+      "ROLLBACK_FOREIGN_STORE_IDENTITY",
+      "ROLLBACK_EVIDENCE_INSUFFICIENT",
+      "HISTORY_CONTINUOUS"
+    ]
+  },
+  "evidence_level": "LOCAL_OBSERVED_HEAD_REGRESSION_DETECTED",
+  "evidence_type": "continuity_verdict_observation",
+  "previous_draft": null,
+  "projection": "rollback-evidence",
+  "residual_blocker": "complete same-UID store replacement remains undetectable without an independent trust root",
+  "source_rule": "valid bytes, valid history, authoritative head and detectability stay distinct",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "actual_test": "RD-02/RD-08/RD-11/RD-12/RD-15, RL-01/RL-02",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "immutable_view_after_release": "owned decoded ReaderSnapshotView",
+    "phases": [
+      "BEFORE_SHARED_LOCK",
+      "AFTER_SHARED_LOCK",
+      "BEFORE_POINTER_READ",
+      "AFTER_POINTER_READ",
+      "AFTER_SNAPSHOT_OPEN",
+      "BEFORE_READ_COMPLETE",
+      "AFTER_READ_COMPLETE",
+      "BEFORE_READER_RELEASE",
+      "AFTER_READER_RELEASE"
+    ],
+    "pointer_changed_under_lock": "RQV-024",
+    "released_guard_read": "RQV-005"
+  },
+  "evidence_level": "LOCAL_READER_WRITER_EXCLUSION_VERIFIED",
+  "evidence_type": "protected_read_execution",
+  "previous_draft": null,
+  "projection": "read-session-lifetime",
+  "residual_blocker": "a cooperating writer cannot move the pointer while the shared lock is held",
+  "source_rule": "INV-P38-03 the pointer is resolved only inside the held lock",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

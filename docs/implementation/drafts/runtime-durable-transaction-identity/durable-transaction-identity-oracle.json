@@ -1,0 +1,3866 @@
+[
+  {
+    "case_id": "A01",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "original commit indexed at gen 1",
+      "group": "A"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti01_first_commit_is_original_and_indexed",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "A02",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "replay adds no fact",
+      "group": "A"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti02_same_tx_same_material_replay_creates_no_new_fact",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "A03",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "material conflict rejected",
+      "group": "A"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti03_same_tx_different_material_conflicts",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "A04",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "operation/stream drift conflicts",
+      "group": "A"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti05_06_same_tx_different_operation_or_stream_conflicts",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "A05",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "authority drift conflicts",
+      "group": "A"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti07_same_tx_same_material_authority_drift_conflicts",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "A06",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "ACK-lost fact replay safe",
+      "group": "A"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti08_ack_lost_commit_is_recoverable_and_replay_safe",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "A07",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "reopen uses persisted index",
+      "group": "A"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti09_reopen_then_replay_uses_persisted_index",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "A08",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "distinct tx chain on disk head",
+      "group": "A"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti10_distinct_transactions_chain_on_disk_head",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "A09",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "V0 legacy boundary",
+      "group": "A"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti15_v0_head_is_legacy_without_index_and_blocks_v1_admit",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "A10",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "identity validation and UNKNOWN",
+      "group": "A"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti16_no_identity_no_receipt_and_unknown_is_history_unknown",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "A11",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "physical gen != logical tx",
+      "group": "A"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:S-01-physical-logical-separation",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "A12",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "DTI-001..048 contiguous",
+      "group": "A"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:dti_codes_are_contiguous_and_unique",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "A13",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "index codec deterministic",
+      "group": "A"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:codec_roundtrip_is_byte_deterministic",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "A14",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "absent/replay/conflict decisions",
+      "group": "A"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:lookup_distinguishes_absent_replay_and_conflict",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "A15",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "registry size 48",
+      "group": "A"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:S-03-dti-registry-48",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "A16",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "V1 frame carries the magic",
+      "group": "A"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:v1_roundtrip_preserves_header_payload_and_empty_index",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "B01",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "idempotent replay no generation",
+      "group": "B"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti02_same_tx_same_material_replay_creates_no_new_fact",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "B02",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "DTI-010 conflict",
+      "group": "B"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti03_same_tx_different_material_conflicts",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "B03",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "operation/stream conflict",
+      "group": "B"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti05_06_same_tx_different_operation_or_stream_conflicts",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "B04",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "authority revision conflict",
+      "group": "B"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti07_same_tx_same_material_authority_drift_conflicts",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "B05",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "recovered replay",
+      "group": "B"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ar06_recovered_same_tx_same_material_replays",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "B06",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "recovered conflict",
+      "group": "B"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ar07_recovered_same_tx_different_material_conflicts",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "B07",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "DH-12 process replay",
+      "group": "B"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:px02_dh12_same_tx_same_material_replays_across_processes",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "B08",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "DH-13 process conflict",
+      "group": "B"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:px03_dh13_same_tx_different_material_conflicts",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "B09",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "gate replay duplicate fact zero",
+      "group": "B"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-02-same-tx-same-material-replay",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "B10",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "gate conflict success zero",
+      "group": "B"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-03-same-tx-different-material-conflict",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "B11",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "gate authority drift",
+      "group": "B"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-15-authority-drift-conflict",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "B12",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "gate reopen replay",
+      "group": "B"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-16-reopen-replay-idempotent",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "B13",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process replay/conflict",
+      "group": "B"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:b13-replay",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "B14",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process replay/conflict",
+      "group": "B"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:b14-replay",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "B15",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process replay/conflict",
+      "group": "B"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:b15-conflict",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "B16",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process replay/conflict",
+      "group": "B"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:b16-conflict",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "B17",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process replay/conflict",
+      "group": "B"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:b17-chain",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "B18",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process replay/conflict",
+      "group": "B"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:b18-chain",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "B19",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process replay/conflict",
+      "group": "B"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:b19-replay-storm",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "B20",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process replay/conflict",
+      "group": "B"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:b20-replay-storm",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "C01",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "first entry registered",
+      "group": "C"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti01_first_commit_is_original_and_indexed",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "C02",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "index survives reopen",
+      "group": "C"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti09_reopen_then_replay_uses_persisted_index",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "C03",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "cumulative index",
+      "group": "C"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti10_distinct_transactions_chain_on_disk_head",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "C04",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "cumulative across reopens",
+      "group": "C"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:integrity_history_is_cumulative_across_reopens",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "C05",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "no empty index fabrication",
+      "group": "C"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti12_13_damaged_history_fails_closed_without_empty_index",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "C06",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "damaged index corruption",
+      "group": "C"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ar08_09_damaged_index_fails_closed",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "C07",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "ACK stage indexed",
+      "group": "C"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti08_ack_lost_commit_is_recoverable_and_replay_safe",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "C08",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "takeover preserves fact",
+      "group": "C"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ar10_takeover_query_returns_original_fact",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "C09",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "deterministic index bytes",
+      "group": "C"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:codec_roundtrip_is_byte_deterministic",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "C10",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "truncated index rejected",
+      "group": "C"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:truncated_and_foreign_bytes_fail_closed",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "C11",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "DTI-013 dangling record",
+      "group": "C"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:dangling_record_reference_is_dti_013",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "C12",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "DTI-014 dangling permit",
+      "group": "C"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:dangling_permit_reference_is_dti_014",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "C13",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "DTI-038 head bound",
+      "group": "C"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:entry_beyond_head_generation_is_dti_038",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "C14",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "DTI-012 permit reuse",
+      "group": "C"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:cross_transaction_permit_reuse_is_dti_012",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "C15",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "V1 frame roundtrip",
+      "group": "C"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:v1_roundtrip_preserves_header_payload_and_empty_index",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "C16",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "foreign magic rejected",
+      "group": "C"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:foreign_store_magic_and_trailing_bytes_fail_closed",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "C17",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "gate original indexed",
+      "group": "C"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-01-original-commit-indexed",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "C18",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "gate recovery rebuilds index",
+      "group": "C"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-07-recovery-rebuilds-index",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "C19",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "atomic co-publication",
+      "group": "C"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:S-02-index-atomic-publication",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "C20",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "matrix dimensions",
+      "group": "C"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:S-04-matrix-52x30",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "D01",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "two handles same generation",
+      "group": "D"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:dh01_two_handles_share_old_generation",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "D02",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "stale handle no pointer change",
+      "group": "D"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:dh02_03_14_stale_handle_rejected_without_pointer_change",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "D03",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "stale expected revision",
+      "group": "D"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:dh04_refreshed_handle_rejects_old_expected_revision",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "D04",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "refresh then legal commit",
+      "group": "D"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:dh05_refresh_then_legal_new_transaction_succeeds",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "D05",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "pointer advanced under handle",
+      "group": "D"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:dh06_pointer_advanced_under_handle_is_detected",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "D06",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "missing snapshot",
+      "group": "D"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:dh07_pointer_to_missing_snapshot_fails_closed",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "D07",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "corrupt head",
+      "group": "D"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:dh08_corrupted_head_snapshot_is_corruption_verdict",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "D08",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "stale epoch KLV-017",
+      "group": "D"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:dh09_stale_owner_epoch_rejected",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "D09",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "foreign store KLV-018",
+      "group": "D"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:dh10_foreign_store_guard_rejected",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "D10",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "existing tx returns original",
+      "group": "D"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:dh11_existing_transaction_returns_original_logical_result",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "D11",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "failed commit consumes nothing",
+      "group": "D"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:dh15_failed_commit_consumes_no_facts",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "D12",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "monotonic handover",
+      "group": "D"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:dh16_reopened_generation_is_monotonic_after_handover",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "D13",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "cross-process disk-head CAS",
+      "group": "D"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d13-chain",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "D14",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "cross-process disk-head CAS",
+      "group": "D"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d14-stale-none",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "D15",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "cross-process disk-head CAS",
+      "group": "D"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d15-stale-rev",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "D16",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "cross-process disk-head CAS",
+      "group": "D"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d16-refresh",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "D17",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "cross-process disk-head CAS",
+      "group": "D"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d17-foreign",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "D18",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "cross-process disk-head CAS",
+      "group": "D"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d18-missing",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "D19",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "cross-process disk-head CAS",
+      "group": "D"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d19-replay",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "D20",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "cross-process disk-head CAS",
+      "group": "D"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d20-conflict",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "E01",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "prepared only",
+      "group": "E"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ar01_candidate_without_pointer_is_prepared_only",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "E02",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "orphan not committed",
+      "group": "E"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ar02_orphan_generation_without_pointer_is_not_committed",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "E03",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "local commit non-claim",
+      "group": "E"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ar03_pointer_published_is_locally_committed_not_power_loss_claim",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "E04",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "ACK lost recovered",
+      "group": "E"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ar04_05_ack_lost_fact_is_recovered_not_re_executed",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "E05",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "replay after recovery",
+      "group": "E"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ar06_recovered_same_tx_same_material_replays",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "E06",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "conflict after recovery",
+      "group": "E"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ar07_recovered_same_tx_different_material_conflicts",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "E07",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "damaged index fail closed",
+      "group": "E"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ar08_09_damaged_index_fails_closed",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "E08",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "takeover query",
+      "group": "E"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ar10_takeover_query_returns_original_fact",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "E09",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "no production ACK",
+      "group": "E"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ar11_provider_unknown_never_becomes_production_ack",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "E10",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "old receipt match",
+      "group": "E"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ar12_old_receipt_matches_recovered_entry",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "E11",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "gate ACK-lost query",
+      "group": "E"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-10-ack-lost-durable-query",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "E12",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "gate UNKNOWN not not-applied",
+      "group": "E"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-11-history-unknown-not-not-applied",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "E13",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "process ACK/query evidence",
+      "group": "E"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:e13-query-found",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "E14",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "process ACK/query evidence",
+      "group": "E"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:e14-query-unknown",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "E15",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "process ACK/query evidence",
+      "group": "E"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:e15-head-committed",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "E16",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "process ACK/query evidence",
+      "group": "E"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:e16-head-empty",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "E17",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "process ACK/query evidence",
+      "group": "E"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:e17-query-found",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "E18",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "process ACK/query evidence",
+      "group": "E"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:e18-query-unknown",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "E19",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "forbidden NOT_APPLIED inference",
+      "group": "E"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-11-history-unknown-not-not-applied",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "E20",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "UNKNOWN vocabulary",
+      "group": "E"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti16_no_identity_no_receipt_and_unknown_is_history_unknown",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "F01",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process stale-state evidence",
+      "group": "F"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:f01-chain",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "F02",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process stale-state evidence",
+      "group": "F"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:f02-chain",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "F03",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process stale-state evidence",
+      "group": "F"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:f03-chain",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "F04",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process stale-state evidence",
+      "group": "F"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:f04-chain",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "F05",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process stale-state evidence",
+      "group": "F"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:f05-replay",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "F06",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process stale-state evidence",
+      "group": "F"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:f06-replay",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "F07",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process stale-state evidence",
+      "group": "F"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:f07-conflict",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "F08",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process stale-state evidence",
+      "group": "F"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:f08-conflict",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "F09",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process stale-state evidence",
+      "group": "F"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:f09-stale",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "F10",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process stale-state evidence",
+      "group": "F"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:f10-stale",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "F11",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process stale-state evidence",
+      "group": "F"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:f11-refresh",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "F12",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process stale-state evidence",
+      "group": "F"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:f12-refresh",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "F13",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process stale-state evidence",
+      "group": "F"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:f13-query",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "F14",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process stale-state evidence",
+      "group": "F"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:f14-query",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "F15",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process stale-state evidence",
+      "group": "F"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:f15-head",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "F16",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process stale-state evidence",
+      "group": "F"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:f16-head",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "F17",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process stale-state evidence",
+      "group": "F"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:f17-sigkill-replay",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "F18",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process stale-state evidence",
+      "group": "F"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:f18-sigkill-query",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "F19",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process stale-state evidence",
+      "group": "F"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:f19-sigkill-replay",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "F20",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process stale-state evidence",
+      "group": "F"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:f20-sigkill-query",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "F21",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process stale-state evidence",
+      "group": "F"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:f21-replay-storm",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "F22",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process stale-state evidence",
+      "group": "F"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:f22-replay-storm",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "F23",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process stale-state evidence",
+      "group": "F"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:f23-distinct",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "F24",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent process stale-state evidence",
+      "group": "F"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "p36_tx_child",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:f24-distinct",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "G01",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "missing head",
+      "group": "G"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:integrity_missing_head_snapshot_fails_closed",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "G02",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "orphan not authoritative",
+      "group": "G"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:integrity_orphan_generation_is_not_authoritative",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "G03",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "truncated index",
+      "group": "G"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:integrity_truncated_index_fails_closed",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "G04",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "rollback rejected",
+      "group": "G"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:integrity_pointer_rollback_is_stale_head_rejection",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "G05",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "V0 fixture",
+      "group": "G"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:integrity_v0_fixture_stays_readable_and_v1_refuses_mixed_history",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "G06",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "cumulative history",
+      "group": "G"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:integrity_history_is_cumulative_across_reopens",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "G07",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "gate corruption verdict",
+      "group": "G"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-08-damaged-history-corrupt-verdict",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "G08",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "gate DTI-021",
+      "group": "G"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-14-missing-head-snapshot",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "G09",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "DTI-013 unit",
+      "group": "G"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:dangling_record_reference_is_dti_013",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "G10",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "DTI-014 unit",
+      "group": "G"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:dangling_permit_reference_is_dti_014",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "G11",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "index truncation rejected",
+      "group": "G"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:truncated_and_foreign_bytes_fail_closed",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "G12",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "head-bound check unit",
+      "group": "G"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:entry_beyond_head_generation_is_dti_038",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "G13",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "no empty index",
+      "group": "G"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti12_13_damaged_history_fails_closed_without_empty_index",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "G14",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "fail-closed recovery",
+      "group": "G"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-08-damaged-history-corrupt-verdict",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "G15",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "permit cross-validation unit",
+      "group": "G"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:cross_transaction_permit_reuse_is_dti_012",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "G16",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "frozen surface retained",
+      "group": "G"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:S-05-frozen-surface",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "H01",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "V1 refuses V0 head",
+      "group": "H"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti15_v0_head_is_legacy_without_index_and_blocks_v1_admit",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "H02",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "V0 stays readable",
+      "group": "H"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:integrity_v0_fixture_stays_readable_and_v1_refuses_mixed_history",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "H03",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "damaged V1 rejected",
+      "group": "H"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti12_13_damaged_history_fails_closed_without_empty_index",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "H04",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "index digest failure",
+      "group": "H"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ar08_09_damaged_index_fails_closed",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "H05",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "gate legacy boundary",
+      "group": "H"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-09-v0-legacy-boundary",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "H06",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "V0 codec untouched",
+      "group": "H"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:S-07-v0-codec-untouched",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "H07",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "MSRV declaration",
+      "group": "H"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:S-06-msrv-declaration",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "H08",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "V1 atomic publication",
+      "group": "H"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:S-02-index-atomic-publication",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "H09",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "V0 magic kept readable",
+      "group": "H"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti15_v0_head_is_legacy_without_index_and_blocks_v1_admit",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "H10",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "V1 magic roundtrip",
+      "group": "H"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:v1_roundtrip_preserves_header_payload_and_empty_index",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "H11",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "no implicit migration",
+      "group": "H"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti15_v0_head_is_legacy_without_index_and_blocks_v1_admit",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "H12",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "V0 read-only",
+      "group": "H"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:integrity_v0_fixture_stays_readable_and_v1_refuses_mixed_history",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "H13",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "version guard",
+      "group": "H"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:foreign_store_magic_and_trailing_bytes_fail_closed",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "H14",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "legacy verdict",
+      "group": "H"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-09-v0-legacy-boundary",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "H15",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "no V0 rewrite",
+      "group": "H"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:integrity_v0_fixture_stays_readable_and_v1_refuses_mixed_history",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "H16",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "distinct V1 magic",
+      "group": "H"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:v1_roundtrip_preserves_header_payload_and_empty_index",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "I01",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent release-surface evidence",
+      "group": "I"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "independent_artifact",
+    "verification_type": "EVIDENCE",
+    "evidence_ref": "artifact:probe-independent-156",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "I02",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent release-surface evidence",
+      "group": "I"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "independent_artifact",
+    "verification_type": "EVIDENCE",
+    "evidence_ref": "artifact:probe-semantic-156",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "I03",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent release-surface evidence",
+      "group": "I"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "independent_artifact",
+    "verification_type": "EVIDENCE",
+    "evidence_ref": "artifact:verify-sh",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "I04",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "independent release-surface evidence",
+      "group": "I"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "independent_artifact",
+    "verification_type": "EVIDENCE",
+    "evidence_ref": "gate:E-01-independent-probe-report",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "I05",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "index module encapsulated",
+      "group": "I"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti01_first_commit_is_original_and_indexed",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "I06",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "store module encapsulated",
+      "group": "I"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti09_reopen_then_replay_uses_persisted_index",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "I07",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "V1 type crate-private",
+      "group": "I"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:v1_roundtrip_preserves_header_payload_and_empty_index",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "I08",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "entry fields crate-private",
+      "group": "I"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti02_same_tx_same_material_replay_creates_no_new_fact",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "I09",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "store head private",
+      "group": "I"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:dh02_03_14_stale_handle_rejected_without_pointer_change",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "I10",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "no production ACK type",
+      "group": "I"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ar11_provider_unknown_never_becomes_production_ack",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "I11",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "semantic coverage evidence",
+      "group": "I"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:E-02-semantic-coverage-report",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "I12",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "guard mandatory",
+      "group": "I"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti_guard_release_rejects_commit",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "I13",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "runtime security boundary",
+      "group": "I"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti_guard_release_rejects_commit",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "I14",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "runtime security boundary",
+      "group": "I"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti16_no_identity_no_receipt_and_unknown_is_history_unknown",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "I15",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "runtime security boundary",
+      "group": "I"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:dh10_foreign_store_guard_rejected",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "I16",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "runtime security boundary",
+      "group": "I"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ar11_provider_unknown_never_becomes_production_ack",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "J01",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "gate non-claim pins",
+      "group": "J"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:S-08-governance-non-claims",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "J02",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "gate consumes, never regenerates, the Python oracle",
+      "group": "J"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:S-08-governance-non-claims",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "J03",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "external exactly-once absent",
+      "group": "J"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ar11_provider_unknown_never_becomes_production_ack",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "J04",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "power-loss claim absent",
+      "group": "J"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:S-08-governance-non-claims",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "J05",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "advisory lock scope documented",
+      "group": "J"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:S-08-governance-non-claims",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "J06",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "no production token",
+      "group": "J"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ar11_provider_unknown_never_becomes_production_ack",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "J07",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "SIGKILL not power loss",
+      "group": "J"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:px07_sigkill_after_publish_is_recoverable_not_power_loss",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "J08",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "process replay contained",
+      "group": "J"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-17-cross-process-replay",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "J09",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "RELEASE_BLOCKED constant",
+      "group": "J"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:S-08-governance-non-claims",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "J10",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "DTI-044..048 overclaim codes",
+      "group": "J"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "lib:dti_codes_are_contiguous_and_unique",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "J11",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "UNKNOWN not NOT_APPLIED",
+      "group": "J"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:R-11-history-unknown-not-not-applied",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "J12",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "V0 non-upgrade",
+      "group": "J"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ti15_v0_head_is_legacy_without_index_and_blocks_v1_admit",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "J13",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "T01..T30 threat coverage",
+      "group": "J"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "independent_artifact",
+    "verification_type": "EVIDENCE",
+    "evidence_ref": "artifact:threat-matrix-30",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "J14",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "F01..F52 fault coverage",
+      "group": "J"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "independent_artifact",
+    "verification_type": "EVIDENCE",
+    "evidence_ref": "artifact:fault-matrix-52",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "J15",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "no wire/ABI allocation",
+      "group": "J"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:S-02-index-atomic-publication",
+    "freeze_eligibility": "BLOCKED"
+  },
+  {
+    "case_id": "J16",
+    "status_markers": [
+      "EXPERIMENTAL_BYTES",
+      "NOT_NORMATIVE_EXPECTED",
+      "NOT_WIRE_COMPATIBLE",
+      "NOT_GOLDEN_FROZEN"
+    ],
+    "generator_implementation": "durable-transaction-identity-oracle.py",
+    "input": {
+      "check": "frozen surfaces retained",
+      "group": "J"
+    },
+    "expected": {
+      "expected_code": "PASS"
+    },
+    "experiment_type": "durable_v1_store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:S-05-frozen-surface",
+    "freeze_eligibility": "BLOCKED"
+  }
+]

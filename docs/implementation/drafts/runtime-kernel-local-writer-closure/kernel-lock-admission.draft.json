@@ -1,0 +1,26 @@
+{
+  "actual_test": "KL-01/02/03/14/16, p35_kernel_writer_lock/process, gate R-08",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "acquisition_outcomes": [
+      "KERNEL_WRITER_LOCK_ACQUIRED",
+      "KERNEL_WRITER_LOCK_CONTENDED",
+      "KERNEL_WRITER_LOCK_REJECTED"
+    ],
+    "contention_conflicts_observed": 0,
+    "klv_family_size": 48
+  },
+  "evidence_level": "RUNTIME",
+  "evidence_type": "runtime_flock_observation",
+  "previous_draft": null,
+  "projection": "kernel-lock-admission",
+  "residual_blocker": "advisory only; hostile same-UID process uncontained (KLV-045 open)",
+  "source_rule": "INV-P35-01 exclusive advisory flock via std File::try_lock",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

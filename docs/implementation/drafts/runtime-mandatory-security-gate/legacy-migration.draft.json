@@ -1,0 +1,71 @@
+{
+  "migrations": [
+    {
+      "behavior_difference": "MGV-001/004/012 replace AHV-008/009 on the mandatory path",
+      "migration": "MandatoryActionGate issues the permit; lifecycle consumes it",
+      "new_api": "request_start_with_permit(permit, context)",
+      "old_api": "ProtectedActionMachine::request_start",
+      "security_gap": "free-form start reachable without a sealed permit",
+      "test_evidence": "action_machine.rs, mandatory_gate.rs, release probe E0599"
+    },
+    {
+      "behavior_difference": "permit mismatch rejected before any counter move",
+      "migration": "permit action_id must equal the protected action",
+      "new_api": "pre_action_durable_permitted(request, permit)",
+      "old_api": "AuditRecorder::pre_action_durable",
+      "security_gap": "counter could move without an action-bound permit",
+      "test_evidence": "recorder_gate.rs, cross_plane.rs"
+    },
+    {
+      "behavior_difference": "no permit type can be produced from a boolean gate",
+      "migration": "gates retained for diagnostics only",
+      "new_api": "read-only diagnostic; MandatoryActionGate is the sole authorizer",
+      "old_api": "DualGateVerdict::evaluate_gates as authorizer",
+      "security_gap": "boolean verdict could be mistaken for admission",
+      "test_evidence": "action_machine::dual_gates_remain_pure_diagnostics"
+    },
+    {
+      "behavior_difference": "legacy path now always returns MGV-016",
+      "migration": "identity-bound IncidentCauseBinding required",
+      "new_api": "bind_incident_cause + verify_cause_bound",
+      "old_api": "IncidentRecord::verify_cause(verdict)",
+      "security_gap": "generic verdict could verify an incident cause",
+      "test_evidence": "incident_classification.rs, hold_incident_binding.rs"
+    },
+    {
+      "behavior_difference": "equivalent strength, same AUV-015 failure surface",
+      "migration": "legacy methods now internally issue the operation proof",
+      "new_api": "issue_hold_operation + place_hold_authorized",
+      "old_api": "place_hold/release_hold credential path",
+      "security_gap": "credential path did not bind hold/operation proof",
+      "test_evidence": "repair_retention.rs, hold_incident_binding.rs"
+    },
+    {
+      "behavior_difference": "string retained as format auxiliary only (MGV-015)",
+      "migration": "stream/seq/evidence-bound structural authority",
+      "new_api": "issue_correction_authority + append_correction_authorized",
+      "old_api": "append_correction authorized: string",
+      "security_gap": "string label could be read as sufficient authority",
+      "test_evidence": "repair_retention.rs, hold_incident_binding.rs"
+    }
+  ],
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "legacy request_start/pre_action_durable removed; callers migrated to permit APIs",
+    "directory": "docs/implementation/drafts/runtime-audit-proof-binding",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P20",
+    "relationship": "P21 closes legacy bypasses and adds pre-commit binding; P20 projections remain byte-pinned",
+    "security_rationale": "single release-reachable admission boundary with sealed permits",
+    "semantic_difference": "mandatory permit-gated admission replaces free-form start entries"
+  },
+  "ratified": false,
+  "schema": "agentflow.internal.mandatory-security-gate/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Legacy API security migration"
+}

@@ -1,0 +1,29 @@
+{
+  "full_commitment_length": 64,
+  "full_width_hex_chars": 64,
+  "full_width_information_bits": 256,
+  "legacy_information_bits": 64,
+  "legacy_key_prefix": "bound",
+  "legacy_truncated_hex_chars": 16,
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "legacy correction entry closed; V1 truncated keys read-only; V2 full-width mandatory",
+    "directory": "docs/implementation/drafts/runtime-mandatory-security-gate",
+    "draft_version": "P22 closure over P21 mandatory gate",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P21",
+    "security_rationale": "close truncation, foreign-store, legacy bypass and fact-conflation gaps",
+    "semantic_difference": "full-width commitment, store-scoped permits, legacy authority closure, fact separation"
+  },
+  "ratified": false,
+  "schema": "agentflow.internal.commitment-permit-closure/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Full-width commitment integrity",
+  "truncation_code": "CPC-001",
+  "v2_key_prefix": "bound-v2"
+}

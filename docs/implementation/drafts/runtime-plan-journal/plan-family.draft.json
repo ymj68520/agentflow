@@ -1,0 +1,191 @@
+{
+  "plan_contracts": [
+    {
+      "approval_required": "AFIDL_NUMBERING_REQUIRED",
+      "blocker": "plan-core wire AFIDL not materialized",
+      "code_symbol": "af_compiler::PlanCore",
+      "compatibility_impact": "first publication; no wire consumers yet",
+      "digest_domain": "plan-core",
+      "digest_payload_status": "INCLUDED_INTERNALLY",
+      "draft_contract_id": "PLAN-DRAFT-PLAN-CORE",
+      "missing_machine_fields": [
+        "wire record fields",
+        "field_no allocation",
+        "canonical payload freeze"
+      ],
+      "oracle_readiness": "STRUCTURAL_CASE_EXISTS",
+      "p10_contract_id": "M1-PLAN-CORE",
+      "source_sections": [
+        "v6 §22.2",
+        "v6 §24.2",
+        "P3 §B"
+      ],
+      "title": "PlanCore"
+    },
+    {
+      "approval_required": "AFIDL_NUMBERING_REQUIRED",
+      "blocker": "implementation DRAFT payload cannot seed a golden expected",
+      "code_symbol": "af_compiler::PlanCore::digest",
+      "compatibility_impact": "payload freeze changes digest values; needs edge",
+      "digest_domain": "plan-core",
+      "digest_payload_status": "INCLUDED_INTERNALLY",
+      "draft_contract_id": "PLAN-DRAFT-PLAN-CORE-DIGEST",
+      "missing_machine_fields": [
+        "frozen canonical bytes",
+        "independent digest golden"
+      ],
+      "oracle_readiness": "BLOCKED",
+      "p10_contract_id": "M1-PLAN-CORE",
+      "source_sections": [
+        "v6 §24.1",
+        "v6 §24.2"
+      ],
+      "title": "PlanCoreDigest"
+    },
+    {
+      "approval_required": "AFIDL_NUMBERING_REQUIRED",
+      "blocker": "lock-graph wire AFIDL not materialized",
+      "code_symbol": "af_compiler::LockGraph",
+      "compatibility_impact": "first publication; no wire consumers yet",
+      "digest_domain": "lock-graph",
+      "digest_payload_status": "INCLUDED_INTERNALLY",
+      "draft_contract_id": "PLAN-DRAFT-LOCK-GRAPH",
+      "missing_machine_fields": [
+        "edge wire record",
+        "field_no allocation"
+      ],
+      "oracle_readiness": "STRUCTURAL_CASE_EXISTS",
+      "p10_contract_id": "M1-PLAN-LOCKGRAPH",
+      "source_sections": [
+        "v6 §24.2",
+        "P3 §C"
+      ],
+      "title": "LockGraph"
+    },
+    {
+      "approval_required": "AFIDL_NUMBERING_REQUIRED",
+      "blocker": "implementation DRAFT payload cannot seed a golden expected",
+      "code_symbol": "af_compiler::LockGraph::digest",
+      "compatibility_impact": "payload freeze changes digest values; needs edge",
+      "digest_domain": "lock-graph",
+      "digest_payload_status": "INCLUDED_INTERNALLY",
+      "draft_contract_id": "PLAN-DRAFT-LOCK-GRAPH-DIGEST",
+      "missing_machine_fields": [
+        "frozen canonical bytes",
+        "independent digest golden"
+      ],
+      "oracle_readiness": "BLOCKED",
+      "p10_contract_id": "M1-PLAN-LOCKGRAPH",
+      "source_sections": [
+        "v6 §24.1",
+        "v6 §24.2"
+      ],
+      "title": "LockGraphDigest"
+    },
+    {
+      "approval_required": "AFIDL_NUMBERING_REQUIRED",
+      "blocker": "semantics profile AFIDL missing",
+      "code_symbol": "af_compiler::CompilerInput::semantics_version",
+      "compatibility_impact": "pinned SpecificationId; latest rejected at compile",
+      "digest_domain": null,
+      "digest_payload_status": "INCLUDED_INTERNALLY",
+      "draft_contract_id": "PLAN-DRAFT-SEMANTICS-VERSION",
+      "missing_machine_fields": [
+        "version record schema"
+      ],
+      "oracle_readiness": "STRUCTURAL_CASE_EXISTS",
+      "p10_contract_id": "M1-SEMANTICS-PROFILE",
+      "source_sections": [
+        "v6 §22.4",
+        "v6 §24.2"
+      ],
+      "title": "CompilerSemanticsVersion"
+    },
+    {
+      "approval_required": "AFIDL_NUMBERING_REQUIRED",
+      "blocker": "closure wire layout is the DRAFT count-prefixed form",
+      "code_symbol": "af_compiler::PlanCore::semantic_closure",
+      "compatibility_impact": "mutable latest substitution is already rejected",
+      "digest_domain": "plan-core",
+      "digest_payload_status": "INCLUDED_INTERNALLY",
+      "draft_contract_id": "PLAN-DRAFT-DEPENDENCY-CLOSURE",
+      "missing_machine_fields": [
+        "closure record wire layout",
+        "subflow target pin fields"
+      ],
+      "oracle_readiness": "STRUCTURAL_CASE_EXISTS",
+      "p10_contract_id": "M1-PLAN-CORE",
+      "source_sections": [
+        "v6 §24.2",
+        "P3 §D"
+      ],
+      "title": "Resolved Dependency Closure"
+    },
+    {
+      "approval_required": "AFIDL_NUMBERING_REQUIRED",
+      "blocker": "runtime_obligation_template_idl_not_frozen (P3 blocker 1/3)",
+      "code_symbol": "af_compiler::RuntimeObligationTemplate",
+      "compatibility_impact": "freezing closes one PlanCore publish blocker",
+      "digest_domain": null,
+      "digest_payload_status": "EXCLUDED",
+      "draft_contract_id": "PLAN-DRAFT-OBLIGATION-TEMPLATES",
+      "missing_machine_fields": [
+        "template AFIDL",
+        "template identity scheme"
+      ],
+      "oracle_readiness": "BLOCKED",
+      "p10_contract_id": "M5-OBLIGATION",
+      "source_sections": [
+        "v6 §14.6",
+        "P3 §E"
+      ],
+      "title": "Runtime Obligation Templates"
+    },
+    {
+      "approval_required": "AFIDL_NUMBERING_REQUIRED",
+      "blocker": "af-compiler/plan-core-payload@1 is an implementation DRAFT tag",
+      "code_symbol": "af_compiler::plan_core_payload",
+      "compatibility_impact": "layout freeze is a semantic-identity event",
+      "digest_domain": "plan-core",
+      "digest_payload_status": "INCLUDED_INTERNALLY",
+      "draft_contract_id": "PLAN-DRAFT-SEMANTIC-INPUTS",
+      "missing_machine_fields": [
+        "normative payload layout replacing the edition tag"
+      ],
+      "oracle_readiness": "STRUCTURAL_CASE_EXISTS",
+      "p10_contract_id": "M1-PLAN-CORE",
+      "source_sections": [
+        "v6 §24.2",
+        "P11 §5.2"
+      ],
+      "title": "Plan Semantic Inputs"
+    },
+    {
+      "approval_required": "AFIDL_NUMBERING_REQUIRED",
+      "blocker": "three P3 blockers remain; P11 must not modify publishable()",
+      "code_symbol": "af_compiler::PlanCore::publishable",
+      "compatibility_impact": "gate stays closed; evidence may be added but not opened",
+      "digest_domain": null,
+      "digest_payload_status": "EXCLUDED",
+      "draft_contract_id": "PLAN-DRAFT-PUBLICATION-CONSTRAINTS",
+      "missing_machine_fields": [
+        "formal release manifest linkage"
+      ],
+      "oracle_readiness": "STRUCTURAL_CASE_EXISTS",
+      "p10_contract_id": "M1-PUBLISH-GATE",
+      "source_sections": [
+        "v6 §25.8",
+        "P3 §E",
+        "P11 §5.4"
+      ],
+      "title": "Plan Publication Constraints"
+    }
+  ],
+  "proposed_family": "agentflow.runtime.plan@1",
+  "schema": "agentflow.internal.runtime-plan-journal-drafts/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ]
+}

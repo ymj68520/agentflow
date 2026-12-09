@@ -1,0 +1,27 @@
+{
+  "actual_test": "TI-02/TI-03/TI-05/TI-06/TI-07, gate R-02/R-03/R-15",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "conflict_diagnostic": "DTI-010",
+    "decisions": [
+      "Absent",
+      "Replay",
+      "Conflict"
+    ],
+    "same_tx_different_material_successes": 0,
+    "same_tx_same_material_duplicate_facts": 0
+  },
+  "evidence_level": "LOCAL_TRANSACTION_REPLAY_VERIFIED",
+  "evidence_type": "runtime_replay_decision",
+  "previous_draft": null,
+  "projection": "replay-classification",
+  "residual_blocker": "local scope only; external exactly-once stays UNVERIFIED",
+  "source_rule": "INV-P36-02/03 same-id same-material returns existing; different material conflicts",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "domains": [
+    "TestOnly",
+    "AuthorityIssued"
+  ],
+  "fault_count": 28,
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive PCV vocabulary; OCV prefix retained for af-spec oracle validation; mechanical append_protected becomes crate-internal",
+    "directory": "docs/implementation/drafts/runtime-protected-append-binding-closure",
+    "draft_version": "P29 capability domains and operation-bound consumption over P28 permit closure",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P28",
+    "security_rationale": "test-only capability cannot elevate, operation binding is enforced at consumption, targets stay fresh and facts become idempotent",
+    "semantic_difference": "protected appends now require a typed request, live context, single-use ledger and sealed capability domain; commit targets pin revision/transaction/head",
+    "test_reference": "capability_domain / operation_consumption / rebind_matrix / commit_freshness"
+  },
+  "ratified": false,
+  "rejection_codes": {
+    "outside_test_owner": "PCV-002",
+    "production_unreachable": "PCV-006",
+    "registry_resolution_required": "PCV-003",
+    "self_declaration": "PCV-004",
+    "test_elevation": "PCV-001",
+    "test_fact_masquerade": "PCV-005"
+  },
+  "schema": "agentflow.internal.capability-domain-consumption/1-draft",
+  "sealed_types": [
+    "VerifiedPermitDomain (private fields, controlled verification)",
+    "TestModelAuthorityBoundary (pub(crate) token)",
+    "VerifiedOperationConsumption (ledger-minted)"
+  ],
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Protected capability domain isolation"
+}

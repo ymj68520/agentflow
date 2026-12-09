@@ -1,0 +1,44 @@
+{
+  "allowed_claims": [
+    "FULL_WIDTH_COMMITMENT_MODEL_VERIFIED",
+    "POSTCOMMIT_REBINDING_REJECTED",
+    "STORE_SCOPED_PERMIT_CONSUMPTION_VERIFIED",
+    "LEGACY_AUTHORITY_CLOSURE_TESTED",
+    "RECOVERY_FACT_SEPARATION_VERIFIED",
+    "DURABLE_TRANSACTION_CANDIDATES_SIMULATED",
+    "RELEASE_SECURITY_SURFACE_TESTED"
+  ],
+  "conformance_frozen": 0,
+  "field_closed": 0,
+  "forbidden_claims": [
+    "PRODUCTION_DURABLE_ATOMICITY_VERIFIED",
+    "DISTRIBUTED_PERMIT_SINGLE_USE_VERIFIED",
+    "PRODUCTION_AUTHORITY_LINEARIZATION_VERIFIED",
+    "EXTERNAL_EXACTLY_ONCE_VERIFIED",
+    "CRYPTOGRAPHIC_ANCHOR_VERIFIED",
+    "PRODUCTION_SECURITY_CONFORMANCE_VERIFIED",
+    "RUNTIME_WIRE_FROZEN"
+  ],
+  "machine_registered": 0,
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "legacy correction entry closed; V1 truncated keys read-only; V2 full-width mandatory",
+    "directory": "docs/implementation/drafts/runtime-mandatory-security-gate",
+    "draft_version": "P22 closure over P21 mandatory gate",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P21",
+    "security_rationale": "close truncation, foreign-store, legacy bypass and fact-conflation gaps",
+    "semantic_difference": "full-width commitment, store-scoped permits, legacy authority closure, fact separation"
+  },
+  "ratified": false,
+  "ratified_decisions": 0,
+  "release_readiness": "RELEASE_BLOCKED",
+  "schema": "agentflow.internal.commitment-permit-closure/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "P22 approval readiness"
+}

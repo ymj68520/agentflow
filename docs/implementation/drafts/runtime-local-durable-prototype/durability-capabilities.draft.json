@@ -1,0 +1,41 @@
+{
+  "capabilities": {
+    "atomic_pointer_replacement": "LOCAL_FILE_IO_OBSERVED",
+    "corruption_detection": "LOCAL_FILE_IO_OBSERVED",
+    "deterministic_io_fault_injection": "DETERMINISTIC_IO_FAULT_VERIFIED",
+    "distributed_exactly_once": "BLOCKED",
+    "file_sync_sequence": "LOCAL_SYNC_SEQUENCE_OBSERVED",
+    "in_memory_transaction": "P32_MODEL_VERIFIED",
+    "local_file_write_read": "LOCAL_FILE_IO_OBSERVED",
+    "multi_process_authority_linearization": "BLOCKED",
+    "normal_process_restart": "LOCAL_GRACEFUL_RESTART_RECOVERY_OBSERVED",
+    "process_abort_recovery": "UNVERIFIED",
+    "production_authority_root": "BLOCKED",
+    "production_durable_ack": "BLOCKED",
+    "real_power_loss_recovery": "UNVERIFIED",
+    "single_writer_local_contract": "LOCAL_FILE_IO_OBSERVED"
+  },
+  "filesystem_api_is_not_end_to_end_durability": true,
+  "power_loss_durability_verified": false,
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive DLV-001..048; all earlier diagnostic families retained; no new external dependency and Cargo.lock byte-identical",
+    "directory": "docs/implementation/drafts/runtime-legacy-state-ownership-closure",
+    "draft_version": "P33 local durable prototype over P32 legacy state ownership",
+    "evidence_level": "LOCAL_FILE_IO_OBSERVED",
+    "phase": "P32",
+    "security_rationale": "all writes confined to an admitted sandbox; ACK follows the full sync sequence; corruption fails closed; local observation is never power-loss or production durability",
+    "semantic_difference": "adds the first sandbox-confined real file-I/O durable prototype with versioned snapshots, atomic commit pointers, deterministic I/O faults and explicit recovery verdicts",
+    "test_reference": "local_durable_prototype / p33_matrix / gate25"
+  },
+  "production_durable_backend_approved": false,
+  "ratified": false,
+  "schema": "agentflow.internal.local-durable-prototype/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Durable prototype capability matrix"
+}

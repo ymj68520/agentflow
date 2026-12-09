@@ -1,0 +1,56 @@
+{
+  "binding_dimensions": [
+    "action_id",
+    "run_id",
+    "execution_epoch",
+    "required_scope",
+    "target_resource",
+    "exact_intent_digest",
+    "authority_revision",
+    "owner_generation"
+  ],
+  "operation_authorization_levels": [
+    "OBJECT_EXISTENCE_VERIFIED",
+    "OBJECT_INTEGRITY_VERIFIED",
+    "AUTHORITY_CONTEXT_VERIFIED",
+    "ACTION_AUTHORIZATION_VERIFIED"
+  ],
+  "previous_draft": {
+    "directory": "docs/implementation/drafts/runtime-audit-hardening",
+    "phase": "P19",
+    "relationship": "P20 binds authority to concrete actions and commits; P19 byte-pinned projections remain validated by the audit-hardening gate"
+  },
+  "ratified": false,
+  "release_reachable_api": [
+    "af_audit_runtime::binding::AuthorityProofContext::new",
+    "af_audit_runtime::binding::AuthorityProofIssuer::new",
+    "af_audit_runtime::binding::AuthorityProofIssuer::issue",
+    "af_audit_runtime::binding::ActionBoundAuthorityProof::revalidate",
+    "af_audit_runtime::binding::ProofUseRegistry::record_use",
+    "af_audit_runtime::witness::TestCommitAuthority::commit_in_model",
+    "af_audit_runtime::witness::TestCommitAuthority::issue_test_witness",
+    "af_audit_runtime::witness::TestCommitAuthority::verify_witness",
+    "af_audit_runtime::gate::ActionStartGate::admit",
+    "af_audit_runtime::repair::issue_hold_operation",
+    "af_audit_runtime::repair::issue_correction_authority",
+    "af_audit_runtime::incident::bind_incident_cause"
+  ],
+  "replay_diagnostics": {
+    "cross_action": "PBV-003",
+    "cross_run_epoch": "PBV-004",
+    "cross_scope_intent": "PBV-005",
+    "stale_fence": "PBV-007",
+    "stale_revision": "PBV-006"
+  },
+  "schema": "agentflow.internal.proof-binding-authority/1-draft",
+  "sealed_type": "ActionBoundAuthorityProof: private fields, issuer-only construction",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ],
+  "toctou_claim_boundary": {
+    "blocked": "PRODUCTION_AUTHORITY_LINEARIZATION_BLOCKED",
+    "supported": "MODEL_REVISION_BINDING_VERIFIED"
+  }
+}

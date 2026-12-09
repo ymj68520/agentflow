@@ -1,0 +1,45 @@
+{
+  "actual_test": "cr04..cr06 / local_crash_recovery",
+  "already_exited_not_signalled": "LCR-009",
+  "approval_status": "INTERNAL_DRAFT",
+  "environment": "Command::env_clear; no inherited credentials",
+  "evidence_level": "CONTROLLED_CHILD_TERMINATION_OBSERVED",
+  "experiment_type": "child_termination",
+  "foreign_termination_rejected": "LCR-008",
+  "freeze_eligibility": "BLOCKED",
+  "owned_child_termination_observed": true,
+  "pid_reuse_control": "immediate wait reaps zombie; PID not reusable before reap",
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive LCR-001..048; DLV and all earlier families retained; no new external dependency and Cargo.lock byte-identical",
+    "directory": "docs/implementation/drafts/runtime-local-durable-prototype",
+    "draft_version": "P34 controlled crash recovery over P33 local durable prototype",
+    "evidence_level": "CONTROLLED_CHILD_TERMINATION_OBSERVED",
+    "phase": "P33",
+    "security_rationale": "only owned supervised children are signalled; recovery never invents facts; same-UID hostile processes remain an open threat",
+    "semantic_difference": "adds supervised child termination, deterministic phase barriers, commit/ACK uncertainty classification and cooperative single-writer epoch fencing",
+    "test_reference": "cr04..cr06 / local_crash_recovery"
+  },
+  "ratified": false,
+  "schema": "agentflow.internal.local-crash-recovery/1-draft",
+  "source_rule": "P34 spec §3.2/§3.3/§3.4, INV-P34-01",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "supervision_primitives": [
+    "LocalCrashExperimentSupervisor",
+    "LocalCrashChildHandle",
+    "CrashExperimentRunIdentity",
+    "CrashExperimentPhaseBarrier",
+    "CrashExperimentEvidence"
+  ],
+  "title": "Supervised child process isolation",
+  "unsupported_claims": [
+    "termination of arbitrary PIDs",
+    "kernel-internal rename interruption",
+    "device cache persistence"
+  ]
+}

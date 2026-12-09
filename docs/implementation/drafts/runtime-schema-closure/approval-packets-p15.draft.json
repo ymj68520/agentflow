@@ -1,0 +1,183 @@
+{
+  "item_count": 9,
+  "items": [
+    {
+      "authorization": "DESIGN_DIRECTION_AUTHORIZED",
+      "candidate_id": "ND-01/C-B",
+      "decision_id": "ND-01",
+      "item_id": "P15-AP01-A",
+      "next_decision": "adjudicate the candidate field constraints and authorize AFIDL numbering",
+      "p14_packet": "AP-01",
+      "ratified": false,
+      "reviewable_evidence": [
+        "five-field candidate record contract with 14 attributes each",
+        "executable semantic exclusion boundary (SCV-007)",
+        "mutation invariants and independent Experiment A oracle"
+      ],
+      "status": "DIRECTION_AUTHORIZED",
+      "unapproved": [
+        "formal field_no allocation",
+        "exact wire bytes",
+        "PlanCoreDigest golden update"
+      ]
+    },
+    {
+      "authorization": "ON_HOLD",
+      "candidate_id": "ND-02/C-B",
+      "decision_id": "ND-02",
+      "item_id": "P15-AP01-B",
+      "next_decision": "choose the duplicate-edge policy with the simulator evidence",
+      "p14_packet": "AP-01",
+      "ratified": false,
+      "reviewable_evidence": [
+        "three-policy simulator over seven fixtures plus conflict input",
+        "ten-dimension impact matrix",
+        "LockGraph/PlanCore divergence demonstration"
+      ],
+      "status": "ON_HOLD",
+      "unapproved": [
+        "REJECT/NORMALIZE/PRESERVE selection",
+        "edge identity machine definition",
+        "any change to P3 LockGraph::build"
+      ]
+    },
+    {
+      "authorization": "DESIGN_DIRECTION_AUTHORIZED",
+      "candidate_id": "ND-03/C-B",
+      "decision_id": "ND-03",
+      "item_id": "P15-AP02-A",
+      "next_decision": "adjudicate the authority matrix and authorize record numbering",
+      "p14_packet": "AP-02",
+      "ratified": false,
+      "reviewable_evidence": [
+        "15-row candidate/committed placement matrix",
+        "ten bidirectional negative cases with stable codes",
+        "candidate forbidden-field guard including writer fence"
+      ],
+      "status": "DIRECTION_AUTHORIZED",
+      "unapproved": [
+        "formal AFIDL types for either record",
+        "field_no allocation",
+        "promotion of the P5 candidate struct"
+      ]
+    },
+    {
+      "authorization": "DESIGN_DIRECTION_AUTHORIZED",
+      "candidate_id": "ND-11/C-A",
+      "decision_id": "ND-11",
+      "item_id": "P15-AP02-B",
+      "next_decision": "choose the version scope (must stay co-located with ND-03 review)",
+      "p14_packet": "AP-02",
+      "ratified": false,
+      "reviewable_evidence": [
+        "u32 primitive and unknown-version fail-closed execution",
+        "three-scope comparison and resolution candidate",
+        "seven replay-safety rules"
+      ],
+      "status": "DIRECTION_AUTHORIZED",
+      "unapproved": [
+        "envelope/payload-type/family scope selection",
+        "merging scopes into one field",
+        "upcaster registration"
+      ]
+    },
+    {
+      "authorization": "NOT_AUTHORIZED",
+      "candidate_id": "ND-06/C-A",
+      "decision_id": "ND-06",
+      "item_id": "P15-AP03-A",
+      "next_decision": "re-review after ND-03 field closure",
+      "p14_packet": "AP-03",
+      "ratified": false,
+      "reviewable_evidence": [
+        "preliminary six-field EventKey candidate",
+        "takeover invariance and dedupe relationship checks"
+      ],
+      "status": "BLOCKED_ON_DECISION",
+      "unapproved": [
+        "formal EventKey schema",
+        "ND-10 domain ruling",
+        "formal completion while ND-03 is open"
+      ]
+    },
+    {
+      "authorization": "NOT_AUTHORIZED",
+      "candidate_id": "ND-10/*",
+      "decision_id": "ND-10",
+      "item_id": "P15-AP03-B",
+      "next_decision": "normative ruling after ND-06",
+      "p14_packet": "AP-03",
+      "ratified": false,
+      "reviewable_evidence": [
+        "P14 domain-confusion analysis retained unchanged"
+      ],
+      "status": "BLOCKED_ON_DECISION",
+      "unapproved": [
+        "domain reuse with prefix",
+        "15th dedicated domain",
+        "composite tag structure"
+      ]
+    },
+    {
+      "authorization": "NOT_AUTHORIZED",
+      "candidate_id": "ND-09/C-A",
+      "decision_id": "ND-09",
+      "item_id": "P15-AP04",
+      "next_decision": "wait for ND-04 payload schema",
+      "p14_packet": "AP-04",
+      "ratified": false,
+      "reviewable_evidence": [
+        "P14 hard dependency ND-09 -> ND-04 retained"
+      ],
+      "status": "BLOCKED_ON_DECISION",
+      "unapproved": [
+        "formal payload digest",
+        "upcaster implementation"
+      ]
+    },
+    {
+      "authorization": "NOT_AUTHORIZED",
+      "candidate_id": "*",
+      "decision_id": "ND-04/ND-05/ND-07/ND-08",
+      "item_id": "P15-AP05",
+      "next_decision": "retrieve/author the missing normative sources",
+      "p14_packet": "AP-05",
+      "ratified": false,
+      "reviewable_evidence": [
+        "P14 missing-source gap inventory retained unchanged"
+      ],
+      "status": "DEFERRED_MISSING_SOURCE",
+      "unapproved": [
+        "failure vocabulary",
+        "MigrationApplied fields",
+        "event-id derivation",
+        "time semantics"
+      ]
+    },
+    {
+      "authorization": "NOT_AUTHORIZED",
+      "candidate_id": "ND-12/C-A",
+      "decision_id": "ND-12",
+      "item_id": "P15-AP06",
+      "next_decision": "NORMATIVE_RETRIEVAL then COMPATIBILITY approval",
+      "p14_packet": "AP-06",
+      "ratified": false,
+      "reviewable_evidence": [
+        "seven prose mappings stay documentation-only"
+      ],
+      "status": "EXTERNAL_GATE_REQUIRED",
+      "unapproved": [
+        "wire alias",
+        "compatibility manifest"
+      ]
+    }
+  ],
+  "p14_projection_preserved": true,
+  "ratified_items": 0,
+  "schema": "agentflow.internal.approval-packets-p15/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ]
+}

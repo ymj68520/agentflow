@@ -1,0 +1,1946 @@
+{
+  "schema": "agentflow.internal.protected-append-binding-closure/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "generator_implementation": "protected-append-binding-closure-oracle.py",
+  "generator_version": "python3-stdlib/1",
+  "experiment_counts": {
+    "A": 12,
+    "B": 12,
+    "C": 14,
+    "D": 12,
+    "E": 14,
+    "F": 12,
+    "G": 10,
+    "H": 12,
+    "I": 12,
+    "J": 10
+  },
+  "total_cases": 120,
+  "cases": [
+    {
+      "case_id": "A-01",
+      "experiment": "A",
+      "title": "a non-empty string cannot mint write qualification",
+      "input": {
+        "check": "arbitrary_reference_rejected"
+      },
+      "expected": {
+        "expected_code": "PAV-001"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-02",
+      "experiment": "A",
+      "title": "TEST_ONLY provenance cannot claim production authority",
+      "input": {
+        "check": "test_only_cannot_elevate"
+      },
+      "expected": {
+        "expected_code": "PAV-002"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-03",
+      "experiment": "A",
+      "title": "sealed permit fields reject struct literals",
+      "input": {
+        "check": "literal_construction_refused"
+      },
+      "expected": {
+        "expected_code": "PAV-003"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-04",
+      "experiment": "A",
+      "title": "only the three crate-internal issuers mint authority permits",
+      "input": {
+        "check": "unrecognized_issuer"
+      },
+      "expected": {
+        "expected_code": "PAV-004"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-05",
+      "experiment": "A",
+      "title": "provenance is a mandatory enum field",
+      "input": {
+        "check": "provenance_missing"
+      },
+      "expected": {
+        "expected_code": "PAV-005"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-06",
+      "experiment": "A",
+      "title": "authority and test provenance stay distinct",
+      "input": {
+        "check": "provenance_conflated"
+      },
+      "expected": {
+        "expected_code": "PAV-006"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-07",
+      "experiment": "A",
+      "title": "a permit always carries an operation binding",
+      "input": {
+        "check": "operation_binding_missing"
+      },
+      "expected": {
+        "expected_code": "PAV-007"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-08",
+      "experiment": "A",
+      "title": "the TEST_ONLY factory needs a registry handle",
+      "input": {
+        "check": "test_constructor_requires_handle"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-09",
+      "experiment": "A",
+      "title": "the binding names one stream identity",
+      "input": {
+        "check": "permit_is_stream_bound"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-10",
+      "experiment": "A",
+      "title": "the binding captures the authority revision",
+      "input": {
+        "check": "permit_carries_revision"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-11",
+      "experiment": "A",
+      "title": "repair/correction/pre-action are the only operations",
+      "input": {
+        "check": "three_protected_operations"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "A-12",
+      "experiment": "A",
+      "title": "general projection records use the ordinary entry",
+      "input": {
+        "check": "general_append_needs_no_permit"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-01",
+      "experiment": "B",
+      "title": "without a handle no TEST_ONLY permit exists",
+      "input": {
+        "check": "registry_handle_is_mandatory"
+      },
+      "expected": {
+        "expected_code": "PAV-001"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-02",
+      "experiment": "B",
+      "title": "foreign registry handles are already blocked by TBV-006",
+      "input": {
+        "check": "foreign_handle_rejected"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-03",
+      "experiment": "B",
+      "title": "stale handles are blocked by TBV-005",
+      "input": {
+        "check": "stale_handle_rejected"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-04",
+      "experiment": "B",
+      "title": "the production authority root is uninhabited",
+      "input": {
+        "check": "production_root_unreachable"
+      },
+      "expected": {
+        "expected_code": "PAV-027"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-05",
+      "experiment": "B",
+      "title": "cross-process authority is unsupported in the model",
+      "input": {
+        "check": "cross_process_authority"
+      },
+      "expected": {
+        "expected_code": "PAV-028"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-06",
+      "experiment": "B",
+      "title": "ledger/correction/recorder issuers mark AuthorityIssued",
+      "input": {
+        "check": "authority_issuer_provenance"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-07",
+      "experiment": "B",
+      "title": "handle factory marks TestOnlyHandle",
+      "input": {
+        "check": "test_factory_provenance"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-08",
+      "experiment": "B",
+      "title": "cloning preserves the provenance marker",
+      "input": {
+        "check": "permit_clone_keeps_provenance"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-09",
+      "experiment": "B",
+      "title": "no cargo feature exposes a write factory",
+      "input": {
+        "check": "no_feature_gated_factory"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-10",
+      "experiment": "B",
+      "title": "P27 TBV-001 remains the first gate",
+      "input": {
+        "check": "snapshot_self_attestation_blocked"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-11",
+      "experiment": "B",
+      "title": "permit binding records the revision",
+      "input": {
+        "check": "authority_revision_captured"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "B-12",
+      "experiment": "B",
+      "title": "P24 store ownership stays a separate boundary",
+      "input": {
+        "check": "store_owner_context_unchanged"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-01",
+      "experiment": "C",
+      "title": "PC-01 cross-category rejection",
+      "input": {
+        "check": "repair_permit_for_correction"
+      },
+      "expected": {
+        "expected_code": "PAV-008"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-02",
+      "experiment": "C",
+      "title": "PC-02 cross-category rejection",
+      "input": {
+        "check": "correction_permit_for_pre_action"
+      },
+      "expected": {
+        "expected_code": "PAV-008"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-03",
+      "experiment": "C",
+      "title": "PC-03 cross-category rejection",
+      "input": {
+        "check": "pre_action_permit_for_repair"
+      },
+      "expected": {
+        "expected_code": "PAV-008"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-04",
+      "experiment": "C",
+      "title": "a permit cannot serve another operation id",
+      "input": {
+        "check": "foreign_operation_reuse"
+      },
+      "expected": {
+        "expected_code": "PAV-009"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-05",
+      "experiment": "C",
+      "title": "PC-05 stream binding mismatch",
+      "input": {
+        "check": "foreign_stream_permit"
+      },
+      "expected": {
+        "expected_code": "PAV-010"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-06",
+      "experiment": "C",
+      "title": "proof/operation mismatch",
+      "input": {
+        "check": "foreign_proof_permit"
+      },
+      "expected": {
+        "expected_code": "PAV-011"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-07",
+      "experiment": "C",
+      "title": "run/epoch context mismatch",
+      "input": {
+        "check": "foreign_run_epoch"
+      },
+      "expected": {
+        "expected_code": "PAV-012"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-08",
+      "experiment": "C",
+      "title": "PC-09 stale permit replay",
+      "input": {
+        "check": "stale_revision_replay"
+      },
+      "expected": {
+        "expected_code": "PAV-013"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-09",
+      "experiment": "C",
+      "title": "ProtectedOperation has exactly three variants",
+      "input": {
+        "check": "category_enum_closed"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-10",
+      "experiment": "C",
+      "title": "from_category rejects non-protected strings",
+      "input": {
+        "check": "unknown_category_is_none"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-11",
+      "experiment": "C",
+      "title": "PC-04 operation identity stays record-specific",
+      "input": {
+        "check": "permit_a_for_record_b"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-12",
+      "experiment": "C",
+      "title": "identical redelivery returns the same record",
+      "input": {
+        "check": "duplicate_protected_append_idempotent"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-13",
+      "experiment": "C",
+      "title": "handoff cannot change the bound stream",
+      "input": {
+        "check": "permit_handoff_does_not_rebind"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "C-14",
+      "experiment": "C",
+      "title": "runtime errors carry the PAV-008 marker",
+      "input": {
+        "check": "category_mismatch_detail_carries_pav"
+      },
+      "expected": {
+        "expected_code": "PAV-008"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-01",
+      "experiment": "D",
+      "title": "ledger commit keeps the single write core",
+      "input": {
+        "check": "repair_happy_path"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-02",
+      "experiment": "D",
+      "title": "foreign proof cannot drive backfill",
+      "input": {
+        "check": "repair_foreign_proof"
+      },
+      "expected": {
+        "expected_code": "PAV-011"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-03",
+      "experiment": "D",
+      "title": "flat and coordinator entries share one ledger",
+      "input": {
+        "check": "repair_unified_ledger"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-04",
+      "experiment": "D",
+      "title": "structured correction authority still succeeds",
+      "input": {
+        "check": "correction_happy_path"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-05",
+      "experiment": "D",
+      "title": "target seq existence is still enforced (PBV-017)",
+      "input": {
+        "check": "correction_cross_seq"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-06",
+      "experiment": "D",
+      "title": "string-only correction remains a closed shim",
+      "input": {
+        "check": "correction_without_authority"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-07",
+      "experiment": "D",
+      "title": "recorder permit drives the pre-action append",
+      "input": {
+        "check": "pre_action_happy_path"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-08",
+      "experiment": "D",
+      "title": "foreign permit category rejected",
+      "input": {
+        "check": "pre_action_foreign_permit"
+      },
+      "expected": {
+        "expected_code": "PAV-008"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-09",
+      "experiment": "D",
+      "title": "missing witness still fails the mandatory gate",
+      "input": {
+        "check": "pre_action_missing_witness"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-10",
+      "experiment": "D",
+      "title": "primary evidence projections never require a permit",
+      "input": {
+        "check": "general_projection_kept"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-11",
+      "experiment": "D",
+      "title": "general commit cannot create protected facts",
+      "input": {
+        "check": "direct_protected_append_blocked"
+      },
+      "expected": {
+        "expected_code": "PAV-023"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "D-12",
+      "experiment": "D",
+      "title": "legal hold authority does not regress",
+      "input": {
+        "check": "legal_hold_unchanged"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-01",
+      "experiment": "E",
+      "title": "a canonical V2 key passes encoding validation",
+      "input": {
+        "check": "legal_v2_encoding"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-02",
+      "experiment": "E",
+      "title": "the embedded commitment is 64 lowercase hex chars",
+      "input": {
+        "check": "full_256bit_commitment"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-03",
+      "experiment": "E",
+      "title": "encoding validity alone never authorizes",
+      "input": {
+        "check": "encoding_without_binding"
+      },
+      "expected": {
+        "expected_code": "PAV-014"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-04",
+      "experiment": "E",
+      "title": "commitment from binding B on record A",
+      "input": {
+        "check": "cross_binding_commitment"
+      },
+      "expected": {
+        "expected_code": "PAV-015"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-05",
+      "experiment": "E",
+      "title": "live core differs from verified material",
+      "input": {
+        "check": "record_core_mismatch"
+      },
+      "expected": {
+        "expected_code": "PAV-016"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-06",
+      "experiment": "E",
+      "title": "a verified object cannot target another record",
+      "input": {
+        "check": "verified_object_cross_record"
+      },
+      "expected": {
+        "expected_code": "PAV-017"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-07",
+      "experiment": "E",
+      "title": "wrong stream/seq/head at commit",
+      "input": {
+        "check": "commit_target_mismatch"
+      },
+      "expected": {
+        "expected_code": "PAV-018"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-08",
+      "experiment": "E",
+      "title": "truncated commitment cannot authorize",
+      "input": {
+        "check": "legacy_truncated_commit"
+      },
+      "expected": {
+        "expected_code": "PAV-019"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-09",
+      "experiment": "E",
+      "title": "parsed identity disagrees with the binding",
+      "input": {
+        "check": "append_identity_mismatch"
+      },
+      "expected": {
+        "expected_code": "PAV-020"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-10",
+      "experiment": "E",
+      "title": "unknown versions stay classified Unknown",
+      "input": {
+        "check": "unknown_commitment_version"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-11",
+      "experiment": "E",
+      "title": "the target recomputes the current binding commitment",
+      "input": {
+        "check": "binding_recomputed_every_time"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-12",
+      "experiment": "E",
+      "title": "action/intent/run/epoch are part of the binding",
+      "input": {
+        "check": "action_intent_fields_checked"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-13",
+      "experiment": "E",
+      "title": "evidence identities feed the record fingerprint",
+      "input": {
+        "check": "evidence_identity_checked"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "E-14",
+      "experiment": "E",
+      "title": "target verification reads the live stream record",
+      "input": {
+        "check": "head_seq_current"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-01",
+      "experiment": "F",
+      "title": "commit_in_model refuses protected records",
+      "input": {
+        "check": "general_entry_protected_rejected"
+      },
+      "expected": {
+        "expected_code": "PAV-023"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-02",
+      "experiment": "F",
+      "title": "commit_authorization_record requires a target",
+      "input": {
+        "check": "authorization_entry_full_binding"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-03",
+      "experiment": "F",
+      "title": "a staged record cannot become a fact unverified",
+      "input": {
+        "check": "staged_without_validation"
+      },
+      "expected": {
+        "expected_code": "PAV-024"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-04",
+      "experiment": "F",
+      "title": "non-canonical material never creates a fact",
+      "input": {
+        "check": "noncanonical_protected_no_fact"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-05",
+      "experiment": "F",
+      "title": "general records keep commit_in_model",
+      "input": {
+        "check": "general_categories_unchanged"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-06",
+      "experiment": "F",
+      "title": "exactly one protected commit entry exists",
+      "input": {
+        "check": "single_protected_commit_door"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-07",
+      "experiment": "F",
+      "title": "the target binds stream identity and seq",
+      "input": {
+        "check": "target_pins_stream_and_seq"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-08",
+      "experiment": "F",
+      "title": "the target pins the record fingerprint",
+      "input": {
+        "check": "target_pins_record_fingerprint"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-09",
+      "experiment": "F",
+      "title": "the target pins the binding commitment",
+      "input": {
+        "check": "target_pins_binding_commitment"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-10",
+      "experiment": "F",
+      "title": "fact generations stay monotonic",
+      "input": {
+        "check": "commit_generation_monotonic"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-11",
+      "experiment": "F",
+      "title": "an unaccepted append cannot commit",
+      "input": {
+        "check": "protected_fact_requires_acceptance"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "F-12",
+      "experiment": "F",
+      "title": "the receipt reads the live record digest",
+      "input": {
+        "check": "receipt_matches_live_record"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-01",
+      "experiment": "G",
+      "title": "a fact cannot be presented as a witness",
+      "input": {
+        "check": "commit_fact_not_witness"
+      },
+      "expected": {
+        "expected_code": "PAV-021"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-02",
+      "experiment": "G",
+      "title": "a witness cannot be presented as admission",
+      "input": {
+        "check": "witness_not_admission"
+      },
+      "expected": {
+        "expected_code": "PAV-022"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-03",
+      "experiment": "G",
+      "title": "every plane needs independent evidence",
+      "input": {
+        "check": "seven_planes_independent"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-04",
+      "experiment": "G",
+      "title": "the P26 parser gate remains after commit",
+      "input": {
+        "check": "witness_second_layer_retained"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-05",
+      "experiment": "G",
+      "title": "admission needs its own fact row",
+      "input": {
+        "check": "admission_requires_own_fact"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-06",
+      "experiment": "G",
+      "title": "action start is its own plane",
+      "input": {
+        "check": "action_start_separate"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-07",
+      "experiment": "G",
+      "title": "provider invocation is never inferred",
+      "input": {
+        "check": "provider_invocation_separate"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-08",
+      "experiment": "G",
+      "title": "outcome observation is a distinct plane",
+      "input": {
+        "check": "outcome_unknown_distinct"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-09",
+      "experiment": "G",
+      "title": "binding verification is not an audit commit",
+      "input": {
+        "check": "binding_verification_separate"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "G-10",
+      "experiment": "G",
+      "title": "fact rows reject empty evidence references",
+      "input": {
+        "check": "empty_evidence_reference"
+      },
+      "expected": {
+        "expected_code": "TBV-026"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-01",
+      "experiment": "H",
+      "title": "destroyed state reports VOLATILE_STATE_LOST",
+      "input": {
+        "check": "volatile_loss_honest"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-02",
+      "experiment": "H",
+      "title": "UNKNOWN never downgrades to NOT_APPLIED",
+      "input": {
+        "check": "not_applied_inference_blocked"
+      },
+      "expected": {
+        "expected_code": "TBV-025"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-03",
+      "experiment": "H",
+      "title": "missing receipts require recovery evidence",
+      "input": {
+        "check": "insufficient_recovery_evidence"
+      },
+      "expected": {
+        "expected_code": "TBV-026"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-04",
+      "experiment": "H",
+      "title": "replay consults the committed fact",
+      "input": {
+        "check": "replay_uses_committed_identity"
+      },
+      "expected": {
+        "expected_code": "PAV-025"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-05",
+      "experiment": "H",
+      "title": "ACK loss is a query, never a re-execution",
+      "input": {
+        "check": "ack_query_not_retry"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-06",
+      "experiment": "H",
+      "title": "R-B reconciliation markers remain explicit",
+      "input": {
+        "check": "rb_partial_markers"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-07",
+      "experiment": "H",
+      "title": "the outbox is never a second canonical journal",
+      "input": {
+        "check": "dc_outbox_not_journal"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-08",
+      "experiment": "H",
+      "title": "a destroyed proof index cannot be reconstructed",
+      "input": {
+        "check": "proof_index_volatile"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-09",
+      "experiment": "H",
+      "title": "the ledger publishes through one aggregate swap",
+      "input": {
+        "check": "single_swap_boundary"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-10",
+      "experiment": "H",
+      "title": "unknown repair ids are volatile loss",
+      "input": {
+        "check": "unknown_transaction_volatile"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-11",
+      "experiment": "H",
+      "title": "repair recovery still resolves a trusted handle",
+      "input": {
+        "check": "recovery_needs_trusted_handle"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "H-12",
+      "experiment": "H",
+      "title": "failure before swap leaves all state untouched",
+      "input": {
+        "check": "crash_before_swap_clean"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-01",
+      "experiment": "I",
+      "title": "the review keeps six explicit evidence labels",
+      "input": {
+        "check": "six_evidence_labels"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-02",
+      "experiment": "I",
+      "title": "all twenty durable fields are reviewed",
+      "input": {
+        "check": "twenty_state_fields"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-03",
+      "experiment": "I",
+      "title": "all fifteen contract questions are reviewed",
+      "input": {
+        "check": "fifteen_contracts"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-04",
+      "experiment": "I",
+      "title": "twelve resource/isolation constraints are reviewed",
+      "input": {
+        "check": "twelve_resource_constraints"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-05",
+      "experiment": "I",
+      "title": "the P25 filesystem fault stays on record",
+      "input": {
+        "check": "emergency_ro_history_open"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-06",
+      "experiment": "I",
+      "title": "a writable mount is not crash evidence",
+      "input": {
+        "check": "current_rw_not_reliability"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-07",
+      "experiment": "I",
+      "title": "no fsync/rename experiment is authorized",
+      "input": {
+        "check": "fsync_unauthorized"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-08",
+      "experiment": "I",
+      "title": "the admission verdict cannot improve beyond PARTIAL",
+      "input": {
+        "check": "verdict_stays_partial"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-09",
+      "experiment": "I",
+      "title": "a prototype contract is not a backend",
+      "input": {
+        "check": "contract_masquerades_backend"
+      },
+      "expected": {
+        "expected_code": "PAV-026"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-10",
+      "experiment": "I",
+      "title": "production authority remains unreachable",
+      "input": {
+        "check": "production_root_requested"
+      },
+      "expected": {
+        "expected_code": "PAV-027"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-11",
+      "experiment": "I",
+      "title": "cross-process authority is blocked",
+      "input": {
+        "check": "cross_process_unsupported"
+      },
+      "expected": {
+        "expected_code": "PAV-028"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "I-12",
+      "experiment": "I",
+      "title": "the review builds nothing durable",
+      "input": {
+        "check": "no_backend_implemented"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-01",
+      "experiment": "J",
+      "title": "ratified decisions stay at zero",
+      "input": {
+        "check": "ratified_zero"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-02",
+      "experiment": "J",
+      "title": "field-closed count stays zero",
+      "input": {
+        "check": "field_closed_zero"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-03",
+      "experiment": "J",
+      "title": "machine-registered count stays zero",
+      "input": {
+        "check": "machine_registered_zero"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-04",
+      "experiment": "J",
+      "title": "conformance-frozen count stays zero",
+      "input": {
+        "check": "conformance_frozen_zero"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-05",
+      "experiment": "J",
+      "title": "release readiness stays RELEASE_BLOCKED",
+      "input": {
+        "check": "release_blocked"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-06",
+      "experiment": "J",
+      "title": "the compiler alignment patch stays review-only",
+      "input": {
+        "check": "p17_patch_unapplied"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-07",
+      "experiment": "J",
+      "title": "AUV..TBV codes remain valid and unrenumbered",
+      "input": {
+        "check": "historical_families_retained"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-08",
+      "experiment": "J",
+      "title": "P18-P27 corpus bytes are never rewritten",
+      "input": {
+        "check": "historical_oracles_untouched"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-09",
+      "experiment": "J",
+      "title": "22/11/13/5 vocabulary changes are tamper",
+      "input": {
+        "check": "frozen_vocabulary_kept"
+      },
+      "expected": {
+        "expected_code": "PAV-029"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    },
+    {
+      "case_id": "J-10",
+      "experiment": "J",
+      "title": "gate/readiness tamper fails closed",
+      "input": {
+        "check": "gate_tamper_detected"
+      },
+      "expected": {
+        "expected_code": "PAV-030"
+      },
+      "generator_implementation": "protected-append-binding-closure-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "expected verdicts derived from the five P28 invariants and the PAV-001..030 vocabulary; no Rust output is read",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED"
+    }
+  ]
+}

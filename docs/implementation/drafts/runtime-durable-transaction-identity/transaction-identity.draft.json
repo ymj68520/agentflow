@@ -1,0 +1,27 @@
+{
+  "actual_test": "TI-01/TI-09/TI-10, gate R-01/R-07/R-16",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "dti_family_size": 48,
+    "identity_layers": [
+      "physical_snapshot_generation",
+      "logical_transaction_identity",
+      "protected_fact_identity",
+      "commit_receipt_identity"
+    ],
+    "index_disposition": "COMMITTED entries only; replay returns existing"
+  },
+  "evidence_level": "LOCAL_FILE_IO_OBSERVED",
+  "evidence_type": "durable_index_observation",
+  "previous_draft": null,
+  "projection": "transaction-identity",
+  "residual_blocker": "local prototype only; no production durable backend",
+  "source_rule": "INV-P36-01 physical generation is not logical transaction identity",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

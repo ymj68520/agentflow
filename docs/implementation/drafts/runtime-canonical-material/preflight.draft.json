@@ -1,0 +1,778 @@
+{
+  "c10_sub_issues": [
+    "C10-01",
+    "C10-02",
+    "C10-03",
+    "C10-04",
+    "C10-05",
+    "C10-06",
+    "C10-07",
+    "C10-08"
+  ],
+  "c11_sub_issues": [
+    "C11-01",
+    "C11-02",
+    "C11-03",
+    "C11-04",
+    "C11-05",
+    "C11-06",
+    "C11-07"
+  ],
+  "envelope_preflight": [
+    {
+      "field_id": "ENV-01",
+      "field_name": "event_id",
+      "owner": "agentflow.runtime.journal@1",
+      "participation": [
+        {
+          "axis": "RECORD_IDENTITY",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "WRITER_ASSIGNMENT",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "EVENT_KEY_DEDUPE",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "PAYLOAD_DIGEST",
+          "state": "UNDECIDED"
+        },
+        {
+          "axis": "REPLAY",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "OPERATIONAL_METADATA",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "SCHEMA_VERSION_GOVERNED",
+          "state": "UNDECIDED"
+        }
+      ],
+      "sub_issues": [
+        {
+          "c10": "C10-01",
+          "c10_confirmed": false,
+          "c11": "C11-04",
+          "c11_confirmed": false,
+          "reason": "derivation algorithm has no normative rule"
+        },
+        {
+          "c10": "C10-06",
+          "c10_confirmed": false,
+          "c11": "C11-05",
+          "c11_confirmed": false,
+          "reason": "no field-level AFIDL; canonical bytes undefined"
+        }
+      ]
+    },
+    {
+      "field_id": "ENV-02",
+      "field_name": "event_key",
+      "owner": "agentflow.runtime.journal@1",
+      "participation": [
+        {
+          "axis": "EVENT_KEY_DEDUPE",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "RECORD_IDENTITY",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "WRITER_ASSIGNMENT",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "PAYLOAD_DIGEST",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "REPLAY",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "OPERATIONAL_METADATA",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "SCHEMA_VERSION_GOVERNED",
+          "state": "UNDECIDED"
+        }
+      ],
+      "sub_issues": [
+        {
+          "c10": "C10-01",
+          "c10_confirmed": false,
+          "c11": "C11-04",
+          "c11_confirmed": false,
+          "reason": "per-service key vocabulary not frozen"
+        },
+        {
+          "c10": "C10-05",
+          "c10_confirmed": true,
+          "c11": "C11-06",
+          "c11_confirmed": false,
+          "reason": "dedupe production byte layout explicitly unclaimed in P5"
+        }
+      ]
+    },
+    {
+      "field_id": "ENV-03",
+      "field_name": "run_id",
+      "owner": "agentflow.runtime.journal@1",
+      "participation": [
+        {
+          "axis": "REPLAY",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "RECORD_IDENTITY",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "WRITER_ASSIGNMENT",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "EVENT_KEY_DEDUPE",
+          "state": "UNDECIDED"
+        },
+        {
+          "axis": "PAYLOAD_DIGEST",
+          "state": "UNDECIDED"
+        },
+        {
+          "axis": "OPERATIONAL_METADATA",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "SCHEMA_VERSION_GOVERNED",
+          "state": "UNDECIDED"
+        }
+      ],
+      "sub_issues": [
+        {
+          "c10": "C10-01",
+          "c10_confirmed": false,
+          "c11": "C11-05",
+          "c11_confirmed": false,
+          "reason": "Run identity wire bytes missing"
+        }
+      ]
+    },
+    {
+      "field_id": "ENV-04",
+      "field_name": "execution_epoch",
+      "owner": "agentflow.runtime.journal@1",
+      "participation": [
+        {
+          "axis": "REPLAY",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "RECORD_IDENTITY",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "WRITER_ASSIGNMENT",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "EVENT_KEY_DEDUPE",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "PAYLOAD_DIGEST",
+          "state": "UNDECIDED"
+        },
+        {
+          "axis": "OPERATIONAL_METADATA",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "SCHEMA_VERSION_GOVERNED",
+          "state": "INCLUDED"
+        }
+      ],
+      "sub_issues": [
+        {
+          "c10": "C10-07",
+          "c10_confirmed": false,
+          "c11": "C11-07",
+          "c11_confirmed": true,
+          "reason": "epoch manifest AFIDL missing but migration semantics are normative"
+        }
+      ]
+    },
+    {
+      "field_id": "ENV-05",
+      "field_name": "journal_seq",
+      "owner": "agentflow.runtime.journal@1",
+      "participation": [
+        {
+          "axis": "RECORD_IDENTITY",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "WRITER_ASSIGNMENT",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "REPLAY",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "EVENT_KEY_DEDUPE",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "PAYLOAD_DIGEST",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "OPERATIONAL_METADATA",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "SCHEMA_VERSION_GOVERNED",
+          "state": "UNDECIDED"
+        }
+      ],
+      "sub_issues": [
+        {
+          "c10": "C10-06",
+          "c10_confirmed": false,
+          "c11": "C11-04",
+          "c11_confirmed": true,
+          "reason": "per-Run contiguous order normative; wire type unallocated"
+        }
+      ]
+    },
+    {
+      "field_id": "ENV-06",
+      "field_name": "event_type",
+      "owner": "agentflow.runtime.journal@1",
+      "participation": [
+        {
+          "axis": "REPLAY",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "PAYLOAD_DIGEST",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "RECORD_IDENTITY",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "EVENT_KEY_DEDUPE",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "WRITER_ASSIGNMENT",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "OPERATIONAL_METADATA",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "SCHEMA_VERSION_GOVERNED",
+          "state": "INCLUDED"
+        }
+      ],
+      "sub_issues": [
+        {
+          "c10": "C10-03",
+          "c10_confirmed": false,
+          "c11": "C11-01",
+          "c11_confirmed": true,
+          "reason": "22-name closure frozen; case numbers unallocated"
+        },
+        {
+          "c10": "C10-08",
+          "c10_confirmed": true,
+          "c11": "C11-03",
+          "c11_confirmed": true,
+          "reason": "unknown variants fail closed in P5"
+        }
+      ]
+    },
+    {
+      "field_id": "ENV-07",
+      "field_name": "payload_schema_version",
+      "owner": "agentflow.runtime.journal@1",
+      "participation": [
+        {
+          "axis": "SCHEMA_VERSION_GOVERNED",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "REPLAY",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "OPERATIONAL_METADATA",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "WRITER_ASSIGNMENT",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "PAYLOAD_DIGEST",
+          "state": "UNDECIDED"
+        },
+        {
+          "axis": "EVENT_KEY_DEDUPE",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "RECORD_IDENTITY",
+          "state": "EXCLUDED"
+        }
+      ],
+      "sub_issues": [
+        {
+          "c10": "C10-07",
+          "c10_confirmed": false,
+          "c11": "C11-07",
+          "c11_confirmed": false,
+          "reason": "internal 1-draft; version policy undefined"
+        }
+      ]
+    },
+    {
+      "field_id": "ENV-08",
+      "field_name": "logical_time",
+      "owner": "agentflow.runtime.journal@1",
+      "participation": [
+        {
+          "axis": "WRITER_ASSIGNMENT",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "REPLAY",
+          "state": "UNDECIDED"
+        },
+        {
+          "axis": "OPERATIONAL_METADATA",
+          "state": "UNDECIDED"
+        },
+        {
+          "axis": "PAYLOAD_DIGEST",
+          "state": "UNDECIDED"
+        },
+        {
+          "axis": "EVENT_KEY_DEDUPE",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "RECORD_IDENTITY",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "SCHEMA_VERSION_GOVERNED",
+          "state": "UNDECIDED"
+        }
+      ],
+      "sub_issues": [
+        {
+          "c10": "C10-01",
+          "c10_confirmed": false,
+          "c11": "C11-01",
+          "c11_confirmed": false,
+          "reason": "normative time semantics absent; never wall clock"
+        }
+      ]
+    },
+    {
+      "field_id": "ENV-09",
+      "field_name": "source",
+      "owner": "agentflow.runtime.journal@1",
+      "participation": [
+        {
+          "axis": "REPLAY",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "WRITER_ASSIGNMENT",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "OPERATIONAL_METADATA",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "PAYLOAD_DIGEST",
+          "state": "UNDECIDED"
+        },
+        {
+          "axis": "EVENT_KEY_DEDUPE",
+          "state": "UNDECIDED"
+        },
+        {
+          "axis": "RECORD_IDENTITY",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "SCHEMA_VERSION_GOVERNED",
+          "state": "UNDECIDED"
+        }
+      ],
+      "sub_issues": [
+        {
+          "c10": "C10-02",
+          "c10_confirmed": false,
+          "c11": "C11-07",
+          "c11_confirmed": false,
+          "reason": "source identity vocabulary missing"
+        }
+      ]
+    },
+    {
+      "field_id": "ENV-10",
+      "field_name": "target",
+      "owner": "agentflow.runtime.journal@1",
+      "participation": [
+        {
+          "axis": "REPLAY",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "WRITER_ASSIGNMENT",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "OPERATIONAL_METADATA",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "PAYLOAD_DIGEST",
+          "state": "UNDECIDED"
+        },
+        {
+          "axis": "EVENT_KEY_DEDUPE",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "RECORD_IDENTITY",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "SCHEMA_VERSION_GOVERNED",
+          "state": "UNDECIDED"
+        }
+      ],
+      "sub_issues": [
+        {
+          "c10": "C10-02",
+          "c10_confirmed": false,
+          "c11": "C11-07",
+          "c11_confirmed": false,
+          "reason": "target binding vocabulary missing"
+        }
+      ]
+    },
+    {
+      "field_id": "ENV-11",
+      "field_name": "causation",
+      "owner": "agentflow.runtime.journal@1",
+      "participation": [
+        {
+          "axis": "REPLAY",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "WRITER_ASSIGNMENT",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "OPERATIONAL_METADATA",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "PAYLOAD_DIGEST",
+          "state": "UNDECIDED"
+        },
+        {
+          "axis": "EVENT_KEY_DEDUPE",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "RECORD_IDENTITY",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "SCHEMA_VERSION_GOVERNED",
+          "state": "UNDECIDED"
+        }
+      ],
+      "sub_issues": [
+        {
+          "c10": "C10-04",
+          "c10_confirmed": false,
+          "c11": "C11-02",
+          "c11_confirmed": false,
+          "reason": "linkage encoding and None semantics undecided"
+        }
+      ]
+    },
+    {
+      "field_id": "ENV-12",
+      "field_name": "payload",
+      "owner": "agentflow.runtime.journal@1",
+      "participation": [
+        {
+          "axis": "REPLAY",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "PAYLOAD_DIGEST",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "WRITER_ASSIGNMENT",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "EVENT_KEY_DEDUPE",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "RECORD_IDENTITY",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "OPERATIONAL_METADATA",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "SCHEMA_VERSION_GOVERNED",
+          "state": "INCLUDED"
+        }
+      ],
+      "sub_issues": [
+        {
+          "c10": "C10-02",
+          "c10_confirmed": false,
+          "c11": "C11-02",
+          "c11_confirmed": false,
+          "reason": "22 payload AFIDLs missing; Debug encoding internal only"
+        },
+        {
+          "c10": "C10-03",
+          "c10_confirmed": false,
+          "c11": "C11-06",
+          "c11_confirmed": true,
+          "reason": "variant names frozen; payload vs dedupe distinction enforced in P5"
+        }
+      ]
+    },
+    {
+      "field_id": "ENV-13",
+      "field_name": "payload_digest",
+      "owner": "agentflow.runtime.journal@1",
+      "participation": [
+        {
+          "axis": "PAYLOAD_DIGEST",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "REPLAY",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "WRITER_ASSIGNMENT",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "EVENT_KEY_DEDUPE",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "RECORD_IDENTITY",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "OPERATIONAL_METADATA",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "SCHEMA_VERSION_GOVERNED",
+          "state": "UNDECIDED"
+        }
+      ],
+      "sub_issues": [
+        {
+          "c10": "C10-06",
+          "c10_confirmed": false,
+          "c11": "C11-03",
+          "c11_confirmed": true,
+          "reason": "journal-event-payload registered; current bytes are bare internal SHA-256"
+        },
+        {
+          "c10": "C10-01",
+          "c10_confirmed": false,
+          "c11": "C11-01",
+          "c11_confirmed": false,
+          "reason": "HashV1 migration and canonical input undefined"
+        }
+      ]
+    },
+    {
+      "field_id": "ENV-14",
+      "field_name": "dedupe_digest",
+      "owner": "agentflow.runtime.journal@1",
+      "participation": [
+        {
+          "axis": "EVENT_KEY_DEDUPE",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "REPLAY",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "WRITER_ASSIGNMENT",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "PAYLOAD_DIGEST",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "RECORD_IDENTITY",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "OPERATIONAL_METADATA",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "SCHEMA_VERSION_GOVERNED",
+          "state": "UNDECIDED"
+        }
+      ],
+      "sub_issues": [
+        {
+          "c10": "C10-06",
+          "c10_confirmed": false,
+          "c11": "C11-03",
+          "c11_confirmed": false,
+          "reason": "no registered domain for dedupe material"
+        },
+        {
+          "c10": "C10-01",
+          "c10_confirmed": false,
+          "c11": "C11-06",
+          "c11_confirmed": false,
+          "reason": "production dedupe byte layout unclaimed (P5)"
+        }
+      ]
+    },
+    {
+      "field_id": "ENV-15",
+      "field_name": "committed_at",
+      "owner": "agentflow.runtime.journal@1",
+      "participation": [
+        {
+          "axis": "WRITER_ASSIGNMENT",
+          "state": "INCLUDED"
+        },
+        {
+          "axis": "OPERATIONAL_METADATA",
+          "state": "UNDECIDED"
+        },
+        {
+          "axis": "REPLAY",
+          "state": "UNDECIDED"
+        },
+        {
+          "axis": "PAYLOAD_DIGEST",
+          "state": "UNDECIDED"
+        },
+        {
+          "axis": "EVENT_KEY_DEDUPE",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "RECORD_IDENTITY",
+          "state": "EXCLUDED"
+        },
+        {
+          "axis": "SCHEMA_VERSION_GOVERNED",
+          "state": "UNDECIDED"
+        }
+      ],
+      "sub_issues": [
+        {
+          "c10": "C10-01",
+          "c10_confirmed": false,
+          "c11": "C11-07",
+          "c11_confirmed": false,
+          "reason": "commit time semantics undefined; field retained per v6, not deleted"
+        }
+      ]
+    }
+  ],
+  "experimental_version": "experimental-draft/1",
+  "journal_family": "agentflow.runtime.journal@1",
+  "participation_counts": [
+    {
+      "axis": "EVENT_KEY_DEDUPE",
+      "excluded": 11,
+      "included": 2,
+      "undecided": 2
+    },
+    {
+      "axis": "OPERATIONAL_METADATA",
+      "excluded": 12,
+      "included": 1,
+      "undecided": 2
+    },
+    {
+      "axis": "PAYLOAD_DIGEST",
+      "excluded": 3,
+      "included": 3,
+      "undecided": 9
+    },
+    {
+      "axis": "RECORD_IDENTITY",
+      "excluded": 11,
+      "included": 4,
+      "undecided": 0
+    },
+    {
+      "axis": "REPLAY",
+      "excluded": 0,
+      "included": 13,
+      "undecided": 2
+    },
+    {
+      "axis": "SCHEMA_VERSION_GOVERNED",
+      "excluded": 0,
+      "included": 4,
+      "undecided": 11
+    },
+    {
+      "axis": "WRITER_ASSIGNMENT",
+      "excluded": 11,
+      "included": 4,
+      "undecided": 0
+    }
+  ],
+  "plan_family": "agentflow.runtime.plan@1",
+  "schema": "agentflow.internal.runtime-canonical-preflight/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ]
+}

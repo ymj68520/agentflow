@@ -1,0 +1,26 @@
+{
+  "actual_test": "p37_matrix F17..F24, gate S-02",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "counter_only_history": "HRV-023",
+    "lossy_compaction": "HRV-021",
+    "physical_vs_logical": [
+      "physical: remove proven historical generation files",
+      "logical: only deterministic re-encoding of the full index"
+    ],
+    "probabilistic_dedup": "HRV-022"
+  },
+  "evidence_level": "STRUCTURAL_VERIFIED",
+  "evidence_type": "structural_compaction_contract",
+  "previous_draft": null,
+  "projection": "compaction-contract",
+  "residual_blocker": "no probabilistic or counter-only identity authority is admitted",
+  "source_rule": "INV-P37-07 logical compaction must preserve every protected fact",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

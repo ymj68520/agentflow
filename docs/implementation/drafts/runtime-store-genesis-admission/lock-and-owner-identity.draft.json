@@ -1,0 +1,27 @@
+{
+  "actual_test": "LK-01..LK-14/GI-07/C-01/C-02",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "already_exists_never_self_created": true,
+    "domain_split_rejection": "GNV-014",
+    "first_creation_primitive": "OpenOptions.create_new (O_EXCL)",
+    "held_descriptor_flock": "LOCK_EX | LOCK_NB",
+    "identity_check": "held-fd (dev,inode) equals path (dev,inode)",
+    "inode_drift_rejection": "GNV-013",
+    "lock_retained_on_release": true,
+    "owner_binding_phase": "under-exclusive-lock-inside-publication"
+  },
+  "evidence_level": "LOCAL_EXCLUSIVE_LOCK_CREATION_OBSERVED",
+  "evidence_type": "RUNTIME",
+  "previous_draft": null,
+  "projection": "lock-and-owner-identity",
+  "residual_blocker": "none-within-local-cooperative-scope",
+  "source_rule": "INV-P41-03 one stable O_EXCL + held-flock lock domain per namespace",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

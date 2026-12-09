@@ -1,0 +1,33 @@
+{
+  "actual_test": "BO-02/BO-15, BR-05, gate Q-02/Q-03",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "corrupt_pointer_code": "BOV-020",
+    "foreign_pointer_code": "BOV-019",
+    "head_missing_code": "BOV-021",
+    "phase_order": [
+      "AFTER_BOOTSTRAP_LOCK",
+      "BEFORE_POINTER_READ",
+      "AFTER_POINTER_READ",
+      "BEFORE_GENERATION_OPEN",
+      "AFTER_GENERATION_OPEN",
+      "BEFORE_SNAPSHOT_DECODE",
+      "AFTER_SNAPSHOT_DECODE",
+      "BEFORE_GUARD_RELEASE"
+    ],
+    "pointer_regression_code": "BOV-024"
+  },
+  "evidence_level": "LOCAL_POINTER_SNAPSHOT_OBSERVATION_VERIFIED",
+  "evidence_type": "pointer_snapshot_observation",
+  "previous_draft": null,
+  "projection": "current-head-observation",
+  "residual_blocker": "advisory flock coordinates protocol followers only",
+  "source_rule": "INV-P39-02 pointer read, generation open and decode share one lock",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

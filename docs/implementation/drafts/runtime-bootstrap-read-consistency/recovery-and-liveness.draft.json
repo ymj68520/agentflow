@@ -1,0 +1,27 @@
+{
+  "actual_test": "RG-01..RG-12, LV-06/LV-08, gate Q-15/Q-21/Q-22",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "ack_inference_code": "BOV-045",
+    "ack_unknown": "HistoryUnknown retained, NOT_APPLIED never inferred",
+    "duplicate_facts": 0,
+    "empty_store_fallback_code": "BOV-046",
+    "infinite_retry_code": "BOV-049",
+    "liveness_limit_code": "BOV-052",
+    "replay_outcome": "IDEMPOTENT_REPLAY_EXISTING_COMMIT",
+    "retry_code": "BOV-047"
+  },
+  "evidence_level": "BOUNDED_NONBLOCKING_ADMISSION_VERIFIED",
+  "evidence_type": "recovery_replay_liveness",
+  "previous_draft": null,
+  "projection": "recovery-and-liveness",
+  "residual_blocker": "indefinite reader pressure is an accepted local liveness limit",
+  "source_rule": "INV-P39-03 bootstrap confers no write authority and no inference",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

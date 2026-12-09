@@ -1,0 +1,44 @@
+{
+  "atomic_state_set": [
+    "proof consumption",
+    "permit consumption",
+    "admission state",
+    "action start intent",
+    "CAS revision",
+    "owner fence / store generation",
+    "authority revision"
+  ],
+  "failure_semantics": [
+    "no permit consumed",
+    "no proof consumed",
+    "no admission advanced",
+    "no start intent",
+    "UNKNOWN preserved",
+    "journal untouched"
+  ],
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive FTV vocabulary; unvalidated String binding constructor retained for migration",
+    "directory": "docs/implementation/drafts/runtime-authority-enforcement-transaction",
+    "draft_version": "P25 freshness over P24 enforcement",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P24",
+    "security_rationale": "prepare evidence cannot authorize a later commit; repair consumption and append commit together; model never implies durability",
+    "semantic_difference": "commit-time revalidation, transactional repair, producer-validated commitment keys, durable prototype contract"
+  },
+  "ratified": false,
+  "rejection_codes": {
+    "cas_conflict": "FTV-007",
+    "durable_overclaim": "FTV-020",
+    "fence_changed": "FTV-003",
+    "intent_mismatch": "FTV-006"
+  },
+  "schema": "agentflow.internal.authority-freshness-repair-transaction/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Single controlled commit preconditions"
+}

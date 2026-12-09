@@ -1,0 +1,317 @@
+{
+  "schema": "agentflow.internal.draft-encoding-oracle/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "draft_shape_version": "experimental-draft/1",
+  "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+  "generator_implementation": "tools/draft-canonical-oracle.py",
+  "generator_dependencies": "python3-stdlib-only",
+  "case_count": 9,
+  "cases": [
+    {
+      "case_id": "EXP-ORD-01",
+      "description": "fields declared out of order; canonical bytes sort by NFC key",
+      "shape": {
+        "shape_id": "EXP-ORD-01",
+        "version": "experimental-draft/1",
+        "fields": [
+          {
+            "name": "zeta",
+            "shape_token": "bool",
+            "value": true
+          },
+          {
+            "name": "alpha",
+            "shape_token": "uint32",
+            "value": "7"
+          },
+          {
+            "name": "middle",
+            "shape_token": "string",
+            "value": "ok"
+          }
+        ]
+      },
+      "expected_ace1_utf8": "{\"alpha\":\"7\",\"middle\":\"ok\",\"zeta\":true}",
+      "expected_error": null,
+      "provenance": {
+        "input": "declared experimental draft shape",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "candidate_shape_source": "P13 runtime_preflight ExperimentalDraftShape",
+        "generator_implementation": "tools/draft-canonical-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "note": ""
+      }
+    },
+    {
+      "case_id": "EXP-NFC-01",
+      "description": "NFC normalization of a canonical string field",
+      "shape": {
+        "shape_id": "EXP-NFC-01",
+        "version": "experimental-draft/1",
+        "fields": [
+          {
+            "name": "label",
+            "shape_token": "string",
+            "value": "café"
+          },
+          {
+            "name": "id",
+            "shape_token": "uint64",
+            "value": "42"
+          }
+        ]
+      },
+      "expected_ace1_utf8": "{\"id\":\"42\",\"label\":\"café\"}",
+      "expected_error": null,
+      "provenance": {
+        "input": "declared experimental draft shape",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "candidate_shape_source": "P13 runtime_preflight ExperimentalDraftShape",
+        "generator_implementation": "tools/draft-canonical-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "note": ""
+      }
+    },
+    {
+      "case_id": "EXP-NUM-01",
+      "description": "machine numerics are canonical strings, never JSON numbers",
+      "shape": {
+        "shape_id": "EXP-NUM-01",
+        "version": "experimental-draft/1",
+        "fields": [
+          {
+            "name": "attempt",
+            "shape_token": "uint32",
+            "value": "3"
+          },
+          {
+            "name": "iteration",
+            "shape_token": "uint64",
+            "value": "18446744073709551615"
+          },
+          {
+            "name": "delta",
+            "shape_token": "int64",
+            "value": "-9001"
+          }
+        ]
+      },
+      "expected_ace1_utf8": "{\"attempt\":\"3\",\"delta\":\"-9001\",\"iteration\":\"18446744073709551615\"}",
+      "expected_error": null,
+      "provenance": {
+        "input": "declared experimental draft shape",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "candidate_shape_source": "P13 runtime_preflight ExperimentalDraftShape",
+        "generator_implementation": "tools/draft-canonical-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "note": ""
+      }
+    },
+    {
+      "case_id": "EXP-BYTES-01",
+      "description": "bytes field uses unpadded base64url text",
+      "shape": {
+        "shape_id": "EXP-BYTES-01",
+        "version": "experimental-draft/1",
+        "fields": [
+          {
+            "name": "digest",
+            "shape_token": "bytes",
+            "value": "AAH-_w"
+          },
+          {
+            "name": "flag",
+            "shape_token": "bool",
+            "value": false
+          }
+        ]
+      },
+      "expected_ace1_utf8": "{\"digest\":\"AAH-_w\",\"flag\":false}",
+      "expected_error": null,
+      "provenance": {
+        "input": "declared experimental draft shape",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "candidate_shape_source": "P13 runtime_preflight ExperimentalDraftShape",
+        "generator_implementation": "tools/draft-canonical-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "note": ""
+      }
+    },
+    {
+      "case_id": "EXP-OPT-01",
+      "description": "option some/none tagged-object text recorded for rule comparison",
+      "shape": {
+        "shape_id": "EXP-OPT-01",
+        "version": "experimental-draft/1",
+        "fields": [
+          {
+            "name": "none_form",
+            "shape_token": "string",
+            "value": "{\"none\":null}"
+          },
+          {
+            "name": "some_form",
+            "shape_token": "string",
+            "value": "{\"some\":\"x\"}"
+          }
+        ]
+      },
+      "expected_ace1_utf8": "{\"none_form\":\"{\\\"none\\\":null}\",\"some_form\":\"{\\\"some\\\":\\\"x\\\"}\"}",
+      "expected_error": null,
+      "provenance": {
+        "input": "declared experimental draft shape",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "candidate_shape_source": "P13 runtime_preflight ExperimentalDraftShape",
+        "generator_implementation": "tools/draft-canonical-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "note": "tagged object semantics validated in Rust; strings here freeze the text"
+      }
+    },
+    {
+      "case_id": "EXP-NEG-VERSION",
+      "description": "unknown draft schema version is rejected",
+      "shape": {
+        "shape_id": "EXP-NEG-VERSION",
+        "version": "experimental-draft/9",
+        "fields": [
+          {
+            "name": "a",
+            "shape_token": "bool",
+            "value": true
+          }
+        ]
+      },
+      "expected_ace1_utf8": null,
+      "expected_error": "DRAFT_VERSION_MISMATCH",
+      "provenance": {
+        "input": "declared experimental draft shape",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "candidate_shape_source": "P13 runtime_preflight ExperimentalDraftShape",
+        "generator_implementation": "tools/draft-canonical-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "note": "negative case; stable error class only"
+      }
+    },
+    {
+      "case_id": "EXP-NEG-DUP",
+      "description": "duplicate field names are rejected before encoding",
+      "shape": {
+        "shape_id": "EXP-NEG-DUP",
+        "version": "experimental-draft/1",
+        "fields": [
+          {
+            "name": "a",
+            "shape_token": "bool",
+            "value": true
+          },
+          {
+            "name": "a",
+            "shape_token": "bool",
+            "value": false
+          }
+        ]
+      },
+      "expected_ace1_utf8": null,
+      "expected_error": "DUPLICATE_FIELD",
+      "provenance": {
+        "input": "declared experimental draft shape",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "candidate_shape_source": "P13 runtime_preflight ExperimentalDraftShape",
+        "generator_implementation": "tools/draft-canonical-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "note": "negative case; stable error class only"
+      }
+    },
+    {
+      "case_id": "EXP-NEG-SHAPE",
+      "description": "composite/unknown shape tokens cannot be experimentally encoded",
+      "shape": {
+        "shape_id": "EXP-NEG-SHAPE",
+        "version": "experimental-draft/1",
+        "fields": [
+          {
+            "name": "occurrence",
+            "shape_token": "ComputationOccurrence",
+            "value": "x"
+          }
+        ]
+      },
+      "expected_ace1_utf8": null,
+      "expected_error": "non-primitive/unknown shape token",
+      "provenance": {
+        "input": "declared experimental draft shape",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "candidate_shape_source": "P13 runtime_preflight ExperimentalDraftShape",
+        "generator_implementation": "tools/draft-canonical-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "note": "negative case; stable error class only"
+      }
+    },
+    {
+      "case_id": "EXP-NEG-INT",
+      "description": "leading-zero machine integer is rejected",
+      "shape": {
+        "shape_id": "EXP-NEG-INT",
+        "version": "experimental-draft/1",
+        "fields": [
+          {
+            "name": "seq",
+            "shape_token": "uint32",
+            "value": "07"
+          }
+        ]
+      },
+      "expected_ace1_utf8": null,
+      "expected_error": "leading zero",
+      "provenance": {
+        "input": "declared experimental draft shape",
+        "draft_shape_version": "experimental-draft/1",
+        "normative_ace1_source": "spec/encoding/ace1-grammar.md",
+        "candidate_shape_source": "P13 runtime_preflight ExperimentalDraftShape",
+        "generator_implementation": "tools/draft-canonical-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "note": "negative case; stable error class only"
+      }
+    }
+  ],
+  "hashv1_domain_probe": {
+    "payload_hex": "7031332d6578706572696d656e74616c2d70726f6265",
+    "expected_sha256_hex": {
+      "plan-core": "1077f0e94ebfa948501966ff0de1bec817ae98bd87cec39b7f8f16ee2919e11f",
+      "lock-graph": "14d18773049de1686cb6e20724a4f15da5951d9cc09367954560df1308df708f",
+      "journal-event-payload": "49d186b136cc841b2656bc3f8e25387133e755bd43798daf2aa9bf03d8bc18eb"
+    },
+    "note": "independent hashlib evidence; domain separation check"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "environment_history": "P25 ext4 emergency_ro remains an open environment risk",
+  "evidence_labels": [
+    "MODEL_VERIFIED",
+    "CONTRACT_DEFINED",
+    "MACHINE_SOURCE_MISSING",
+    "RESOURCE_APPROVAL_MISSING",
+    "ENVIRONMENT_EVIDENCE_MISSING",
+    "PRODUCTION_EVIDENCE_BLOCKED"
+  ],
+  "overclaim_code": "TBV-027",
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive TBV vocabulary; historical snapshot/flat APIs retained as untrusted material or delegating shims",
+    "directory": "docs/implementation/drafts/runtime-execution-security-closure",
+    "draft_version": "P27 trusted provenance over P26 mandatory closure",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P26",
+    "security_rationale": "self-attestation, repair identity divergence and post-commit-only canonical checks can no longer succeed",
+    "semantic_difference": "snapshots require registry handles, repair has one identity/index, canonical verification precedes the model commit fact",
+    "test_reference": "trusted_authority / repair_identity / canonical_precommit"
+  },
+  "ratified": false,
+  "review_row_count": 47,
+  "schema": "agentflow.internal.trusted-boundary-transaction/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Durable prototype admission review",
+  "verdict": "PROTOTYPE_CONTRACT_PARTIAL"
+}

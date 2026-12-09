@@ -1,0 +1,33 @@
+{
+  "actual_test": "BO-01..BO-16, GAP-P39-01..07, gate Q-01/Q-10",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "admission_classification": [
+      "BOOTSTRAP_EMPTY_NO_POINTER",
+      "BOOTSTRAP_PREPARED_ONLY",
+      "BOOTSTRAP_READY",
+      "BOOTSTRAP_LOCK_OBJECT_MISSING"
+    ],
+    "guardless_rejection": "BOV-002",
+    "legacy_current_head_entries": [
+      "LocalDurableTransactionStore::open",
+      "LocalFileTransactionStorePrototype::open"
+    ],
+    "pointer_read_before_guard_successes": 0,
+    "protected_bootstrap_entry": "VerifiedLocalBootstrapSession",
+    "unprotected_mutable_bootstrap_success_entries": 0
+  },
+  "evidence_level": "STRUCTURAL_VERIFIED",
+  "evidence_type": "bootstrap_surface_audit",
+  "previous_draft": null,
+  "projection": "bootstrap-entry-surfaces",
+  "residual_blocker": "legacy lock-free open stays BOOTSTRAP_ONLY with historical byte behavior",
+  "source_rule": "INV-P39-01 every protected bootstrap declares an explicit consistency boundary",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

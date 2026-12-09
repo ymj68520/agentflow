@@ -1,0 +1,1919 @@
+{
+  "schema": "agentflow.internal.authority-freshness-repair-transaction/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+  "generator_version": "python3-stdlib/1",
+  "title": "P25 authority freshness and repair transaction oracle",
+  "ratified": false,
+  "freeze_eligibility": "BLOCKED",
+  "case_count": 90,
+  "experiment_counts": {
+    "A": 13,
+    "B": 8,
+    "C": 10,
+    "D": 8,
+    "E": 10,
+    "F": 9,
+    "G": 10,
+    "H": 6,
+    "I": 8,
+    "J": 8
+  },
+  "cases": [
+    {
+      "case_id": "A-01",
+      "case_type": "authority-freshness",
+      "experiment": "A",
+      "title": "authority revision stale at commit",
+      "source": "INV-P25-01 commit-time revalidation",
+      "input": {
+        "check": "af01_revision_stale"
+      },
+      "expected": {
+        "expected_code": "FTV-001"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-001",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-02",
+      "case_type": "authority-freshness",
+      "experiment": "A",
+      "title": "store generation changed",
+      "source": "INV-P25-01 commit-time revalidation",
+      "input": {
+        "check": "af02_generation_changed"
+      },
+      "expected": {
+        "expected_code": "FTV-002"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-002",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-03",
+      "case_type": "authority-freshness",
+      "experiment": "A",
+      "title": "owner fence changed",
+      "source": "INV-P25-01 commit-time revalidation",
+      "input": {
+        "check": "af03_fence_changed"
+      },
+      "expected": {
+        "expected_code": "FTV-003"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-003",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-04",
+      "case_type": "authority-freshness",
+      "experiment": "A",
+      "title": "ledger owner changed",
+      "source": "INV-P25-01 commit-time revalidation",
+      "input": {
+        "check": "af04_ledger_owner_changed"
+      },
+      "expected": {
+        "expected_code": "FTV-004"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-004",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-05",
+      "case_type": "authority-freshness",
+      "experiment": "A",
+      "title": "grant revoked after prepare",
+      "source": "INV-P25-01 commit-time revalidation",
+      "input": {
+        "check": "af05_grant_revoked"
+      },
+      "expected": {
+        "expected_code": "FTV-005"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-005",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-06",
+      "case_type": "authority-freshness",
+      "experiment": "A",
+      "title": "policy narrowed after prepare",
+      "source": "INV-P25-01 commit-time revalidation",
+      "input": {
+        "check": "af06_policy_narrowed"
+      },
+      "expected": {
+        "expected_code": "FTV-005"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-005",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-07",
+      "case_type": "authority-freshness",
+      "experiment": "A",
+      "title": "intent changed after prepare",
+      "source": "INV-P25-01 commit-time revalidation",
+      "input": {
+        "check": "af07_intent_mismatch"
+      },
+      "expected": {
+        "expected_code": "FTV-006"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-006",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-08",
+      "case_type": "authority-freshness",
+      "experiment": "A",
+      "title": "binding changed after prepare",
+      "source": "INV-P25-01 commit-time revalidation",
+      "input": {
+        "check": "af08_binding_changed"
+      },
+      "expected": {
+        "expected_code": "FTV-018"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-018",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-09",
+      "case_type": "authority-freshness",
+      "experiment": "A",
+      "title": "cas revision advanced",
+      "source": "INV-P25-01 commit-time revalidation",
+      "input": {
+        "check": "af09_cas_conflict"
+      },
+      "expected": {
+        "expected_code": "FTV-007"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-007",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-10",
+      "case_type": "authority-freshness",
+      "experiment": "A",
+      "title": "evidence revoked after prepare",
+      "source": "INV-P25-01 commit-time revalidation",
+      "input": {
+        "check": "af10_evidence_revoked"
+      },
+      "expected": {
+        "expected_code": "FTV-005"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-005",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-11",
+      "case_type": "authority-freshness",
+      "experiment": "A",
+      "title": "ownership token superseded",
+      "source": "INV-P25-01 commit-time revalidation",
+      "input": {
+        "check": "af11_token_superseded"
+      },
+      "expected": {
+        "expected_code": "FTV-008"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-008",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-12",
+      "case_type": "authority-freshness",
+      "experiment": "A",
+      "title": "same transaction id conflicting context",
+      "source": "INV-P25-01 commit-time revalidation",
+      "input": {
+        "check": "af12_redelivery_conflict"
+      },
+      "expected": {
+        "expected_code": "FTV-006"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-006",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "A-13",
+      "case_type": "authority-freshness",
+      "experiment": "A",
+      "title": "fresh expectation commits",
+      "source": "INV-P25-01 commit-time revalidation",
+      "input": {
+        "check": "fresh_commit"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "B-01",
+      "case_type": "commit-preconditions",
+      "experiment": "B",
+      "title": "cas conflict has a single winner",
+      "source": "INV-P25-01/05 single controlled commit",
+      "input": {
+        "check": "cas_single_winner"
+      },
+      "expected": {
+        "expected_code": "FTV-007"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-007",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "B-02",
+      "case_type": "commit-preconditions",
+      "experiment": "B",
+      "title": "stale writer fails closed",
+      "source": "INV-P25-01/05 single controlled commit",
+      "input": {
+        "check": "stale_writer"
+      },
+      "expected": {
+        "expected_code": "FTV-003"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-003",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "B-03",
+      "case_type": "commit-preconditions",
+      "experiment": "B",
+      "title": "conflicting intent rejected",
+      "source": "INV-P25-01/05 single controlled commit",
+      "input": {
+        "check": "conflicting_intent"
+      },
+      "expected": {
+        "expected_code": "FTV-006"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-006",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "B-04",
+      "case_type": "commit-preconditions",
+      "experiment": "B",
+      "title": "commit failure leaves zero consumption",
+      "source": "INV-P25-01/05 single controlled commit",
+      "input": {
+        "check": "no_partial_consumption"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "B-05",
+      "case_type": "commit-preconditions",
+      "experiment": "B",
+      "title": "prepare and commit facts are distinct",
+      "source": "INV-P25-01/05 single controlled commit",
+      "input": {
+        "check": "three_commit_facts"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "B-06",
+      "case_type": "commit-preconditions",
+      "experiment": "B",
+      "title": "model commit never claims durability",
+      "source": "INV-P25-01/05 single controlled commit",
+      "input": {
+        "check": "no_durable_claim"
+      },
+      "expected": {
+        "expected_code": "FTV-020"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-020",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "B-07",
+      "case_type": "commit-preconditions",
+      "experiment": "B",
+      "title": "unknown auto retry rejected",
+      "source": "INV-P25-01/05 single controlled commit",
+      "input": {
+        "check": "unknown_auto_retry"
+      },
+      "expected": {
+        "expected_code": "FTV-021"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-021",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "B-08",
+      "case_type": "commit-preconditions",
+      "experiment": "B",
+      "title": "duplicate transaction id idempotent",
+      "source": "INV-P25-01/05 single controlled commit",
+      "input": {
+        "check": "duplicate_idempotent"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-01",
+      "case_type": "repair-transaction",
+      "experiment": "C",
+      "title": "happy path consumption and append together",
+      "source": "INV-P25-02 consumption/append consistency",
+      "input": {
+        "check": "happy_path"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-02",
+      "case_type": "repair-transaction",
+      "experiment": "C",
+      "title": "stale authority rejected",
+      "source": "INV-P25-02 consumption/append consistency",
+      "input": {
+        "check": "stale_authority"
+      },
+      "expected": {
+        "expected_code": "FTV-011"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-011",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-03",
+      "case_type": "repair-transaction",
+      "experiment": "C",
+      "title": "stream head changed",
+      "source": "INV-P25-02 consumption/append consistency",
+      "input": {
+        "check": "head_changed"
+      },
+      "expected": {
+        "expected_code": "FTV-012"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-012",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-04",
+      "case_type": "repair-transaction",
+      "experiment": "C",
+      "title": "proof consumed without commit prevented",
+      "source": "INV-P25-02 consumption/append consistency",
+      "input": {
+        "check": "no_consumed_without_commit"
+      },
+      "expected": {
+        "expected_code": "FTV-009"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-009",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-05",
+      "case_type": "repair-transaction",
+      "experiment": "C",
+      "title": "append without consumption fact",
+      "source": "INV-P25-02 consumption/append consistency",
+      "input": {
+        "check": "append_without_consumption"
+      },
+      "expected": {
+        "expected_code": "FTV-010"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-010",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-06",
+      "case_type": "repair-transaction",
+      "experiment": "C",
+      "title": "cross stream rejected",
+      "source": "INV-P25-02 consumption/append consistency",
+      "input": {
+        "check": "cross_stream"
+      },
+      "expected": {
+        "expected_code": "SAV-010"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-010",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-07",
+      "case_type": "repair-transaction",
+      "experiment": "C",
+      "title": "self-supplied proof still closed",
+      "source": "INV-P25-02 consumption/append consistency",
+      "input": {
+        "check": "self_supplied_closed"
+      },
+      "expected": {
+        "expected_code": "SAV-010"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-010",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-08",
+      "case_type": "repair-transaction",
+      "experiment": "C",
+      "title": "conflicting redelivery rejected",
+      "source": "INV-P25-02 consumption/append consistency",
+      "input": {
+        "check": "conflicting_redelivery"
+      },
+      "expected": {
+        "expected_code": "FTV-013"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-013",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-09",
+      "case_type": "repair-transaction",
+      "experiment": "C",
+      "title": "idempotent redelivery",
+      "source": "INV-P25-02 consumption/append consistency",
+      "input": {
+        "check": "idempotent_redelivery"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "C-10",
+      "case_type": "repair-transaction",
+      "experiment": "C",
+      "title": "append-only history preserved",
+      "source": "INV-P25-02 consumption/append consistency",
+      "input": {
+        "check": "append_only"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-01",
+      "case_type": "repair-recovery",
+      "experiment": "D",
+      "title": "append ack lost is queried",
+      "source": "INV-P25-04 explicit recovery evidence",
+      "input": {
+        "check": "ack_loss_query"
+      },
+      "expected": {
+        "expected_code": "FTV-014"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-014",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-02",
+      "case_type": "repair-recovery",
+      "experiment": "D",
+      "title": "ledger ack lost stays unknown",
+      "source": "INV-P25-04 explicit recovery evidence",
+      "input": {
+        "check": "ledger_ack_unknown"
+      },
+      "expected": {
+        "expected_code": "FTV-015"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-015",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-03",
+      "case_type": "repair-recovery",
+      "experiment": "D",
+      "title": "crash before consumption leaves clean state",
+      "source": "INV-P25-04 explicit recovery evidence",
+      "input": {
+        "check": "crash_before_consumption"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-04",
+      "case_type": "repair-recovery",
+      "experiment": "D",
+      "title": "crash after prepare before commit",
+      "source": "INV-P25-04 explicit recovery evidence",
+      "input": {
+        "check": "crash_after_prepare"
+      },
+      "expected": {
+        "expected_code": "FTV-009"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-009",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-05",
+      "case_type": "repair-recovery",
+      "experiment": "D",
+      "title": "volatile loss reported honestly",
+      "source": "INV-P25-04 explicit recovery evidence",
+      "input": {
+        "check": "volatile_loss"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-06",
+      "case_type": "repair-recovery",
+      "experiment": "D",
+      "title": "missing ledger blocks recovery",
+      "source": "INV-P25-04 explicit recovery evidence",
+      "input": {
+        "check": "missing_ledger"
+      },
+      "expected": {
+        "expected_code": "FTV-015"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-015",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-07",
+      "case_type": "repair-recovery",
+      "experiment": "D",
+      "title": "partial independent owner window",
+      "source": "INV-P25-04 explicit recovery evidence",
+      "input": {
+        "check": "partial_commit_window"
+      },
+      "expected": {
+        "expected_code": "FTV-022"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-022",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "D-08",
+      "case_type": "repair-recovery",
+      "experiment": "D",
+      "title": "unknown id is not not-applied",
+      "source": "INV-P25-04 explicit recovery evidence",
+      "input": {
+        "check": "unknown_id"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "E-01",
+      "case_type": "commitment-producer",
+      "experiment": "E",
+      "title": "illegal empty identity rejected",
+      "source": "INV-P25-03 single legal domain",
+      "input": {
+        "check": "empty_identity"
+      },
+      "expected": {
+        "expected_code": "FTV-016"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "E-02",
+      "case_type": "commitment-producer",
+      "experiment": "E",
+      "title": "non-ascii identity rejected",
+      "source": "INV-P25-03 single legal domain",
+      "input": {
+        "check": "non_ascii"
+      },
+      "expected": {
+        "expected_code": "FTV-016"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "E-03",
+      "case_type": "commitment-producer",
+      "experiment": "E",
+      "title": "over-length identity rejected",
+      "source": "INV-P25-03 single legal domain",
+      "input": {
+        "check": "over_length"
+      },
+      "expected": {
+        "expected_code": "FTV-016"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "E-04",
+      "case_type": "commitment-producer",
+      "experiment": "E",
+      "title": "whitespace identity rejected",
+      "source": "INV-P25-03 single legal domain",
+      "input": {
+        "check": "whitespace"
+      },
+      "expected": {
+        "expected_code": "FTV-016"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "E-05",
+      "case_type": "commitment-producer",
+      "experiment": "E",
+      "title": "control character rejected",
+      "source": "INV-P25-03 single legal domain",
+      "input": {
+        "check": "control_character"
+      },
+      "expected": {
+        "expected_code": "FTV-016"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "E-06",
+      "case_type": "commitment-producer",
+      "experiment": "E",
+      "title": "legal colon identity sealed",
+      "source": "INV-P25-03 single legal domain",
+      "input": {
+        "check": "colon_identity"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "E-07",
+      "case_type": "commitment-producer",
+      "experiment": "E",
+      "title": "noncanonical digest rejected",
+      "source": "INV-P25-03 single legal domain",
+      "input": {
+        "check": "noncanonical_digest"
+      },
+      "expected": {
+        "expected_code": "FTV-018"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-018",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "E-08",
+      "case_type": "commitment-producer",
+      "experiment": "E",
+      "title": "generator/parser share one rule",
+      "source": "INV-P25-03 single legal domain",
+      "input": {
+        "check": "single_domain_rule"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "E-09",
+      "case_type": "commitment-producer",
+      "experiment": "E",
+      "title": "legacy key cannot authorize",
+      "source": "INV-P25-03 single legal domain",
+      "input": {
+        "check": "legacy_authorization"
+      },
+      "expected": {
+        "expected_code": "FTV-019"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-019",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "E-10",
+      "case_type": "commitment-producer",
+      "experiment": "E",
+      "title": "unknown version rejected",
+      "source": "INV-P25-03 single legal domain",
+      "input": {
+        "check": "unknown_version"
+      },
+      "expected": {
+        "expected_code": "SAV-017"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "SAV-017",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-01",
+      "case_type": "commitment-roundtrip",
+      "experiment": "F",
+      "title": "plain identity round trip",
+      "source": "INV-P25-03 encode/commit/parse/verify/witness",
+      "input": {
+        "check": "plain_roundtrip"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-02",
+      "case_type": "commitment-roundtrip",
+      "experiment": "F",
+      "title": "multi-colon round trip",
+      "source": "INV-P25-03 encode/commit/parse/verify/witness",
+      "input": {
+        "check": "multi_colon_roundtrip"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-03",
+      "case_type": "commitment-roundtrip",
+      "experiment": "F",
+      "title": "leading colon round trip",
+      "source": "INV-P25-03 encode/commit/parse/verify/witness",
+      "input": {
+        "check": "leading_colon_roundtrip"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-04",
+      "case_type": "commitment-roundtrip",
+      "experiment": "F",
+      "title": "trailing colon round trip",
+      "source": "INV-P25-03 encode/commit/parse/verify/witness",
+      "input": {
+        "check": "trailing_colon_roundtrip"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-05",
+      "case_type": "commitment-roundtrip",
+      "experiment": "F",
+      "title": "256 byte boundary",
+      "source": "INV-P25-03 encode/commit/parse/verify/witness",
+      "input": {
+        "check": "boundary_256"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-06",
+      "case_type": "commitment-roundtrip",
+      "experiment": "F",
+      "title": "257 byte rejection",
+      "source": "INV-P25-03 encode/commit/parse/verify/witness",
+      "input": {
+        "check": "boundary_257"
+      },
+      "expected": {
+        "expected_code": "FTV-016"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-07",
+      "case_type": "commitment-roundtrip",
+      "experiment": "F",
+      "title": "committed record parses identically",
+      "source": "INV-P25-03 encode/commit/parse/verify/witness",
+      "input": {
+        "check": "committed_record"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-08",
+      "case_type": "commitment-roundtrip",
+      "experiment": "F",
+      "title": "witness material matches record",
+      "source": "INV-P25-03 encode/commit/parse/verify/witness",
+      "input": {
+        "check": "witness_match"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "F-09",
+      "case_type": "commitment-roundtrip",
+      "experiment": "F",
+      "title": "idempotent redelivery keeps one record",
+      "source": "INV-P25-03 encode/commit/parse/verify/witness",
+      "input": {
+        "check": "idempotent_record"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-01",
+      "case_type": "da-transaction-recovery",
+      "experiment": "G",
+      "title": "valid commit",
+      "source": "INV-P25-04/05 model-only recovery",
+      "input": {
+        "check": "valid_commit"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-02",
+      "case_type": "da-transaction-recovery",
+      "experiment": "G",
+      "title": "cas single winner",
+      "source": "INV-P25-04/05 model-only recovery",
+      "input": {
+        "check": "cas_single_winner"
+      },
+      "expected": {
+        "expected_code": "FTV-007"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-007",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-03",
+      "case_type": "da-transaction-recovery",
+      "experiment": "G",
+      "title": "commit ack lost query",
+      "source": "INV-P25-04/05 model-only recovery",
+      "input": {
+        "check": "commit_ack_lost"
+      },
+      "expected": {
+        "expected_code": "AEV-019"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-019",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-04",
+      "case_type": "da-transaction-recovery",
+      "experiment": "G",
+      "title": "duplicate idempotent",
+      "source": "INV-P25-04/05 model-only recovery",
+      "input": {
+        "check": "duplicate_idempotent"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-05",
+      "case_type": "da-transaction-recovery",
+      "experiment": "G",
+      "title": "conflicting intent",
+      "source": "INV-P25-04/05 model-only recovery",
+      "input": {
+        "check": "conflicting_intent"
+      },
+      "expected": {
+        "expected_code": "FTV-006"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-006",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-06",
+      "case_type": "da-transaction-recovery",
+      "experiment": "G",
+      "title": "crash before commit",
+      "source": "INV-P25-04/05 model-only recovery",
+      "input": {
+        "check": "crash_before_commit"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-07",
+      "case_type": "da-transaction-recovery",
+      "experiment": "G",
+      "title": "crash after commit queryable",
+      "source": "INV-P25-04/05 model-only recovery",
+      "input": {
+        "check": "crash_after_commit"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-08",
+      "case_type": "da-transaction-recovery",
+      "experiment": "G",
+      "title": "volatile state lost",
+      "source": "INV-P25-04/05 model-only recovery",
+      "input": {
+        "check": "volatile_state_lost"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-09",
+      "case_type": "da-transaction-recovery",
+      "experiment": "G",
+      "title": "stale snapshot",
+      "source": "INV-P25-04/05 model-only recovery",
+      "input": {
+        "check": "stale_snapshot"
+      },
+      "expected": {
+        "expected_code": "FTV-002"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-002",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "G-10",
+      "case_type": "da-transaction-recovery",
+      "experiment": "G",
+      "title": "unknown transaction id",
+      "source": "INV-P25-04/05 model-only recovery",
+      "input": {
+        "check": "unknown_transaction"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "H-01",
+      "case_type": "db-dc-compatibility",
+      "experiment": "H",
+      "title": "split store partial commit",
+      "source": "candidate boundaries preserved",
+      "input": {
+        "check": "split_partial_commit"
+      },
+      "expected": {
+        "expected_code": "FTV-022"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-022",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "H-02",
+      "case_type": "db-dc-compatibility",
+      "experiment": "H",
+      "title": "outbox needs provider contract",
+      "source": "candidate boundaries preserved",
+      "input": {
+        "check": "outbox_contract"
+      },
+      "expected": {
+        "expected_code": "AEV-023"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-023",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "H-03",
+      "case_type": "db-dc-compatibility",
+      "experiment": "H",
+      "title": "outbox is not a journal",
+      "source": "candidate boundaries preserved",
+      "input": {
+        "check": "outbox_not_journal"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "H-04",
+      "case_type": "db-dc-compatibility",
+      "experiment": "H",
+      "title": "provider unknown blocks redelivery",
+      "source": "candidate boundaries preserved",
+      "input": {
+        "check": "provider_unknown"
+      },
+      "expected": {
+        "expected_code": "AEV-023"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AEV-023",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "H-05",
+      "case_type": "db-dc-compatibility",
+      "experiment": "H",
+      "title": "da never shows cross-store window",
+      "source": "candidate boundaries preserved",
+      "input": {
+        "check": "da_no_window"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "H-06",
+      "case_type": "db-dc-compatibility",
+      "experiment": "H",
+      "title": "outbox reuses logical action id",
+      "source": "candidate boundaries preserved",
+      "input": {
+        "check": "outbox_action_id"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "I-01",
+      "case_type": "durable-prototype-preflight",
+      "experiment": "I",
+      "title": "twenty minimum durable fields",
+      "source": "contract without implementation",
+      "input": {
+        "check": "twenty_fields"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "I-02",
+      "case_type": "durable-prototype-preflight",
+      "experiment": "I",
+      "title": "fifteen contract answers",
+      "source": "contract without implementation",
+      "input": {
+        "check": "fifteen_answers"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "I-03",
+      "case_type": "durable-prototype-preflight",
+      "experiment": "I",
+      "title": "blocked machine contracts enumerated",
+      "source": "contract without implementation",
+      "input": {
+        "check": "blocked_contracts"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "I-04",
+      "case_type": "durable-prototype-preflight",
+      "experiment": "I",
+      "title": "verdict is partial not approved",
+      "source": "contract without implementation",
+      "input": {
+        "check": "partial_verdict"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "I-05",
+      "case_type": "durable-prototype-preflight",
+      "experiment": "I",
+      "title": "durable overclaim rejected",
+      "source": "contract without implementation",
+      "input": {
+        "check": "durable_overclaim"
+      },
+      "expected": {
+        "expected_code": "FTV-020"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-020",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "I-06",
+      "case_type": "durable-prototype-preflight",
+      "experiment": "I",
+      "title": "no external dependency",
+      "source": "contract without implementation",
+      "input": {
+        "check": "no_external_dependency"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "I-07",
+      "case_type": "durable-prototype-preflight",
+      "experiment": "I",
+      "title": "production use forbidden",
+      "source": "contract without implementation",
+      "input": {
+        "check": "production_forbidden"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "I-08",
+      "case_type": "durable-prototype-preflight",
+      "experiment": "I",
+      "title": "fsync requirement specified",
+      "source": "contract without implementation",
+      "input": {
+        "check": "fsync_requirement"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "J-01",
+      "case_type": "governance",
+      "experiment": "J",
+      "title": "ftv vocabulary endpoints",
+      "source": "release discipline",
+      "input": {
+        "check": "ftv_endpoints"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "J-02",
+      "case_type": "governance",
+      "experiment": "J",
+      "title": "frozen vocabulary unchanged",
+      "source": "release discipline",
+      "input": {
+        "check": "frozen_vocabulary"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "J-03",
+      "case_type": "governance",
+      "experiment": "J",
+      "title": "fourteen domains unchanged",
+      "source": "release discipline",
+      "input": {
+        "check": "domains_unchanged"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "J-04",
+      "case_type": "governance",
+      "experiment": "J",
+      "title": "p17 patch unapplied",
+      "source": "release discipline",
+      "input": {
+        "check": "p17_unapplied"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "J-05",
+      "case_type": "governance",
+      "experiment": "J",
+      "title": "ratified zero",
+      "source": "release discipline",
+      "input": {
+        "check": "ratified_zero"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "J-06",
+      "case_type": "governance",
+      "experiment": "J",
+      "title": "release blocked",
+      "source": "release discipline",
+      "input": {
+        "check": "release_blocked"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "J-07",
+      "case_type": "governance",
+      "experiment": "J",
+      "title": "oracle provenance required",
+      "source": "release discipline",
+      "input": {
+        "check": "oracle_provenance"
+      },
+      "expected": {
+        "expected_code": "FTV-024"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-024",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "J-08",
+      "case_type": "governance",
+      "experiment": "J",
+      "title": "release gate tamper rejected",
+      "source": "release discipline",
+      "input": {
+        "check": "release_gate_tamper"
+      },
+      "expected": {
+        "expected_code": "FTV-026"
+      },
+      "generator_implementation": "tools/authority-freshness-repair-transaction-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the five P25 invariants and the FTV vocabulary specified in the phase document; framing and recovery rules specified independently; never copied from Rust output",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "FTV-026",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    }
+  ]
+}

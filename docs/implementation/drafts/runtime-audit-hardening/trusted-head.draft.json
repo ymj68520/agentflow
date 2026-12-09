@@ -1,0 +1,33 @@
+{
+  "assurance_levels": [
+    "CHAIN_SELF_CONSISTENT",
+    "TEST_REFERENCE_PINNED",
+    "TEST_REFERENCE_MATCHED",
+    "AUTHENTICATED_HEAD_VERIFIED",
+    "EXTERNALLY_ANCHORED_HEAD_VERIFIED"
+  ],
+  "previous_draft": {
+    "directory": "docs/implementation/drafts/runtime-audit-evidence",
+    "phase": "P18",
+    "relationship": "P19 hardens the P18 model; P18 byte-pinned projections remain validated by the audit-evidence gate"
+  },
+  "ratified": false,
+  "schema": "agentflow.internal.hardening-trusted-head/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ],
+  "test_reference_fields": [
+    "stream",
+    "expected_head_digest",
+    "expected_seq",
+    "provenance",
+    "reference_version"
+  ],
+  "trust_boundary": "UNVERIFIED_WITHOUT_INDEPENDENT_TRUSTED_REFERENCE",
+  "unreachable_constructors": [
+    "TrustedHeadReference::authenticated (AHV-013)",
+    "TrustedHeadReference::external_anchor (AHV-013)"
+  ]
+}

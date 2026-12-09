@@ -1,0 +1,45 @@
+{
+  "actual_test": "RT-01..RT-08, gate R-01/R-02/R-03",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "file_classes": [
+      "CURRENT_POINTER",
+      "CURRENT_GENERATION",
+      "PREVIOUS_GENERATION",
+      "HISTORICAL_GENERATION",
+      "PENDING_TEMP_SNAPSHOT",
+      "POINTER_CANDIDATE",
+      "ORPHAN_GENERATION",
+      "LOCK_OBJECT",
+      "WRITER_METADATA",
+      "TEST_OWNER_MARKER",
+      "CRASH_EXPERIMENT_EVIDENCE",
+      "LEGACY_V0_GENERATION",
+      "UNKNOWN_ENTRY"
+    ],
+    "root_set_always_retains": [
+      "commit.pointer",
+      "current generation",
+      "writer.lock",
+      "owner marker",
+      "reader-pinned generations",
+      "pending temp candidates",
+      "unknown entries",
+      "legacy V0 generations"
+    ],
+    "unknown_file_code": "HRV-001"
+  },
+  "evidence_level": "LOCAL_FILE_RECLAMATION_OBSERVED",
+  "evidence_type": "sandbox_inventory_observation",
+  "previous_draft": null,
+  "projection": "file-reference-roots",
+  "residual_blocker": "unknown-owner and unclassified files are always preserved",
+  "source_rule": "INV-P37-03 every reclamation needs a proven retention root set",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

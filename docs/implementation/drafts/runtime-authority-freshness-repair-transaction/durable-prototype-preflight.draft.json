@@ -1,0 +1,187 @@
+{
+  "contract_answers": [
+    {
+      "machine_contract_missing": true,
+      "question": 1
+    },
+    {
+      "machine_contract_missing": false,
+      "question": 2
+    },
+    {
+      "machine_contract_missing": true,
+      "question": 3
+    },
+    {
+      "machine_contract_missing": true,
+      "question": 4
+    },
+    {
+      "machine_contract_missing": false,
+      "question": 5
+    },
+    {
+      "machine_contract_missing": true,
+      "question": 6
+    },
+    {
+      "machine_contract_missing": true,
+      "question": 7
+    },
+    {
+      "machine_contract_missing": true,
+      "question": 8
+    },
+    {
+      "machine_contract_missing": false,
+      "question": 9
+    },
+    {
+      "machine_contract_missing": true,
+      "question": 10
+    },
+    {
+      "machine_contract_missing": true,
+      "question": 11
+    },
+    {
+      "machine_contract_missing": false,
+      "question": 12
+    },
+    {
+      "machine_contract_missing": false,
+      "question": 13
+    },
+    {
+      "machine_contract_missing": false,
+      "question": 14
+    },
+    {
+      "machine_contract_missing": false,
+      "question": 15
+    }
+  ],
+  "implementation_authorization": "not granted; no backend, dependency, fsync or network use",
+  "minimum_durable_state": [
+    {
+      "blocker": "cross-process identity store",
+      "field": "durable_store_identity",
+      "status": "BlockedMissingMachineContract"
+    },
+    {
+      "blocker": "trusted root absent",
+      "field": "store_authority_provenance",
+      "status": "BlockedMissingMachineContract"
+    },
+    {
+      "blocker": "durable generation lineage",
+      "field": "store_generation",
+      "status": "ModelOnly"
+    },
+    {
+      "blocker": "cross-process fence authority",
+      "field": "owner_generation_fence",
+      "status": "ModelOnly"
+    },
+    {
+      "blocker": "durable transaction log",
+      "field": "transaction_identity",
+      "status": "ModelOnly"
+    },
+    {
+      "blocker": "persistent CAS storage",
+      "field": "cas_state_revision",
+      "status": "ModelOnly"
+    },
+    {
+      "blocker": "action state machine contract",
+      "field": "protected_action_id",
+      "status": "ModelOnly"
+    },
+    {
+      "blocker": "normative encoding",
+      "field": "exact_intent_commitment",
+      "status": "ModelOnly"
+    },
+    {
+      "blocker": "evidence machine contract",
+      "field": "primary_evidence_reference",
+      "status": "ModelOnly"
+    },
+    {
+      "blocker": "durable authority store",
+      "field": "authority_revision",
+      "status": "ModelOnly"
+    },
+    {
+      "blocker": "durable consumption ledger",
+      "field": "proof_consumption_state",
+      "status": "ModelOnly"
+    },
+    {
+      "blocker": "durable permit ledger",
+      "field": "permit_consumption_state",
+      "status": "ModelOnly"
+    },
+    {
+      "blocker": "persistent admission record",
+      "field": "admission_state",
+      "status": "ModelOnly"
+    },
+    {
+      "blocker": "persistent intent store",
+      "field": "action_start_intent",
+      "status": "ModelOnly"
+    },
+    {
+      "blocker": "durable audit stream",
+      "field": "audit_commit_reference",
+      "status": "ModelOnly"
+    },
+    {
+      "blocker": "no production witness",
+      "field": "audit_commit_witness",
+      "status": "BlockedMissingMachineContract"
+    },
+    {
+      "blocker": "reconciliation contract",
+      "field": "outcome_unknown",
+      "status": "BlockedMissingMachineContract"
+    },
+    {
+      "blocker": "provider idempotency contract",
+      "field": "reconciliation_reference",
+      "status": "BlockedMissingMachineContract"
+    },
+    {
+      "blocker": "cross-process recovery contract",
+      "field": "recovery_lineage",
+      "status": "BlockedMissingMachineContract"
+    },
+    {
+      "blocker": "formal AFIDL/ABI not allocated",
+      "field": "encoding_schema_version",
+      "status": "ModelOnly"
+    }
+  ],
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive FTV vocabulary; unvalidated String binding constructor retained for migration",
+    "directory": "docs/implementation/drafts/runtime-authority-enforcement-transaction",
+    "draft_version": "P25 freshness over P24 enforcement",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P24",
+    "security_rationale": "prepare evidence cannot authorize a later commit; repair consumption and append commit together; model never implies durability",
+    "semantic_difference": "commit-time revalidation, transactional repair, producer-validated commitment keys, durable prototype contract"
+  },
+  "ratified": false,
+  "schema": "agentflow.internal.authority-freshness-repair-transaction/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Durable prototype admission (contract only)",
+  "verdict": "PROTOTYPE_CONTRACT_PARTIAL"
+}

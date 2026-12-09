@@ -1,0 +1,34 @@
+{
+  "actual_test": "gate 30 decisive fields, governance pins RQV-053..056",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "forbidden_claim_tokens": [
+      "HOSTILE_LOCAL_READER_ISOLATION_VERIFIED",
+      "PRODUCTION_READ_LINEARIZABILITY_VERIFIED",
+      "DISTRIBUTED_READER_LEASE_VERIFIED"
+    ],
+    "hostile_reader_isolation_verified": false,
+    "overclaim_codes": [
+      "RQV-053",
+      "RQV-054",
+      "RQV-055",
+      "RQV-056"
+    ],
+    "power_loss_durability_verified": false,
+    "production_authority_linearization_verified": false,
+    "release_readiness": "RELEASE_BLOCKED"
+  },
+  "evidence_level": "STRUCTURAL_VERIFIED",
+  "evidence_type": "governance_non_claim",
+  "previous_draft": null,
+  "projection": "approval-readiness",
+  "residual_blocker": "hostile isolation, production linearization, distributed leases and power loss remain blocked",
+  "source_rule": "release stays blocked while reader coordination blockers remain",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

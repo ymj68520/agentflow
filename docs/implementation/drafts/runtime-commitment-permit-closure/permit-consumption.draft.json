@@ -1,0 +1,33 @@
+{
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "legacy correction entry closed; V1 truncated keys read-only; V2 full-width mandatory",
+    "directory": "docs/implementation/drafts/runtime-mandatory-security-gate",
+    "draft_version": "P22 closure over P21 mandatory gate",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P21",
+    "security_rationale": "close truncation, foreign-store, legacy bypass and fact-conflation gaps",
+    "semantic_difference": "full-width commitment, store-scoped permits, legacy authority closure, fact separation"
+  },
+  "ratified": false,
+  "rejection_codes": {
+    "double_consumption": "CPC-007",
+    "foreign_store": "CPC-006",
+    "ledger_inconsistency": "CPC-008",
+    "stale_fence": "CPC-011"
+  },
+  "schema": "agentflow.internal.commitment-permit-closure/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "store_identity": {
+    "blocked_claim": "DISTRIBUTED_SINGLE_USE_PERMIT_VERIFIED",
+    "claim": "STORE_SCOPED_CONSUMPTION_MODEL_VERIFIED",
+    "derivation": "deterministic stable label, no randomness",
+    "type": "AdmissionStoreIdentity"
+  },
+  "title": "Store-scoped permit consumption"
+}

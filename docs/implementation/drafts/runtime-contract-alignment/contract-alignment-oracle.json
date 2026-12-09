@@ -1,0 +1,1104 @@
+{
+  "schema": "agentflow.internal.contract-alignment-oracle/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "generator_implementation": "tools/contract-alignment-oracle.py",
+  "generator_dependencies": "python3-stdlib-only",
+  "case_count": 43,
+  "cases": [
+    {
+      "case_id": "NORM-01",
+      "case_type": "normalize",
+      "experiment": "A",
+      "title": "G2 exact duplicate",
+      "edges": [
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-a",
+            "d-a",
+            "d-b"
+          ]
+        },
+        {
+          "target": "d-a",
+          "dependencies": []
+        },
+        {
+          "target": "d-b",
+          "dependencies": []
+        }
+      ],
+      "expected_verdict": "NORMALIZED",
+      "expected_edges": [
+        {
+          "target": "d-a",
+          "dependencies": []
+        },
+        {
+          "target": "d-b",
+          "dependencies": []
+        },
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-a",
+            "d-b"
+          ]
+        }
+      ],
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independent NORMALIZE reference with conflict-before-dedup"
+      }
+    },
+    {
+      "case_id": "NORM-02",
+      "case_type": "normalize",
+      "experiment": "A",
+      "title": "permutation of NORM-01",
+      "edges": [
+        {
+          "target": "d-b",
+          "dependencies": []
+        },
+        {
+          "target": "d-a",
+          "dependencies": []
+        },
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-b",
+            "d-a",
+            "d-a"
+          ]
+        }
+      ],
+      "expected_verdict": "NORMALIZED",
+      "expected_edges": [
+        {
+          "target": "d-a",
+          "dependencies": []
+        },
+        {
+          "target": "d-b",
+          "dependencies": []
+        },
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-a",
+            "d-b"
+          ]
+        }
+      ],
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independent NORMALIZE reference with conflict-before-dedup"
+      }
+    },
+    {
+      "case_id": "NORM-03",
+      "case_type": "normalize",
+      "experiment": "A",
+      "title": "empty graph",
+      "edges": [],
+      "expected_verdict": "NORMALIZED",
+      "expected_edges": [],
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independent NORMALIZE reference with conflict-before-dedup"
+      }
+    },
+    {
+      "case_id": "NORM-04",
+      "case_type": "normalize",
+      "experiment": "A",
+      "title": "conflicting same-target declarations",
+      "edges": [
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-a"
+          ]
+        },
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-b"
+          ]
+        },
+        {
+          "target": "d-a",
+          "dependencies": []
+        },
+        {
+          "target": "d-b",
+          "dependencies": []
+        }
+      ],
+      "expected_verdict": "REFUSED_CONFLICTING",
+      "expected_edges": [],
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independent NORMALIZE reference with conflict-before-dedup"
+      }
+    },
+    {
+      "case_id": "NORM-05",
+      "case_type": "normalize",
+      "experiment": "A",
+      "title": "self dependency",
+      "edges": [
+        {
+          "target": "t-root",
+          "dependencies": [
+            "t-root"
+          ]
+        }
+      ],
+      "expected_verdict": "REFUSED_INVALID_GRAPH",
+      "expected_edges": [],
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independent NORMALIZE reference with conflict-before-dedup"
+      }
+    },
+    {
+      "case_id": "NORM-06",
+      "case_type": "normalize",
+      "experiment": "A",
+      "title": "two-node cycle",
+      "edges": [
+        {
+          "target": "t-a",
+          "dependencies": [
+            "t-b"
+          ]
+        },
+        {
+          "target": "t-b",
+          "dependencies": [
+            "t-a"
+          ]
+        }
+      ],
+      "expected_verdict": "REFUSED_INVALID_GRAPH",
+      "expected_edges": [],
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independent NORMALIZE reference with conflict-before-dedup"
+      }
+    },
+    {
+      "case_id": "NORM-07",
+      "case_type": "normalize",
+      "experiment": "A",
+      "title": "distinct compatible edges",
+      "edges": [
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-a",
+            "d-b"
+          ]
+        },
+        {
+          "target": "d-a",
+          "dependencies": []
+        },
+        {
+          "target": "d-b",
+          "dependencies": []
+        }
+      ],
+      "expected_verdict": "NORMALIZED",
+      "expected_edges": [
+        {
+          "target": "d-a",
+          "dependencies": []
+        },
+        {
+          "target": "d-b",
+          "dependencies": []
+        },
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-a",
+            "d-b"
+          ]
+        }
+      ],
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independent NORMALIZE reference with conflict-before-dedup"
+      }
+    },
+    {
+      "case_id": "NORM-08",
+      "case_type": "normalize",
+      "experiment": "A",
+      "title": "multiplicity augmentation (E + identical(E))",
+      "edges": [
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-a",
+            "d-a",
+            "d-b"
+          ]
+        },
+        {
+          "target": "d-a",
+          "dependencies": []
+        },
+        {
+          "target": "d-b",
+          "dependencies": []
+        },
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-a",
+            "d-a",
+            "d-b"
+          ]
+        },
+        {
+          "target": "d-a",
+          "dependencies": []
+        },
+        {
+          "target": "d-b",
+          "dependencies": []
+        }
+      ],
+      "expected_verdict": "NORMALIZED",
+      "expected_edges": [
+        {
+          "target": "d-a",
+          "dependencies": []
+        },
+        {
+          "target": "d-b",
+          "dependencies": []
+        },
+        {
+          "target": "t-root",
+          "dependencies": [
+            "d-a",
+            "d-b"
+          ]
+        }
+      ],
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independent NORMALIZE reference with conflict-before-dedup"
+      }
+    },
+    {
+      "case_id": "DIG-GA-LOCK",
+      "case_type": "digest-relation",
+      "experiment": "B",
+      "fixture": "G-A",
+      "evidence_class": "ACTUAL_LOCK_GRAPH_DIGEST",
+      "expected_relation": "BASELINE",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "INTERNAL_RELATION_VERIFIED",
+        "note": "relation expectations; real hex asserted in af-compiler tests"
+      }
+    },
+    {
+      "case_id": "DIG-GB-LOCK",
+      "case_type": "digest-relation",
+      "experiment": "B",
+      "fixture": "G-B",
+      "evidence_class": "ACTUAL_LOCK_GRAPH_DIGEST",
+      "expected_relation": "EDGE_MATERIAL_EQUAL",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "INTERNAL_RELATION_VERIFIED",
+        "note": "relation expectations; real hex asserted in af-compiler tests"
+      }
+    },
+    {
+      "case_id": "DIG-GB-PLAN",
+      "case_type": "digest-relation",
+      "experiment": "B",
+      "fixture": "G-B",
+      "evidence_class": "ACTUAL_PLAN_CORE_DIGEST",
+      "expected_relation": "DIFFERENT",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "INTERNAL_RELATION_VERIFIED",
+        "note": "relation expectations; real hex asserted in af-compiler tests"
+      }
+    },
+    {
+      "case_id": "DIG-GC-LOCK",
+      "case_type": "digest-relation",
+      "experiment": "B",
+      "fixture": "G-C",
+      "evidence_class": "ACTUAL_LOCK_GRAPH_DIGEST",
+      "expected_relation": "DIFFERENT",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "INTERNAL_RELATION_VERIFIED",
+        "note": "relation expectations; real hex asserted in af-compiler tests"
+      }
+    },
+    {
+      "case_id": "DIG-GC-PLAN",
+      "case_type": "digest-relation",
+      "experiment": "B",
+      "fixture": "G-C",
+      "evidence_class": "ACTUAL_PLAN_CORE_DIGEST",
+      "expected_relation": "DIFFERENT",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "INTERNAL_RELATION_VERIFIED",
+        "note": "relation expectations; real hex asserted in af-compiler tests"
+      }
+    },
+    {
+      "case_id": "VER-ALLOWED",
+      "case_type": "version",
+      "experiment": "C",
+      "registry": {
+        "families": [
+          1
+        ],
+        "envelopes": [
+          1
+        ],
+        "payloads": {
+          "TaskAttemptStarted": [
+            1
+          ]
+        },
+        "family_envelope": {
+          "1": [
+            1
+          ]
+        },
+        "upcasters": []
+      },
+      "query": {
+        "spec_family_version": 1,
+        "envelope_schema_version": 1,
+        "payload_type": "TaskAttemptStarted",
+        "payload_schema_version": 1
+      },
+      "expected_verdict": "KNOWN_SCHEMA",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independent compatibility matrix expectation"
+      }
+    },
+    {
+      "case_id": "VER-CONFLICT",
+      "case_type": "version",
+      "experiment": "C",
+      "registry": {
+        "families": [
+          1
+        ],
+        "envelopes": [
+          1,
+          2
+        ],
+        "payloads": {
+          "TaskAttemptStarted": [
+            1
+          ]
+        },
+        "family_envelope": {
+          "1": [
+            1
+          ]
+        },
+        "upcasters": []
+      },
+      "query": {
+        "spec_family_version": 1,
+        "envelope_schema_version": 2,
+        "payload_type": "TaskAttemptStarted",
+        "payload_schema_version": 1
+      },
+      "expected_verdict": "CONFLICT",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independent compatibility matrix expectation"
+      }
+    },
+    {
+      "case_id": "VER-MISSING",
+      "case_type": "version",
+      "experiment": "C",
+      "registry": {
+        "families": [
+          1
+        ],
+        "envelopes": [
+          1
+        ],
+        "payloads": {},
+        "family_envelope": {
+          "1": [
+            1
+          ]
+        },
+        "upcasters": []
+      },
+      "query": {
+        "spec_family_version": 1,
+        "envelope_schema_version": 1,
+        "payload_type": "UnknownEvent",
+        "payload_schema_version": 1
+      },
+      "expected_verdict": "MISSING_SCHEMA",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independent compatibility matrix expectation"
+      }
+    },
+    {
+      "case_id": "VER-UNSUPPORTED",
+      "case_type": "version",
+      "experiment": "C",
+      "registry": {
+        "families": [
+          1
+        ],
+        "envelopes": [
+          1
+        ],
+        "payloads": {
+          "TaskAttemptStarted": [
+            1
+          ]
+        },
+        "family_envelope": {
+          "1": [
+            1
+          ]
+        },
+        "upcasters": []
+      },
+      "query": {
+        "spec_family_version": 1,
+        "envelope_schema_version": 1,
+        "payload_type": "TaskAttemptStarted",
+        "payload_schema_version": 9
+      },
+      "expected_verdict": "UNSUPPORTED_VERSION",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independent compatibility matrix expectation"
+      }
+    },
+    {
+      "case_id": "VER-UPCAST",
+      "case_type": "version",
+      "experiment": "C",
+      "registry": {
+        "families": [
+          1
+        ],
+        "envelopes": [
+          1
+        ],
+        "payloads": {
+          "LegacyEvent": [
+            2
+          ]
+        },
+        "family_envelope": {
+          "1": [
+            1
+          ]
+        },
+        "upcasters": [
+          [
+            "LegacyEvent",
+            1
+          ]
+        ]
+      },
+      "query": {
+        "spec_family_version": 1,
+        "envelope_schema_version": 1,
+        "payload_type": "LegacyEvent",
+        "payload_schema_version": 1
+      },
+      "expected_verdict": "UPCAST_REQUIRED",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independent compatibility matrix expectation"
+      }
+    },
+    {
+      "case_id": "VER-BAD-FAMILY",
+      "case_type": "version",
+      "experiment": "C",
+      "registry": {
+        "families": [
+          1
+        ],
+        "envelopes": [
+          1
+        ],
+        "payloads": {
+          "TaskAttemptStarted": [
+            1
+          ]
+        },
+        "family_envelope": {
+          "1": [
+            1
+          ]
+        },
+        "upcasters": []
+      },
+      "query": {
+        "spec_family_version": 7,
+        "envelope_schema_version": 1,
+        "payload_type": "TaskAttemptStarted",
+        "payload_schema_version": 1
+      },
+      "expected_verdict": "UNSUPPORTED_VERSION",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "independent compatibility matrix expectation"
+      }
+    },
+    {
+      "case_id": "REPLAY-R1",
+      "case_type": "replay",
+      "experiment": "D",
+      "scenario": "R1",
+      "expected_verdict": "REPLAY_PROCEED",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "versioned replay decision table"
+      }
+    },
+    {
+      "case_id": "REPLAY-R2",
+      "case_type": "replay",
+      "experiment": "D",
+      "scenario": "R2",
+      "expected_verdict": "HARD_FAIL",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "versioned replay decision table"
+      }
+    },
+    {
+      "case_id": "REPLAY-R3",
+      "case_type": "replay",
+      "experiment": "D",
+      "scenario": "R3",
+      "expected_verdict": "REJECT_CONFLICT",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "versioned replay decision table"
+      }
+    },
+    {
+      "case_id": "REPLAY-R4",
+      "case_type": "replay",
+      "experiment": "D",
+      "scenario": "R4",
+      "expected_verdict": "REJECT_UNSUPPORTED_FAMILY",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "versioned replay decision table"
+      }
+    },
+    {
+      "case_id": "REPLAY-R5",
+      "case_type": "replay",
+      "experiment": "D",
+      "scenario": "R5",
+      "expected_verdict": "UPCAST_REQUIRED",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "versioned replay decision table"
+      }
+    },
+    {
+      "case_id": "REPLAY-R6",
+      "case_type": "replay",
+      "experiment": "D",
+      "scenario": "R6",
+      "expected_verdict": "HARD_FAIL",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "versioned replay decision table"
+      }
+    },
+    {
+      "case_id": "REPLAY-R7",
+      "case_type": "replay",
+      "experiment": "D",
+      "scenario": "R7",
+      "expected_verdict": "CHECKPOINT_REJECTED_FALLBACK",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "versioned replay decision table"
+      }
+    },
+    {
+      "case_id": "REPLAY-R8",
+      "case_type": "replay",
+      "experiment": "D",
+      "scenario": "R8",
+      "expected_verdict": "HARD_FAIL",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "versioned replay decision table"
+      }
+    },
+    {
+      "case_id": "REPLAY-R9",
+      "case_type": "replay",
+      "experiment": "D",
+      "scenario": "R9",
+      "expected_verdict": "REPLAY_PROCEED",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "versioned replay decision table"
+      }
+    },
+    {
+      "case_id": "REPLAY-R10",
+      "case_type": "replay",
+      "experiment": "D",
+      "scenario": "R10",
+      "expected_verdict": "DRAFT_TOKEN_REJECTED",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "versioned replay decision table"
+      }
+    },
+    {
+      "case_id": "KEY-01",
+      "case_type": "eventkey",
+      "experiment": "E",
+      "event_key_fields": [
+        "run_id",
+        "execution_epoch",
+        "logical_occurrence_binding",
+        "producer_identity",
+        "semantic_uniqueness_slot",
+        "event_specific_correlation"
+      ],
+      "expected_code": "",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "physical delivery metadata never enters logical identity"
+      }
+    },
+    {
+      "case_id": "KEY-02",
+      "case_type": "eventkey",
+      "experiment": "E",
+      "event_key_fields": [
+        "run_id",
+        "delivery_id"
+      ],
+      "expected_code": "ACV-013",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "physical delivery metadata never enters logical identity"
+      }
+    },
+    {
+      "case_id": "KEY-03",
+      "case_type": "eventkey",
+      "experiment": "E",
+      "event_key_fields": [
+        "run_id",
+        "region"
+      ],
+      "expected_code": "ACV-013",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "physical delivery metadata never enters logical identity"
+      }
+    },
+    {
+      "case_id": "KEY-04",
+      "case_type": "eventkey",
+      "experiment": "E",
+      "event_key_fields": [
+        "run_id",
+        "transport_attempt"
+      ],
+      "expected_code": "ACV-013",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "physical delivery metadata never enters logical identity"
+      }
+    },
+    {
+      "case_id": "KEY-05",
+      "case_type": "eventkey",
+      "experiment": "E",
+      "event_key_fields": [
+        "run_id",
+        "dispatcher"
+      ],
+      "expected_code": "ACV-013",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "physical delivery metadata never enters logical identity"
+      }
+    },
+    {
+      "case_id": "KEY-06",
+      "case_type": "eventkey",
+      "experiment": "E",
+      "event_key_fields": [
+        "run_id",
+        "received_at"
+      ],
+      "expected_code": "ACV-013",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "physical delivery metadata never enters logical identity"
+      }
+    },
+    {
+      "case_id": "KEY-07",
+      "case_type": "eventkey",
+      "experiment": "E",
+      "event_key_fields": [
+        "run_id",
+        "routing_metadata"
+      ],
+      "expected_code": "ACV-013",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "physical delivery metadata never enters logical identity"
+      }
+    },
+    {
+      "case_id": "AUTH-01",
+      "case_type": "authority",
+      "experiment": "F",
+      "declared_fields": [
+        "event_id"
+      ],
+      "attempted_variant": null,
+      "expected_code": "SCV-007",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "candidate authority boundary vectors"
+      }
+    },
+    {
+      "case_id": "AUTH-02",
+      "case_type": "authority",
+      "experiment": "F",
+      "declared_fields": [
+        "journal_seq"
+      ],
+      "attempted_variant": null,
+      "expected_code": "SCV-007",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "candidate authority boundary vectors"
+      }
+    },
+    {
+      "case_id": "AUTH-03",
+      "case_type": "authority",
+      "experiment": "F",
+      "declared_fields": [
+        "payload_digest"
+      ],
+      "attempted_variant": null,
+      "expected_code": "SCV-007",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "candidate authority boundary vectors"
+      }
+    },
+    {
+      "case_id": "AUTH-04",
+      "case_type": "authority",
+      "experiment": "F",
+      "declared_fields": [
+        "journal_writer_fence"
+      ],
+      "attempted_variant": null,
+      "expected_code": "SCV-007",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "candidate authority boundary vectors"
+      }
+    },
+    {
+      "case_id": "AUTH-05",
+      "case_type": "authority",
+      "experiment": "F",
+      "declared_fields": [
+        "surprise_durable_field"
+      ],
+      "attempted_variant": null,
+      "expected_code": "SCV-017",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "candidate authority boundary vectors"
+      }
+    },
+    {
+      "case_id": "AUTH-06",
+      "case_type": "authority",
+      "experiment": "F",
+      "declared_fields": [
+        "event_key"
+      ],
+      "attempted_variant": "NoSuchEvent",
+      "expected_code": "SCV-017",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "candidate authority boundary vectors"
+      }
+    },
+    {
+      "case_id": "AUTH-07",
+      "case_type": "authority",
+      "experiment": "F",
+      "declared_fields": [
+        "event_key",
+        "run_id"
+      ],
+      "attempted_variant": null,
+      "expected_code": "",
+      "provenance": {
+        "input": "independently authored P16 alignment vector",
+        "generator_implementation": "tools/contract-alignment-oracle.py",
+        "generator_version": "python-stdlib/1",
+        "reviewer_status": "INDEPENDENT_DRAFT",
+        "freeze_eligibility": "BLOCKED",
+        "verdict_class": "STRUCTURAL_INVARIANT_VERIFIED",
+        "note": "candidate authority boundary vectors"
+      }
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "ack_kinds": [
+    {
+      "ack": "AUDIT_APPEND_ACK",
+      "recovery": "RETRY_APPEND_IDEMPOTENT"
+    },
+    {
+      "ack": "AUDIT_COMMIT_ACK",
+      "recovery": "QUERY_COMMIT_FACT"
+    },
+    {
+      "ack": "ADMISSION_COMMIT_ACK",
+      "recovery": "QUERY_ADMISSION_STATE"
+    },
+    {
+      "ack": "ACTION_START_ACK",
+      "recovery": "START_COMMITTED_IN_MODEL"
+    },
+    {
+      "ack": "PROVIDER_INVOCATION_ACK",
+      "recovery": "OUTCOME_UNKNOWN_RECONCILE"
+    },
+    {
+      "ack": "OUTCOME_ACK",
+      "recovery": "OUTCOME_UNKNOWN_RECONCILE"
+    }
+  ],
+  "fact_conflation_code": "CPC-016",
+  "four_planes": [
+    "AUDIT_*",
+    "ADMISSION_*",
+    "INVOCATION_*",
+    "OUTCOME_*"
+  ],
+  "p22_faults": [
+    {
+      "expected_diagnostic": "CPC-001",
+      "fault": "P22-C01"
+    },
+    {
+      "expected_diagnostic": "CPC-001",
+      "fault": "P22-C02"
+    },
+    {
+      "expected_diagnostic": "CPC-001",
+      "fault": "P22-C03"
+    },
+    {
+      "expected_diagnostic": "CPC-001",
+      "fault": "P22-C04"
+    },
+    {
+      "expected_diagnostic": "CPC-006",
+      "fault": "P22-C05"
+    },
+    {
+      "expected_diagnostic": "CPC-006",
+      "fault": "P22-C06"
+    },
+    {
+      "expected_diagnostic": "CPC-007",
+      "fault": "P22-C07"
+    },
+    {
+      "expected_diagnostic": "CPC-007",
+      "fault": "P22-C08"
+    },
+    {
+      "expected_diagnostic": "CPC-010",
+      "fault": "P22-C09"
+    },
+    {
+      "expected_diagnostic": "CPC-009",
+      "fault": "P22-C10"
+    },
+    {
+      "expected_diagnostic": "CPC-009",
+      "fault": "P22-C11"
+    },
+    {
+      "expected_diagnostic": "CPC-011",
+      "fault": "P22-C12"
+    },
+    {
+      "expected_diagnostic": "CPC-011",
+      "fault": "P22-C13"
+    },
+    {
+      "expected_diagnostic": "CPC-012",
+      "fault": "P22-C14"
+    },
+    {
+      "expected_diagnostic": "CPC-013",
+      "fault": "P22-C15"
+    },
+    {
+      "expected_diagnostic": "CPC-014",
+      "fault": "P22-C16"
+    },
+    {
+      "expected_diagnostic": "CPC-015",
+      "fault": "P22-C17"
+    },
+    {
+      "expected_diagnostic": "CPC-017",
+      "fault": "P22-C18"
+    },
+    {
+      "expected_diagnostic": "CPC-017",
+      "fault": "P22-C19"
+    },
+    {
+      "expected_diagnostic": "CPC-017",
+      "fault": "P22-C20"
+    },
+    {
+      "expected_diagnostic": "CPC-018",
+      "fault": "P22-C21"
+    },
+    {
+      "expected_diagnostic": "CPC-019",
+      "fault": "P22-C22"
+    },
+    {
+      "expected_diagnostic": "CPC-019",
+      "fault": "P22-C23"
+    },
+    {
+      "expected_diagnostic": "CPC-007",
+      "fault": "P22-C24"
+    }
+  ],
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "legacy correction entry closed; V1 truncated keys read-only; V2 full-width mandatory",
+    "directory": "docs/implementation/drafts/runtime-mandatory-security-gate",
+    "draft_version": "P22 closure over P21 mandatory gate",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P21",
+    "security_rationale": "close truncation, foreign-store, legacy bypass and fact-conflation gaps",
+    "semantic_difference": "full-width commitment, store-scoped permits, legacy authority closure, fact separation"
+  },
+  "ratified": false,
+  "schema": "agentflow.internal.commitment-permit-closure/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Distinct recovery facts and ACK classification"
+}

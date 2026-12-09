@@ -1,0 +1,31 @@
+{
+  "blocked_claim": "DISTRIBUTED_SINGLE_USE_PERMIT_VERIFIED",
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "execute_repair closed behind RepairAuthorityProof; store registry is test-only",
+    "directory": "docs/implementation/drafts/runtime-commitment-permit-closure",
+    "draft_version": "P23 provenance over P22 closure",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P22",
+    "security_rationale": "label is not authority; generic verdict is not repair authority; model is not durable production",
+    "semantic_difference": "store identity provenance, operation repair proofs, canonical commitment parsing, conditional durable decision"
+  },
+  "ratified": false,
+  "rejection_codes": {
+    "consumption_transition_inconsistency": "SAV-009",
+    "double_consumption": "SAV-008",
+    "foreign_store": "SAV-003",
+    "ledger_lost_fail_closed": "SAV-006",
+    "ledger_owner_mismatch": "SAV-005",
+    "stale_generation": "SAV-004"
+  },
+  "schema": "agentflow.internal.store-authority-durable-preflight/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "supported_claim": "SINGLE_PROCESS_CONSUMPTION_CONSISTENCY_VERIFIED",
+  "title": "Store-owned consumption ledger"
+}

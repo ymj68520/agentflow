@@ -1,0 +1,1486 @@
+{
+  "schema": "agentflow.internal.mandatory-security-gate-oracle/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+  "generator_dependencies": [
+    "python3-stdlib"
+  ],
+  "case_count": 70,
+  "cases": [
+    {
+      "case_id": "SURF-01",
+      "case_type": "entry-surface",
+      "experiment": "A",
+      "title": "every authority-sensitive entry is classified with 12 attributes",
+      "source": "P21 task §3 entry audit",
+      "input": {
+        "check": "entry_inventory_complete"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SURF-02",
+      "case_type": "entry-surface",
+      "experiment": "A",
+      "title": "the free-form request_start entry no longer exists in release",
+      "source": "P21 task §3 entry audit",
+      "input": {
+        "check": "legacy_start_entry_absent"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SURF-03",
+      "case_type": "entry-surface",
+      "experiment": "A",
+      "title": "DualGateVerdict cannot produce an admission permit",
+      "source": "P21 task §3 entry audit",
+      "input": {
+        "check": "boolean_gate_diagnostic_only"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SURF-04",
+      "case_type": "entry-surface",
+      "experiment": "A",
+      "title": "a generic authority verdict alone never starts an action",
+      "source": "P21 task §3 entry audit",
+      "input": {
+        "check": "generic_verdict_cannot_start"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SURF-05",
+      "case_type": "entry-surface",
+      "experiment": "A",
+      "title": "a witness without the full gate chain cannot admit",
+      "source": "P21 task §3 entry audit",
+      "input": {
+        "check": "witness_alone_rejected"
+      },
+      "expected": {
+        "expected_code": "MGV-008"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-008",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SURF-06",
+      "case_type": "entry-surface",
+      "experiment": "A",
+      "title": "MandatoryActionGate is the only permit-issuing path",
+      "source": "P21 task §3 entry audit",
+      "input": {
+        "check": "single_admission_boundary"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SURF-07",
+      "case_type": "entry-surface",
+      "experiment": "A",
+      "title": "no permit constructor or test mutator is release reachable",
+      "source": "P21 task §3 entry audit",
+      "input": {
+        "check": "release_inventory_excludes_forged_paths"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "SURF-08",
+      "case_type": "entry-surface",
+      "experiment": "A",
+      "title": "the protected-action recorder entry requires a bound permit",
+      "source": "P21 task §3 entry audit",
+      "input": {
+        "check": "recorder_needs_permit"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PRE-01",
+      "case_type": "precommit-binding",
+      "experiment": "B",
+      "title": "identical bindings yield identical length-prefixed commitments",
+      "source": "P21 task §6 pre-commit rules",
+      "input": {
+        "check": "commitment_deterministic"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PRE-02",
+      "case_type": "precommit-binding",
+      "experiment": "B",
+      "title": "any binding field change changes the commitment",
+      "source": "P21 task §6 pre-commit rules",
+      "input": {
+        "check": "commitment_field_sensitive"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PRE-03",
+      "case_type": "precommit-binding",
+      "experiment": "B",
+      "title": "the bound idempotency key enters the existing record digest",
+      "source": "P21 task §6 pre-commit rules",
+      "input": {
+        "check": "record_digest_promises_binding"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PRE-04",
+      "case_type": "precommit-binding",
+      "experiment": "B",
+      "title": "empty or zero-valued required fields fail completeness",
+      "source": "P21 task §6 pre-commit rules",
+      "input": {
+        "check": "incomplete_binding_rejected"
+      },
+      "expected": {
+        "expected_code": "MGV-006"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-006",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PRE-05",
+      "case_type": "precommit-binding",
+      "experiment": "B",
+      "title": "a record committed for action A cannot be re-bound to action B",
+      "source": "P21 task §6 pre-commit rules",
+      "input": {
+        "check": "post_commit_other_action"
+      },
+      "expected": {
+        "expected_code": "MGV-007"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-007",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PRE-06",
+      "case_type": "precommit-binding",
+      "experiment": "B",
+      "title": "same action with a different intent cannot re-bind",
+      "source": "P21 task §6 pre-commit rules",
+      "input": {
+        "check": "post_commit_other_intent"
+      },
+      "expected": {
+        "expected_code": "MGV-007"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-007",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PRE-07",
+      "case_type": "precommit-binding",
+      "experiment": "B",
+      "title": "run/epoch changes break the committed commitment",
+      "source": "P21 task §6 pre-commit rules",
+      "input": {
+        "check": "post_commit_other_run_epoch"
+      },
+      "expected": {
+        "expected_code": "MGV-007"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-007",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PRE-08",
+      "case_type": "precommit-binding",
+      "experiment": "B",
+      "title": "authority revision changes break the committed commitment",
+      "source": "P21 task §6 pre-commit rules",
+      "input": {
+        "check": "post_commit_other_revision"
+      },
+      "expected": {
+        "expected_code": "MGV-007"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-007",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PRE-09",
+      "case_type": "precommit-binding",
+      "experiment": "B",
+      "title": "an append accepted but not committed cannot gate an action",
+      "source": "P21 task §6 pre-commit rules",
+      "input": {
+        "check": "staged_never_committed"
+      },
+      "expected": {
+        "expected_code": "MGV-008"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-008",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PRE-10",
+      "case_type": "precommit-binding",
+      "experiment": "B",
+      "title": "fields without a machine source remain explicit BLOCKED entries",
+      "source": "P21 task §6 pre-commit rules",
+      "input": {
+        "check": "unsourced_fields_explicit"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "WIT-01",
+      "case_type": "commit-witness",
+      "experiment": "C",
+      "title": "a witness matching fact, record and binding verifies",
+      "source": "P21 task §7 witness rules",
+      "input": {
+        "check": "bound_witness_happy_path"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "WIT-02",
+      "case_type": "commit-witness",
+      "experiment": "C",
+      "title": "a witness with no queryable commit fact is rejected",
+      "source": "P21 task §7 witness rules",
+      "input": {
+        "check": "witness_unknown_generation"
+      },
+      "expected": {
+        "expected_code": "MGV-008"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-008",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "WIT-03",
+      "case_type": "commit-witness",
+      "experiment": "C",
+      "title": "a witness cannot verify against a different stream",
+      "source": "P21 task §7 witness rules",
+      "input": {
+        "check": "witness_wrong_stream"
+      },
+      "expected": {
+        "expected_code": "MGV-008"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-008",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "WIT-04",
+      "case_type": "commit-witness",
+      "experiment": "C",
+      "title": "witness request context differing from the record is rejected",
+      "source": "P21 task §7 witness rules",
+      "input": {
+        "check": "witness_post_commit_rebind"
+      },
+      "expected": {
+        "expected_code": "MGV-007"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-007",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "WIT-05",
+      "case_type": "commit-witness",
+      "experiment": "C",
+      "title": "test witnesses never pass the production environment gate",
+      "source": "P21 task §7 witness rules",
+      "input": {
+        "check": "production_gate_blocked"
+      },
+      "expected": {
+        "expected_code": "MGV-018"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-018",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "WIT-06",
+      "case_type": "commit-witness",
+      "experiment": "C",
+      "title": "the production durable witness constructor is unreachable",
+      "source": "P21 task §7 witness rules",
+      "input": {
+        "check": "production_constructor_absent"
+      },
+      "expected": {
+        "expected_code": "MGV-018"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-018",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "WIT-07",
+      "case_type": "commit-witness",
+      "experiment": "C",
+      "title": "a witness bound to action A cannot serve action B",
+      "source": "P21 task §7 witness rules",
+      "input": {
+        "check": "witness_wrong_action"
+      },
+      "expected": {
+        "expected_code": "MGV-007"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-007",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "WIT-08",
+      "case_type": "commit-witness",
+      "experiment": "C",
+      "title": "a trusted-head reference is not a commit witness",
+      "source": "P21 task §7 witness rules",
+      "input": {
+        "check": "head_cannot_replace_witness"
+      },
+      "expected": {
+        "expected_code": "PBV-019"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-019",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PER-01",
+      "case_type": "admission-permit",
+      "experiment": "D",
+      "title": "a sealed permit is issued only after the full gate chain",
+      "source": "P21 task §8/§9 permit rules",
+      "input": {
+        "check": "permit_through_gate"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PER-02",
+      "case_type": "admission-permit",
+      "experiment": "D",
+      "title": "a permit for action A cannot drive action B",
+      "source": "P21 task §8/§9 permit rules",
+      "input": {
+        "check": "permit_cross_action"
+      },
+      "expected": {
+        "expected_code": "MGV-004"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-004",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PER-03",
+      "case_type": "admission-permit",
+      "experiment": "D",
+      "title": "one permit cannot be consumed twice on the transition store",
+      "source": "P21 task §8/§9 permit rules",
+      "input": {
+        "check": "permit_double_consumption"
+      },
+      "expected": {
+        "expected_code": "MGV-005"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-005",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PER-04",
+      "case_type": "admission-permit",
+      "experiment": "D",
+      "title": "concurrent compares on one action id admit exactly one winner",
+      "source": "P21 task §8/§9 permit rules",
+      "input": {
+        "check": "cas_single_winner"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PER-05",
+      "case_type": "admission-permit",
+      "experiment": "D",
+      "title": "a stale expected version loses the CAS compare",
+      "source": "P21 task §8/§9 permit rules",
+      "input": {
+        "check": "cas_conflict_recorded"
+      },
+      "expected": {
+        "expected_code": "MGV-009"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-009",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PER-06",
+      "case_type": "admission-permit",
+      "experiment": "D",
+      "title": "authority revision moved after permit issuance",
+      "source": "P21 task §8/§9 permit rules",
+      "input": {
+        "check": "stale_revision_rejected"
+      },
+      "expected": {
+        "expected_code": "MGV-011"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-011",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PER-07",
+      "case_type": "admission-permit",
+      "experiment": "D",
+      "title": "an UNKNOWN track cannot be re-admitted",
+      "source": "P21 task §8/§9 permit rules",
+      "input": {
+        "check": "unknown_admission_blocked"
+      },
+      "expected": {
+        "expected_code": "MGV-012"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-012",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PER-08",
+      "case_type": "admission-permit",
+      "experiment": "D",
+      "title": "policy denial leaves the admission counter at zero",
+      "source": "P21 task §8/§9 permit rules",
+      "input": {
+        "check": "policy_deny_zero_count"
+      },
+      "expected": {
+        "expected_code": "MGV-002"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-002",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PER-09",
+      "case_type": "admission-permit",
+      "experiment": "D",
+      "title": "a permit never mints effect grant or journal authority",
+      "source": "P21 task §8/§9 permit rules",
+      "input": {
+        "check": "permit_not_a_grant"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "PER-10",
+      "case_type": "admission-permit",
+      "experiment": "D",
+      "title": "primary-evidence actions admit without a pre-action witness",
+      "source": "P21 task §8/§9 permit rules",
+      "input": {
+        "check": "primary_path_no_witness"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CRH-01",
+      "case_type": "crash-atomicity",
+      "experiment": "E",
+      "title": "C01 proof validated before consumption is safely retryable",
+      "source": "P21 task §10 fault points C01-C18",
+      "input": {
+        "check": "c01_known_not_started"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CRH-02",
+      "case_type": "crash-atomicity",
+      "experiment": "E",
+      "title": "C02 reserved consumption without admission needs reconciliation",
+      "source": "P21 task §10 fault points C01-C18",
+      "input": {
+        "check": "c02_admission_incomplete"
+      },
+      "expected": {
+        "expected_code": "MGV-009"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-009",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CRH-03",
+      "case_type": "crash-atomicity",
+      "experiment": "E",
+      "title": "C04 ACK loss after the transition is not a not-started state",
+      "source": "P21 task §10 fault points C01-C18",
+      "input": {
+        "check": "c04_ack_loss_committed"
+      },
+      "expected": {
+        "expected_code": "MGV-013"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-013",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CRH-04",
+      "case_type": "crash-atomicity",
+      "experiment": "E",
+      "title": "C06 staged append is not a commit and can be retried",
+      "source": "P21 task §10 fault points C01-C18",
+      "input": {
+        "check": "c06_staged_append_retryable"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CRH-05",
+      "case_type": "crash-atomicity",
+      "experiment": "E",
+      "title": "C09 unconfirmed external outcome stays UNKNOWN",
+      "source": "P21 task §10 fault points C01-C18",
+      "input": {
+        "check": "c09_outcome_unknown"
+      },
+      "expected": {
+        "expected_code": "MGV-012"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-012",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CRH-06",
+      "case_type": "crash-atomicity",
+      "experiment": "E",
+      "title": "C10 competing requests resolve through one CAS winner",
+      "source": "P21 task §10 fault points C01-C18",
+      "input": {
+        "check": "c10_concurrent_single_winner"
+      },
+      "expected": {
+        "expected_code": "MGV-009"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-009",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CRH-07",
+      "case_type": "crash-atomicity",
+      "experiment": "E",
+      "title": "C11 same action id with different intents is blocked",
+      "source": "P21 task §10 fault points C01-C18",
+      "input": {
+        "check": "c11_conflicting_intent"
+      },
+      "expected": {
+        "expected_code": "MGV-007"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-007",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CRH-08",
+      "case_type": "crash-atomicity",
+      "experiment": "E",
+      "title": "C14 recovery without consumption state fails closed",
+      "source": "P21 task §10 fault points C01-C18",
+      "input": {
+        "check": "c14_missing_consumption_state"
+      },
+      "expected": {
+        "expected_code": "MGV-014"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-014",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CRH-09",
+      "case_type": "crash-atomicity",
+      "experiment": "E",
+      "title": "C15 recovery without start state fails closed",
+      "source": "P21 task §10 fault points C01-C18",
+      "input": {
+        "check": "c15_missing_start_state"
+      },
+      "expected": {
+        "expected_code": "MGV-014"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-014",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CRH-10",
+      "case_type": "crash-atomicity",
+      "experiment": "E",
+      "title": "C16 a new delivery id never creates a second logical action",
+      "source": "P21 task §10 fault points C01-C18",
+      "input": {
+        "check": "c16_new_delivery_same_track"
+      },
+      "expected": {
+        "expected_code": "MGV-012"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-012",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CRH-11",
+      "case_type": "crash-atomicity",
+      "experiment": "E",
+      "title": "C17 post-commit rebinding is untrusted recovery state",
+      "source": "P21 task §10 fault points C01-C18",
+      "input": {
+        "check": "c17_post_commit_rebind"
+      },
+      "expected": {
+        "expected_code": "MGV-007"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-007",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "CRH-12",
+      "case_type": "crash-atomicity",
+      "experiment": "E",
+      "title": "in-process CAS cannot claim cross-process durable atomicity",
+      "source": "P21 task §10 fault points C01-C18",
+      "input": {
+        "check": "durable_atomicity_overclaim"
+      },
+      "expected": {
+        "expected_code": "MGV-019"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-019",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "OWN-01",
+      "case_type": "owner-takeover",
+      "experiment": "F",
+      "title": "C12 takeover mid-admission requires authority revalidation",
+      "source": "P21 task §10.3/§13 P9 integration",
+      "input": {
+        "check": "c12_takeover_revalidation"
+      },
+      "expected": {
+        "expected_code": "MGV-011"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-011",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "OWN-02",
+      "case_type": "owner-takeover",
+      "experiment": "F",
+      "title": "C13 a stale owner fence fails the CAS compare",
+      "source": "P21 task §10.3/§13 P9 integration",
+      "input": {
+        "check": "c13_stale_owner_rejected"
+      },
+      "expected": {
+        "expected_code": "MGV-011"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-011",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "OWN-03",
+      "case_type": "owner-takeover",
+      "experiment": "F",
+      "title": "C18 a new owner cannot present the old owner's witness",
+      "source": "P21 task §10.3/§13 P9 integration",
+      "input": {
+        "check": "c18_new_owner_old_witness"
+      },
+      "expected": {
+        "expected_code": "MGV-011"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-011",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "OWN-04",
+      "case_type": "owner-takeover",
+      "experiment": "F",
+      "title": "takeover never clears an OUTCOME_UNKNOWN track",
+      "source": "P21 task §10.3/§13 P9 integration",
+      "input": {
+        "check": "takeover_preserves_unknown"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "OWN-05",
+      "case_type": "owner-takeover",
+      "experiment": "F",
+      "title": "owner generation and execution epoch remain distinct types",
+      "source": "P21 task §10.3/§13 P9 integration",
+      "input": {
+        "check": "owner_epoch_distinct"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "OWN-06",
+      "case_type": "owner-takeover",
+      "experiment": "F",
+      "title": "the new owner cannot reuse the old owner's action permit",
+      "source": "P21 task §10.3/§13 P9 integration",
+      "input": {
+        "check": "new_owner_no_inherited_permit"
+      },
+      "expected": {
+        "expected_code": "MGV-004"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-004",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LEG-01",
+      "case_type": "legacy-authority",
+      "experiment": "G",
+      "title": "the authorized: string alone is format auxiliary, not authority",
+      "source": "P21 task §12 authority closure",
+      "input": {
+        "check": "correction_string_not_authority"
+      },
+      "expected": {
+        "expected_code": "MGV-015"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-015",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LEG-02",
+      "case_type": "legacy-authority",
+      "experiment": "G",
+      "title": "append_correction_authorized binds stream, seq and evidence",
+      "source": "P21 task §12 authority closure",
+      "input": {
+        "check": "correction_requires_structural"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LEG-03",
+      "case_type": "legacy-authority",
+      "experiment": "G",
+      "title": "verify_cause with a generic verdict is closed in favor of binding",
+      "source": "P21 task §12 authority closure",
+      "input": {
+        "check": "incident_generic_verdict_closed"
+      },
+      "expected": {
+        "expected_code": "MGV-016"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LEG-04",
+      "case_type": "legacy-authority",
+      "experiment": "G",
+      "title": "cause verification matches incident and evidence identities",
+      "source": "P21 task §12 authority closure",
+      "input": {
+        "check": "incident_identity_binding"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LEG-05",
+      "case_type": "legacy-authority",
+      "experiment": "G",
+      "title": "a place proof cannot release the hold",
+      "source": "P21 task §12 authority closure",
+      "input": {
+        "check": "hold_place_not_release"
+      },
+      "expected": {
+        "expected_code": "PBV-016"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LEG-06",
+      "case_type": "legacy-authority",
+      "experiment": "G",
+      "title": "a proof for hold A cannot authorize hold B",
+      "source": "P21 task §12 authority closure",
+      "input": {
+        "check": "hold_a_not_hold_b"
+      },
+      "expected": {
+        "expected_code": "PBV-016"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "PBV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LEG-07",
+      "case_type": "legacy-authority",
+      "experiment": "G",
+      "title": "repair still rejects self-consistent-only verdicts",
+      "source": "P21 task §12 authority closure",
+      "input": {
+        "check": "repair_needs_resolved_evidence"
+      },
+      "expected": {
+        "expected_code": "AHV-016"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "AHV-016",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "LEG-08",
+      "case_type": "legacy-authority",
+      "experiment": "G",
+      "title": "the audit plane cannot issue EffectGrant",
+      "source": "P21 task §12 authority closure",
+      "input": {
+        "check": "audit_never_grants_effect"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-01",
+      "case_type": "governance",
+      "experiment": "H",
+      "title": "22 events / 11 commands / 13 opcodes / 5 decisions stay frozen",
+      "source": "P21 task §22 maturity discipline",
+      "input": {
+        "check": "frozen_vocabulary"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-02",
+      "case_type": "governance",
+      "experiment": "H",
+      "title": "no fifteenth HashV1 domain is registered",
+      "source": "P21 task §22 maturity discipline",
+      "input": {
+        "check": "fourteen_domains_unchanged"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-03",
+      "case_type": "governance",
+      "experiment": "H",
+      "title": "the alignment patch stays review-only",
+      "source": "P21 task §22 maturity discipline",
+      "input": {
+        "check": "p17_patch_blocked"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-04",
+      "case_type": "governance",
+      "experiment": "H",
+      "title": "test commit evidence cannot pass a production gate",
+      "source": "P21 task §22 maturity discipline",
+      "input": {
+        "check": "test_commit_as_production"
+      },
+      "expected": {
+        "expected_code": "MGV-018"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-018",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-05",
+      "case_type": "governance",
+      "experiment": "H",
+      "title": "single-process atomicity cannot be reported as durable",
+      "source": "P21 task §22 maturity discipline",
+      "input": {
+        "check": "model_atomicity_as_durable"
+      },
+      "expected": {
+        "expected_code": "MGV-019"
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "MGV-019",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-06",
+      "case_type": "governance",
+      "experiment": "H",
+      "title": "no external exactly-once claim is reachable",
+      "source": "P21 task §22 maturity discipline",
+      "input": {
+        "check": "external_exactly_once_unverified"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-07",
+      "case_type": "governance",
+      "experiment": "H",
+      "title": "maturity stays at RELEASE_BLOCKED with zero registrations",
+      "source": "P21 task §22 maturity discipline",
+      "input": {
+        "check": "release_gate_closed"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    },
+    {
+      "case_id": "GOV-08",
+      "case_type": "governance",
+      "experiment": "H",
+      "title": "P12-P20 oracle corpora keep their case counts",
+      "source": "P21 task §22 maturity discipline",
+      "input": {
+        "check": "historical_oracles_unchanged"
+      },
+      "expected": {
+        "expected_code": ""
+      },
+      "generator_implementation": "tools/mandatory-security-gate-oracle.py",
+      "generator_version": "python3-stdlib/1",
+      "independence_basis": "verdicts derived from the three P21 invariants (mandatory admission, pre-commit binding, crash-safe transition) and the MGV vocabulary; never copied from Rust output or digests",
+      "reviewer_or_review_status": "INDEPENDENT_DRAFT_REVIEW",
+      "freeze_eligibility": "BLOCKED",
+      "expected_error": "",
+      "actual": "PENDING_RUST_RUNNER",
+      "verdict": "DRAFT_EXPECTED"
+    }
+  ]
+}

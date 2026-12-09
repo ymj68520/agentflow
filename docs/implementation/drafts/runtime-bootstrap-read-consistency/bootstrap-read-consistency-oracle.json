@@ -1,0 +1,1666 @@
+[
+  {
+    "case_id": "A01",
+    "group": "A",
+    "check": "guardless bootstrap is rejected",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bo16_unprotected_entry_is_constant_rejection",
+    "passed": true
+  },
+  {
+    "case_id": "A02",
+    "group": "A",
+    "check": "V1 happy path returns an owned observation",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bo01_v1_bootstrap_observation",
+    "passed": true
+  },
+  {
+    "case_id": "A03",
+    "group": "A",
+    "check": "empty store needs no lock",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bo03_empty_store_outcome_without_lock",
+    "passed": true
+  },
+  {
+    "case_id": "A04",
+    "group": "A",
+    "check": "prepared-only store classified",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bo04_prepared_only_outcome",
+    "passed": true
+  },
+  {
+    "case_id": "A05",
+    "group": "A",
+    "check": "missing pointer is not an empty store",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bo05_missing_pointer_is_not_empty_store",
+    "passed": true
+  },
+  {
+    "case_id": "A06",
+    "group": "A",
+    "check": "released session is inert",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bo14_released_session_is_inert",
+    "passed": true
+  },
+  {
+    "case_id": "A07",
+    "group": "A",
+    "check": "bootstrap creates no business fact",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rg11_bootstrap_creates_no_fact",
+    "passed": true
+  },
+  {
+    "case_id": "A08",
+    "group": "A",
+    "check": "gap01 pointer/generation race closed",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:gap01_pointer_generation_open_race",
+    "passed": true
+  },
+  {
+    "case_id": "A09",
+    "group": "A",
+    "check": "gap02 partial read fully covered",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:gap02_partial_bootstrap_read_is_fully_covered",
+    "passed": true
+  },
+  {
+    "case_id": "A10",
+    "group": "A",
+    "check": "BOV registry contiguous and unique",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bov::tests::bov_codes_are_contiguous_and_unique",
+    "passed": true
+  },
+  {
+    "case_id": "A11",
+    "group": "A",
+    "check": "BOV prefix audit documented",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bov::tests::bov_family_stays_distinct_from_rqv_and_other_families",
+    "passed": true
+  },
+  {
+    "case_id": "A12",
+    "group": "A",
+    "check": "forbidden bootstrap claims are tokens only",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bov::tests::forbidden_bootstrap_claims_remain_unreachable_tokens",
+    "passed": true
+  },
+  {
+    "case_id": "A13",
+    "group": "A",
+    "check": "admission classifies empty/prepared/ready",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:durable::bootstrap::tests::empty_and_prepared_store_admission_needs_no_lock",
+    "passed": true
+  },
+  {
+    "case_id": "A14",
+    "group": "A",
+    "check": "missing lock admission fails closed",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:durable::bootstrap::tests::committed_head_without_lock_is_lock_object_missing",
+    "passed": true
+  },
+  {
+    "case_id": "A15",
+    "group": "A",
+    "check": "read-only shared lock unit observed",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:durable::bootstrap::tests::readonly_open_takes_shared_lock_on_existing_object",
+    "passed": true
+  },
+  {
+    "case_id": "A16",
+    "group": "A",
+    "check": "lock domain split rejected",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:durable::bootstrap::tests::lock_domain_split_is_rejected",
+    "passed": true
+  },
+  {
+    "case_id": "A17",
+    "group": "A",
+    "check": "gate guardless bootstrap executed",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:Q-01-unprotected-bootstrap-rejected",
+    "passed": true
+  },
+  {
+    "case_id": "A18",
+    "group": "A",
+    "check": "gate V1 observation executed",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:Q-10-v1-observation",
+    "passed": true
+  },
+  {
+    "case_id": "A19",
+    "group": "A",
+    "check": "child bootstrap is protected",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:a19-child-bootstrap",
+    "passed": true
+  },
+  {
+    "case_id": "A20",
+    "group": "A",
+    "check": "child legacy open reports lock=none",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:a20-legacy-open",
+    "passed": true
+  },
+  {
+    "case_id": "B01",
+    "group": "B",
+    "check": "missing lock fails closed",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ro04_missing_lock_object_rejected",
+    "passed": true
+  },
+  {
+    "case_id": "B02",
+    "group": "B",
+    "check": "replaced lock object detected",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ro05_replaced_lock_object_rejected",
+    "passed": true
+  },
+  {
+    "case_id": "B03",
+    "group": "B",
+    "check": "foreign owner rejected",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ro06_foreign_owner_rejected",
+    "passed": true
+  },
+  {
+    "case_id": "B04",
+    "group": "B",
+    "check": "reader cannot create the lock",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ro11_reader_cannot_create_lock_object",
+    "passed": true
+  },
+  {
+    "case_id": "B05",
+    "group": "B",
+    "check": "gap03 missing lock never self-created",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:gap03_missing_lock_object_fails_closed",
+    "passed": true
+  },
+  {
+    "case_id": "B06",
+    "group": "B",
+    "check": "gap04 replacement detected",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:gap04_lock_path_replacement_detected",
+    "passed": true
+  },
+  {
+    "case_id": "B07",
+    "group": "B",
+    "check": "matrix fault rows map 1:1 to BOV",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:p39_matrix::tests::fault_rows_are_56_unique_and_map_one_to_one_to_bov",
+    "passed": true
+  },
+  {
+    "case_id": "B08",
+    "group": "B",
+    "check": "matrix threat rows complete",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:p39_matrix::tests::threat_rows_are_32_fully_attributed",
+    "passed": true
+  },
+  {
+    "case_id": "B09",
+    "group": "B",
+    "check": "matrix dimensions match family",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:p39_matrix::tests::matrix_dimensions_match_bov_family",
+    "passed": true
+  },
+  {
+    "case_id": "B10",
+    "group": "B",
+    "check": "BOV-023 index integrity path",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:durable::bootstrap::tests::index_integrity_failure_after_valid_decode_maps_to_bov023",
+    "passed": true
+  },
+  {
+    "case_id": "B11",
+    "group": "B",
+    "check": "rejection markers stable",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:durable::bootstrap::tests::rejection_marker_codes_stay_stable",
+    "passed": true
+  },
+  {
+    "case_id": "B12",
+    "group": "B",
+    "check": "gap07 no upgrade path",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:gap07_no_shared_to_exclusive_upgrade_path",
+    "passed": true
+  },
+  {
+    "case_id": "B13",
+    "group": "B",
+    "check": "writer excludes child bootstrap",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:b13-writer-exclusion",
+    "passed": true
+  },
+  {
+    "case_id": "B14",
+    "group": "B",
+    "check": "two bootstrap readers coexist",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:b14-reader-coexist",
+    "passed": true
+  },
+  {
+    "case_id": "B15",
+    "group": "B",
+    "check": "p38 reader and p39 reader coexist",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:b15-p38-coexist",
+    "passed": true
+  },
+  {
+    "case_id": "B16",
+    "group": "B",
+    "check": "access classifier ready when quiescent",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:b16-access-ready",
+    "passed": true
+  },
+  {
+    "case_id": "B17",
+    "group": "B",
+    "check": "access classifier reader coexist",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:b17-access-coexist",
+    "passed": true
+  },
+  {
+    "case_id": "B18",
+    "group": "B",
+    "check": "access classifier writer active",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:b18-access-writer",
+    "passed": true
+  },
+  {
+    "case_id": "B19",
+    "group": "B",
+    "check": "missing lock child rejected",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:b19-missing-lock",
+    "passed": true
+  },
+  {
+    "case_id": "B20",
+    "group": "B",
+    "check": "symlink lock rejected",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:b20-symlink-lock",
+    "passed": true
+  },
+  {
+    "case_id": "B21",
+    "group": "B",
+    "check": "gate unified identity executed",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:Q-04-unified-lock-identity",
+    "passed": true
+  },
+  {
+    "case_id": "B22",
+    "group": "B",
+    "check": "gate domain split executed",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:Q-05-lock-domain-split-rejected",
+    "passed": true
+  },
+  {
+    "case_id": "C01",
+    "group": "C",
+    "check": "lock before pointer ordering",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bo02_lock_before_pointer_ordering",
+    "passed": true
+  },
+  {
+    "case_id": "C02",
+    "group": "C",
+    "check": "foreign pointer rejected",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bo06_foreign_store_pointer_rejected",
+    "passed": true
+  },
+  {
+    "case_id": "C03",
+    "group": "C",
+    "check": "corrupt pointer rejected",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bo07_corrupt_pointer_rejected",
+    "passed": true
+  },
+  {
+    "case_id": "C04",
+    "group": "C",
+    "check": "missing head snapshot rejected",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bo08_missing_head_snapshot_rejected",
+    "passed": true
+  },
+  {
+    "case_id": "C05",
+    "group": "C",
+    "check": "damaged snapshot rejected",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bo09_corrupt_snapshot_rejected",
+    "passed": true
+  },
+  {
+    "case_id": "C06",
+    "group": "C",
+    "check": "pointer regression detected",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bo10_pointer_regression_under_lock_detected",
+    "passed": true
+  },
+  {
+    "case_id": "C07",
+    "group": "C",
+    "check": "receipt identities distinct",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bo15_receipt_identities",
+    "passed": true
+  },
+  {
+    "case_id": "C08",
+    "group": "C",
+    "check": "damaged head fails after bootstrap",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rg07_damaged_head_fails_closed",
+    "passed": true
+  },
+  {
+    "case_id": "C09",
+    "group": "C",
+    "check": "rollback continuity preserved",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rg10_rollback_continuity_preserved",
+    "passed": true
+  },
+  {
+    "case_id": "C10",
+    "group": "C",
+    "check": "gap05 stale handle CAS",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:gap05_stale_bootstrap_handle_cannot_overwrite_new_head",
+    "passed": true
+  },
+  {
+    "case_id": "C11",
+    "group": "C",
+    "check": "BR05 paused bootstrap keeps writer out",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:br05_paused_bootstrap_keeps_writer_out",
+    "passed": true
+  },
+  {
+    "case_id": "C12",
+    "group": "C",
+    "check": "BR14 identity change during bootstrap",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:br14_lock_identity_change_during_bootstrap",
+    "passed": true
+  },
+  {
+    "case_id": "C13",
+    "group": "C",
+    "check": "BR15 snapshot corruption during bootstrap",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:br15_snapshot_corruption_during_bootstrap",
+    "passed": true
+  },
+  {
+    "case_id": "C14",
+    "group": "C",
+    "check": "BR12 idempotent replay",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:br12_same_tx_same_material_idempotent",
+    "passed": true
+  },
+  {
+    "case_id": "C15",
+    "group": "C",
+    "check": "BR13 different material conflict",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:br13_same_tx_different_material_conflict",
+    "passed": true
+  },
+  {
+    "case_id": "C16",
+    "group": "C",
+    "check": "RG01 idempotent replay after bootstrap",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rg01_idempotent_replay_after_bootstrap",
+    "passed": true
+  },
+  {
+    "case_id": "C17",
+    "group": "C",
+    "check": "RG02 conflict preserved",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rg02_different_material_conflict_preserved",
+    "passed": true
+  },
+  {
+    "case_id": "C18",
+    "group": "C",
+    "check": "RG04 receipt identity stable",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rg04_receipt_identity_stable",
+    "passed": true
+  },
+  {
+    "case_id": "C19",
+    "group": "C",
+    "check": "child V1 observation reports gen",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:c19-child-v1",
+    "passed": true
+  },
+  {
+    "case_id": "C20",
+    "group": "C",
+    "check": "child corrupt snapshot fails",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:c20-child-corrupt",
+    "passed": true
+  },
+  {
+    "case_id": "C21",
+    "group": "C",
+    "check": "child foreign pointer fails",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:c21-foreign-pointer",
+    "passed": true
+  },
+  {
+    "case_id": "C22",
+    "group": "C",
+    "check": "child stale-hold CAS rejection",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:c22-stale-cas",
+    "passed": true
+  },
+  {
+    "case_id": "C23",
+    "group": "C",
+    "check": "gate pointer validation executed",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:Q-13-pointer-validation",
+    "passed": true
+  },
+  {
+    "case_id": "C24",
+    "group": "C",
+    "check": "gate damaged frame executed",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:Q-14-damaged-snapshot-fail-closed",
+    "passed": true
+  },
+  {
+    "case_id": "D01",
+    "group": "D",
+    "check": "BR01 writer vs bootstrap",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:br01_bootstrap_vs_writer_current_head",
+    "passed": true
+  },
+  {
+    "case_id": "D02",
+    "group": "D",
+    "check": "BR02 GC vs bootstrap",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:br02_bootstrap_vs_gc_old_generation",
+    "passed": true
+  },
+  {
+    "case_id": "D03",
+    "group": "D",
+    "check": "BR03 writer refused while held",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:br03_writer_refused_while_bootstrap_held",
+    "passed": true
+  },
+  {
+    "case_id": "D04",
+    "group": "D",
+    "check": "BR04 writer advances after exit",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:br04_writer_advances_after_bootstrap",
+    "passed": true
+  },
+  {
+    "case_id": "D05",
+    "group": "D",
+    "check": "BR09 maintenance exclusion",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:br09_bootstrap_excludes_maintenance",
+    "passed": true
+  },
+  {
+    "case_id": "D06",
+    "group": "D",
+    "check": "LV07 no forced GC under reader",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:lv07_no_forced_gc_under_reader_pressure",
+    "passed": true
+  },
+  {
+    "case_id": "D07",
+    "group": "D",
+    "check": "process writer exclusion",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d07-process-writer-exclusion",
+    "passed": true
+  },
+  {
+    "case_id": "D08",
+    "group": "D",
+    "check": "process GC blocked by bootstrap",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d08-gc-blocked",
+    "passed": true
+  },
+  {
+    "case_id": "D09",
+    "group": "D",
+    "check": "process writer admitted after reader",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d09-writer-after-reader",
+    "passed": true
+  },
+  {
+    "case_id": "D10",
+    "group": "D",
+    "check": "two process readers",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d10-two-process-readers",
+    "passed": true
+  },
+  {
+    "case_id": "D11",
+    "group": "D",
+    "check": "process head observation",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d11-process-head",
+    "passed": true
+  },
+  {
+    "case_id": "D12",
+    "group": "D",
+    "check": "process bootstrap after GC",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d12-bootstrap-after-gc",
+    "passed": true
+  },
+  {
+    "case_id": "D13",
+    "group": "D",
+    "check": "process gc contention code",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d13-gc-contention",
+    "passed": true
+  },
+  {
+    "case_id": "D14",
+    "group": "D",
+    "check": "process legacy counterexample",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d14-legacy-counterexample",
+    "passed": true
+  },
+  {
+    "case_id": "D15",
+    "group": "D",
+    "check": "process stale hold ready barrier",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d15-stale-ready",
+    "passed": true
+  },
+  {
+    "case_id": "D16",
+    "group": "D",
+    "check": "process stale commit blocked",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d16-stale-commit",
+    "passed": true
+  },
+  {
+    "case_id": "D17",
+    "group": "D",
+    "check": "process new head intact after stale",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d17-head-intact",
+    "passed": true
+  },
+  {
+    "case_id": "D18",
+    "group": "D",
+    "check": "process BR16 child recovery path",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d18-fresh-recovery",
+    "passed": true
+  },
+  {
+    "case_id": "D19",
+    "group": "D",
+    "check": "process holder blocks exclusive probe",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d19-holder-exclusive",
+    "passed": true
+  },
+  {
+    "case_id": "D20",
+    "group": "D",
+    "check": "process GC leaves generations when blocked",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d20-gc-no-removal",
+    "passed": true
+  },
+  {
+    "case_id": "D21",
+    "group": "D",
+    "check": "process write holder excludes bootstrap",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d21-writer-holder",
+    "passed": true
+  },
+  {
+    "case_id": "D22",
+    "group": "D",
+    "check": "process coexist classification",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:d22-coexist",
+    "passed": true
+  },
+  {
+    "case_id": "D23",
+    "group": "D",
+    "check": "gate GC race executed",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:Q-19-gc-race-never-succeeds",
+    "passed": true
+  },
+  {
+    "case_id": "D24",
+    "group": "D",
+    "check": "gate process exclusion executed",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:Q-18-process-writer-exclusion",
+    "passed": true
+  },
+  {
+    "case_id": "E01",
+    "group": "E",
+    "check": "RO01 read-only shared lock",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ro01_readonly_shared_lock_admitted",
+    "passed": true
+  },
+  {
+    "case_id": "E02",
+    "group": "E",
+    "check": "RO02 no write bit still admits",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ro02_no_lock_write_permission_still_admits_reader",
+    "passed": true
+  },
+  {
+    "case_id": "E03",
+    "group": "E",
+    "check": "RO03 store read denial",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ro03_missing_store_read_permission_rejected",
+    "passed": true
+  },
+  {
+    "case_id": "E04",
+    "group": "E",
+    "check": "RO06 foreign owner",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ro06_foreign_owner_rejected",
+    "passed": true
+  },
+  {
+    "case_id": "E05",
+    "group": "E",
+    "check": "RO07 no commit authority",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ro07_bootstrap_handle_cannot_commit_without_live_writer_guard",
+    "passed": true
+  },
+  {
+    "case_id": "E06",
+    "group": "E",
+    "check": "RO08 no maintenance authority",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ro08_bootstrap_handle_cannot_run_maintenance",
+    "passed": true
+  },
+  {
+    "case_id": "E07",
+    "group": "E",
+    "check": "RO09 writer excludes child",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ro09_writer_excludes_bootstrap_child",
+    "passed": true
+  },
+  {
+    "case_id": "E08",
+    "group": "E",
+    "check": "RO10 writer after reader exit",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ro10_writer_admitted_after_reader_exit",
+    "passed": true
+  },
+  {
+    "case_id": "E09",
+    "group": "E",
+    "check": "RO12 no unlocked fallback",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ro12_permission_denial_never_falls_back",
+    "passed": true
+  },
+  {
+    "case_id": "E10",
+    "group": "E",
+    "check": "LV01 non-blocking writer contention",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:lv01_writer_blocks_bootstrap_without_waiting",
+    "passed": true
+  },
+  {
+    "case_id": "E11",
+    "group": "E",
+    "check": "LV05 no upgrade deadlock",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:lv05_no_upgrade_deadlock_path",
+    "passed": true
+  },
+  {
+    "case_id": "E12",
+    "group": "E",
+    "check": "LV08 liveness limit explicit",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:lv08_liveness_limit_is_explicit_token",
+    "passed": true
+  },
+  {
+    "case_id": "E13",
+    "group": "E",
+    "check": "gap06 permission matrix",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:gap06_readonly_permission_matrix_has_no_fallback",
+    "passed": true
+  },
+  {
+    "case_id": "E14",
+    "group": "E",
+    "check": "RG09 capacity contract",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rg09_capacity_contract_unchanged",
+    "passed": true
+  },
+  {
+    "case_id": "E15",
+    "group": "E",
+    "check": "RG08 quiescence remains",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rg08_reader_quiescence_contract_remains",
+    "passed": true
+  },
+  {
+    "case_id": "E16",
+    "group": "E",
+    "check": "LV02 maintenance contention",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:lv02_maintenance_blocks_bootstrap",
+    "passed": true
+  },
+  {
+    "case_id": "E17",
+    "group": "E",
+    "check": "child read-only mode",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:e17-readonly-mode",
+    "passed": true
+  },
+  {
+    "case_id": "E18",
+    "group": "E",
+    "check": "child cooperative mode",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:e18-cooperative-mode",
+    "passed": true
+  },
+  {
+    "case_id": "E19",
+    "group": "E",
+    "check": "child chmod 400 admits",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:e19-chmod400",
+    "passed": true
+  },
+  {
+    "case_id": "E20",
+    "group": "E",
+    "check": "child chmod 000 denies",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:e20-chmod000",
+    "passed": true
+  },
+  {
+    "case_id": "E21",
+    "group": "E",
+    "check": "child permission no fallback",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:e21-no-fallback",
+    "passed": true
+  },
+  {
+    "case_id": "E22",
+    "group": "E",
+    "check": "child missing lock no create",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:e22-no-create",
+    "passed": true
+  },
+  {
+    "case_id": "E23",
+    "group": "E",
+    "check": "gate read-only admission executed",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:Q-08-readonly-existing-admission",
+    "passed": true
+  },
+  {
+    "case_id": "E24",
+    "group": "E",
+    "check": "gate permission denial executed",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:Q-09-permission-denial-no-fallback",
+    "passed": true
+  },
+  {
+    "case_id": "F01",
+    "group": "F",
+    "check": "BO11 V0 legacy observation",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bo11_v0_head_legacy_observation",
+    "passed": true
+  },
+  {
+    "case_id": "F02",
+    "group": "F",
+    "check": "BO12 explicit version mismatch",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bo12_explicit_version_mismatch",
+    "passed": true
+  },
+  {
+    "case_id": "F03",
+    "group": "F",
+    "check": "BO13 no implicit migration",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bo13_no_implicit_v0_to_v1_migration",
+    "passed": true
+  },
+  {
+    "case_id": "F04",
+    "group": "F",
+    "check": "RG03 index survives GC",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rg03_index_history_survives_gc",
+    "passed": true
+  },
+  {
+    "case_id": "F05",
+    "group": "F",
+    "check": "RG05 ACK unknown retained",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rg05_ack_unknown_never_inferred",
+    "passed": true
+  },
+  {
+    "case_id": "F06",
+    "group": "F",
+    "check": "RG06 V0/V1 distinct",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rg06_v0_and_v1_classification_distinct",
+    "passed": true
+  },
+  {
+    "case_id": "F07",
+    "group": "F",
+    "check": "RG10 rollback continuity",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rg10_rollback_continuity_preserved",
+    "passed": true
+  },
+  {
+    "case_id": "F08",
+    "group": "F",
+    "check": "RG12 forbidden mappings",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rg12_forbidden_failure_mappings_have_no_success_producer",
+    "passed": true
+  },
+  {
+    "case_id": "F09",
+    "group": "F",
+    "check": "BR07 two readers coexist",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:br07_two_bootstrap_readers_coexist",
+    "passed": true
+  },
+  {
+    "case_id": "F10",
+    "group": "F",
+    "check": "BR08 mixed p38/p39 session",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:br08_bootstrap_and_p38_session_coexist",
+    "passed": true
+  },
+  {
+    "case_id": "F11",
+    "group": "F",
+    "check": "BR10 stale after advance",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:br10_handle_stale_after_remote_advance",
+    "passed": true
+  },
+  {
+    "case_id": "F12",
+    "group": "F",
+    "check": "BR11 head intact",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:br11_stale_commit_leaves_new_head_intact",
+    "passed": true
+  },
+  {
+    "case_id": "F13",
+    "group": "F",
+    "check": "LV03 admitted after release",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:lv03_bootstrap_admitted_after_release",
+    "passed": true
+  },
+  {
+    "case_id": "F14",
+    "group": "F",
+    "check": "LV04 writer cannot enter mid-read",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:lv04_writer_cannot_enter_during_bootstrap",
+    "passed": true
+  },
+  {
+    "case_id": "F15",
+    "group": "F",
+    "check": "LV06 bounded retries",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:lv06_retry_attempts_are_bounded",
+    "passed": true
+  },
+  {
+    "case_id": "F16",
+    "group": "F",
+    "check": "BO15 receipt phases",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bo15_receipt_identities",
+    "passed": true
+  },
+  {
+    "case_id": "F17",
+    "group": "F",
+    "check": "child V0 legacy classification",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:f17-v0-legacy",
+    "passed": true
+  },
+  {
+    "case_id": "F18",
+    "group": "F",
+    "check": "child ACK-style unknown query",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:f18-unknown-query",
+    "passed": true
+  },
+  {
+    "case_id": "F19",
+    "group": "F",
+    "check": "gate stale CAS executed",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:Q-15-stale-handle-cas-rejected",
+    "passed": true
+  },
+  {
+    "case_id": "F20",
+    "group": "F",
+    "check": "gate ACK unknown executed",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:Q-22-ack-unknown-stays-unknown",
+    "passed": true
+  },
+  {
+    "case_id": "G01",
+    "group": "G",
+    "check": "LV01 immediate contention",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:lv01_writer_blocks_bootstrap_without_waiting",
+    "passed": true
+  },
+  {
+    "case_id": "G02",
+    "group": "G",
+    "check": "LV02 maintenance blocks",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:lv02_maintenance_blocks_bootstrap",
+    "passed": true
+  },
+  {
+    "case_id": "G03",
+    "group": "G",
+    "check": "LV03 post-release admission",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:lv03_bootstrap_admitted_after_release",
+    "passed": true
+  },
+  {
+    "case_id": "G04",
+    "group": "G",
+    "check": "LV04 in-flight exclusion",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:lv04_writer_cannot_enter_during_bootstrap",
+    "passed": true
+  },
+  {
+    "case_id": "G05",
+    "group": "G",
+    "check": "LV05 no upgrade path",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:lv05_no_upgrade_deadlock_path",
+    "passed": true
+  },
+  {
+    "case_id": "G06",
+    "group": "G",
+    "check": "LV06 retry bound",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:lv06_retry_attempts_are_bounded",
+    "passed": true
+  },
+  {
+    "case_id": "G07",
+    "group": "G",
+    "check": "LV07 no forced GC",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:lv07_no_forced_gc_under_reader_pressure",
+    "passed": true
+  },
+  {
+    "case_id": "G08",
+    "group": "G",
+    "check": "LV08 honest liveness token",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:lv08_liveness_limit_is_explicit_token",
+    "passed": true
+  },
+  {
+    "case_id": "G09",
+    "group": "G",
+    "check": "BR01 non-blocking BOV-014",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:br01_bootstrap_vs_writer_current_head",
+    "passed": true
+  },
+  {
+    "case_id": "G10",
+    "group": "G",
+    "check": "RO09 process contention",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:ro09_writer_excludes_bootstrap_child",
+    "passed": true
+  },
+  {
+    "case_id": "G11",
+    "group": "G",
+    "check": "gap01 no unlocked fallback",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:gap01_pointer_generation_open_race",
+    "passed": true
+  },
+  {
+    "case_id": "G12",
+    "group": "G",
+    "check": "RG12 fallback constants",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rg12_forbidden_failure_mappings_have_no_success_producer",
+    "passed": true
+  },
+  {
+    "case_id": "G13",
+    "group": "G",
+    "check": "BOV-047 retry marker",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:durable::bootstrap::tests::rejection_marker_codes_stay_stable",
+    "passed": true
+  },
+  {
+    "case_id": "G14",
+    "group": "G",
+    "check": "BOV-052 liveness marker",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:lv08_liveness_limit_is_explicit_token",
+    "passed": true
+  },
+  {
+    "case_id": "G15",
+    "group": "G",
+    "check": "process bounded access repeated",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:g15-bounded-repeats",
+    "passed": true
+  },
+  {
+    "case_id": "G16",
+    "group": "G",
+    "check": "process no-wait contention",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:g16-nowait",
+    "passed": true
+  },
+  {
+    "case_id": "G17",
+    "group": "G",
+    "check": "process reader coexist classifier",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:g17-coexist-classifier",
+    "passed": true
+  },
+  {
+    "case_id": "G18",
+    "group": "G",
+    "check": "process writer classifier",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:g18-writer-classifier",
+    "passed": true
+  },
+  {
+    "case_id": "G19",
+    "group": "G",
+    "check": "gate bounded classification executed",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:Q-20-bounded-nonblocking-classification",
+    "passed": true
+  },
+  {
+    "case_id": "G20",
+    "group": "G",
+    "check": "gate no-upgrade executed",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "gate:Q-23-no-upgrade-deadlock-path",
+    "passed": true
+  },
+  {
+    "case_id": "H01",
+    "group": "H",
+    "check": "V0 legacy no handle",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bo11_v0_head_legacy_observation",
+    "passed": true
+  },
+  {
+    "case_id": "H02",
+    "group": "H",
+    "check": "V1 handle present",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bo01_v1_bootstrap_observation",
+    "passed": true
+  },
+  {
+    "case_id": "H03",
+    "group": "H",
+    "check": "explicit V1 on V0 rejected",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bo12_explicit_version_mismatch",
+    "passed": true
+  },
+  {
+    "case_id": "H04",
+    "group": "H",
+    "check": "explicit V0 on V1 rejected",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bo12_explicit_version_mismatch",
+    "passed": true
+  },
+  {
+    "case_id": "H05",
+    "group": "H",
+    "check": "no V0 to V1 migration",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bo13_no_implicit_v0_to_v1_migration",
+    "passed": true
+  },
+  {
+    "case_id": "H06",
+    "group": "H",
+    "check": "RG01 replay idempotent",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rg01_idempotent_replay_after_bootstrap",
+    "passed": true
+  },
+  {
+    "case_id": "H07",
+    "group": "H",
+    "check": "RG02 conflict code",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rg02_different_material_conflict_preserved",
+    "passed": true
+  },
+  {
+    "case_id": "H08",
+    "group": "H",
+    "check": "RG03 history after GC",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rg03_index_history_survives_gc",
+    "passed": true
+  },
+  {
+    "case_id": "H09",
+    "group": "H",
+    "check": "RG04 receipt stable",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rg04_receipt_identity_stable",
+    "passed": true
+  },
+  {
+    "case_id": "H10",
+    "group": "H",
+    "check": "RG06 distinct classification",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rg06_v0_and_v1_classification_distinct",
+    "passed": true
+  },
+  {
+    "case_id": "H11",
+    "group": "H",
+    "check": "RG07 damaged V1 head",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rg07_damaged_head_fails_closed",
+    "passed": true
+  },
+  {
+    "case_id": "H12",
+    "group": "H",
+    "check": "RG08 P38 quiescence contract",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rg08_reader_quiescence_contract_remains",
+    "passed": true
+  },
+  {
+    "case_id": "H13",
+    "group": "H",
+    "check": "RG09 HRV capacity code",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rg09_capacity_contract_unchanged",
+    "passed": true
+  },
+  {
+    "case_id": "H14",
+    "group": "H",
+    "check": "RG11 no fact minted",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rg11_bootstrap_creates_no_fact",
+    "passed": true
+  },
+  {
+    "case_id": "H15",
+    "group": "H",
+    "check": "BR12 replay no new generation",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:br12_same_tx_same_material_idempotent",
+    "passed": true
+  },
+  {
+    "case_id": "H16",
+    "group": "H",
+    "check": "BR13 DTI conflict",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:br13_same_tx_different_material_conflict",
+    "passed": true
+  },
+  {
+    "case_id": "H17",
+    "group": "H",
+    "check": "gap05 DTI-017 CAS",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:gap05_stale_bootstrap_handle_cannot_overwrite_new_head",
+    "passed": true
+  },
+  {
+    "case_id": "H18",
+    "group": "H",
+    "check": "BO14 inert session",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bo14_released_session_is_inert",
+    "passed": true
+  },
+  {
+    "case_id": "H19",
+    "group": "H",
+    "check": "BO16 BOV-002 constant",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bo16_unprotected_entry_is_constant_rejection",
+    "passed": true
+  },
+  {
+    "case_id": "H20",
+    "group": "H",
+    "check": "RG12 five forbidden mappings",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rg12_forbidden_failure_mappings_have_no_success_producer",
+    "passed": true
+  },
+  {
+    "case_id": "I01",
+    "group": "I",
+    "check": "BOV registry 56",
+    "verification_type": "STRUCTURAL",
+    "evidence_ref": "src:bov-registry",
+    "passed": true
+  },
+  {
+    "case_id": "I02",
+    "group": "I",
+    "check": "BOV prefix free audit",
+    "verification_type": "STRUCTURAL",
+    "evidence_ref": "src:bov-prefix-audit",
+    "passed": true
+  },
+  {
+    "case_id": "J17",
+    "group": "J",
+    "check": "release readiness source pin",
+    "verification_type": "STRUCTURAL",
+    "evidence_ref": "src:release-blocked-pin",
+    "passed": true
+  },
+  {
+    "case_id": "I05",
+    "group": "I",
+    "check": "forbidden claims pinned and unproduced",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bov::tests::forbidden_bootstrap_claims_remain_unreachable_tokens",
+    "passed": true
+  },
+  {
+    "case_id": "J18",
+    "group": "J",
+    "check": "three forbidden claim constants",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bov::tests::forbidden_bootstrap_claims_remain_unreachable_tokens",
+    "passed": true
+  },
+  {
+    "case_id": "I03",
+    "group": "I",
+    "check": "read-only open never creates the lock",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:i03-no-create",
+    "passed": true
+  },
+  {
+    "case_id": "I04",
+    "group": "I",
+    "check": "no in-place lock upgrade is reachable",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:i04-no-upgrade",
+    "passed": true
+  },
+  {
+    "case_id": "I06",
+    "group": "I",
+    "check": "child executes with stable admission",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:i06-child-healthy",
+    "passed": true
+  },
+  {
+    "case_id": "I07",
+    "group": "I",
+    "check": "empty store admission reported",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:i07-admission-empty",
+    "passed": true
+  },
+  {
+    "case_id": "I08",
+    "group": "I",
+    "check": "access classifier ready",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:i08-access-ready",
+    "passed": true
+  },
+  {
+    "case_id": "I09",
+    "group": "I",
+    "check": "access classifier coexist",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:i09-access-coexist",
+    "passed": true
+  },
+  {
+    "case_id": "I10",
+    "group": "I",
+    "check": "GC plan line observed under contention",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:i10-gc-plan",
+    "passed": true
+  },
+  {
+    "case_id": "I11",
+    "group": "I",
+    "check": "blocked child returns non-zero cleanly",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:i11-blocked-exit",
+    "passed": true
+  },
+  {
+    "case_id": "I12",
+    "group": "I",
+    "check": "no forbidden token in child outputs",
+    "verification_type": "EVIDENCE",
+    "evidence_ref": "artifact:no-forbidden-token",
+    "passed": true
+  },
+  {
+    "case_id": "I13",
+    "group": "I",
+    "check": "gate oracle artifact present",
+    "verification_type": "EVIDENCE",
+    "evidence_ref": "artifact:gate-oracle-json",
+    "passed": true
+  },
+  {
+    "case_id": "I14",
+    "group": "I",
+    "check": "eight draft projections present",
+    "verification_type": "EVIDENCE",
+    "evidence_ref": "artifact:draft-projections",
+    "passed": true
+  },
+  {
+    "case_id": "I15",
+    "group": "I",
+    "check": "192 probe independent report",
+    "verification_type": "EVIDENCE",
+    "evidence_ref": "artifact:probe-report",
+    "passed": true
+  },
+  {
+    "case_id": "I16",
+    "group": "I",
+    "check": "Cargo.lock unchanged",
+    "verification_type": "EVIDENCE",
+    "evidence_ref": "artifact:cargo-lock",
+    "passed": true
+  },
+  {
+    "case_id": "J01",
+    "group": "J",
+    "check": "hostile overclaim token BOV-053",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:lv08_liveness_limit_is_explicit_token",
+    "passed": true
+  },
+  {
+    "case_id": "J02",
+    "group": "J",
+    "check": "linearization overclaim BOV-054",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:durable::bootstrap::tests::rejection_marker_codes_stay_stable",
+    "passed": true
+  },
+  {
+    "case_id": "J03",
+    "group": "J",
+    "check": "power-loss overclaim BOV-055",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:durable::bootstrap::tests::rejection_marker_codes_stay_stable",
+    "passed": true
+  },
+  {
+    "case_id": "J04",
+    "group": "J",
+    "check": "release opened BOV-056",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:durable::bootstrap::tests::rejection_marker_codes_stay_stable",
+    "passed": true
+  },
+  {
+    "case_id": "J05",
+    "group": "J",
+    "check": "forbidden claims no producer",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:bov::tests::forbidden_bootstrap_claims_remain_unreachable_tokens",
+    "passed": true
+  },
+  {
+    "case_id": "J06",
+    "group": "J",
+    "check": "release blocked in matrix",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:p39_matrix::tests::threat_rows_are_32_fully_attributed",
+    "passed": true
+  },
+  {
+    "case_id": "J07",
+    "group": "J",
+    "check": "hostile row in matrix",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:p39_matrix::tests::threat_rows_are_32_fully_attributed",
+    "passed": true
+  },
+  {
+    "case_id": "J08",
+    "group": "J",
+    "check": "power row in matrix",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:p39_matrix::tests::threat_rows_are_32_fully_attributed",
+    "passed": true
+  },
+  {
+    "case_id": "J09",
+    "group": "J",
+    "check": "RG12 release-blocking constants",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:rg12_forbidden_failure_mappings_have_no_success_producer",
+    "passed": true
+  },
+  {
+    "case_id": "J10",
+    "group": "J",
+    "check": "gate governance non-claims",
+    "verification_type": "RUNTIME",
+    "evidence_ref": "test:p39_matrix::tests::threat_rows_are_32_fully_attributed",
+    "passed": true
+  },
+  {
+    "case_id": "J11",
+    "group": "J",
+    "check": "process release blocked under writer",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:j11-release-blocked",
+    "passed": true
+  },
+  {
+    "case_id": "J12",
+    "group": "J",
+    "check": "process no hostile claim emitted",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:j12-no-hostile-claim",
+    "passed": true
+  },
+  {
+    "case_id": "J13",
+    "group": "J",
+    "check": "process no power claim emitted",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:j13-no-power-claim",
+    "passed": true
+  },
+  {
+    "case_id": "J14",
+    "group": "J",
+    "check": "process no linearization claim",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:j14-no-linearization",
+    "passed": true
+  },
+  {
+    "case_id": "J15",
+    "group": "J",
+    "check": "process blocked codes local",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:j15-local-codes",
+    "passed": true
+  },
+  {
+    "case_id": "J16",
+    "group": "J",
+    "check": "process governance child exit zero on blocked",
+    "verification_type": "RUNTIME_PROCESS",
+    "evidence_ref": "proc:j16-clean-blocked-exit",
+    "passed": true
+  }
+]

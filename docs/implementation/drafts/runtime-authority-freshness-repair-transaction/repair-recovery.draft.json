@@ -1,0 +1,33 @@
+{
+  "ack_unknown": "FTV-014",
+  "ledger_untrusted": "FTV-015",
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive FTV vocabulary; unvalidated String binding constructor retained for migration",
+    "directory": "docs/implementation/drafts/runtime-authority-enforcement-transaction",
+    "draft_version": "P25 freshness over P24 enforcement",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P24",
+    "security_rationale": "prepare evidence cannot authorize a later commit; repair consumption and append commit together; model never implies durability",
+    "semantic_difference": "commit-time revalidation, transactional repair, producer-validated commitment keys, durable prototype contract"
+  },
+  "ratified": false,
+  "rb_markers": [
+    "REPAIR_PARTIAL_COMMIT_DETECTED",
+    "REPAIR_RECONCILIATION_REQUIRED"
+  ],
+  "rules": [
+    "ACK loss is queried by repair transaction id",
+    "no second backfill without reconciliation",
+    "volatile loss is VOLATILE_STATE_LOST, never durable recovery",
+    "conflicting redelivery is rejected"
+  ],
+  "schema": "agentflow.internal.authority-freshness-repair-transaction/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Repair crash and ACK recovery"
+}

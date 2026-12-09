@@ -1,0 +1,29 @@
+{
+  "actual_test": "KL-06/07/08, SC-02/03/09, gate R-04/R-18",
+  "approval_status": "RELEASE_BLOCKED",
+  "detail": {
+    "foreign_store_rejected": true,
+    "identity_fields": [
+      "device",
+      "inode"
+    ],
+    "validation_points": [
+      "acquisition",
+      "commit_entry",
+      "before_pointer_publish"
+    ]
+  },
+  "evidence_level": "RUNTIME",
+  "evidence_type": "runtime_identity_revalidation",
+  "previous_draft": null,
+  "projection": "writer-ownership",
+  "residual_blocker": "path replacement after unlink is detected, not prevented by the kernel",
+  "source_rule": "INV-P35-02 lock identity is the held descriptor (dev,inode), not the path",
+  "status_markers": {
+    "classification": "INTERNAL_DRAFT",
+    "freeze_eligibility": "BLOCKED",
+    "golden_frozen": "NOT_GOLDEN_FROZEN",
+    "ratified": false,
+    "wire_compatibility": "NOT_WIRE_COMPATIBLE"
+  }
+}

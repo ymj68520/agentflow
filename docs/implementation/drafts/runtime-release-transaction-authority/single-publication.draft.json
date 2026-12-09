@@ -1,0 +1,49 @@
+{
+  "aggregate_path": {
+    "clone_count": 1,
+    "fault_model": "Result::Err pre-publication leaves the formal aggregate byte-identical",
+    "indexes_inside_aggregate": [
+      "permit_index",
+      "idempotency consumed map",
+      "stream idempotency maps"
+    ],
+    "owner": "ProtectedAppendState",
+    "publication_statement": "*state = ProtectedAppendState { stream, ledger }",
+    "status": "SINGLE_SWAP_MODEL_VERIFIED"
+  },
+  "legacy_two_ref_path": {
+    "entry": "publish_protected_append / consume_and_append / recorder / correction",
+    "fault_model": "RESULT_ERR_ATOMIC_ONLY_PANIC_UNWIND_UNVERIFIED",
+    "frozen_contract_conflict": "removing the entry breaks P18-P30 gates that successfully call consume_and_append; retained under a documented restricted-success disposition",
+    "full_single_publication_claimed": false,
+    "materialization": "committed aggregate split into two external owners through infallible moves after the swap",
+    "panic_unwind_atomicity": "UNVERIFIED",
+    "status": "RESTRICTED_SUCCESS_PARTIAL"
+  },
+  "livilation_boundary_codes": {
+    "boundary_violation": "LIV-008",
+    "split_owner": "LIV-001"
+  },
+  "p31_fault_rows": 32,
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "additive LIV-001..036 and PBV-022; TIV/PCV/PBV/TBV and all earlier families retained and never renumbered; the historical two-&mut append entry is retained as a restricted-success compatibility shim, not removed",
+    "directory": "docs/implementation/drafts/runtime-transaction-integrity-recovery",
+    "draft_version": "P31 release transaction authority closure over P30 transaction integrity",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P30",
+    "security_rationale": "one formal state publication on the aggregate path; protected facts cannot witness without a capability domain through any entry; stale authority cannot cross the final commit fence",
+    "semantic_difference": "a single ProtectedAppendState aggregate replaces the two-reference writeback on the primary path; witness issuance is unified behind one fail-closed guard; a final current-revision fence runs immediately before the working-set swap",
+    "test_reference": "release_p31_surface / witness cf11 cf12 / authority_revision / p31_matrix"
+  },
+  "ratified": false,
+  "schema": "agentflow.internal.release-transaction-authority/1-draft",
+  "single_publication_fully_closed_across_all_entries": false,
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Single authoritative publication boundary"
+}

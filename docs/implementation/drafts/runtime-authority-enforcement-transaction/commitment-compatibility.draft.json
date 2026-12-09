@@ -1,0 +1,40 @@
+{
+  "append_identity_domain": {
+    "charset": "printable ASCII 0x21..=0x7E; interior colons legal",
+    "max_bytes": 256,
+    "min_bytes": 1,
+    "non_ascii": "rejected SAV-016"
+  },
+  "canonical_format": "bound-v2:<append-identity>:<64-lowercase-hex>",
+  "parse_boundary": "last colon; fixed-width 64-hex tail",
+  "previous_draft": {
+    "approval_status": "INTERNAL_DRAFT",
+    "compatibility_impact": "issue_proof closed behind resolver; unbound transition stores reject CAS; parser splits at the last colon",
+    "directory": "docs/implementation/drafts/runtime-store-authority-durable-preflight",
+    "draft_version": "P24 enforcement over P23 provenance",
+    "evidence_level": "MODEL_VERIFIED",
+    "phase": "P23",
+    "security_rationale": "identity digest is not ownership; self-supplied repair context is not authority; model transaction is not durable production",
+    "semantic_difference": "mandatory registry ownership, resolver-backed repair issuer, commitment colon compatibility, D-A model transaction"
+  },
+  "ratified": false,
+  "rejection_codes": {
+    "legacy_authorization": "SAV-018",
+    "non_canonical": "SAV-016",
+    "parser_ambiguity_guard": "AEV-012",
+    "round_trip_guard": "AEV-013",
+    "unknown_version": "SAV-017"
+  },
+  "schema": "agentflow.internal.authority-enforcement-transaction/1-draft",
+  "status_markers": [
+    "EXPERIMENTAL_BYTES",
+    "NOT_NORMATIVE_EXPECTED",
+    "NOT_WIRE_COMPATIBLE",
+    "NOT_GOLDEN_FROZEN"
+  ],
+  "title": "Commitment encoding compatibility (K-B)",
+  "v3_decision": {
+    "introduced": false,
+    "rationale": "the fixed-width tail makes V2 unambiguous within the legal domain"
+  }
+}

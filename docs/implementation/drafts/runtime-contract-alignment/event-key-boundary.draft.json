@@ -1,0 +1,36 @@
+{
+  "boundary_guard": "ACV-013",
+  "decision_id": "ND-06",
+  "delivery_envelope_fields": [
+    "delivery_id",
+    "transport_attempt",
+    "dispatcher",
+    "region",
+    "received_at",
+    "routing_metadata"
+  ],
+  "nd10_domain_status": "OPEN (unchanged)",
+  "p15_projection_modified": false,
+  "p15_revision_diff": [
+    {
+      "field": "delivery_id",
+      "reason": "moved from P15 EventKey candidate to the physical delivery envelope (task §10.2)"
+    }
+  ],
+  "ratified": false,
+  "revised_event_key_fields": [
+    "run_id",
+    "execution_epoch",
+    "logical_occurrence_binding",
+    "producer_identity",
+    "semantic_uniqueness_slot",
+    "event_specific_correlation"
+  ],
+  "revision": "P16: DeliveryId removed from logical EventKey candidate",
+  "schema": "agentflow.internal.event-key-boundary/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ]
+}

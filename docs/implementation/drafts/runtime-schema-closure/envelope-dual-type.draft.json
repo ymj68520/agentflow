@@ -1,0 +1,259 @@
+{
+  "candidate_forbidden_fields": [
+    "event_id",
+    "journal_seq",
+    "logical_time",
+    "committed_at",
+    "journal_writer_fence",
+    "payload_digest"
+  ],
+  "candidate_id": "ND-03/C-B",
+  "committed_field_count": 15,
+  "decision_id": "ND-03",
+  "direction_authorization": "DESIGN_DIRECTION_AUTHORIZED (not RATIFIED)",
+  "formal_field_no_allocated": false,
+  "matrix": [
+    {
+      "acceptance_rechecks": true,
+      "candidate_may_declare": false,
+      "field_name": "event_id",
+      "ingress_validates": false,
+      "placements": [
+        "COMMITTED_ONLY",
+        "DERIVED_DURING_ACCEPTANCE",
+        "REPLAY_RELEVANT"
+      ],
+      "v6_order": 1,
+      "writer_assigns": true
+    },
+    {
+      "acceptance_rechecks": true,
+      "candidate_may_declare": true,
+      "field_name": "event_key",
+      "ingress_validates": true,
+      "placements": [
+        "SHARED_WITH_VALIDATION",
+        "REPLAY_RELEVANT"
+      ],
+      "v6_order": 2,
+      "writer_assigns": false
+    },
+    {
+      "acceptance_rechecks": true,
+      "candidate_may_declare": true,
+      "field_name": "run_id",
+      "ingress_validates": true,
+      "placements": [
+        "SHARED_WITH_VALIDATION",
+        "REPLAY_RELEVANT"
+      ],
+      "v6_order": 3,
+      "writer_assigns": false
+    },
+    {
+      "acceptance_rechecks": true,
+      "candidate_may_declare": true,
+      "field_name": "execution_epoch",
+      "ingress_validates": true,
+      "placements": [
+        "SHARED_WITH_VALIDATION",
+        "REPLAY_RELEVANT"
+      ],
+      "v6_order": 4,
+      "writer_assigns": false
+    },
+    {
+      "acceptance_rechecks": true,
+      "candidate_may_declare": false,
+      "field_name": "journal_seq",
+      "ingress_validates": false,
+      "placements": [
+        "COMMITTED_ONLY",
+        "DERIVED_DURING_ACCEPTANCE",
+        "REPLAY_RELEVANT"
+      ],
+      "v6_order": 5,
+      "writer_assigns": true
+    },
+    {
+      "acceptance_rechecks": true,
+      "candidate_may_declare": true,
+      "field_name": "event_type",
+      "ingress_validates": true,
+      "placements": [
+        "SHARED_WITH_VALIDATION",
+        "REPLAY_RELEVANT"
+      ],
+      "v6_order": 6,
+      "writer_assigns": false
+    },
+    {
+      "acceptance_rechecks": true,
+      "candidate_may_declare": false,
+      "field_name": "payload_schema_version",
+      "ingress_validates": true,
+      "placements": [
+        "COMMITTED_ONLY",
+        "DERIVED_DURING_ACCEPTANCE",
+        "REPLAY_RELEVANT"
+      ],
+      "v6_order": 7,
+      "writer_assigns": true
+    },
+    {
+      "acceptance_rechecks": true,
+      "candidate_may_declare": false,
+      "field_name": "logical_time",
+      "ingress_validates": false,
+      "placements": [
+        "COMMITTED_ONLY",
+        "DERIVED_DURING_ACCEPTANCE"
+      ],
+      "v6_order": 8,
+      "writer_assigns": true
+    },
+    {
+      "acceptance_rechecks": true,
+      "candidate_may_declare": true,
+      "field_name": "source",
+      "ingress_validates": true,
+      "placements": [
+        "SHARED_WITH_VALIDATION"
+      ],
+      "v6_order": 9,
+      "writer_assigns": false
+    },
+    {
+      "acceptance_rechecks": true,
+      "candidate_may_declare": true,
+      "field_name": "target",
+      "ingress_validates": true,
+      "placements": [
+        "SHARED_WITH_VALIDATION"
+      ],
+      "v6_order": 10,
+      "writer_assigns": false
+    },
+    {
+      "acceptance_rechecks": true,
+      "candidate_may_declare": true,
+      "field_name": "causation",
+      "ingress_validates": true,
+      "placements": [
+        "SHARED_WITH_VALIDATION"
+      ],
+      "v6_order": 11,
+      "writer_assigns": false
+    },
+    {
+      "acceptance_rechecks": true,
+      "candidate_may_declare": true,
+      "field_name": "payload",
+      "ingress_validates": true,
+      "placements": [
+        "SHARED_WITH_VALIDATION",
+        "REPLAY_RELEVANT"
+      ],
+      "v6_order": 12,
+      "writer_assigns": false
+    },
+    {
+      "acceptance_rechecks": true,
+      "candidate_may_declare": false,
+      "field_name": "payload_digest",
+      "ingress_validates": true,
+      "placements": [
+        "COMMITTED_ONLY",
+        "DERIVED_DURING_ACCEPTANCE",
+        "REPLAY_RELEVANT"
+      ],
+      "v6_order": 13,
+      "writer_assigns": true
+    },
+    {
+      "acceptance_rechecks": true,
+      "candidate_may_declare": false,
+      "field_name": "dedupe_digest",
+      "ingress_validates": true,
+      "placements": [
+        "COMMITTED_ONLY",
+        "DERIVED_DURING_ACCEPTANCE"
+      ],
+      "v6_order": 14,
+      "writer_assigns": true
+    },
+    {
+      "acceptance_rechecks": true,
+      "candidate_may_declare": false,
+      "field_name": "committed_at",
+      "ingress_validates": false,
+      "placements": [
+        "COMMITTED_ONLY",
+        "DERIVED_DURING_ACCEPTANCE",
+        "OPERATIONAL_METADATA"
+      ],
+      "v6_order": 15,
+      "writer_assigns": true
+    }
+  ],
+  "negative_cases": [
+    {
+      "case_id": "ENV-NEG-01",
+      "expected_code": "SCV-007",
+      "title": "candidate forges journal_seq"
+    },
+    {
+      "case_id": "ENV-NEG-02",
+      "expected_code": "SCV-007",
+      "title": "candidate forges event_id"
+    },
+    {
+      "case_id": "ENV-NEG-03",
+      "expected_code": "SCV-007",
+      "title": "candidate forges committed_at"
+    },
+    {
+      "case_id": "ENV-NEG-04",
+      "expected_code": "SCV-007",
+      "title": "candidate forges logical_time"
+    },
+    {
+      "case_id": "ENV-NEG-05",
+      "expected_code": "SCV-007",
+      "title": "candidate forges journal writer fence"
+    },
+    {
+      "case_id": "ENV-NEG-06",
+      "expected_code": "SCV-017",
+      "title": "candidate presents wrong run/epoch binding"
+    },
+    {
+      "case_id": "ENV-NEG-07",
+      "expected_code": "SCV-017",
+      "title": "candidate carries unknown durable field"
+    },
+    {
+      "case_id": "ENV-NEG-08",
+      "expected_code": "SCV-017",
+      "title": "candidate carries unknown event variant"
+    },
+    {
+      "case_id": "ENV-NEG-09",
+      "expected_code": "SCV-015",
+      "title": "committed envelope missing a required field"
+    },
+    {
+      "case_id": "ENV-NEG-10",
+      "expected_code": "SCV-016",
+      "title": "committed payload_digest mismatch"
+    }
+  ],
+  "p5_struct_promoted_to_afidl": false,
+  "ratified": false,
+  "schema": "agentflow.internal.envelope-dual-type/1-draft",
+  "status_markers": [
+    "NON_NORMATIVE_DRAFT",
+    "NOT_REGISTERED",
+    "NOT_WIRE_COMPATIBLE"
+  ]
+}
