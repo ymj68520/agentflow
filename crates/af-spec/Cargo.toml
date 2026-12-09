@@ -10,6 +10,11 @@ rust-version.workspace = true
 [dependencies]
 af-core = { path = "../af-core" }
 af-idl = { path = "../af-idl" }
+af-audit-runtime = { path = "../af-audit-runtime" }
+# P44: the spec-check verification harness needs the historical V0/V1 fixture
+# builders, which now live only in the unpublishable testkit crate. The
+# testkit is not re-exported and not reachable through af-audit-runtime.
+af-audit-runtime-testkit = { path = "../af-audit-runtime-testkit" }
 sha2 = "0.10"
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
