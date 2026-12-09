@@ -1,0 +1,2052 @@
+{
+  "kind": "agentflow.opcode-normative-sheets",
+  "normative_source": "spec/execution/opcode-normative-sheets-v1.md",
+  "note": "Machine projection of spec/execution/opcode-normative-sheets-v1.md (the normative source). Closed vocabularies and cross-references are enforced by crates/af-spec/src/opcodes.rs. The frozen authority chain is: this projection <-> spec/registry/abi-numbers.json ComputationBody variant_case rows <-> spec/idl/semantic-ir.afidl <-> crates/af-ir enum.",
+  "sheet_revision": 1,
+  "sheets": [
+    {
+      "case_no": 1,
+      "conformance": {
+        "blocker": "TODO-ARTIFACT-003",
+        "golden_status": "draft_blocked"
+      },
+      "invariants": [
+        {
+          "invariant_id": "invoke.inv.started-barrier",
+          "source": "v6 §24.12",
+          "statement": "No effect-capable component code runs before the canonical TaskAttemptStarted fact and the StartPermit (v6 §24.12)."
+        },
+        {
+          "invariant_id": "invoke.inv.attempt-ordinal",
+          "source": "v6 §22.7",
+          "statement": "Attempt ordinals are continuous and at most one business non-terminal Attempt exists per invocation (v6 §22.7 StateInvariantChecker)."
+        },
+        {
+          "invariant_id": "invoke.inv.task-retry-new-attempt",
+          "source": "v6 §24.12",
+          "statement": "Task retry creates a new AttemptId decided by the Reducer after recovery is closed; it never reuses or mutates the lost Attempt (v6 §24.12)."
+        }
+      ],
+      "ir_variant": "ComputationBody/invoke",
+      "opcode": "invoke",
+      "sections": {
+        "cancellation": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-invoke-cancellation"
+          ],
+          "status": "frozen_constraints"
+        },
+        "conformance_vectors": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-invoke-conformance_vectors"
+          ],
+          "status": "frozen_constraints"
+        },
+        "deterministic_microsteps": {
+          "missing_machine_fields": [
+            "per-microstep transition table (requires the Pure Reference Interpreter, TODO-ARTIFACT-003)"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-invoke-deterministic_microsteps"
+          ],
+          "status": "frozen_constraints"
+        },
+        "durable_state_shape": {
+          "missing_machine_fields": [
+            "field-level AFIDL for the invocation/attempt instance state records",
+            "machine schema of AttemptEnvelope fields beyond the frozen minimum-binding list"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-invoke-durable_state_shape"
+          ],
+          "status": "frozen_constraints"
+        },
+        "entry_rule": {
+          "missing_machine_fields": [
+            "exact machine precondition predicate over state fields for scheduling the first attempt"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-invoke-entry_rule"
+          ],
+          "status": "frozen_constraints"
+        },
+        "failure_timeout": {
+          "missing_machine_fields": [
+            "machine form of the TaskAttemptOutcome value set"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-invoke-failure_timeout"
+          ],
+          "status": "frozen_constraints"
+        },
+        "internal_decisions": {
+          "missing_machine_fields": [],
+          "references": [
+            "AttemptRetryDecision"
+          ],
+          "source_anchors": [
+            "opcode-invoke-internal_decisions"
+          ],
+          "status": "frozen_constraints"
+        },
+        "invariants": {
+          "missing_machine_fields": [],
+          "references": [
+            "invoke.inv.started-barrier",
+            "invoke.inv.attempt-ordinal",
+            "invoke.inv.task-retry-new-attempt"
+          ],
+          "source_anchors": [
+            "opcode-invoke-invariants"
+          ],
+          "status": "frozen_constraints"
+        },
+        "journal_dependencies": {
+          "missing_machine_fields": [
+            "per-event payload schemas (the JournalEventEnvelope is frozen at v6 §22.5; per-event_type payloads are not materialized)"
+          ],
+          "references": [
+            "InvocationPreparationOutcome",
+            "TaskAttemptStarted",
+            "TaskAttemptOutcome",
+            "TaskAttemptLost",
+            "AttemptRetryDecision"
+          ],
+          "source_anchors": [
+            "opcode-invoke-journal_dependencies"
+          ],
+          "status": "frozen_constraints"
+        },
+        "recovery": {
+          "missing_machine_fields": [
+            "machine rule for retry-count interaction with leases across owner failover"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-invoke-recovery"
+          ],
+          "status": "frozen_constraints"
+        },
+        "replay": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-invoke-replay"
+          ],
+          "status": "frozen_constraints"
+        },
+        "runtime_commands": {
+          "missing_machine_fields": [],
+          "references": [
+            "ResolveInvocationPreparation",
+            "ScheduleTaskAttempt",
+            "CancelTaskAttempt"
+          ],
+          "source_anchors": [
+            "opcode-invoke-runtime_commands"
+          ],
+          "status": "frozen_constraints"
+        },
+        "static_inputs": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-invoke-static_inputs"
+          ],
+          "status": "machine_frozen"
+        },
+        "terminal": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-invoke-terminal"
+          ],
+          "status": "frozen_constraints"
+        }
+      },
+      "symbolic_name": "INVOKE@1"
+    },
+    {
+      "case_no": 2,
+      "conformance": {
+        "blocker": "TODO-ARTIFACT-003",
+        "golden_status": "draft_blocked"
+      },
+      "invariants": [
+        {
+          "invariant_id": "await.inv.early-signal-mailbox",
+          "source": "SPEC §3.5; v6 §24.21",
+          "statement": "A signal accepted before the wait was armed is consumed from the durable mailbox; the early-signal race is resolved by the mailbox, never lost (SPEC §3.5; v6 §24.21)."
+        },
+        {
+          "invariant_id": "await.inv.single-consumption",
+          "source": "v6 §22.7",
+          "statement": "A signal is consumed at most once (v6 §22.7 StateInvariantChecker)."
+        },
+        {
+          "invariant_id": "await.inv.no-implicit-timeout",
+          "source": "v6 §24.21",
+          "statement": "AWAIT has no implicit timeout; bounding requires explicit TIMEOUT composition (v6 §24.21)."
+        }
+      ],
+      "ir_variant": "ComputationBody/await",
+      "opcode": "await",
+      "sections": {
+        "cancellation": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-await-cancellation"
+          ],
+          "status": "frozen_constraints"
+        },
+        "conformance_vectors": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-await-conformance_vectors"
+          ],
+          "status": "frozen_constraints"
+        },
+        "deterministic_microsteps": {
+          "missing_machine_fields": [
+            "per-microstep transition table (TODO-ARTIFACT-003)"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-await-deterministic_microsteps"
+          ],
+          "status": "frozen_constraints"
+        },
+        "durable_state_shape": {
+          "missing_machine_fields": [
+            "AFIDL schema of the pending-wait record and the per-Run signal mailbox record"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-await-durable_state_shape"
+          ],
+          "status": "frozen_constraints"
+        },
+        "entry_rule": {
+          "missing_machine_fields": [
+            "exact correlation-match predicate over signal payloads"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-await-entry_rule"
+          ],
+          "status": "frozen_constraints"
+        },
+        "failure_timeout": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-await-failure_timeout"
+          ],
+          "status": "frozen_constraints"
+        },
+        "internal_decisions": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-await-internal_decisions"
+          ],
+          "status": "frozen_constraints"
+        },
+        "invariants": {
+          "missing_machine_fields": [],
+          "references": [
+            "await.inv.early-signal-mailbox",
+            "await.inv.single-consumption",
+            "await.inv.no-implicit-timeout"
+          ],
+          "source_anchors": [
+            "opcode-await-invariants"
+          ],
+          "status": "frozen_constraints"
+        },
+        "journal_dependencies": {
+          "missing_machine_fields": [
+            "SignalAccepted payload schema"
+          ],
+          "references": [
+            "SignalAccepted"
+          ],
+          "source_anchors": [
+            "opcode-await-journal_dependencies"
+          ],
+          "status": "frozen_constraints"
+        },
+        "recovery": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-await-recovery"
+          ],
+          "status": "frozen_constraints"
+        },
+        "replay": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-await-replay"
+          ],
+          "status": "frozen_constraints"
+        },
+        "runtime_commands": {
+          "missing_machine_fields": [],
+          "references": [
+            "ArmWait",
+            "CancelWait"
+          ],
+          "source_anchors": [
+            "opcode-await-runtime_commands"
+          ],
+          "status": "frozen_constraints"
+        },
+        "static_inputs": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-await-static_inputs"
+          ],
+          "status": "machine_frozen"
+        },
+        "terminal": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-await-terminal"
+          ],
+          "status": "frozen_constraints"
+        }
+      },
+      "symbolic_name": "AWAIT@1"
+    },
+    {
+      "case_no": 3,
+      "conformance": {
+        "blocker": "TODO-ARTIFACT-003",
+        "golden_status": "draft_blocked"
+      },
+      "invariants": [
+        {
+          "invariant_id": "sequence.inv.single-active-child",
+          "source": "v6 §24.21",
+          "statement": "At most one child of a SEQUENCE is active at any time (v6 §24.21)."
+        },
+        {
+          "invariant_id": "sequence.inv.order-not-resorted",
+          "source": "af-ir; v6 §22.8",
+          "statement": "The children list order is the semantic execution order and is never re-sorted (af-ir model doc)."
+        },
+        {
+          "invariant_id": "sequence.inv.success-gates-next",
+          "source": "v6 §22.4",
+          "statement": "The next child starts only after the previous child reached Success (v6 §22.4)."
+        }
+      ],
+      "ir_variant": "ComputationBody/sequence",
+      "opcode": "sequence",
+      "sections": {
+        "cancellation": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-sequence-cancellation"
+          ],
+          "status": "frozen_constraints"
+        },
+        "conformance_vectors": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-sequence-conformance_vectors"
+          ],
+          "status": "frozen_constraints"
+        },
+        "deterministic_microsteps": {
+          "missing_machine_fields": [
+            "per-microstep transition table (TODO-ARTIFACT-003)"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-sequence-deterministic_microsteps"
+          ],
+          "status": "frozen_constraints"
+        },
+        "durable_state_shape": {
+          "missing_machine_fields": [
+            "machine schema of the per-child cursor / active-child record"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-sequence-durable_state_shape"
+          ],
+          "status": "frozen_constraints"
+        },
+        "entry_rule": {
+          "missing_machine_fields": [
+            "machine predicate for 'active child'"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-sequence-entry_rule"
+          ],
+          "status": "frozen_constraints"
+        },
+        "failure_timeout": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-sequence-failure_timeout"
+          ],
+          "status": "frozen_constraints"
+        },
+        "internal_decisions": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-sequence-internal_decisions"
+          ],
+          "status": "frozen_constraints"
+        },
+        "invariants": {
+          "missing_machine_fields": [],
+          "references": [
+            "sequence.inv.single-active-child",
+            "sequence.inv.order-not-resorted",
+            "sequence.inv.success-gates-next"
+          ],
+          "source_anchors": [
+            "opcode-sequence-invariants"
+          ],
+          "status": "frozen_constraints"
+        },
+        "journal_dependencies": {
+          "missing_machine_fields": [
+            "the v1 core event family names no dedicated event for non-subflow computation terminalization; sequencing must be reconstructed from canonical Journal order (v6 §24.21) — the exact event/payload, if any, is an open machine field"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-sequence-journal_dependencies"
+          ],
+          "status": "frozen_constraints"
+        },
+        "recovery": {
+          "missing_machine_fields": [
+            "machine field for the persisted cursor position"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-sequence-recovery"
+          ],
+          "status": "frozen_constraints"
+        },
+        "replay": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-sequence-replay"
+          ],
+          "status": "frozen_constraints"
+        },
+        "runtime_commands": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-sequence-runtime_commands"
+          ],
+          "status": "frozen_constraints"
+        },
+        "static_inputs": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-sequence-static_inputs"
+          ],
+          "status": "machine_frozen"
+        },
+        "terminal": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-sequence-terminal"
+          ],
+          "status": "frozen_constraints"
+        }
+      },
+      "symbolic_name": "SEQUENCE@1"
+    },
+    {
+      "case_no": 4,
+      "conformance": {
+        "blocker": "TODO-ARTIFACT-003",
+        "golden_status": "draft_blocked"
+      },
+      "invariants": [
+        {
+          "invariant_id": "select.inv.unique-case",
+          "source": "v6 §22.4",
+          "statement": "Exactly one case is chosen per SELECT execution (v6 §22.4)."
+        },
+        {
+          "invariant_id": "select.inv.decision-journaled",
+          "source": "v6 §22.5, §22.8",
+          "statement": "SelectCaseChosen is a canonical journal fact verified on replay, never recomputed freely (v6 §22.5, §22.8)."
+        },
+        {
+          "invariant_id": "select.inv.closed-case-set",
+          "source": "v6 §22.4",
+          "statement": "A selector value outside the declared case set fails closed (v6 §22.4 closed case semantics; SPEC §4.2 fail-closed)."
+        }
+      ],
+      "ir_variant": "ComputationBody/select",
+      "opcode": "select",
+      "sections": {
+        "cancellation": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-select-cancellation"
+          ],
+          "status": "frozen_constraints"
+        },
+        "conformance_vectors": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-select-conformance_vectors"
+          ],
+          "status": "frozen_constraints"
+        },
+        "deterministic_microsteps": {
+          "missing_machine_fields": [
+            "per-microstep transition table (TODO-ARTIFACT-003)"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-select-deterministic_microsteps"
+          ],
+          "status": "frozen_constraints"
+        },
+        "durable_state_shape": {
+          "missing_machine_fields": [
+            "machine schema of the chosen-case slot"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-select-durable_state_shape"
+          ],
+          "status": "frozen_constraints"
+        },
+        "entry_rule": {
+          "missing_machine_fields": [
+            "machine error kind for a selector value outside the declared case set (fail-closed is frozen; the error classification is not materialized)"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-select-entry_rule"
+          ],
+          "status": "frozen_constraints"
+        },
+        "failure_timeout": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-select-failure_timeout"
+          ],
+          "status": "frozen_constraints"
+        },
+        "internal_decisions": {
+          "missing_machine_fields": [],
+          "references": [
+            "SelectCaseChosen"
+          ],
+          "source_anchors": [
+            "opcode-select-internal_decisions"
+          ],
+          "status": "frozen_constraints"
+        },
+        "invariants": {
+          "missing_machine_fields": [],
+          "references": [
+            "select.inv.unique-case",
+            "select.inv.decision-journaled",
+            "select.inv.closed-case-set"
+          ],
+          "source_anchors": [
+            "opcode-select-invariants"
+          ],
+          "status": "frozen_constraints"
+        },
+        "journal_dependencies": {
+          "missing_machine_fields": [
+            "SelectCaseChosen payload schema"
+          ],
+          "references": [
+            "SelectCaseChosen"
+          ],
+          "source_anchors": [
+            "opcode-select-journal_dependencies"
+          ],
+          "status": "frozen_constraints"
+        },
+        "recovery": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-select-recovery"
+          ],
+          "status": "frozen_constraints"
+        },
+        "replay": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-select-replay"
+          ],
+          "status": "frozen_constraints"
+        },
+        "runtime_commands": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-select-runtime_commands"
+          ],
+          "status": "frozen_constraints"
+        },
+        "static_inputs": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-select-static_inputs"
+          ],
+          "status": "machine_frozen"
+        },
+        "terminal": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-select-terminal"
+          ],
+          "status": "frozen_constraints"
+        }
+      },
+      "symbolic_name": "SELECT@1"
+    },
+    {
+      "case_no": 5,
+      "conformance": {
+        "blocker": "TODO-ARTIFACT-003",
+        "golden_status": "draft_blocked"
+      },
+      "invariants": [
+        {
+          "invariant_id": "parallel.inv.ordinal-aggregate",
+          "source": "v6 §24.21",
+          "statement": "ALL aggregates by child ordinal deterministically (v6 §24.21)."
+        },
+        {
+          "invariant_id": "parallel.inv.fail-fast-latch",
+          "source": "v6 §22.4",
+          "statement": "FAIL_FAST latches the first canonical non-success as the primary cause (v6 §22.4)."
+        },
+        {
+          "invariant_id": "parallel.inv.owned-closure-before-terminal",
+          "source": "v6 §24.21",
+          "statement": "Owned siblings must reach terminal closure before PARALLEL terminates, in both modes (v6 §24.21)."
+        },
+        {
+          "invariant_id": "parallel.inv.max-inflight-bound",
+          "source": "af-ir",
+          "statement": "max_inflight is a semantic concurrency bound; Some(0) is invalid (af-ir)."
+        }
+      ],
+      "ir_variant": "ComputationBody/parallel",
+      "opcode": "parallel",
+      "sections": {
+        "cancellation": {
+          "missing_machine_fields": [
+            "machine rule fixing the order in which remaining siblings receive their cancel commands after the latch"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-parallel-cancellation"
+          ],
+          "status": "frozen_constraints"
+        },
+        "conformance_vectors": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-parallel-conformance_vectors"
+          ],
+          "status": "frozen_constraints"
+        },
+        "deterministic_microsteps": {
+          "missing_machine_fields": [
+            "machine table of the value join performed by output bindings at terminal"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-parallel-deterministic_microsteps"
+          ],
+          "status": "frozen_constraints"
+        },
+        "durable_state_shape": {
+          "missing_machine_fields": [
+            "machine schema of per-branch instance records and the aggregate buffer"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-parallel-durable_state_shape"
+          ],
+          "status": "frozen_constraints"
+        },
+        "entry_rule": {
+          "missing_machine_fields": [
+            "machine admission rule for branch starts under max_inflight"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-parallel-entry_rule"
+          ],
+          "status": "frozen_constraints"
+        },
+        "failure_timeout": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-parallel-failure_timeout"
+          ],
+          "status": "frozen_constraints"
+        },
+        "internal_decisions": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-parallel-internal_decisions"
+          ],
+          "status": "frozen_constraints"
+        },
+        "invariants": {
+          "missing_machine_fields": [],
+          "references": [
+            "parallel.inv.ordinal-aggregate",
+            "parallel.inv.fail-fast-latch",
+            "parallel.inv.owned-closure-before-terminal",
+            "parallel.inv.max-inflight-bound"
+          ],
+          "source_anchors": [
+            "opcode-parallel-invariants"
+          ],
+          "status": "frozen_constraints"
+        },
+        "journal_dependencies": {
+          "missing_machine_fields": [
+            "as with SEQUENCE, no dedicated event name exists for non-subflow branch terminalization; branch closure is reconstructed from canonical Journal order (v6 §24.21)"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-parallel-journal_dependencies"
+          ],
+          "status": "frozen_constraints"
+        },
+        "recovery": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-parallel-recovery"
+          ],
+          "status": "frozen_constraints"
+        },
+        "replay": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-parallel-replay"
+          ],
+          "status": "frozen_constraints"
+        },
+        "runtime_commands": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-parallel-runtime_commands"
+          ],
+          "status": "frozen_constraints"
+        },
+        "static_inputs": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-parallel-static_inputs"
+          ],
+          "status": "machine_frozen"
+        },
+        "terminal": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-parallel-terminal"
+          ],
+          "status": "frozen_constraints"
+        }
+      },
+      "symbolic_name": "PARALLEL@1"
+    },
+    {
+      "case_no": 6,
+      "conformance": {
+        "blocker": "TODO-ARTIFACT-003",
+        "golden_status": "draft_blocked"
+      },
+      "invariants": [
+        {
+          "invariant_id": "race.inv.winner-unique",
+          "source": "v6 §22.7, §24.21",
+          "statement": "The race winner is unique and decided by canonical terminal order (v6 §22.7, §24.21)."
+        },
+        {
+          "invariant_id": "race.inv.loser-effects-preserved",
+          "source": "v6 §24.21",
+          "statement": "Loser effects are not erased by loser cancellation (v6 §24.21)."
+        }
+      ],
+      "ir_variant": "ComputationBody/race",
+      "opcode": "race",
+      "sections": {
+        "cancellation": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-race-cancellation"
+          ],
+          "status": "frozen_constraints"
+        },
+        "conformance_vectors": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-race-conformance_vectors"
+          ],
+          "status": "frozen_constraints"
+        },
+        "deterministic_microsteps": {
+          "missing_machine_fields": [
+            "per-microstep transition table (TODO-ARTIFACT-003)"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-race-deterministic_microsteps"
+          ],
+          "status": "frozen_constraints"
+        },
+        "durable_state_shape": {
+          "missing_machine_fields": [
+            "machine schema of the winner slot and per-branch closure records"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-race-durable_state_shape"
+          ],
+          "status": "frozen_constraints"
+        },
+        "entry_rule": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-race-entry_rule"
+          ],
+          "status": "frozen_constraints"
+        },
+        "failure_timeout": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-race-failure_timeout"
+          ],
+          "status": "frozen_constraints"
+        },
+        "internal_decisions": {
+          "missing_machine_fields": [],
+          "references": [
+            "RaceWinnerChosen"
+          ],
+          "source_anchors": [
+            "opcode-race-internal_decisions"
+          ],
+          "status": "frozen_constraints"
+        },
+        "invariants": {
+          "missing_machine_fields": [],
+          "references": [
+            "race.inv.winner-unique",
+            "race.inv.loser-effects-preserved"
+          ],
+          "source_anchors": [
+            "opcode-race-invariants"
+          ],
+          "status": "frozen_constraints"
+        },
+        "journal_dependencies": {
+          "missing_machine_fields": [
+            "RaceWinnerChosen payload schema"
+          ],
+          "references": [
+            "RaceWinnerChosen"
+          ],
+          "source_anchors": [
+            "opcode-race-journal_dependencies"
+          ],
+          "status": "frozen_constraints"
+        },
+        "recovery": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-race-recovery"
+          ],
+          "status": "frozen_constraints"
+        },
+        "replay": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-race-replay"
+          ],
+          "status": "frozen_constraints"
+        },
+        "runtime_commands": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-race-runtime_commands"
+          ],
+          "status": "frozen_constraints"
+        },
+        "static_inputs": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-race-static_inputs"
+          ],
+          "status": "machine_frozen"
+        },
+        "terminal": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-race-terminal"
+          ],
+          "status": "frozen_constraints"
+        }
+      },
+      "symbolic_name": "RACE@1"
+    },
+    {
+      "case_no": 7,
+      "conformance": {
+        "blocker": "TODO-ARTIFACT-003",
+        "golden_status": "draft_blocked"
+      },
+      "invariants": [
+        {
+          "invariant_id": "iterate.inv.foreach-snapshot-once",
+          "source": "v6 §24.21",
+          "statement": "The FOREACH source is materialized exactly once as a fixed snapshot (v6 §24.21)."
+        },
+        {
+          "invariant_id": "iterate.inv.while-guard-pure",
+          "source": "v6 §24.21",
+          "statement": "The WHILE guard is pure and every evaluation is recorded as IterationGuardDecision (v6 §24.21)."
+        },
+        {
+          "invariant_id": "iterate.inv.explicit-bound",
+          "source": "v6 §22.4",
+          "statement": "Every loop carries an explicit bound; v1 has no unbounded while (v6 §22.4)."
+        },
+        {
+          "invariant_id": "iterate.inv.ascending-index",
+          "source": "v6 §22.8",
+          "statement": "Foreach expands and aggregates in ascending index order (v6 §22.8, §24.21)."
+        }
+      ],
+      "ir_variant": "ComputationBody/iterate",
+      "opcode": "iterate",
+      "sections": {
+        "cancellation": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-iterate-cancellation"
+          ],
+          "status": "frozen_constraints"
+        },
+        "conformance_vectors": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-iterate-conformance_vectors"
+          ],
+          "status": "frozen_constraints"
+        },
+        "deterministic_microsteps": {
+          "missing_machine_fields": [
+            "per-microstep transition table (TODO-ARTIFACT-003)"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-iterate-deterministic_microsteps"
+          ],
+          "status": "frozen_constraints"
+        },
+        "durable_state_shape": {
+          "missing_machine_fields": [
+            "machine schema of the loop cursor, iteration index and carry slot bindings"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-iterate-durable_state_shape"
+          ],
+          "status": "frozen_constraints"
+        },
+        "entry_rule": {
+          "missing_machine_fields": [
+            "machine form of the FOREACH source snapshot materialization"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-iterate-entry_rule"
+          ],
+          "status": "frozen_constraints"
+        },
+        "failure_timeout": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-iterate-failure_timeout"
+          ],
+          "status": "frozen_constraints"
+        },
+        "internal_decisions": {
+          "missing_machine_fields": [],
+          "references": [
+            "IterationGuardDecision"
+          ],
+          "source_anchors": [
+            "opcode-iterate-internal_decisions"
+          ],
+          "status": "frozen_constraints"
+        },
+        "invariants": {
+          "missing_machine_fields": [],
+          "references": [
+            "iterate.inv.foreach-snapshot-once",
+            "iterate.inv.while-guard-pure",
+            "iterate.inv.explicit-bound",
+            "iterate.inv.ascending-index"
+          ],
+          "source_anchors": [
+            "opcode-iterate-invariants"
+          ],
+          "status": "frozen_constraints"
+        },
+        "journal_dependencies": {
+          "missing_machine_fields": [
+            "IterationGuardDecision payload schema"
+          ],
+          "references": [
+            "IterationGuardDecision"
+          ],
+          "source_anchors": [
+            "opcode-iterate-journal_dependencies"
+          ],
+          "status": "frozen_constraints"
+        },
+        "recovery": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-iterate-recovery"
+          ],
+          "status": "frozen_constraints"
+        },
+        "replay": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-iterate-replay"
+          ],
+          "status": "frozen_constraints"
+        },
+        "runtime_commands": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-iterate-runtime_commands"
+          ],
+          "status": "frozen_constraints"
+        },
+        "static_inputs": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-iterate-static_inputs"
+          ],
+          "status": "machine_frozen"
+        },
+        "terminal": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-iterate-terminal"
+          ],
+          "status": "frozen_constraints"
+        }
+      },
+      "symbolic_name": "ITERATE@1"
+    },
+    {
+      "case_no": 8,
+      "conformance": {
+        "blocker": "TODO-ARTIFACT-003",
+        "golden_status": "draft_blocked"
+      },
+      "invariants": [
+        {
+          "invariant_id": "retry.inv.occurrence-separation",
+          "source": "v6 §22.4",
+          "statement": "Computation occurrences and Task Attempts are separate retry mechanisms and never conflated (v6 §22.4)."
+        },
+        {
+          "invariant_id": "retry.inv.recovery-closed-gate",
+          "source": "v6 §24.21",
+          "statement": "The next occurrence starts only after the previous occurrence is terminal and mandatory recovery is closed (v6 §24.21)."
+        },
+        {
+          "invariant_id": "retry.inv.occurrence-budget",
+          "source": "af-ir",
+          "statement": "The occurrence count is exactly 1 + len(delays) (af-ir)."
+        }
+      ],
+      "ir_variant": "ComputationBody/retry",
+      "opcode": "retry",
+      "sections": {
+        "cancellation": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-retry-cancellation"
+          ],
+          "status": "frozen_constraints"
+        },
+        "conformance_vectors": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-retry-conformance_vectors"
+          ],
+          "status": "frozen_constraints"
+        },
+        "deterministic_microsteps": {
+          "missing_machine_fields": [
+            "per-microstep transition table (TODO-ARTIFACT-003)"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-retry-deterministic_microsteps"
+          ],
+          "status": "frozen_constraints"
+        },
+        "durable_state_shape": {
+          "missing_machine_fields": [
+            "machine schema of the occurrence counter and per-occurrence outcome records"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-retry-durable_state_shape"
+          ],
+          "status": "frozen_constraints"
+        },
+        "entry_rule": {
+          "missing_machine_fields": [
+            "machine predicate for 'mandatory recovery closed'"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-retry-entry_rule"
+          ],
+          "status": "frozen_constraints"
+        },
+        "failure_timeout": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-retry-failure_timeout"
+          ],
+          "status": "frozen_constraints"
+        },
+        "internal_decisions": {
+          "missing_machine_fields": [],
+          "references": [
+            "ComputationRetryDecision"
+          ],
+          "source_anchors": [
+            "opcode-retry-internal_decisions"
+          ],
+          "status": "frozen_constraints"
+        },
+        "invariants": {
+          "missing_machine_fields": [],
+          "references": [
+            "retry.inv.occurrence-separation",
+            "retry.inv.recovery-closed-gate",
+            "retry.inv.occurrence-budget"
+          ],
+          "source_anchors": [
+            "opcode-retry-invariants"
+          ],
+          "status": "frozen_constraints"
+        },
+        "journal_dependencies": {
+          "missing_machine_fields": [
+            "RetryDecision payload schema"
+          ],
+          "references": [
+            "RetryDecision"
+          ],
+          "source_anchors": [
+            "opcode-retry-journal_dependencies"
+          ],
+          "status": "frozen_constraints"
+        },
+        "recovery": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-retry-recovery"
+          ],
+          "status": "frozen_constraints"
+        },
+        "replay": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-retry-replay"
+          ],
+          "status": "frozen_constraints"
+        },
+        "runtime_commands": {
+          "missing_machine_fields": [
+            "machine rule whether a positive inter-occurrence delay is armed through ScheduleTimer or handled without a Timer; v6 §22.4 freezes only that a zero delay needs no Timer"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-retry-runtime_commands"
+          ],
+          "status": "frozen_constraints"
+        },
+        "static_inputs": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-retry-static_inputs"
+          ],
+          "status": "machine_frozen"
+        },
+        "terminal": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-retry-terminal"
+          ],
+          "status": "frozen_constraints"
+        }
+      },
+      "symbolic_name": "RETRY@1"
+    },
+    {
+      "case_no": 9,
+      "conformance": {
+        "blocker": "TODO-ARTIFACT-003",
+        "golden_status": "draft_blocked"
+      },
+      "invariants": [
+        {
+          "invariant_id": "timeout.inv.journal-order-winner",
+          "source": "v6 §24.21",
+          "statement": "The child-vs-timer winner is decided by canonical Journal order (v6 §24.21)."
+        },
+        {
+          "invariant_id": "timeout.inv.winner-immutable",
+          "source": "v6 §24.21",
+          "statement": "The winner, once latched, is immutable (v6 §24.21)."
+        },
+        {
+          "invariant_id": "timeout.inv.child-closure-before-terminal",
+          "source": "v6 §22.4",
+          "statement": "After a timer win the child is cancelled but the parent waits for the child's closure (v6 §22.4)."
+        }
+      ],
+      "ir_variant": "ComputationBody/timeout",
+      "opcode": "timeout",
+      "sections": {
+        "cancellation": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-timeout-cancellation"
+          ],
+          "status": "frozen_constraints"
+        },
+        "conformance_vectors": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-timeout-conformance_vectors"
+          ],
+          "status": "frozen_constraints"
+        },
+        "deterministic_microsteps": {
+          "missing_machine_fields": [
+            "per-microstep transition table (TODO-ARTIFACT-003)"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-timeout-deterministic_microsteps"
+          ],
+          "status": "frozen_constraints"
+        },
+        "durable_state_shape": {
+          "missing_machine_fields": [
+            "machine schema of the armed-timer reference and winner slot"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-timeout-durable_state_shape"
+          ],
+          "status": "frozen_constraints"
+        },
+        "entry_rule": {
+          "missing_machine_fields": [
+            "machine rule fixing whether the timer is armed before or concurrently with the child start"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-timeout-entry_rule"
+          ],
+          "status": "frozen_constraints"
+        },
+        "failure_timeout": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-timeout-failure_timeout"
+          ],
+          "status": "frozen_constraints"
+        },
+        "internal_decisions": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-timeout-internal_decisions"
+          ],
+          "status": "frozen_constraints"
+        },
+        "invariants": {
+          "missing_machine_fields": [],
+          "references": [
+            "timeout.inv.journal-order-winner",
+            "timeout.inv.winner-immutable",
+            "timeout.inv.child-closure-before-terminal"
+          ],
+          "source_anchors": [
+            "opcode-timeout-invariants"
+          ],
+          "status": "frozen_constraints"
+        },
+        "journal_dependencies": {
+          "missing_machine_fields": [
+            "TimerFired payload schema"
+          ],
+          "references": [
+            "TimerFired"
+          ],
+          "source_anchors": [
+            "opcode-timeout-journal_dependencies"
+          ],
+          "status": "frozen_constraints"
+        },
+        "recovery": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-timeout-recovery"
+          ],
+          "status": "frozen_constraints"
+        },
+        "replay": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-timeout-replay"
+          ],
+          "status": "frozen_constraints"
+        },
+        "runtime_commands": {
+          "missing_machine_fields": [],
+          "references": [
+            "ScheduleTimer",
+            "CancelTimer"
+          ],
+          "source_anchors": [
+            "opcode-timeout-runtime_commands"
+          ],
+          "status": "frozen_constraints"
+        },
+        "static_inputs": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-timeout-static_inputs"
+          ],
+          "status": "machine_frozen"
+        },
+        "terminal": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-timeout-terminal"
+          ],
+          "status": "frozen_constraints"
+        }
+      },
+      "symbolic_name": "TIMEOUT@1"
+    },
+    {
+      "case_no": 10,
+      "conformance": {
+        "blocker": "TODO-ARTIFACT-003",
+        "golden_status": "draft_blocked"
+      },
+      "invariants": [
+        {
+          "invariant_id": "handle.inv.closed-disjoint-matcher",
+          "source": "v6 §24.21",
+          "statement": "The matcher is statically closed and disjoint (v6 §24.21)."
+        },
+        {
+          "invariant_id": "handle.inv.cancelled-not-catchable",
+          "source": "v6 §22.4, §24.21",
+          "statement": "Parent Cancelled is never caught by a handler clause (v6 §22.4, §24.21)."
+        },
+        {
+          "invariant_id": "handle.inv.ordered-clauses",
+          "source": "af-ir",
+          "statement": "Handler clauses are matched in HandlerOrdinal order (af-ir)."
+        }
+      ],
+      "ir_variant": "ComputationBody/handle",
+      "opcode": "handle",
+      "sections": {
+        "cancellation": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-handle-cancellation"
+          ],
+          "status": "frozen_constraints"
+        },
+        "conformance_vectors": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-handle-conformance_vectors"
+          ],
+          "status": "frozen_constraints"
+        },
+        "deterministic_microsteps": {
+          "missing_machine_fields": [
+            "per-microstep transition table (TODO-ARTIFACT-003)"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-handle-deterministic_microsteps"
+          ],
+          "status": "frozen_constraints"
+        },
+        "durable_state_shape": {
+          "missing_machine_fields": [
+            "machine schema of the matched-clause slot"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-handle-durable_state_shape"
+          ],
+          "status": "frozen_constraints"
+        },
+        "entry_rule": {
+          "missing_machine_fields": [
+            "machine reference to the static disjointness validation over clause failure types (the requirement is frozen; its validator anchor is not materialized in the IR checker surface)"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-handle-entry_rule"
+          ],
+          "status": "frozen_constraints"
+        },
+        "failure_timeout": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-handle-failure_timeout"
+          ],
+          "status": "frozen_constraints"
+        },
+        "internal_decisions": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-handle-internal_decisions"
+          ],
+          "status": "frozen_constraints"
+        },
+        "invariants": {
+          "missing_machine_fields": [],
+          "references": [
+            "handle.inv.closed-disjoint-matcher",
+            "handle.inv.cancelled-not-catchable",
+            "handle.inv.ordered-clauses"
+          ],
+          "source_anchors": [
+            "opcode-handle-invariants"
+          ],
+          "status": "frozen_constraints"
+        },
+        "journal_dependencies": {
+          "missing_machine_fields": [
+            "no Handle-specific event exists in the v1 core event family; the matched clause is reconstructed from child terminal facts and canonical Journal order (v6 §24.21)"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-handle-journal_dependencies"
+          ],
+          "status": "frozen_constraints"
+        },
+        "recovery": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-handle-recovery"
+          ],
+          "status": "frozen_constraints"
+        },
+        "replay": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-handle-replay"
+          ],
+          "status": "frozen_constraints"
+        },
+        "runtime_commands": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-handle-runtime_commands"
+          ],
+          "status": "frozen_constraints"
+        },
+        "static_inputs": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-handle-static_inputs"
+          ],
+          "status": "machine_frozen"
+        },
+        "terminal": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-handle-terminal"
+          ],
+          "status": "frozen_constraints"
+        }
+      },
+      "symbolic_name": "HANDLE@1"
+    },
+    {
+      "case_no": 11,
+      "conformance": {
+        "blocker": "TODO-ARTIFACT-003",
+        "golden_status": "draft_blocked"
+      },
+      "invariants": [
+        {
+          "invariant_id": "scope.inv.no-detach",
+          "source": "SPEC §3.5; v6 §24.21",
+          "statement": "SCOPE never detaches its child; ordinary Scopes have no detached children (SPEC §3.5; v6 §24.21)."
+        },
+        {
+          "invariant_id": "scope.inv.attenuation-only",
+          "source": "v6 §22.4; SPEC §4",
+          "statement": "SCOPE only attenuates ownership/authority/resource/budget; child power can only narrow (v6 §22.4; SPEC §4)."
+        }
+      ],
+      "ir_variant": "ComputationBody/scope",
+      "opcode": "scope",
+      "sections": {
+        "cancellation": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-scope-cancellation"
+          ],
+          "status": "frozen_constraints"
+        },
+        "conformance_vectors": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-scope-conformance_vectors"
+          ],
+          "status": "frozen_constraints"
+        },
+        "deterministic_microsteps": {
+          "missing_machine_fields": [
+            "per-microstep transition table (TODO-ARTIFACT-003)"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-scope-deterministic_microsteps"
+          ],
+          "status": "frozen_constraints"
+        },
+        "durable_state_shape": {
+          "missing_machine_fields": [
+            "machine form of the attenuation record (depends on Authority Plane artifacts not yet materialized, SPEC appendix A §25.6)"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-scope-durable_state_shape"
+          ],
+          "status": "frozen_constraints"
+        },
+        "entry_rule": {
+          "missing_machine_fields": [
+            "machine form of the attenuation predicate"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-scope-entry_rule"
+          ],
+          "status": "frozen_constraints"
+        },
+        "failure_timeout": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-scope-failure_timeout"
+          ],
+          "status": "frozen_constraints"
+        },
+        "internal_decisions": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-scope-internal_decisions"
+          ],
+          "status": "frozen_constraints"
+        },
+        "invariants": {
+          "missing_machine_fields": [],
+          "references": [
+            "scope.inv.no-detach",
+            "scope.inv.attenuation-only"
+          ],
+          "source_anchors": [
+            "opcode-scope-invariants"
+          ],
+          "status": "frozen_constraints"
+        },
+        "journal_dependencies": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-scope-journal_dependencies"
+          ],
+          "status": "frozen_constraints"
+        },
+        "recovery": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-scope-recovery"
+          ],
+          "status": "frozen_constraints"
+        },
+        "replay": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-scope-replay"
+          ],
+          "status": "frozen_constraints"
+        },
+        "runtime_commands": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-scope-runtime_commands"
+          ],
+          "status": "frozen_constraints"
+        },
+        "static_inputs": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-scope-static_inputs"
+          ],
+          "status": "machine_frozen"
+        },
+        "terminal": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-scope-terminal"
+          ],
+          "status": "frozen_constraints"
+        }
+      },
+      "symbolic_name": "SCOPE@1"
+    },
+    {
+      "case_no": 12,
+      "conformance": {
+        "blocker": "TODO-ARTIFACT-003",
+        "golden_status": "draft_blocked"
+      },
+      "invariants": [
+        {
+          "invariant_id": "compensation_scope.inv.reverse-commit-order",
+          "source": "v6 §22.8, §24.21",
+          "statement": "Compensation executes in reverse canonical effect-commit journal_seq order (v6 §22.8, §24.21)."
+        },
+        {
+          "invariant_id": "compensation_scope.inv.unknown-first-reconcile",
+          "source": "v6 §24.21; SPEC §3.4",
+          "statement": "UNKNOWN/PARTIALLY_APPLIED effects block compensation until reconciliation closes; blind compensation is forbidden (v6 §24.21; SPEC §3.4)."
+        },
+        {
+          "invariant_id": "compensation_scope.inv.forward-outcome-preserved",
+          "source": "v6 §24.21",
+          "statement": "The original forward outcome is preserved after compensation (v6 §24.21)."
+        },
+        {
+          "invariant_id": "compensation_scope.inv.applied-only-entries",
+          "source": "v6 §22.7",
+          "statement": "A compensation entry exists only for a known APPLIED effect (v6 §22.7 StateInvariantChecker)."
+        }
+      ],
+      "ir_variant": "ComputationBody/compensation_scope",
+      "opcode": "compensation_scope",
+      "sections": {
+        "cancellation": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-compensation_scope-cancellation"
+          ],
+          "status": "frozen_constraints"
+        },
+        "conformance_vectors": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-compensation_scope-conformance_vectors"
+          ],
+          "status": "frozen_constraints"
+        },
+        "deterministic_microsteps": {
+          "missing_machine_fields": [
+            "per-microstep transition table (TODO-ARTIFACT-003)"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-compensation_scope-deterministic_microsteps"
+          ],
+          "status": "frozen_constraints"
+        },
+        "durable_state_shape": {
+          "missing_machine_fields": [
+            "machine schema of the compensation ledger entries and lifecycle phase record"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-compensation_scope-durable_state_shape"
+          ],
+          "status": "frozen_constraints"
+        },
+        "entry_rule": {
+          "missing_machine_fields": [
+            "machine transition predicate table for the lifecycle phases"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-compensation_scope-entry_rule"
+          ],
+          "status": "frozen_constraints"
+        },
+        "failure_timeout": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-compensation_scope-failure_timeout"
+          ],
+          "status": "frozen_constraints"
+        },
+        "internal_decisions": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-compensation_scope-internal_decisions"
+          ],
+          "status": "frozen_constraints"
+        },
+        "invariants": {
+          "missing_machine_fields": [],
+          "references": [
+            "compensation_scope.inv.reverse-commit-order",
+            "compensation_scope.inv.unknown-first-reconcile",
+            "compensation_scope.inv.forward-outcome-preserved",
+            "compensation_scope.inv.applied-only-entries"
+          ],
+          "source_anchors": [
+            "opcode-compensation_scope-invariants"
+          ],
+          "status": "frozen_constraints"
+        },
+        "journal_dependencies": {
+          "missing_machine_fields": [
+            "payload schemas for the three referenced events"
+          ],
+          "references": [
+            "EffectReceiptRecorded",
+            "EffectReconciliationResolved",
+            "ManualRecoveryResolution"
+          ],
+          "source_anchors": [
+            "opcode-compensation_scope-journal_dependencies"
+          ],
+          "status": "frozen_constraints"
+        },
+        "recovery": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-compensation_scope-recovery"
+          ],
+          "status": "frozen_constraints"
+        },
+        "replay": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-compensation_scope-replay"
+          ],
+          "status": "frozen_constraints"
+        },
+        "runtime_commands": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-compensation_scope-runtime_commands"
+          ],
+          "status": "frozen_constraints"
+        },
+        "static_inputs": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-compensation_scope-static_inputs"
+          ],
+          "status": "machine_frozen"
+        },
+        "terminal": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-compensation_scope-terminal"
+          ],
+          "status": "frozen_constraints"
+        }
+      },
+      "symbolic_name": "COMPENSATION_SCOPE@1"
+    },
+    {
+      "case_no": 13,
+      "conformance": {
+        "blocker": "TODO-ARTIFACT-003",
+        "golden_status": "draft_blocked"
+      },
+      "invariants": [
+        {
+          "invariant_id": "call_subflow.inv.ack-not-started",
+          "source": "v6 §24.21; §22.6",
+          "statement": "A command ACK never means Child Started or Child Terminal (v6 §24.21; §22.6)."
+        },
+        {
+          "invariant_id": "call_subflow.inv.owned-child-no-detach",
+          "source": "SPEC §3.5; v6 §22.4",
+          "statement": "The subflow child is owned and durable; v1 has no detached child (SPEC §3.5; v6 §22.4)."
+        }
+      ],
+      "ir_variant": "ComputationBody/call_subflow",
+      "opcode": "call_subflow",
+      "sections": {
+        "cancellation": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-call_subflow-cancellation"
+          ],
+          "status": "frozen_constraints"
+        },
+        "conformance_vectors": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-call_subflow-conformance_vectors"
+          ],
+          "status": "frozen_constraints"
+        },
+        "deterministic_microsteps": {
+          "missing_machine_fields": [
+            "per-microstep transition table (TODO-ARTIFACT-003)"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-call_subflow-deterministic_microsteps"
+          ],
+          "status": "frozen_constraints"
+        },
+        "durable_state_shape": {
+          "missing_machine_fields": [
+            "machine linkage between the child run identity and the parent computation instance (child admission fields)"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-call_subflow-durable_state_shape"
+          ],
+          "status": "frozen_constraints"
+        },
+        "entry_rule": {
+          "missing_machine_fields": [
+            "machine admission mapping from StartChildExecution to the child Run's StartRun flow (v6 §24.4)"
+          ],
+          "references": [],
+          "source_anchors": [
+            "opcode-call_subflow-entry_rule"
+          ],
+          "status": "frozen_constraints"
+        },
+        "failure_timeout": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-call_subflow-failure_timeout"
+          ],
+          "status": "frozen_constraints"
+        },
+        "internal_decisions": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-call_subflow-internal_decisions"
+          ],
+          "status": "frozen_constraints"
+        },
+        "invariants": {
+          "missing_machine_fields": [],
+          "references": [
+            "call_subflow.inv.ack-not-started",
+            "call_subflow.inv.owned-child-no-detach"
+          ],
+          "source_anchors": [
+            "opcode-call_subflow-invariants"
+          ],
+          "status": "frozen_constraints"
+        },
+        "journal_dependencies": {
+          "missing_machine_fields": [
+            "ChildStarted/ChildTerminal payload schemas"
+          ],
+          "references": [
+            "ChildStarted",
+            "ChildTerminal"
+          ],
+          "source_anchors": [
+            "opcode-call_subflow-journal_dependencies"
+          ],
+          "status": "frozen_constraints"
+        },
+        "recovery": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-call_subflow-recovery"
+          ],
+          "status": "frozen_constraints"
+        },
+        "replay": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-call_subflow-replay"
+          ],
+          "status": "frozen_constraints"
+        },
+        "runtime_commands": {
+          "missing_machine_fields": [],
+          "references": [
+            "StartChildExecution",
+            "CancelChildExecution"
+          ],
+          "source_anchors": [
+            "opcode-call_subflow-runtime_commands"
+          ],
+          "status": "frozen_constraints"
+        },
+        "static_inputs": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-call_subflow-static_inputs"
+          ],
+          "status": "machine_frozen"
+        },
+        "terminal": {
+          "missing_machine_fields": [],
+          "references": [],
+          "source_anchors": [
+            "opcode-call_subflow-terminal"
+          ],
+          "status": "frozen_constraints"
+        }
+      },
+      "symbolic_name": "CALL_SUBFLOW@1"
+    }
+  ]
+}

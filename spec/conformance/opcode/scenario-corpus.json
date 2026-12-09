@@ -1,0 +1,1273 @@
+{
+  "cases": [
+    {
+      "case_id": "opcode/scenario/await/arm-then-signal-terminal",
+      "description": "Normal entry: ArmWait arms the wait; the accepted matching signal closes it.",
+      "dimension": "entry_terminal",
+      "event_sequence": [
+        "SignalAccepted"
+      ],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "await.inv.single-consumption",
+          "statement": "the signal is consumed exactly once and the await reaches terminal"
+        }
+      ],
+      "opcode": "await",
+      "plan_shape": {
+        "opcode": "await",
+        "shape_summary": "await armed, then a matching signal accepted"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/await/cancel-wait-tombstone",
+      "description": "Cancellation: CancelWait establishes the durable cancel tombstone for the Wait pair (v6 §24.11).",
+      "dimension": "cancellation",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "await.inv.single-consumption",
+          "statement": "a signal accepted after the tombstone cannot revive or double-consume the wait"
+        }
+      ],
+      "opcode": "await",
+      "plan_shape": {
+        "opcode": "await",
+        "shape_summary": "await cancelled while pending"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/await/double-consumption-rejected",
+      "description": "Negative: double consumption violates the frozen single-consumption invariant (v6 §22.7).",
+      "dimension": "illegal_input_or_state",
+      "event_sequence": [
+        "SignalAccepted"
+      ],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "await.inv.single-consumption",
+          "statement": "the second consumption of the same signal fails the state invariant check"
+        }
+      ],
+      "opcode": "await",
+      "plan_shape": {
+        "opcode": "await",
+        "shape_summary": "state proposing to consume one signal twice"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/await/early-signal-mailbox-consumption",
+      "description": "HIGH-RISK: a signal that arrives before ArmWait is persisted in the durable mailbox and consumed at arming (SPEC §3.5; v6 §24.21).",
+      "dimension": "entry_terminal",
+      "event_sequence": [
+        "SignalAccepted"
+      ],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "await.inv.early-signal-mailbox",
+          "statement": "the pre-arrival signal is consumed from the durable mailbox when the await arms; the race is resolved by the mailbox, never lost"
+        }
+      ],
+      "opcode": "await",
+      "plan_shape": {
+        "opcode": "await",
+        "shape_summary": "signal accepted before the await is armed (HIGH-RISK required case: early-signal mailbox)"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/await/no-implicit-timeout",
+      "description": "Invariant: AWAIT has no implicit timeout (v6 §24.21).",
+      "dimension": "determinism_invariant",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "await.inv.no-implicit-timeout",
+          "statement": "the await stays pending indefinitely absent a signal or cancel; no implicit timer fires"
+        }
+      ],
+      "opcode": "await",
+      "plan_shape": {
+        "opcode": "await",
+        "shape_summary": "await with no TIMEOUT composition"
+      },
+      "risk_class": "INVARIANT"
+    },
+    {
+      "case_id": "opcode/scenario/call_subflow/ack-is-not-started",
+      "description": "HIGH-RISK: ACK is not Started and not Terminal (v6 §24.21; §22.6).",
+      "dimension": "illegal_input_or_state",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "call_subflow.inv.ack-not-started",
+          "statement": "the ACK proves durable command takeover only; claiming Child Started from an ACK is rejected"
+        }
+      ],
+      "opcode": "call_subflow",
+      "plan_shape": {
+        "opcode": "call_subflow",
+        "shape_summary": "dispatcher claiming the child started because StartChildExecution was ACKed (HIGH-RISK required case)"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/call_subflow/cancel-before-start-tombstone",
+      "description": "Cancellation: cancel-before-start tombstone for the Child pair (v6 §24.11).",
+      "dimension": "cancellation",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "call_subflow.inv.ack-not-started",
+          "statement": "the durable CANCEL_TOMBSTONE holds; a late Start cannot revive the child (v6 §24.11)"
+        }
+      ],
+      "opcode": "call_subflow",
+      "plan_shape": {
+        "opcode": "call_subflow",
+        "shape_summary": "call_subflow cancelled after StartChildExecution but before ChildStarted"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/call_subflow/child-lifecycle-facts",
+      "description": "Normal entry: the child boundary opens and closes with journal facts (v6 §22.5).",
+      "dimension": "entry_terminal",
+      "event_sequence": [
+        "ChildStarted",
+        "ChildTerminal"
+      ],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "call_subflow.inv.owned-child-no-detach",
+          "statement": "the child lifecycle is fully owned and observed through ChildStarted/ChildTerminal facts"
+        }
+      ],
+      "opcode": "call_subflow",
+      "plan_shape": {
+        "opcode": "call_subflow",
+        "shape_summary": "call_subflow whose child run starts and terminals"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/call_subflow/child-terminal-gates-parent",
+      "description": "Terminal: parent terminal requires child closure.",
+      "dimension": "determinism_invariant",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "call_subflow.inv.owned-child-no-detach",
+          "statement": "the parent cannot terminal before the child terminal closure (v6 §24.21)"
+        }
+      ],
+      "opcode": "call_subflow",
+      "plan_shape": {
+        "opcode": "call_subflow",
+        "shape_summary": "call_subflow whose parent would terminal before ChildTerminal"
+      },
+      "risk_class": "INVARIANT"
+    },
+    {
+      "case_id": "opcode/scenario/call_subflow/detached-subflow-unrepresentable",
+      "description": "Negative: no detached child in v1.",
+      "dimension": "illegal_input_or_state",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "call_subflow.inv.owned-child-no-detach",
+          "statement": "the detached form is unrepresentable; v1 has no detached child (v6 §22.4)"
+        }
+      ],
+      "opcode": "call_subflow",
+      "plan_shape": {
+        "opcode": "call_subflow",
+        "shape_summary": "plan fragment claiming a detached subflow execution"
+      },
+      "risk_class": "INVARIANT"
+    },
+    {
+      "case_id": "opcode/scenario/compensation_scope/compensation-reverse-commit-order",
+      "description": "HIGH-RISK: reverse canonical effect-commit journal_seq order (v6 §22.8, §24.21).",
+      "dimension": "determinism_invariant",
+      "event_sequence": [
+        "EffectReceiptRecorded",
+        "EffectReceiptRecorded",
+        "EffectReceiptRecorded"
+      ],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "compensation_scope.inv.reverse-commit-order",
+          "statement": "compensations execute in reverse commit order r3, r2, r1"
+        }
+      ],
+      "opcode": "compensation_scope",
+      "plan_shape": {
+        "opcode": "compensation_scope",
+        "shape_summary": "compensation_scope whose child applied effects in journal_seq order r1 < r2 < r3"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/compensation_scope/forward-applied-then-terminal",
+      "description": "Normal entry: forward effects land as receipt facts; the ledger holds APPLIED entries only (v6 §22.7).",
+      "dimension": "entry_terminal",
+      "event_sequence": [
+        "EffectReceiptRecorded",
+        "EffectReceiptRecorded"
+      ],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "compensation_scope.inv.applied-only-entries",
+          "statement": "two APPLIED ledger entries exist, one per receipt"
+        }
+      ],
+      "opcode": "compensation_scope",
+      "plan_shape": {
+        "opcode": "compensation_scope",
+        "shape_summary": "compensation_scope whose child applies two effects and succeeds"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/compensation_scope/forward-outcome-preserved",
+      "description": "HIGH-RISK: the forward outcome is preserved after compensation (v6 §24.21).",
+      "dimension": "determinism_invariant",
+      "event_sequence": [
+        "EffectReceiptRecorded",
+        "EffectReconciliationResolved"
+      ],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "compensation_scope.inv.forward-outcome-preserved",
+          "statement": "the final outcome still reports the original forward result; compensation never rewrites it"
+        }
+      ],
+      "opcode": "compensation_scope",
+      "plan_shape": {
+        "opcode": "compensation_scope",
+        "shape_summary": "compensation_scope after successful compensation of all APPLIED effects"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/compensation_scope/recovery-blocked-on-still-unknown",
+      "description": "Recovery: STILL_UNKNOWN leaves RECOVERY_BLOCKED; the human path is ManualRecoveryResolution (v6 §22.4, §22.5).",
+      "dimension": "replay_recovery",
+      "event_sequence": [
+        "EffectReconciliationResolved",
+        "ManualRecoveryResolution"
+      ],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "compensation_scope.inv.unknown-first-reconcile",
+          "statement": "the scope rests in RECOVERY_BLOCKED until ManualRecoveryResolution closes the gap"
+        }
+      ],
+      "opcode": "compensation_scope",
+      "plan_shape": {
+        "opcode": "compensation_scope",
+        "shape_summary": "compensation_scope whose reconciliation returns STILL_UNKNOWN"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/compensation_scope/unknown-blocks-compensation-until-reconciled",
+      "description": "HIGH-RISK: UNKNOWN/PARTIAL must reconcile before compensation (v6 §24.21; SPEC §3.4).",
+      "dimension": "failure_timeout",
+      "event_sequence": [
+        "EffectReceiptRecorded",
+        "EffectReconciliationResolved"
+      ],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "compensation_scope.inv.unknown-first-reconcile",
+          "statement": "compensation of the UNKNOWN effect is blocked until EffectReconciliationResolved closes it; no blind compensation occurs"
+        }
+      ],
+      "opcode": "compensation_scope",
+      "plan_shape": {
+        "opcode": "compensation_scope",
+        "shape_summary": "compensation_scope with one UNKNOWN receipt entering compensation (HIGH-RISK required case: reconcile first)"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/handle/failure-matches-ordered-clause",
+      "description": "Normal entry: clause matching by ordinal over the closed matcher (v6 §24.21).",
+      "dimension": "entry_terminal",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "handle.inv.ordered-clauses",
+          "statement": "the first ordinal-matching clause handles the failure"
+        }
+      ],
+      "opcode": "handle",
+      "plan_shape": {
+        "opcode": "handle",
+        "shape_summary": "handle with two failure clauses; the child fails with the first clause's type"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/handle/overlapping-matcher-rejected",
+      "description": "Negative static input: the matcher must be closed and disjoint (v6 §24.21).",
+      "dimension": "illegal_input_or_state",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "handle.inv.closed-disjoint-matcher",
+          "statement": "the overlapping matcher violates the static disjointness requirement and is rejected"
+        }
+      ],
+      "opcode": "handle",
+      "plan_shape": {
+        "opcode": "handle",
+        "shape_summary": "handle with two clauses matching the same failure type"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/handle/parent-cancelled-passthrough",
+      "description": "Cancellation: parent Cancelled is never an ordinary handler match (v6 §22.4, §24.21).",
+      "dimension": "cancellation",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "handle.inv.cancelled-not-catchable",
+          "statement": "parent Cancelled propagates through HANDLE; no clause catches it"
+        }
+      ],
+      "opcode": "handle",
+      "plan_shape": {
+        "opcode": "handle",
+        "shape_summary": "handle whose parent is cancelled while the protected child runs (required case: Cancelled not catchable)"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/handle/timedout-clause-matches",
+      "description": "Failure/Timeout: the explicit TimedOut condition is matchable (v6 §22.4).",
+      "dimension": "failure_timeout",
+      "event_sequence": [
+        "TimerFired"
+      ],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "handle.inv.ordered-clauses",
+          "statement": "the explicit TimedOut condition matches the TimedOut clause"
+        }
+      ],
+      "opcode": "handle",
+      "plan_shape": {
+        "opcode": "handle",
+        "shape_summary": "handle with a TimedOut clause around a TIMEOUT child"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/handle/unmatched-failure-propagates",
+      "description": "Failure: closed matcher means unmatched failures propagate, never silently swallowed.",
+      "dimension": "failure_timeout",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "handle.inv.closed-disjoint-matcher",
+          "statement": "the closed matcher does not match; the failure propagates to the parent semantics"
+        }
+      ],
+      "opcode": "handle",
+      "plan_shape": {
+        "opcode": "handle",
+        "shape_summary": "handle whose child fails with a type outside the matcher"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/invoke/cancel-before-start-tombstone",
+      "description": "Cancellation: cancel-before-start must establish a durable tombstone; a late Start after the tombstone cannot revive the target (v6 §24.11).",
+      "dimension": "cancellation",
+      "event_sequence": [
+        "TaskAttemptStarted"
+      ],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "invoke.inv.started-barrier",
+          "statement": "the late Started fact cannot revive the cancelled attempt; the durable CANCEL_TOMBSTONE holds"
+        }
+      ],
+      "opcode": "invoke",
+      "plan_shape": {
+        "opcode": "invoke",
+        "shape_summary": "invoke cancelled between ScheduleTaskAttempt and TaskAttemptStarted"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/invoke/entry-to-terminal",
+      "description": "Normal entry: preparation resolves, the attempt is scheduled, the canonical Started barrier opens, and the attempt terminates with an outcome fact.",
+      "dimension": "entry_terminal",
+      "event_sequence": [
+        "InvocationPreparationOutcome",
+        "TaskAttemptStarted",
+        "TaskAttemptOutcome"
+      ],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "invoke.inv.attempt-ordinal",
+          "statement": "exactly one attempt ordinal is consumed; the attempt reaches terminal with durable output refs"
+        }
+      ],
+      "opcode": "invoke",
+      "plan_shape": {
+        "opcode": "invoke",
+        "shape_summary": "invoke with one pinned component contract, one input binding"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/invoke/post-started-loss-no-transparent-rerun",
+      "description": "Failure: post-Started worker loss must fence and form TaskAttemptLost (v6 §24.12).",
+      "dimension": "failure_timeout",
+      "event_sequence": [
+        "TaskAttemptStarted",
+        "TaskAttemptLost"
+      ],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "invoke.inv.task-retry-new-attempt",
+          "statement": "the same Attempt is never transparently re-run; any retry is a new AttemptId decided by the Reducer after recovery is closed"
+        }
+      ],
+      "opcode": "invoke",
+      "plan_shape": {
+        "opcode": "invoke",
+        "shape_summary": "invoke whose worker is lost after the Started fact"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/invoke/started-barrier-blocks-effects",
+      "description": "Negative: an effect-capable execution proposed before the canonical Started barrier must be rejected, never tolerated.",
+      "dimension": "illegal_input_or_state",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "invoke.inv.started-barrier",
+          "statement": "no effect-capable component code executes before the canonical TaskAttemptStarted fact; the pre-start effect proposal is rejected"
+        }
+      ],
+      "opcode": "invoke",
+      "plan_shape": {
+        "opcode": "invoke",
+        "shape_summary": "invoke whose worker proposes effect execution before the Started fact"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/invoke/task-retry-creates-new-attempt",
+      "description": "Recovery: task retry records AttemptRetryDecision and allocates a new Attempt (v6 §22.9, §24.21).",
+      "dimension": "replay_recovery",
+      "event_sequence": [
+        "TaskAttemptStarted",
+        "TaskAttemptOutcome",
+        "AttemptRetryDecision",
+        "TaskAttemptStarted"
+      ],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "invoke.inv.task-retry-new-attempt",
+          "statement": "the retry is recorded as AttemptRetryDecision and creates a new AttemptId, not a new Invocation"
+        },
+        {
+          "invariant": "invoke.inv.attempt-ordinal",
+          "statement": "attempt ordinals remain continuous with at most one business non-terminal attempt"
+        }
+      ],
+      "opcode": "invoke",
+      "plan_shape": {
+        "opcode": "invoke",
+        "shape_summary": "invoke with one failed attempt followed by a task retry"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/iterate/cancel-active-body-occurrence",
+      "description": "Cancellation: cooperative cancel of the active body occurrence (v6 §24.21).",
+      "dimension": "cancellation",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "iterate.inv.foreach-snapshot-once",
+          "statement": "the snapshot is unchanged; the active occurrence is cancelled cooperatively and the latch waits"
+        }
+      ],
+      "opcode": "iterate",
+      "plan_shape": {
+        "opcode": "iterate",
+        "shape_summary": "foreach cancelled while one body occurrence is active"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/iterate/foreach-snapshot-ascending-results",
+      "description": "Normal entry: fixed snapshot, ascending ordinals (v6 §24.21).",
+      "dimension": "entry_terminal",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "iterate.inv.foreach-snapshot-once",
+          "statement": "the source is materialized exactly once"
+        },
+        {
+          "invariant": "iterate.inv.ascending-index",
+          "statement": "results aggregate by ascending index"
+        }
+      ],
+      "opcode": "iterate",
+      "plan_shape": {
+        "opcode": "iterate",
+        "shape_summary": "foreach over a three-item source with max_inflight=1"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/iterate/source-mutated-after-snapshot-invisible",
+      "description": "Invariant: the loop iterates the fixed snapshot only (v6 §24.21).",
+      "dimension": "determinism_invariant",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "iterate.inv.foreach-snapshot-once",
+          "statement": "post-snapshot source changes are invisible to the running loop; replay from the snapshot reproduces identical iterations"
+        }
+      ],
+      "opcode": "iterate",
+      "plan_shape": {
+        "opcode": "iterate",
+        "shape_summary": "state proposing that post-snapshot source changes affect the running loop"
+      },
+      "risk_class": "INVARIANT"
+    },
+    {
+      "case_id": "opcode/scenario/iterate/unbounded-while-rejected",
+      "description": "Negative static input: v1 has no unbounded while (v6 §22.4; af-ir).",
+      "dimension": "illegal_input_or_state",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "iterate.inv.explicit-bound",
+          "statement": "max_iterations must be > 0; the plan is rejected statically"
+        }
+      ],
+      "opcode": "iterate",
+      "plan_shape": {
+        "opcode": "iterate",
+        "shape_summary": "while with max_iterations = 0"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/iterate/while-guard-decision-recorded",
+      "description": "Normal WHILE: every guard evaluation is journaled (v6 §24.21).",
+      "dimension": "entry_terminal",
+      "event_sequence": [
+        "IterationGuardDecision",
+        "IterationGuardDecision",
+        "IterationGuardDecision"
+      ],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "iterate.inv.while-guard-pure",
+          "statement": "each guard evaluation is recorded as IterationGuardDecision; three evaluations for two taken iterations plus the final false"
+        }
+      ],
+      "opcode": "iterate",
+      "plan_shape": {
+        "opcode": "iterate",
+        "shape_summary": "while with two iterations then a false guard"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/parallel/all-aggregates-by-ordinal",
+      "description": "Normal entry: ALL mode aggregates deterministically by ordinal (v6 §24.21).",
+      "dimension": "entry_terminal",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "parallel.inv.ordinal-aggregate",
+          "statement": "the aggregate is formed by child ordinal, independent of completion order"
+        }
+      ],
+      "opcode": "parallel",
+      "plan_shape": {
+        "opcode": "parallel",
+        "shape_summary": "parallel mode=all with three branches and explicit output bindings"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/parallel/fail-fast-waits-owned-children-closure",
+      "description": "HIGH-RISK: FAIL_FAST latches the first canonical non-success, cancels remaining siblings, and waits for owned children to close before terminal (v6 §22.4, §24.21).",
+      "dimension": "cancellation",
+      "event_sequence": [
+        "TaskAttemptStarted",
+        "TaskAttemptOutcome",
+        "TaskAttemptOutcome"
+      ],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "parallel.inv.fail-fast-latch",
+          "statement": "the first canonical non-success latches the primary cause"
+        },
+        {
+          "invariant": "parallel.inv.owned-closure-before-terminal",
+          "statement": "the sibling receives its cancel command and the parallel stays non-terminal until the sibling reaches terminal closure"
+        }
+      ],
+      "opcode": "parallel",
+      "plan_shape": {
+        "opcode": "parallel",
+        "shape_summary": "parallel mode=fail_fast with two INVOKE branches; branch A fails canonically first (HIGH-RISK required case)"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/parallel/no-parallel-decision-event",
+      "description": "Invariant: PARALLEL introduces no hidden decision event (v6 §24.21).",
+      "dimension": "determinism_invariant",
+      "event_sequence": [
+        "TaskAttemptOutcome"
+      ],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "parallel.inv.fail-fast-latch",
+          "statement": "no parallel-specific decision event exists; the latch is rebuilt from canonical Journal order"
+        }
+      ],
+      "opcode": "parallel",
+      "plan_shape": {
+        "opcode": "parallel",
+        "shape_summary": "fail_fast parallel whose primary cause is reconstructed from journal order"
+      },
+      "risk_class": "INVARIANT"
+    },
+    {
+      "case_id": "opcode/scenario/parallel/sibling-cancel-is-cooperative",
+      "description": "Cancellation: sibling cancellation reuses each child's own cancel path (v6 §24.10).",
+      "dimension": "cancellation",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "parallel.inv.owned-closure-before-terminal",
+          "statement": "every branch receives its own cancel command and the parallel waits for all terminals"
+        }
+      ],
+      "opcode": "parallel",
+      "plan_shape": {
+        "opcode": "parallel",
+        "shape_summary": "parallel mode=all cancelled while two branches run"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/parallel/zero-inflight-invalid",
+      "description": "Negative static input: max_inflight Some(0) is invalid (af-ir).",
+      "dimension": "illegal_input_or_state",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "parallel.inv.max-inflight-bound",
+          "statement": "Some(0) is invalid at the static layer; the plan is rejected"
+        }
+      ],
+      "opcode": "parallel",
+      "plan_shape": {
+        "opcode": "parallel",
+        "shape_summary": "parallel with max_inflight = Some(0)"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/race/loser-effect-preserved",
+      "description": "HIGH-RISK: loser cancellation never erases loser effects (v6 §24.21); the receipt stays a journal fact.",
+      "dimension": "cancellation",
+      "event_sequence": [
+        "EffectReceiptRecorded"
+      ],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "race.inv.loser-effects-preserved",
+          "statement": "the loser's EffectReceiptRecorded fact remains canonical; loser cancellation does not erase it"
+        }
+      ],
+      "opcode": "race",
+      "plan_shape": {
+        "opcode": "race",
+        "shape_summary": "race whose losing branch already recorded an applied effect receipt (HIGH-RISK required case: loser effect not rolled back)"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/race/loser-failure-not-race-outcome",
+      "description": "Failure: only the winner's canonical terminal result becomes the race outcome.",
+      "dimension": "failure_timeout",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "race.inv.winner-unique",
+          "statement": "the loser failure does not replace the winner; the race outcome is the winner's terminal result"
+        }
+      ],
+      "opcode": "race",
+      "plan_shape": {
+        "opcode": "race",
+        "shape_summary": "race where a loser fails after the winner is latched"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/race/single-branch-rejected",
+      "description": "Negative static input: RACE needs at least two branches (af-ir).",
+      "dimension": "illegal_input_or_state",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "race.inv.winner-unique",
+          "statement": "a single-branch race is statically invalid (at least two branches required)"
+        }
+      ],
+      "opcode": "race",
+      "plan_shape": {
+        "opcode": "race",
+        "shape_summary": "race with one branch"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/race/winner-by-canonical-terminal-order",
+      "description": "Normal entry: FIRST_TERMINAL picks the winner by canonical order (v6 §24.21).",
+      "dimension": "entry_terminal",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "race.inv.winner-unique",
+          "statement": "branch B is the unique winner by canonical terminal order"
+        }
+      ],
+      "opcode": "race",
+      "plan_shape": {
+        "opcode": "race",
+        "shape_summary": "race with two branches; branch B terminals first in journal order"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/race/winner-verified-on-replay",
+      "description": "Replay: winner verification via the shared decision function (v6 §22.8).",
+      "dimension": "replay_recovery",
+      "event_sequence": [
+        "RaceWinnerChosen"
+      ],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "race.inv.winner-unique",
+          "statement": "replay recomputes the winner from canonical terminal order and verifies the recorded RaceWinnerChosen"
+        }
+      ],
+      "opcode": "race",
+      "plan_shape": {
+        "opcode": "race",
+        "shape_summary": "replay of a race whose winner is journaled"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/retry/computation-retry-not-task-attempt",
+      "description": "HIGH-RISK: Computation Retry and Task Attempt Retry are separate mechanisms (v6 §22.4).",
+      "dimension": "replay_recovery",
+      "event_sequence": [
+        "TaskAttemptStarted",
+        "TaskAttemptOutcome",
+        "RetryDecision"
+      ],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "retry.inv.occurrence-separation",
+          "statement": "the computation occurrence advances via RetryDecision while the task attempt history stays inside the invocation; the two counters never conflate"
+        }
+      ],
+      "opcode": "retry",
+      "plan_shape": {
+        "opcode": "retry",
+        "shape_summary": "retry whose child is an INVOKE that also failed one task attempt (HIGH-RISK required case: occurrence separation)"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/retry/delay-order-not-resorted",
+      "description": "Negative: delay order is never re-sorted (af-ir model doc).",
+      "dimension": "illegal_input_or_state",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "retry.inv.occurrence-budget",
+          "statement": "the declared delay order is semantic and is never re-sorted"
+        }
+      ],
+      "opcode": "retry",
+      "plan_shape": {
+        "opcode": "retry",
+        "shape_summary": "retry with delays declared in non-monotonic order"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/retry/next-occurrence-gated-on-recovery-closed",
+      "description": "Recovery gate: the next occurrence requires previous terminal AND mandatory recovery closed.",
+      "dimension": "replay_recovery",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "retry.inv.recovery-closed-gate",
+          "statement": "no next occurrence is produced until mandatory recovery closes (v6 §24.21)"
+        }
+      ],
+      "opcode": "retry",
+      "plan_shape": {
+        "opcode": "retry",
+        "shape_summary": "retry whose previous occurrence terminal still has mandatory recovery open"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/retry/occurrence-chain-with-delays",
+      "description": "Normal entry: explicit occurrence chain (af-ir; v6 §22.8).",
+      "dimension": "entry_terminal",
+      "event_sequence": [
+        "RetryDecision",
+        "RetryDecision"
+      ],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "retry.inv.occurrence-budget",
+          "statement": "at most three occurrences run (1 + len(delays)); each RetryDecision is journaled"
+        }
+      ],
+      "opcode": "retry",
+      "plan_shape": {
+        "opcode": "retry",
+        "shape_summary": "retry with two delays over one child"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/retry/zero-delay-needs-no-timer",
+      "description": "Determinism: a zero delay is a legal immediate retry with no fake Timer (v6 §22.4).",
+      "dimension": "determinism_invariant",
+      "event_sequence": [
+        "RetryDecision"
+      ],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "retry.inv.occurrence-budget",
+          "statement": "zero delays produce immediate retries and no ScheduleTimer command"
+        }
+      ],
+      "opcode": "retry",
+      "plan_shape": {
+        "opcode": "retry",
+        "shape_summary": "retry with delays = [0, 0]"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/scope/attenuated-child-runs",
+      "description": "Normal entry: attenuation-only composition (v6 §22.4).",
+      "dimension": "entry_terminal",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "scope.inv.attenuation-only",
+          "statement": "the child sees only attenuated ownership/authority/resource/budget derived from the scope"
+        }
+      ],
+      "opcode": "scope",
+      "plan_shape": {
+        "opcode": "scope",
+        "shape_summary": "scope over one child with statically owned resources"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/scope/attenuation-cannot-widen",
+      "description": "Invariant: attenuation only narrows (SPEC §4).",
+      "dimension": "determinism_invariant",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "scope.inv.attenuation-only",
+          "statement": "child power can only narrow; the wider claim is rejected"
+        }
+      ],
+      "opcode": "scope",
+      "plan_shape": {
+        "opcode": "scope",
+        "shape_summary": "scope whose child would require authority wider than the scope baseline"
+      },
+      "risk_class": "INVARIANT"
+    },
+    {
+      "case_id": "opcode/scenario/scope/detached-child-unrepresentable",
+      "description": "Negative: v1 has no detached child (SPEC §3.5; v6 §22.4).",
+      "dimension": "illegal_input_or_state",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "scope.inv.no-detach",
+          "statement": "the detached form is unrepresentable in the v1 IR and rejected statically"
+        }
+      ],
+      "opcode": "scope",
+      "plan_shape": {
+        "opcode": "scope",
+        "shape_summary": "plan fragment claiming a detached child under an ordinary scope"
+      },
+      "risk_class": "INVARIANT"
+    },
+    {
+      "case_id": "opcode/scenario/scope/scope-cancel-cascades-no-detach",
+      "description": "Cancellation: child lifecycle belongs to the Scope (SPEC §3.5).",
+      "dimension": "cancellation",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "scope.inv.no-detach",
+          "statement": "the cancel cascades to the owned child; the child cannot survive scope closure"
+        }
+      ],
+      "opcode": "scope",
+      "plan_shape": {
+        "opcode": "scope",
+        "shape_summary": "scope cancelled while the child runs"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/scope/scope-closure-requires-child-closed",
+      "description": "Terminal: scope closure requires owned child closure (v6 §24.21).",
+      "dimension": "entry_terminal",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "scope.inv.no-detach",
+          "statement": "the scope cannot terminate before its owned child is closed"
+        }
+      ],
+      "opcode": "scope",
+      "plan_shape": {
+        "opcode": "scope",
+        "shape_summary": "scope whose child has not reached terminal"
+      },
+      "risk_class": "INVARIANT"
+    },
+    {
+      "case_id": "opcode/scenario/select/cancel-chosen-child",
+      "description": "Cancellation: the chosen child is cancelled cooperatively.",
+      "dimension": "cancellation",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "select.inv.unique-case",
+          "statement": "the cancel reaches the chosen child; unchosen cases never started"
+        }
+      ],
+      "opcode": "select",
+      "plan_shape": {
+        "opcode": "select",
+        "shape_summary": "select cancelled while the chosen child runs"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/select/decision-verified-on-replay",
+      "description": "Replay: compute-then-verify over the recorded decision (v6 §22.8).",
+      "dimension": "replay_recovery",
+      "event_sequence": [
+        "SelectCaseChosen"
+      ],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "select.inv.decision-journaled",
+          "statement": "replay recomputes the selector and verifies the recorded decision; divergence is JournalSemanticMismatch"
+        }
+      ],
+      "opcode": "select",
+      "plan_shape": {
+        "opcode": "select",
+        "shape_summary": "replay of a select whose decision is journaled"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/select/one-choice-per-execution",
+      "description": "Invariant: exactly one case per execution (v6 §22.4).",
+      "dimension": "determinism_invariant",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "select.inv.unique-case",
+          "statement": "the invariant checker rejects two chosen cases"
+        }
+      ],
+      "opcode": "select",
+      "plan_shape": {
+        "opcode": "select",
+        "shape_summary": "state claiming two chosen cases for one select instance"
+      },
+      "risk_class": "INVARIANT"
+    },
+    {
+      "case_id": "opcode/scenario/select/ordinal-dispatch-records-decision",
+      "description": "Normal entry: the selector picks one case; the choice is a recorded semantic decision (v6 §22.4).",
+      "dimension": "entry_terminal",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "select.inv.unique-case",
+          "statement": "exactly the case with ordinal 1 is chosen and started"
+        },
+        {
+          "invariant": "select.inv.decision-journaled",
+          "statement": "the choice is recorded as a SelectCaseChosen journal fact"
+        }
+      ],
+      "opcode": "select",
+      "plan_shape": {
+        "opcode": "select",
+        "shape_summary": "select with three cases, selector yields ordinal 1"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/select/selector-outside-case-set-fails-closed",
+      "description": "Negative: closed case set rejects unknown ordinals (v6 §22.4).",
+      "dimension": "illegal_input_or_state",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "select.inv.closed-case-set",
+          "statement": "the out-of-set selector value is rejected, never silently repaired"
+        }
+      ],
+      "opcode": "select",
+      "plan_shape": {
+        "opcode": "select",
+        "shape_summary": "select whose selector yields an ordinal outside the declared case set"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/sequence/cancel-active-child-waits-closure",
+      "description": "Cancellation: cooperative cancel of the active child; CompletionLatch waits for owned children (v6 §22.4, §24.21).",
+      "dimension": "cancellation",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "sequence.inv.single-active-child",
+          "statement": "the cancel reaches the single active child; the latch waits for its terminal closure"
+        }
+      ],
+      "opcode": "sequence",
+      "plan_shape": {
+        "opcode": "sequence",
+        "shape_summary": "sequence cancelled while child two is active"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/sequence/order-is-canonical-not-resorted",
+      "description": "Determinism: list order is semantic order (af-ir; v6 §22.8).",
+      "dimension": "determinism_invariant",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "sequence.inv.order-not-resorted",
+          "statement": "execution order equals the declared list order, never a canonical re-sort of ids"
+        }
+      ],
+      "opcode": "sequence",
+      "plan_shape": {
+        "opcode": "sequence",
+        "shape_summary": "sequence with children declared in non-identity id order"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/sequence/second-child-never-active-after-failure",
+      "description": "Failure: a non-Success child stops the sequence (v6 §22.4).",
+      "dimension": "failure_timeout",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "sequence.inv.single-active-child",
+          "statement": "after child one fails, child two never becomes active; the sequence forwards the failure"
+        }
+      ],
+      "opcode": "sequence",
+      "plan_shape": {
+        "opcode": "sequence",
+        "shape_summary": "sequence whose first child fails"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/sequence/three-children-in-order",
+      "description": "Normal entry: children run strictly in list order.",
+      "dimension": "entry_terminal",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "sequence.inv.order-not-resorted",
+          "statement": "children execute in lexical list order"
+        },
+        {
+          "invariant": "sequence.inv.success-gates-next",
+          "statement": "each child starts only after the previous child reached Success"
+        }
+      ],
+      "opcode": "sequence",
+      "plan_shape": {
+        "opcode": "sequence",
+        "shape_summary": "sequence of three children"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/sequence/two-active-children-unrepresentable",
+      "description": "Negative state: two active children are unrepresentable in a valid state (v6 §24.21).",
+      "dimension": "illegal_input_or_state",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "sequence.inv.single-active-child",
+          "statement": "the state invariant checker rejects two simultaneously active children"
+        }
+      ],
+      "opcode": "sequence",
+      "plan_shape": {
+        "opcode": "sequence",
+        "shape_summary": "state claiming two active children of one sequence"
+      },
+      "risk_class": "INVARIANT"
+    },
+    {
+      "case_id": "opcode/scenario/timeout/child-wins-before-timer",
+      "description": "Normal entry: the child wins the canonical order race (v6 §24.21).",
+      "dimension": "entry_terminal",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "timeout.inv.journal-order-winner",
+          "statement": "the child terminal precedes TimerFired in canonical order, so the child is the winner"
+        }
+      ],
+      "opcode": "timeout",
+      "plan_shape": {
+        "opcode": "timeout",
+        "shape_summary": "timeout whose child terminals before the timer fires"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/timeout/parent-completing-until-child-closes",
+      "description": "Invariant: forward outcome latched is not lifecycle terminal; the parent waits for child closure (v6 §22.4, §24.21).",
+      "dimension": "determinism_invariant",
+      "event_sequence": [
+        "TimerFired"
+      ],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "timeout.inv.child-closure-before-terminal",
+          "statement": "the child is cancelled but the parent remains COMPLETING until the child reaches terminal closure"
+        }
+      ],
+      "opcode": "timeout",
+      "plan_shape": {
+        "opcode": "timeout",
+        "shape_summary": "timeout after a timer win while the child is still closing"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/timeout/timedout-is-explicit-condition",
+      "description": "Failure: TimedOut is a first-class matchable condition (v6 §22.4).",
+      "dimension": "failure_timeout",
+      "event_sequence": [
+        "TimerFired"
+      ],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "timeout.inv.journal-order-winner",
+          "statement": "the TimedOut condition is explicit and matchable by HANDLE; it is distinct from parent Cancellation"
+        }
+      ],
+      "opcode": "timeout",
+      "plan_shape": {
+        "opcode": "timeout",
+        "shape_summary": "timeout whose timer win surfaces TimedOut to an enclosing HANDLE"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/timeout/timer-cancel-on-child-win",
+      "description": "Cancellation: CancelTimer after a child win; tombstone semantics hold (v6 §24.11).",
+      "dimension": "cancellation",
+      "event_sequence": [],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "timeout.inv.winner-immutable",
+          "statement": "the armed timer is cancelled through the Timer pair; no late TimerFired can flip the winner"
+        }
+      ],
+      "opcode": "timeout",
+      "plan_shape": {
+        "opcode": "timeout",
+        "shape_summary": "timeout whose child terminals first"
+      },
+      "risk_class": "EXACT"
+    },
+    {
+      "case_id": "opcode/scenario/timeout/timer-wins-by-journal-order",
+      "description": "HIGH-RISK: the child-vs-timer winner is decided by canonical Journal order and is immutable (v6 §24.21).",
+      "dimension": "failure_timeout",
+      "event_sequence": [
+        "TimerFired"
+      ],
+      "expected_semantic_assertions": [
+        {
+          "invariant": "timeout.inv.journal-order-winner",
+          "statement": "the timer wins because TimerFired precedes any child terminal in canonical order"
+        },
+        {
+          "invariant": "timeout.inv.winner-immutable",
+          "statement": "a child terminal arriving after the latch never replaces the winner"
+        }
+      ],
+      "opcode": "timeout",
+      "plan_shape": {
+        "opcode": "timeout",
+        "shape_summary": "timeout whose timer fires first (HIGH-RISK required case: journal-order race)"
+      },
+      "risk_class": "EXACT"
+    }
+  ],
+  "corpus_revision": 1,
+  "kind": "agentflow.opcode.scenario-corpus",
+  "note": "Layer-2 semantic scenario vectors: real event sequences and expected semantic assertions at the constraint level. Event sequences use only frozen v1 core event family names (v6 §22.5); assertions reference only sheet invariant ids. These vectors are STRUCTURALLY validated (spec/conformance tooling) but are NOT executable runtime goldens: no Reference Interpreter and no frozen state model exist yet (TODO-ARTIFACT-003), so no state-transition result is claimed verified. risk_class follows the frozen conformance classes EXACT/INVARIANT/STATISTICAL (v6 §24.22); STATISTICAL is out of P2 scope."
+}

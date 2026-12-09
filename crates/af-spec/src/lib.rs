@@ -13,6 +13,9 @@
 //!   is the normative shape authority);
 //! - [`tables`] — the rule-area closed table and implementation-drift checks
 //!   for the pre-existing closed tables (hash domains, AFIDL primitives);
+//! - [`opcodes`] — the 13 kernel opcode normative-sheet validation (P2):
+//!   ABI drift, sheet structure, closed decision/command/event sets and
+//!   conformance registry coverage;
 //! - [`abi`] — extraction of numbered schema members and the
 //!   `check_current_schema_against_abi_registry` consistency check
 //!   (number-never-reused enforcement);
@@ -28,7 +31,11 @@ pub mod check;
 pub mod error;
 pub mod fs;
 pub mod model;
+pub mod opcodes;
 pub mod tables;
 
 pub use check::{Layout, Report, SpecCheck};
 pub use error::SpecError;
+pub use opcodes::{
+    INTERNAL_DECISIONS, JOURNAL_EVENT_FAMILY, RUNTIME_COMMANDS, SHEET_SECTIONS, check_all,
+};

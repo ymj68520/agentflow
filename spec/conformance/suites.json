@@ -1,6 +1,6 @@
 {
   "kind": "agentflow.conformance.suites",
-  "suite_revision": 1,
+  "suite_revision": 2,
   "suites": [
     {
       "description": "An AFIDL import names an exact SpecificationId and nothing else. Covers the import grammar itself, which admits only ns-segment ('.' ns-segment)* '@' MAJOR as its target: there is no syntactic position for a version range, a path, a wildcard or a per-type alias, so the rejected forms are rejected by the grammar rather than by a post-hoc check.",
@@ -520,6 +520,23 @@
         "af-flow static surface audit (no flow digest)",
         "af-ir wire-freeze audit (module/ABI/domain counts)",
         "spec/conformance/effect-signature/, failure-row/, resource-requirement/ (revisions unchanged)"
+      ]
+    },
+    {
+      "description": "Layer-2 opcode scenario corpus: real event sequences over frozen journal event names and expected semantic assertions bound to sheet invariant ids, structurally validated. Coverage requires every opcode to own scenario cases; the seven high-risk semantics have dedicated cases. These are scenario_specified, not runtime goldens.",
+      "suite_id": "SUITE-OPCODE-SCENARIO-CORPUS",
+      "targets": [
+        "spec/conformance/opcode/scenario-corpus.json",
+        "spec/conformance/opcode/runtime-golden.json"
+      ]
+    },
+    {
+      "description": "Layer-1 static opcode conformance: the normative sheet projection is drift-checked against the Stable ABI Number Registry ComputationBody variant cases and structurally validated (14 sections, closed vocabularies, resolvable source anchors, closed decision/command/event references, no placeholder content). Executed by af-spec on every spec-check run plus positive/negative fault-injection tests.",
+      "suite_id": "SUITE-OPCODE-SHEETS-STATIC",
+      "targets": [
+        "spec/tables/opcode-normative-sheets.json",
+        "spec/execution/opcode-normative-sheets-v1.md",
+        "crates/af-spec/src/opcodes.rs"
       ]
     },
     {

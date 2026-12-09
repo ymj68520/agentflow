@@ -1,0 +1,85 @@
+{
+  "cases": [
+    {
+      "blocker": "TODO-ARTIFACT-003",
+      "case_id": "opcode/golden/await",
+      "opcode": "await",
+      "status": "draft_blocked"
+    },
+    {
+      "blocker": "TODO-ARTIFACT-003",
+      "case_id": "opcode/golden/call_subflow",
+      "opcode": "call_subflow",
+      "status": "draft_blocked"
+    },
+    {
+      "blocker": "TODO-ARTIFACT-003",
+      "case_id": "opcode/golden/compensation_scope",
+      "opcode": "compensation_scope",
+      "status": "draft_blocked"
+    },
+    {
+      "blocker": "TODO-ARTIFACT-003",
+      "case_id": "opcode/golden/handle",
+      "opcode": "handle",
+      "status": "draft_blocked"
+    },
+    {
+      "blocker": "TODO-ARTIFACT-003",
+      "case_id": "opcode/golden/invoke",
+      "opcode": "invoke",
+      "status": "draft_blocked"
+    },
+    {
+      "blocker": "TODO-ARTIFACT-003",
+      "case_id": "opcode/golden/iterate",
+      "opcode": "iterate",
+      "status": "draft_blocked"
+    },
+    {
+      "blocker": "TODO-ARTIFACT-003",
+      "case_id": "opcode/golden/parallel",
+      "opcode": "parallel",
+      "status": "draft_blocked"
+    },
+    {
+      "blocker": "TODO-ARTIFACT-003",
+      "case_id": "opcode/golden/race",
+      "opcode": "race",
+      "status": "draft_blocked"
+    },
+    {
+      "blocker": "TODO-ARTIFACT-003",
+      "case_id": "opcode/golden/retry",
+      "opcode": "retry",
+      "status": "draft_blocked"
+    },
+    {
+      "blocker": "TODO-ARTIFACT-003",
+      "case_id": "opcode/golden/scope",
+      "opcode": "scope",
+      "status": "draft_blocked"
+    },
+    {
+      "blocker": "TODO-ARTIFACT-003",
+      "case_id": "opcode/golden/select",
+      "opcode": "select",
+      "status": "draft_blocked"
+    },
+    {
+      "blocker": "TODO-ARTIFACT-003",
+      "case_id": "opcode/golden/sequence",
+      "opcode": "sequence",
+      "status": "draft_blocked"
+    },
+    {
+      "blocker": "TODO-ARTIFACT-003",
+      "case_id": "opcode/golden/timeout",
+      "opcode": "timeout",
+      "status": "draft_blocked"
+    }
+  ],
+  "golden_revision": 1,
+  "kind": "agentflow.opcode.runtime-golden",
+  "note": "Layer-3 runtime golden vectors. ALL cases are draft_blocked: expected journal facts, decisions, commands, state digests and replay results require the Pure Reference Interpreter and a frozen state model (TODO-ARTIFACT-003), plus the TODO-RETRIEVE session texts where noted in the coverage matrix. Expected values MUST NOT be generated from any current implementation; freezing happens only against an independent oracle (v6 §24.22). Extension of this manifest beyond draft_blocked is a normative schema change owned by a later phase."
+}

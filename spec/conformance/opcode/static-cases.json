@@ -1,0 +1,79 @@
+{
+  "case_revision": 1,
+  "cases": [
+    {
+      "case_id": "opcode/static/golden-manifest-draft-blocked",
+      "description": "The runtime golden manifest covers exactly 13 opcodes, all draft_blocked with an explicit blocker; no golden is claimed frozen.",
+      "risk_class": "EXACT",
+      "validator_check": "golden_manifest_consistent"
+    },
+    {
+      "case_id": "opcode/static/invariants-unique",
+      "description": "Invariant ids are unique, well-formed (<opcode>.inv.<kebab>) and owned by their opcode.",
+      "risk_class": "EXACT",
+      "validator_check": "invariants_unique"
+    },
+    {
+      "case_id": "opcode/static/machine-references-closed",
+      "description": "Internal decision, Runtime Command and Journal event references are members of the frozen closed sets (v6 §24.21, §24.10, §22.5).",
+      "risk_class": "EXACT",
+      "validator_check": "machine_references_closed"
+    },
+    {
+      "case_id": "opcode/static/no-placeholder-content",
+      "description": "No TODO/TBD/FIXME/placeholder content outside explicit TODO-* blocker fields.",
+      "risk_class": "EXACT",
+      "validator_check": "no_placeholder_content"
+    },
+    {
+      "case_id": "opcode/static/scenario-corpus-structure",
+      "description": "The scenario corpus parses with closed dimensions and risk classes, frozen event names only, invariant references that resolve, unique sorted case ids.",
+      "risk_class": "EXACT",
+      "validator_check": "scenario_corpus_consistent"
+    },
+    {
+      "case_id": "opcode/static/scenario-coverage-complete",
+      "description": "Every opcode owns at least one scenario case in every required dimension family and its conformance vector references resolve.",
+      "risk_class": "EXACT",
+      "validator_check": "scenario_coverage_complete"
+    },
+    {
+      "case_id": "opcode/static/section-source-anchors-resolve",
+      "description": "Every section source anchor resolves to an anchor in the normative source markdown.",
+      "risk_class": "EXACT",
+      "validator_check": "section_source_anchors_resolve"
+    },
+    {
+      "case_id": "opcode/static/section-status-vocabulary",
+      "description": "Section statuses use the closed vocabulary (machine_frozen / frozen_constraints / blocked); machine_frozen sections list no missing fields; blocked sections carry a TODO-* blocker.",
+      "risk_class": "EXACT",
+      "validator_check": "section_status_vocabulary"
+    },
+    {
+      "case_id": "opcode/static/sheet-identity-fields",
+      "description": "Every sheet carries a well-formed identity: opcode name, frozen case_no, symbolic name NAME@1 and the IR variant coordinate.",
+      "risk_class": "EXACT",
+      "validator_check": "sheet_identity_fields"
+    },
+    {
+      "case_id": "opcode/static/sheet-sections-complete",
+      "description": "Every sheet declares exactly the 14 normative sections; none missing, none extra.",
+      "risk_class": "EXACT",
+      "validator_check": "sheet_sections_complete"
+    },
+    {
+      "case_id": "opcode/static/sheet-set-matches-abi",
+      "description": "The sheet set is exactly the 13 frozen ComputationBody variant cases of agentflow.semantic.ir@1 in the Stable ABI Number Registry: right size, right names, right case numbers, no duplicates, no extras, no missing entries.",
+      "risk_class": "EXACT",
+      "validator_check": "sheet_set_matches_abi"
+    },
+    {
+      "case_id": "opcode/static/static-cases-structure",
+      "description": "The static case registry itself is well-formed: unique sorted case ids, closed risk classes, validator checks that exist in the checker.",
+      "risk_class": "EXACT",
+      "validator_check": "static_cases_consistent"
+    }
+  ],
+  "kind": "agentflow.opcode.static-cases",
+  "note": "Layer-1 static contract cases. Each case is executed by the named check in crates/af-spec/src/opcodes.rs on every spec-check run and in the af-spec test suite (positive run against the real repository, negative fault injections against mutated copies). Expected outcomes are fixed by the checker semantics, never generated from a mutable implementation."
+}

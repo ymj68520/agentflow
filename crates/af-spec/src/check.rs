@@ -10,6 +10,7 @@ use crate::anchors;
 use crate::error::SpecError;
 use crate::fs;
 use crate::model;
+use crate::opcodes;
 use crate::tables;
 use af_idl::SpecificationId;
 use std::collections::{BTreeMap, BTreeSet};
@@ -269,7 +270,10 @@ impl SpecCheck {
             }
         }
 
-        // 7. Closed-table drift checks (repo mode).
+        // 7. Closed-table drift checks (repo mode). The opcode normative
+        // sheets and their conformance registries are repo-mode artifacts as
+        // well: they are drift-checked against the ABI registry and
+        // structurally validated here.
         if self.layout.drift_checks {
             if let Err(error) =
                 tables::check_hash_domains(&self.root, "spec/tables/hash-domains.json")
@@ -279,6 +283,9 @@ impl SpecCheck {
             if let Err(error) =
                 tables::check_afidl_primitives(&self.root, "spec/tables/afidl-primitives.json")
             {
+                errors.push(error);
+            }
+            for error in opcodes::check_all(&self.root, rows) {
                 errors.push(error);
             }
         }
