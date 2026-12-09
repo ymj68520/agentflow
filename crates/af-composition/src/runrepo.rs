@@ -1003,7 +1003,9 @@ pub struct IterationEntry {
 }
 
 /// Experimental exact iteration observation over existing reducer facts.
-/// This is post-hoc evidence, not a new pre-dispatch budget contract.
+/// The entry identity is the same `(full loop occurrence, iteration index)`
+/// unit the pre-dispatch loop budget now enforces; this projection is still
+/// read-only evidence and never refuses a call.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct IterationAccounting {
     /// Stable metric token.
@@ -1021,8 +1023,8 @@ pub struct IterationAccounting {
 }
 
 impl IterationAccounting {
-    /// Projects committed ITERATE state without redefining `loop_iterations`.
-    /// FOREACH uses its materialized `next_index`; WHILE uses true guard facts.
+    /// Projects committed ITERATE state with the same exact entry identity as
+    /// the loop budget and the terminal budget observation.
     pub fn from_trace(trace: &IterateTurnTrace) -> Result<Self, CompositionError> {
         let mut entries = BTreeSet::new();
         let mut seen_guards = BTreeSet::new();

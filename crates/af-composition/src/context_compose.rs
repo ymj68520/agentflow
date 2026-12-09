@@ -2668,24 +2668,29 @@ pub fn project_role_handoff(
     (encode_envelope(&kept), omitted)
 }
 
-/// What `loop_iterations` currently counts. The contract is not frozen to
-/// "every body entry", so this does not change the reducer.
+/// Historical diagnostic descriptor for the retired `loop_iterations` metric.
+/// The experimental contract is not frozen; AF-B19 strengthened the budget and
+/// report to exact `(full loop occurrence, iteration index)` entries. This
+/// struct is retained so callers can read what the old diagnostic counted; it
+/// is not the enforcement or report metric.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct LoopAccountingLimit {
-    /// Metric actually counted.
+    /// Metric the legacy diagnostic counted.
     pub metric: &'static str,
-    /// Whether guard evaluations are included.
+    /// Whether guard evaluations were included.
     pub counts_guard_evaluations: bool,
-    /// Whether each nested body entry is counted separately from sibling loops
+    /// Whether each nested body entry was counted separately from sibling loops
     /// that reuse the same `iter.N` segment string.
     pub counts_each_nested_body_entry: bool,
     /// Whether the metric is a frozen semantic contract.
     pub frozen: bool,
 }
 
-/// The observation and the pre-dispatch gate both count distinct `iter.` path
-/// segments. They do not count guard evaluations, and nested loops that reuse
-/// `iter.1` collapse to one segment. That limit is recorded, not "fixed".
+/// Reports the historical `distinct_iter_path_segments` diagnostic: distinct
+/// `iter.` path segment strings across committed occurrences. It does not
+/// count guard evaluations and nested loops that reuse `iter.1` collapse to
+/// one segment. The pre-dispatch loop budget and the run report no longer use
+/// this metric; both count exact iteration entries under one contract.
 #[must_use]
 pub const fn loop_accounting_limit() -> LoopAccountingLimit {
     LoopAccountingLimit {

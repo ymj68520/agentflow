@@ -46,14 +46,17 @@
 //! * `POST_HOC_OBSERVATION` — read-only structural counting
 //!   ([`BudgetObservation`] / `HarnessBudget`) that never refuses a call.
 //!
-//! Dimension to stage mapping: see [`DIMENSION_STAGE_CONTRACT`]. Loop and
-//! retry dimensions count real committed iteration/retry entries, including
-//! iterations that never open an INVOKE.
+//! Dimension to stage mapping: see [`DIMENSION_STAGE_CONTRACT`]. Loop entries
+//! count exact `(full loop occurrence, iteration index)` identities, including
+//! iterations that never open an INVOKE; retry entries count committed `occ.N`
+//! occurrences.
 
 use crate::error::CompositionError;
 use crate::execute::DriverState;
 use crate::lower::LoweredWorkflow;
-use af_reference_interpreter::{ComputationOccurrence, InstanceKind, InvocationPhase};
+use af_reference_interpreter::{
+    ComputationOccurrence, InstanceKind, InvocationPhase, OccurrenceStep,
+};
 use std::collections::BTreeSet;
 
 /// Worker refuses before the reducer schedules attempt 1.
@@ -92,7 +95,9 @@ pub struct BudgetLimits {
     pub tool_calls: Option<usize>,
     /// Maximum total invocations (both roles) admitted past preparation.
     pub invocations: Option<usize>,
-    /// Maximum distinct FOREACH iteration indices the run may enter.
+    /// Maximum loop body entries the run may enter. One unit is the exact
+    /// `(full loop Occurrence, iteration index)` identity; nested loops count
+    /// separately and the same index under different parents never collapses.
     pub loop_iterations: Option<usize>,
     /// Maximum extra RETRY occurrences (`occ.N` with `N >= 2`).
     pub retry_occurrences: Option<usize>,
@@ -131,7 +136,7 @@ pub const DIMENSION_STAGE_CONTRACT: &[(&str, &str, &str)] = &[
     (
         "loop_iterations",
         STAGE_PRE_ADMISSION,
-        "distinct committed iter. segments including the entering occurrence, so iterations without an INVOKE still count",
+        "exact committed (full loop occurrence, iteration index) body entries including the entering occurrence; guard evaluations are not body entries",
     ),
     (
         "retry_occurrences",
@@ -368,7 +373,7 @@ impl BudgetObservation {
             model_calls,
             tool_calls,
             invocations: model_calls + tool_calls,
-            loop_iterations: distinct_segments(driver, "iter.", 1),
+            loop_iterations: loop_iteration_entries(driver).len(),
             retry_occurrences: distinct_segments(driver, "occ.", 2),
         }
     }
@@ -482,7 +487,9 @@ pub(crate) fn preparation_gate<T: DriverState + ?Sized>(
         }
     }
     if let Some(limit) = limits.loop_iterations {
-        let entering = distinct_segments_including(driver, occurrence, "iter.", 1);
+        let mut entering = loop_iteration_entries(driver);
+        entering.extend(loop_entries_for_occurrence(driver.state(), occurrence));
+        let entering = entering.len();
         if entering > limit {
             return GateDecision::Refuse {
                 budget: "loop_iterations".to_owned(),
@@ -537,6 +544,62 @@ fn distinct_segments_including<T: DriverState + ?Sized>(
     }
     collect_segments(occurrence, prefix, min_ordinal, &mut ordinals);
     ordinals.len()
+}
+
+/// One exact loop body entry: the full loop Occurrence plus the iteration
+/// index materialized under it.
+fn loop_entry_of(
+    state: &af_reference_interpreter::ReferenceSemanticState,
+    instance: &af_reference_interpreter::ComputationInstanceState,
+) -> Option<(String, u64)> {
+    let parent = instance.parent.as_ref()?;
+    let parent_instance = state.instances.get(&parent.key())?;
+    if !matches!(parent_instance.kind, InstanceKind::Iterate(_)) {
+        return None;
+    }
+    let (last, prefix) = instance.occurrence.path.steps().split_last()?;
+    if prefix != parent_instance.occurrence.path.steps() {
+        return None;
+    }
+    let OccurrenceStep::Iteration(index) = last else {
+        return None;
+    };
+    Some((parent_instance.occurrence.key(), *index))
+}
+
+/// Every committed loop body entry. Only actual iteration children of an
+/// ITERATE occurrence count; guard evaluations and ordinary occurrences never
+/// become entries.
+fn loop_iteration_entries<T: DriverState + ?Sized>(driver: &T) -> BTreeSet<(String, u64)> {
+    let state = driver.state();
+    let mut entries = BTreeSet::new();
+    for instance in state.instances.values() {
+        if let Some(entry) = loop_entry_of(state, instance) {
+            entries.insert(entry);
+        }
+    }
+    entries
+}
+
+/// Entries on the current occurrence's ancestor chain that may not be committed
+/// in the snapshot yet. The gate still uses one identity set.
+fn loop_entries_for_occurrence(
+    state: &af_reference_interpreter::ReferenceSemanticState,
+    occurrence: &ComputationOccurrence,
+) -> BTreeSet<(String, u64)> {
+    let mut entries = BTreeSet::new();
+    let mut current = Some(occurrence.clone());
+    while let Some(candidate) = current.as_ref() {
+        let key = candidate.key();
+        let Some(instance) = state.instances.get(&key) else {
+            break;
+        };
+        if let Some(entry) = loop_entry_of(state, instance) {
+            entries.insert(entry);
+        }
+        current.clone_from(&instance.parent);
+    }
+    entries
 }
 
 fn collect_segments(

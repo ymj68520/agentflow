@@ -537,7 +537,11 @@ fn reviewer_transfer_omits_conversation_and_sessions_stay_isolated() {
 }
 
 #[test]
-fn nested_loop_accounting_is_segment_identity_not_a_new_metric() {
+fn nested_loop_accounting_is_exact_iteration_identity() {
+    // The experimental `loop_iterations` contract was strengthened by
+    // AF-B19: one unit is now `(full loop occurrence, iteration index)`.
+    // The historical `distinct_iter_path_segments` descriptor stays exported
+    // as an explicitly labelled legacy diagnostic; it is not the budget.
     let limit = loop_accounting_limit();
     assert_eq!(limit.metric, "distinct_iter_path_segments");
     assert!(!limit.counts_guard_evaluations);
@@ -564,7 +568,7 @@ fn nested_loop_accounting_is_segment_identity_not_a_new_metric() {
     assert_eq!(report.workflow_outcome.as_deref(), Some("succeeded"));
     let views = repo.instances(&handle.run_id).expect("instances");
     let budget = observe_budget(8, &report, &views);
-    let distinct = views
+    let legacy = views
         .iter()
         .flat_map(|view| {
             let path = view
@@ -578,12 +582,24 @@ fn nested_loop_accounting_is_segment_identity_not_a_new_metric() {
         })
         .collect::<BTreeSet<_>>()
         .len();
-    assert_eq!(budget.loop_iterations, distinct);
-    assert_eq!(budget.tool_calls, 2);
-    assert!(
-        budget.loop_iterations != budget.tool_calls || !limit.counts_each_nested_body_entry,
-        "nested body entries are not the frozen loop_iterations metric"
+    let accounting = repo
+        .iteration_accounting(&handle.run_id)
+        .expect("accounting");
+    assert_eq!(
+        budget.loop_iterations,
+        accounting.entered(),
+        "the budget observation is the exact entered-entry set"
     );
+    assert_eq!(accounting.entered(), 4, "two outer plus two inner entries");
+    assert_eq!(
+        legacy, 2,
+        "the legacy distinct-segment diagnostic still collapses reused iter indices"
+    );
+    assert!(
+        budget.loop_iterations > legacy,
+        "nested body entries are not the legacy segment diagnostic"
+    );
+    assert_eq!(budget.tool_calls, 2);
 }
 
 fn seal_input_default(document: &mut WorkflowDocument, node_id: &str, value: &str) {

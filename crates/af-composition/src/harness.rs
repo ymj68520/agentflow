@@ -135,7 +135,8 @@ pub struct HarnessBudget {
     pub model_calls: usize,
     /// Completed tool-role invocations.
     pub tool_calls: usize,
-    /// Distinct FOREACH iteration indices materialized in the run.
+    /// Exact loop body entries (full loop occurrence + iteration index)
+    /// materialized in the run. Nested loops and reused indices stay distinct.
     pub loop_iterations: usize,
     /// Extra retry occurrences (`occ.N` with `N >= 2`) materialized by RETRY.
     /// The reducer models a retry as a fresh computation occurrence, each

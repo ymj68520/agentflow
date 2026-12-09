@@ -187,7 +187,7 @@ fn sibling_and_nested_loops_do_not_merge_iteration_identity() {
         .run_document(&nested, &BTreeMap::new(), Some("typed-nested-accounting"))
         .expect("run");
     let report = repo.report(&handle.run_id).expect("report").clone();
-    let legacy = observe_budget(
+    let budget = observe_budget(
         8,
         &report,
         &repo.instances(&handle.run_id).expect("instances"),
@@ -202,7 +202,9 @@ fn sibling_and_nested_loops_do_not_merge_iteration_identity() {
         "two outer items plus two inner while entries: {accounting:?}"
     );
     assert_eq!(accounting.guard_evaluations, 4);
-    assert!(legacy.loop_iterations < accounting.entered());
+    // AF-B19: the exact `(loop occurrence, iteration)` set is the budget
+    // observation, so nested/sibling identities no longer merge.
+    assert_eq!(budget.loop_iterations, accounting.entered());
     let inner: Vec<_> = accounting
         .entries
         .iter()
