@@ -1,0 +1,12 @@
+[package]
+name = "release-probe-denied"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+# Detach from the agentflow workspace so the probe behaves exactly like an
+# external release dependent attempting the dangerous P18 APIs.
+[workspace]
+
+[dependencies]
+af-audit-runtime = { path = "../../../crates/af-audit-runtime" }

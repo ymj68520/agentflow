@@ -1,0 +1,52 @@
+[package]
+name = "p44-fixture-after"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+# Detached from the agentflow workspace: every binary below depends on
+# af-audit-runtime exactly like a third-party release dependent, with no
+# #[path] includes, no dev-dependencies and no testkit dependency. Negative
+# bins must fail compilation on their own span; the driver script asserts the
+# error nature individually so a whole-crate failure can never masquerade as
+# isolation evidence.
+[workspace]
+
+[dependencies]
+af-audit-runtime = { path = "../../../crates/af-audit-runtime" }
+
+[[bin]]
+name = "fe01-name-v0-fixture"
+path = "src/bin/fe01_name_v0_fixture.rs"
+
+[[bin]]
+name = "fe02-name-v1-fixture"
+path = "src/bin/fe02_name_v1_fixture.rs"
+
+[[bin]]
+name = "fe03-call-v0-fixture"
+path = "src/bin/fe03_call_v0_fixture.rs"
+
+[[bin]]
+name = "fe04-call-v1-fixture"
+path = "src/bin/fe04_call_v1_fixture.rs"
+
+[[bin]]
+name = "fe07-protected-bootstrap-compiles"
+path = "src/bin/fe07_protected_bootstrap_compiles.rs"
+
+[[bin]]
+name = "fe08-sealed-authority-compiles"
+path = "src/bin/fe08_sealed_authority_compiles.rs"
+
+[[bin]]
+name = "fe09-private-write-primitive"
+path = "src/bin/fe09_private_write_primitive.rs"
+
+[[bin]]
+name = "fe10-legacy-commit-nameable"
+path = "src/bin/fe10_legacy_commit_nameable.rs"
+
+[[bin]]
+name = "fe11-no-testkit-reexport"
+path = "src/bin/fe11_no_testkit_reexport.rs"
