@@ -265,11 +265,14 @@ impl ModelRequest {
     }
 }
 
-/// Returns the explicitly historical result only for a non-parameter Followup.
-/// A new parameter document always goes through real tool admission instead of
-/// silently reusing history, including malformed documents that must be refused.
+/// Returns the explicitly historical result only for a conversational
+/// Followup. A new structured task document — a parameter document, a
+/// `json:`-prefixed JSON document or a bare JSON object/array — always goes
+/// through real tool admission on its own input instead of silently reusing
+/// history, including malformed documents that must be refused at the
+/// dispatch boundary (AF-B17).
 pub(crate) fn reusable_historical_result(request: &ModelRequest) -> Option<&str> {
-    if crate::structured::explicit_parameter_document(&request.task) {
+    if crate::structured::structured_task_document(&request.task) {
         None
     } else {
         request.historical_result.as_deref()
@@ -4344,7 +4347,7 @@ impl AdapterHandler {
                 let current = self.proven_current_observation(request, &context);
                 let historical = followup
                     .and_then(|(_, result)| result)
-                    .filter(|_| !crate::structured::explicit_parameter_document(current_task));
+                    .filter(|_| !crate::structured::structured_task_document(current_task));
                 let observation = current
                     .as_deref()
                     .or(historical)
@@ -5457,8 +5460,6 @@ mod tests {
             tool: "flaky".into(),
             args: "work".into(),
             context: String::new(),
-            current_observation: None,
-            historical_result: None,
             attempt: 1,
         });
         assert!(matches!(first, ToolResult::Fault(AdapterFault::Timeout)));

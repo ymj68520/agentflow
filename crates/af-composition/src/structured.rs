@@ -189,6 +189,30 @@ pub(crate) fn explicit_parameter_document(task: &str) -> bool {
     found
 }
 
+/// Whether the current user input is a structured task document rather than
+/// conversational Followup prose. A structured document is the current task's
+/// authoritative input for the bound tool, so a Followup carrying one must
+/// execute the real tool instead of consuming the explicitly historical
+/// result as a Final (AF-B17).
+///
+/// The check is a shape test over the structured forms the existing contract
+/// already admits — it must not depend on any single lexical form: parameter
+/// documents (`name=value;...`), `json:`-prefixed JSON documents (the local
+/// transport form emitted and consumed throughout the local data contract)
+/// and bare JSON object/array text (the admitted string form) all qualify.
+/// The shape test is deliberately prefix-based, not a full parse: a malformed
+/// document stays a current task so the real dispatch boundary refuses it,
+/// instead of the Followup silently re-executing the historical result. No
+/// new input protocol is introduced: every recognized form already exists in
+/// the frozen ports, and unknown prose still reaches the historical path.
+pub(crate) fn structured_task_document(task: &str) -> bool {
+    let trimmed = task.trim_start();
+    if trimmed.starts_with("json:") || trimmed.starts_with('{') || trimmed.starts_with('[') {
+        return true;
+    }
+    explicit_parameter_document(task)
+}
+
 /// Pulls the latest `obs=` payload out of a transcript string as a native
 /// string field. The payload is not parsed as JSON.
 #[must_use]
@@ -369,6 +393,36 @@ pub fn validate_tool_return(output_type: &str, observation: &str) -> Result<(), 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn structured_task_document_covers_every_admitted_current_form() {
+        // Parameter documents stay recognized (AF-B01..B16 contract).
+        assert!(structured_task_document(
+            "text=a;query=ERROR;ignore_case=true"
+        ));
+        assert!(structured_task_document("obs=task-marker"));
+        // json: transport-prefixed documents are current task data (AF-B17).
+        assert!(structured_task_document(
+            r#"json:{"received":[{"sku":"desk","qty":19,"status":"PASS"}]}"#
+        ));
+        // Bare JSON objects and arrays are admitted string documents.
+        assert!(structured_task_document(r#"{"received":[{"qty":19}]}"#));
+        assert!(structured_task_document(r#"[{"qty":19}]"#));
+        // A malformed document stays a current task: the dispatch boundary
+        // must refuse it, never the Followup's historical result.
+        assert!(structured_task_document(r#"json:{"matches":"#));
+        assert!(structured_task_document("{unclosed"));
+        // Conversational review prose keeps the historical path.
+        assert!(!structured_task_document(
+            "review prior findings and summarize the confirmed tool facts"
+        ));
+        assert!(!structured_task_document(""));
+        // Prose that merely mentions JSON markers inside a sentence is not a
+        // document: the shape test reads the leading text only.
+        assert!(!structured_task_document(
+            "please check the json:{\"sku\":1} from last time"
+        ));
+    }
 
     #[test]
     fn json_text_is_a_string_not_a_record() {
