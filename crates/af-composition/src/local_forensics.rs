@@ -782,7 +782,7 @@ fn parse_rfc3339(text: &str) -> Result<ParsedTimestamp, String> {
             offset_label = text[index..].to_owned();
             // RFC 3339 §4.3: "-00:00" means the offset is unknown even though
             // the UTC instant is well-defined. It is not an invalid timestamp.
-            offset_known = !(offset_label == "-00:00");
+            offset_known = offset_label != "-00:00";
             let signed = i64::from(total);
             if *sign == b'+' { signed } else { -signed }
         }
@@ -2538,8 +2538,8 @@ fn strict_acceptance_gate(
         }
 
         // A passing review must bind the same authoritative case identity.
-        match object.get("case_id").and_then(Value::as_str) {
-            Some(case_id) => match &authoritative_case {
+        if let Some(case_id) = object.get("case_id").and_then(Value::as_str) {
+            match &authoritative_case {
                 Some(expected) if case_id != expected => {
                     failure = true;
                     add_reason(
@@ -2559,16 +2559,15 @@ fn strict_acceptance_gate(
                         format!("{required} has no authoritative evidence case"),
                     );
                 }
-            },
-            None => {
-                unknown = true;
-                add_reason(
-                    &mut reasons,
-                    &mut codes,
-                    "review_case_missing",
-                    required,
-                );
             }
+        } else {
+            unknown = true;
+            add_reason(
+                &mut reasons,
+                &mut codes,
+                "review_case_missing",
+                required,
+            );
         }
 
         // When the producer declares the reviewed evidence identity, the
