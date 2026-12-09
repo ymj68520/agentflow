@@ -139,6 +139,13 @@ impl fmt::Display for SpecificationId {
     }
 }
 
+/// A `SpecificationId` is a **Stable Logical Identity**: a mutable logical
+/// namespace coordinate (`namespace@major`), never a content digest and never
+/// a HashV1 domain string (see the module documentation).
+impl af_core::identity::IdentityCategory for SpecificationId {
+    type Category = af_core::identity::StableLogical;
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -183,5 +190,20 @@ mod tests {
         assert!(SpecificationId::parse("agentflow‑example@1").is_err()); // non-ASCII hyphen
         assert!(SpecificationId::parse("agentflow example@1").is_err());
         assert!(SpecificationId::parse(" agentflow@1").is_err());
+    }
+
+    #[test]
+    fn is_a_stable_logical_identity_never_a_digest_coordinate() {
+        use af_core::identity::{StableLogical, category_name, require_category};
+
+        let id = SpecificationId::parse("agentflow.core.machine-primitives@1").unwrap();
+        assert_eq!(require_category::<StableLogical, _>(&id), &id);
+        assert_eq!(category_name::<SpecificationId>(), "stable-logical");
+
+        // The logical coordinate is not a HashV1 domain string: the digest
+        // registry must reject it, and the display form must not parse back
+        // as a digest.
+        assert!(af_core::DigestDomain::from_registry_name(&id.canonical()).is_err());
+        assert!(af_core::DigestRef::from_display(&id.canonical()).is_err());
     }
 }

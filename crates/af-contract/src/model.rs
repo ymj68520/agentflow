@@ -103,3 +103,33 @@ pub struct ComponentContract {
 
 /// Parsing and deserialization target before canonicalization/proof.
 pub type RawComponentContract = ComponentContract;
+
+/// A `ComponentIdentity` is a **Stable Logical Identity**: the exact,
+/// case-sensitive `(catalog, name)` logical owner of a contract (phase-04b0b
+/// B0B-D1). It is never a content digest: the contract digest pins canonical
+/// body bytes under the frozen `component-contract` HashV1 domain and lives
+/// in a separate field (`contract_digest`), not in the identity itself.
+impl af_core::identity::IdentityCategory for ComponentIdentity {
+    type Category = af_core::identity::StableLogical;
+}
+
+#[cfg(test)]
+mod identity_category_tests {
+    use super::ComponentIdentity;
+
+    #[test]
+    fn component_identity_is_a_stable_logical_identity() {
+        use af_core::identity::{StableLogical, category_name, require_category};
+
+        let identity = ComponentIdentity {
+            catalog: "agentflow.examples@1".into(),
+            name: "echo.upper".into(),
+        };
+        assert_eq!(require_category::<StableLogical, _>(&identity), &identity);
+        assert_eq!(category_name::<ComponentIdentity>(), "stable-logical");
+
+        // The logical coordinates are not HashV1 domain strings.
+        assert!(af_core::DigestDomain::from_registry_name(&identity.name).is_err());
+        assert!(af_core::DigestDomain::from_registry_name(&identity.catalog).is_err());
+    }
+}

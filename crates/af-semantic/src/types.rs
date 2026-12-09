@@ -160,6 +160,15 @@ impl DigestRefValue {
     }
 }
 
+/// A `DigestRefValue` is a **Content Digest**: the AFIDL wire representation
+/// of a `DigestRef`, carrying algorithm, domain and hex together. It is never
+/// a stable logical identity — the logical identity of the referenced type is
+/// the `TypeSchemaRef` coordinate (`specification_id/type_name`), which pins
+/// this digest instead of being conflated with it.
+impl af_core::identity::IdentityCategory for DigestRefValue {
+    type Category = af_core::identity::ContentDigest;
+}
+
 /// Pins a named AFIDL type: `<specification_id>/<type_name>` plus the exact
 /// canonical `TypeSchemaDigest` the reference was authored against.
 ///
@@ -310,6 +319,31 @@ mod tests {
         let mut bad = good;
         bad.hex = "a".repeat(63);
         assert!(bad.validate_for_type_schema().is_err());
+    }
+
+    #[test]
+    fn digest_ref_value_is_a_content_digest_not_a_logical_identity() {
+        use af_core::identity::{ContentDigest, category_name, require_category};
+
+        let digest = DigestRefValue {
+            algorithm: "sha256".into(),
+            domain: "type-schema".into(),
+            hex: "a".repeat(64),
+        };
+        assert_eq!(require_category::<ContentDigest, _>(&digest), &digest);
+        assert_eq!(category_name::<DigestRefValue>(), "content-digest");
+
+        // The pinned logical coordinate stays a separate field with its own
+        // category; the digest never becomes the logical identity.
+        let reference = TypeSchemaRef {
+            specification_id: "agentflow.example@1".into(),
+            type_name: "User".into(),
+            schema_digest: digest,
+        };
+        assert_ne!(
+            reference.schema_digest.hex, reference.specification_id,
+            "digest hex and logical coordinate are distinct fields"
+        );
     }
 
     #[test]

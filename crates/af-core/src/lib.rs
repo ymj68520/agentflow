@@ -13,6 +13,10 @@
 //!    digest-domain registry.
 //! 4. **DigestRef** ([`digest::DigestRef`]) — nominally typed, strictly
 //!    validated digest identity.
+//! 5. **Identity categories** ([`identity`]) — the frozen five-category
+//!    identity classification (stable logical / immutable revision / content
+//!    digest / runtime occurrence / authority-lease) as a closed, type-level
+//!    boundary, so different identity categories cannot be conflated.
 //!
 //! Design constraints (normative):
 //!
@@ -36,6 +40,7 @@ pub mod decode;
 pub mod digest;
 pub mod encode;
 pub mod error;
+pub mod identity;
 pub mod primitive;
 pub mod shape;
 pub mod value;
@@ -45,5 +50,9 @@ pub use decode::decode;
 pub use digest::{DigestAlgorithm, DigestDomain, DigestRef, hash_v1};
 pub use encode::{encode, encode_to_string};
 pub use error::{AceError, DigestError};
+pub use identity::{
+    AuthorityLease, CategoryMarker, ContentDigest, IdentityCategory, ImmutableRevision,
+    RuntimeOccurrence, StableLogical,
+};
 pub use shape::{CaseShape, EnumShape, FieldShape, RecordShape, Shape, VariantShape};
 pub use value::{Duration, Float64, Timestamp, Value};
