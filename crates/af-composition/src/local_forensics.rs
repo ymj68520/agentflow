@@ -1092,19 +1092,6 @@ pub fn correlate(value: &Value) -> Result<Value, CompositionError> {
         pool.push(entry);
     }
     anchors.sort_by_key(|((_, nanos, _, _, _), _)| *nanos);
-    // Readable group ids stay `group-<anchor evidence id>` whenever that id
-    // is unique in this input (the historical/oracle-visible form). Repeated
-    // evidence ids get a deterministic content suffix so distinct anchors can
-    // never share one group identity.
-    let mut anchor_counts = BTreeMap::<String, usize>::new();
-    for ((_, _, _, _, record), _) in &anchors {
-        let anchor_id = record
-            .get("evidence_id")
-            .and_then(Value::as_str)
-            .unwrap_or("anchor");
-        *anchor_counts.entry(anchor_id.to_owned()).or_insert(0) += 1;
-    }
-
     let mut groups = Vec::new();
     let mut assigned = std::collections::BTreeSet::<usize>::new();
     let mut assigned_anchors_skipped = 0usize;
@@ -1155,17 +1142,14 @@ pub fn correlate(value: &Value) -> Result<Value, CompositionError> {
                     .map(|value| (field.clone(), value.clone()))
             })
             .collect::<Map<String, Value>>();
-        // The group identity covers the full anchor content and typed
-        // identity, so repeated evidence ids at different times or with
-        // different content cannot collide. Hashing is deterministic and
-        // replay-stable.
+        // One deterministic identity namespace, independent of any
+        // user-supplied evidence id: the full SHA-256 of the typed identity
+        // and canonical anchor record. `anchor_evidence_id` stays the
+        // readable evidence locator. A user id can therefore never collide
+        // with a system-generated id, and no truncated suffix is trusted.
         let canonical = serde_json::to_string(&anchor_record).unwrap_or_default();
         let group_digest = digest_hex(format!("{anchor_key}\u{1f}{canonical}").as_bytes());
-        let group_id = if anchor_counts.get(&anchor_id).copied().unwrap_or(1) == 1 {
-            format!("group-{anchor_id}")
-        } else {
-            format!("group-{anchor_id}-{}", &group_digest[..8])
-        };
+        let group_id = format!("grp:{group_digest}");
         groups.push(json!({
             "group_id": group_id,
             "identity": identity,
@@ -1179,6 +1163,23 @@ pub fn correlate(value: &Value) -> Result<Value, CompositionError> {
     }
     let uncorrelated_count =
         pool.len() - assigned.len() + skipped_identity + skipped_timestamp;
+    // A duplicate group identity is never emitted silently: the operation
+    // fails closed instead of returning two groups under one id.
+    let mut group_ids = std::collections::BTreeSet::new();
+    for group in &groups {
+        let Some(group_id) = group.get("group_id").and_then(Value::as_str) else {
+            return Err(CompositionError::new(
+                "local_correlation_identity_conflict",
+                "a correlation group carries no identity",
+            ));
+        };
+        if !group_ids.insert(group_id.to_owned()) {
+            return Err(CompositionError::new(
+                "local_correlation_identity_conflict",
+                format!("correlation group identity {group_id} is not unique"),
+            ));
+        }
+    }
     // The configured result ceiling bounds emitted correlation groups, not
     // the records inside a group. `total_groups` keeps the pre-truncation
     // relationship count so a truncated answer is never presented as complete.
@@ -1952,7 +1953,41 @@ fn strict_acceptance_gate(
         }
     };
     let required_evidence = string_list("required_evidence")?;
-    let required_reviews = string_list("required_reviews")?;
+    // A required review may be declared as a bare id (legacy) or as an
+    // explicit {review_id, evidence_id} object. The object form pins the one
+    // evidence identity this review is allowed to satisfy.
+    let required_reviews = match contract.get("required_reviews") {
+        None => Vec::new(),
+        Some(Value::Array(rows)) => rows
+            .iter()
+            .map(|row| match row {
+                Value::String(id) => Ok((id.clone(), None)),
+                Value::Object(object) => {
+                    let review_id = object
+                        .get("review_id")
+                        .and_then(Value::as_str)
+                        .ok_or_else(|| {
+                            argument_error("required_reviews.review_id must be a string")
+                        })?
+                        .to_owned();
+                    let evidence_id = object
+                        .get("evidence_id")
+                        .and_then(Value::as_str)
+                        .ok_or_else(|| {
+                            argument_error(
+                                "required_reviews.evidence_id must be a string when the object form is used",
+                            )
+                        })?
+                        .to_owned();
+                    Ok((review_id, Some(evidence_id)))
+                }
+                _ => Err(argument_error(
+                    "required_reviews entries must be ids or {review_id, evidence_id} objects",
+                )),
+            })
+            .collect::<Result<Vec<_>, CompositionError>>()?,
+        Some(_) => return Err(argument_error("contract.required_reviews must be an array")),
+    };
     let declared_case = match params.get("case_id") {
         Some(Value::String(text)) if !text.trim().is_empty() => Some(text.clone()),
         Some(_) => {
@@ -2052,6 +2087,10 @@ fn strict_acceptance_gate(
         })
         .collect::<BTreeMap<String, Value>>();
     let evidence_ids = by_id.keys().cloned().collect::<Vec<_>>();
+    let required_evidence_set = required_evidence
+        .iter()
+        .map(String::as_str)
+        .collect::<std::collections::BTreeSet<_>>();
     let declared_sources = scope_ids
         .iter()
         .map(String::as_str)
@@ -2385,7 +2424,7 @@ fn strict_acceptance_gate(
         }
         reviews.insert(review_id.to_owned(), row);
     }
-    for required in &required_reviews {
+    for (required, required_evidence_id) in &required_reviews {
         let Some(review) = reviews.get(required) else {
             unknown = true;
             add_reason(
@@ -2414,7 +2453,16 @@ fn strict_acceptance_gate(
             continue;
         }
         let errors_ok = match errors_value {
-            None => true,
+            None => {
+                unknown = true;
+                add_reason(
+                    &mut reasons,
+                    &mut codes,
+                    "review_errors_missing",
+                    required,
+                );
+                false
+            }
             Some(Value::Array(errors)) => {
                 if status == Some("PASS") && !errors.is_empty() {
                     failure = true;
@@ -2570,43 +2618,154 @@ fn strict_acceptance_gate(
             );
         }
 
-        // When the producer declares the reviewed evidence identity, the
-        // review's subject digest must match that envelope's actual records.
-        // A reused review from another run therefore cannot pass on a claim.
-        if let Some(evidence_id) = object.get("evidence_id").and_then(Value::as_str) {
-            let Some(envelope) = by_id.get(evidence_id) else {
+        // A passing review must close every binding fact. Missing fields are
+        // REVIEW_REQUIRED, explicit contradictions are REJECTED; an optional
+        // branch can never skip the subject/reference checks.
+        let Some(evidence_id) = object.get("evidence_id").and_then(Value::as_str) else {
+            unknown = true;
+            add_reason(
+                &mut reasons,
+                &mut codes,
+                "review_evidence_missing",
+                required,
+            );
+            continue;
+        };
+        if !required_evidence_set.contains(evidence_id) {
+            unknown = true;
+            add_reason(
+                &mut reasons,
+                &mut codes,
+                "review_evidence_not_required",
+                format!("{required} -> {evidence_id}"),
+            );
+            continue;
+        }
+        if let Some(expected_evidence) = required_evidence_id
+            && evidence_id != expected_evidence
+        {
+            failure = true;
+            add_reason(
+                &mut reasons,
+                &mut codes,
+                "review_evidence_mismatch",
+                format!("{required} is bound to {evidence_id}, contract requires {expected_evidence}"),
+            );
+            continue;
+        }
+        let Some(envelope) = by_id.get(evidence_id) else {
+            unknown = true;
+            add_reason(
+                &mut reasons,
+                &mut codes,
+                "review_evidence_missing",
+                format!("{required} -> {evidence_id}"),
+            );
+            continue;
+        };
+        let Some(subject_digest) = object.get("subject_digest").and_then(Value::as_str)
+        else {
+            unknown = true;
+            add_reason(
+                &mut reasons,
+                &mut codes,
+                "review_subject_digest_missing",
+                required,
+            );
+            continue;
+        };
+        let Some(reference_digest) = object.get("reference_digest").and_then(Value::as_str)
+        else {
+            unknown = true;
+            add_reason(
+                &mut reasons,
+                &mut codes,
+                "review_reference_digest_missing",
+                required,
+            );
+            continue;
+        };
+        if subject_digest != reference_digest {
+            failure = true;
+            add_reason(
+                &mut reasons,
+                &mut codes,
+                "review_reference_mismatch",
+                format!("{required} subject and reference digests differ"),
+            );
+        }
+        let records = envelope
+            .get("records")
+            .cloned()
+            .unwrap_or(Value::Null);
+        let actual = canonical_digest(&records)?;
+        if actual != subject_digest {
+            failure = true;
+            add_reason(
+                &mut reasons,
+                &mut codes,
+                "review_subject_mismatch",
+                format!("{required} -> {evidence_id} digest differs"),
+            );
+        }
+        match object.get("differences") {
+            None => {
                 unknown = true;
                 add_reason(
                     &mut reasons,
                     &mut codes,
-                    "review_evidence_missing",
-                    format!("{required} -> {evidence_id}"),
-                );
-                continue;
-            };
-            let Some(subject_digest) = object.get("subject_digest").and_then(Value::as_str)
-            else {
-                unknown = true;
-                add_reason(
-                    &mut reasons,
-                    &mut codes,
-                    "review_subject_digest_missing",
+                    "review_differences_missing",
                     required,
                 );
-                continue;
-            };
-            let records = envelope
-                .get("records")
-                .cloned()
-                .unwrap_or(Value::Null);
-            let actual = canonical_digest(&records)?;
-            if actual != subject_digest {
+            }
+            Some(Value::Array(differences)) => {
+                if !differences.is_empty() {
+                    failure = true;
+                    add_reason(
+                        &mut reasons,
+                        &mut codes,
+                        "review_pass_with_differences",
+                        required,
+                    );
+                }
+            }
+            Some(_) => {
                 failure = true;
                 add_reason(
                     &mut reasons,
                     &mut codes,
-                    "review_subject_mismatch",
-                    format!("{required} -> {evidence_id} digest differs"),
+                    "review_differences_malformed",
+                    required,
+                );
+            }
+        }
+        match object.get("differences_truncated") {
+            None => {
+                unknown = true;
+                add_reason(
+                    &mut reasons,
+                    &mut codes,
+                    "review_differences_truncated_missing",
+                    required,
+                );
+            }
+            Some(Value::Bool(true)) => {
+                failure = true;
+                add_reason(
+                    &mut reasons,
+                    &mut codes,
+                    "review_differences_truncated",
+                    required,
+                );
+            }
+            Some(Value::Bool(false)) => {}
+            Some(_) => {
+                failure = true;
+                add_reason(
+                    &mut reasons,
+                    &mut codes,
+                    "review_differences_truncated_malformed",
+                    required,
                 );
             }
         }
@@ -2953,6 +3112,8 @@ fn strict_gate_result(
         "reason_codes": reason_codes,
         "evidence_ids": evidence_ids,
         "validation_status": validation_status,
+        "provenance_scope":
+            "structured_content_binding_only; runtime execution provenance is not asserted by this generic gate",
         "execution_status_note":
             "runtime execution_status is owned by the reducer; this object is business evidence policy only",
     })

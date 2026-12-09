@@ -101,15 +101,39 @@ fn envelope(
     })
 }
 
+fn canonical_digest(value: &Value) -> String {
+    af_durability::journal::internal_sha2(&serde_json::to_vec(value).expect("canonical json"))
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect()
+}
+
+fn review_evidence_id(review_id: &str) -> &'static str {
+    match review_id {
+        "review-timeline" => "E2",
+        "review-invalid" => "E3",
+        "review-corr" => "E4",
+        _ => "E1",
+    }
+}
+
 fn review(review_id: &str, status: &str, valid: Value) -> Value {
+    let evidence_id = review_evidence_id(review_id);
+    let records = json!([{"evidence_id": evidence_id}]);
+    let digest = canonical_digest(&records);
     json!({
         "schema": "agentflow.review-result-v1",
         "review_id": review_id,
         "status": status,
         "case_id": "case-a",
+        "evidence_id": evidence_id,
+        "subject_digest": digest,
+        "reference_digest": digest,
         "valid": valid,
         "equal": if status == "PASS" { json!(true) } else if status == "FAIL" { json!(false) } else { Value::Null },
         "errors": [],
+        "differences": [],
+        "differences_truncated": false,
     })
 }
 
