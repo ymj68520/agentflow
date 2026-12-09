@@ -3198,6 +3198,88 @@ impl<H: InvocationHandler> RunDriver<H> {
         Ok(())
     }
 
+    /// Resolves the exact successful occurrence that produced a directly
+    /// consumed value. The consumption-scoped walk is authoritative when it
+    /// finds a binding. Otherwise a global candidate is admitted only when the
+    /// static producer site, the exact value and the consumer's enclosing
+    /// control scope select exactly one occurrence. When several iterations
+    /// carry byte-identical values, the nearest enclosing scope wins only if
+    /// it contains exactly one candidate; two candidates in that same scope
+    /// stay an ambiguity and are refused. Recency is never the selector.
+    fn scoped_direct_owner(
+        &self,
+        consumer: &ComputationOccurrence,
+        slot: u32,
+        expected_text: &str,
+        producer_node_id: &str,
+        producer_role: &str,
+    ) -> Option<(ComputationOccurrence, Value)> {
+        let state = self.store.state();
+        if let Some(owner) = lookup_value_owner(state, consumer, slot) {
+            return Some(owner);
+        }
+        let mut candidates: Vec<(ComputationOccurrence, Value)> = Vec::new();
+        for (key, slots) in &state.values {
+            let Some(candidate_value) = slots.get(&slot) else {
+                continue;
+            };
+            let Ok(text) = string_value(candidate_value) else {
+                continue;
+            };
+            if text != expected_text {
+                continue;
+            }
+            let Some(instance) = state.instances.get(key) else {
+                continue;
+            };
+            if instance.latched_forward_outcome != Some(TerminalOutcome::Succeeded) {
+                continue;
+            }
+            let Some(site) = self
+                .admission
+                .lowered()
+                .invokes
+                .get(&instance.occurrence.plan_op.raw())
+            else {
+                continue;
+            };
+            if site.role != producer_role
+                || site.node_id != producer_node_id
+                || site.output_slot != slot
+            {
+                continue;
+            }
+            candidates.push((instance.occurrence.clone(), candidate_value.clone()));
+        }
+        match candidates.len() {
+            0 => None,
+            1 => candidates.pop(),
+            _ => {
+                let mut scope = state
+                    .instances
+                    .get(&consumer.key())
+                    .and_then(|instance| instance.parent.clone());
+                while let Some(ancestor) = scope {
+                    let mut within = candidates
+                        .iter()
+                        .filter(|(candidate, _)| occurrence_within(state, candidate, &ancestor));
+                    let first = within.next();
+                    match (first, within.next()) {
+                        (Some(candidate), None) => return Some(candidate.clone()),
+                        (None, None) => {
+                            scope = state
+                                .instances
+                                .get(&ancestor.key())
+                                .and_then(|instance| instance.parent.clone());
+                        }
+                        _ => return None,
+                    }
+                }
+                None
+            }
+        }
+    }
+
     /// Proves only a direct, unprojected Model→Tool value consumption. Merge,
     /// copied/transformed values, fallback latest-slot lookup and multiple
     /// candidate producers all return None and cannot authorize shared tools.
@@ -3239,49 +3321,8 @@ impl<H: InvocationHandler> RunDriver<H> {
         if !action.starts_with("action=tool&") {
             return Ok(None);
         }
-        let Some((owner, value)) = lookup_value_owner(self.store.state(), occurrence, *slot)
-            .or_else(|| {
-                // The consumption-scoped walk found no owner. A fallback
-                // candidate is admissible only when exactly one successful
-                // occurrence of the proven producer node owns this slot with
-                // exactly the consumed value. Same-text loops, repeated module
-                // instances and multi-occurrence ambiguity stay refusals —
-                // never a latest-successful-owner guess.
-                let mut candidates: Vec<(ComputationOccurrence, Value)> = Vec::new();
-                for (key, slots) in &self.store.state().values {
-                    let Some(candidate_value) = slots.get(slot) else {
-                        continue;
-                    };
-                    let Ok(text) = string_value(candidate_value) else {
-                        continue;
-                    };
-                    if text != action {
-                        continue;
-                    }
-                    let Some(instance) = self.store.state().instances.get(key) else {
-                        continue;
-                    };
-                    if instance.latched_forward_outcome != Some(TerminalOutcome::Succeeded) {
-                        continue;
-                    }
-                    let Some(site) = self
-                        .admission
-                        .lowered()
-                        .invokes
-                        .get(&instance.occurrence.plan_op.raw())
-                    else {
-                        continue;
-                    };
-                    if site.node_id != model_site.node_id || site.output_slot != *slot {
-                        continue;
-                    }
-                    candidates.push((instance.occurrence.clone(), candidate_value.clone()));
-                }
-                if candidates.len() != 1 {
-                    return None;
-                }
-                candidates.pop()
-            })
+        let Some((owner, value)) =
+            self.scoped_direct_owner(occurrence, *slot, &action, &model_site.node_id, "agent")
         else {
             return Ok(None);
         };
@@ -3374,46 +3415,8 @@ impl<H: InvocationHandler> RunDriver<H> {
         if observation.is_empty() {
             return Ok(None);
         }
-        let Some((owner, value)) = lookup_value_owner(self.store.state(), occurrence, *slot)
-            .or_else(|| {
-                // Sequence siblings do not share a parent scope. Admit the
-                // fallback only for exactly one successful occurrence of the
-                // statically proven producer with exactly the consumed value.
-                let mut candidates: Vec<(ComputationOccurrence, Value)> = Vec::new();
-                for (key, slots) in &self.store.state().values {
-                    let Some(candidate_value) = slots.get(slot) else {
-                        continue;
-                    };
-                    let Ok(text) = string_value(candidate_value) else {
-                        continue;
-                    };
-                    if text != *context {
-                        continue;
-                    }
-                    let Some(instance) = self.store.state().instances.get(key) else {
-                        continue;
-                    };
-                    if instance.latched_forward_outcome != Some(TerminalOutcome::Succeeded) {
-                        continue;
-                    }
-                    let Some(site) = self
-                        .admission
-                        .lowered()
-                        .invokes
-                        .get(&instance.occurrence.plan_op.raw())
-                    else {
-                        continue;
-                    };
-                    if site.node_id != tool_site.node_id || site.output_slot != *slot {
-                        continue;
-                    }
-                    candidates.push((instance.occurrence.clone(), candidate_value.clone()));
-                }
-                if candidates.len() != 1 {
-                    return None;
-                }
-                candidates.pop()
-            })
+        let Some((owner, value)) =
+            self.scoped_direct_owner(occurrence, *slot, context, &tool_site.node_id, "tool")
         else {
             return Ok(None);
         };
@@ -4553,6 +4556,26 @@ fn lookup_value_owner(
             .and_then(|instance| instance.parent.clone());
     }
     None
+}
+
+/// Whether `candidate` is the same occurrence as `ancestor` or descends from
+/// it through the committed control tree.
+fn occurrence_within(
+    state: &ReferenceSemanticState,
+    candidate: &ComputationOccurrence,
+    ancestor: &ComputationOccurrence,
+) -> bool {
+    let mut current = Some(candidate.clone());
+    while let Some(occurrence) = current {
+        if occurrence == *ancestor {
+            return true;
+        }
+        current = state
+            .instances
+            .get(&occurrence.key())
+            .and_then(|instance| instance.parent.clone());
+    }
+    false
 }
 
 fn find_produced_slot(state: &ReferenceSemanticState, slot: u32) -> Option<Value> {
