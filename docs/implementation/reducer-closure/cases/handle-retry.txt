@@ -1,0 +1,22 @@
+case=handle-retry
+runtime=reference_not_production_executor
+input=graph=HANDLE→RETRY handler fails once then succeeds
+plan_digest=e737c010dd3495c69d2827ba09533371fd537fd663b69364a8cc5997da53f48a
+plan_semantics_version=agentflow.root-export-checker@8
+reducer_revision=reference-reducer-closure@1
+version_note=plan semantics version is not the reducer revision
+journal=RunStarted,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome,RetryDecision,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome
+occurrences=5
+handler_calls=3
+calls=flaky-tool:failed:a1,recovery-agent:failed:a1,recovery-agent:succeeded:a1
+terminal=succeeded
+outputs=recovery=recovered:storm
+recovery_matches=true
+recovery_error=none
+live_projection=469249bd6a2d0557d8ec03ae9c35d26fd7bfe53b7bc3e7de4e1cd56df56dee01
+replay_projection=469249bd6a2d0557d8ec03ae9c35d26fd7bfe53b7bc3e7de4e1cd56df56dee01
+tail_projection=469249bd6a2d0557d8ec03ae9c35d26fd7bfe53b7bc3e7de4e1cd56df56dee01
+tail_verified=true
+tail_checkpoints_checked=10
+tail_checkpoints_matched=10
+tail_scope=in_process_store_model

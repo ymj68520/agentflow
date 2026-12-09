@@ -1,0 +1,22 @@
+case=retry-exhaustion-handle
+runtime=reference_not_production_executor
+input=topic=storm budget=2
+plan_digest=13f915d4a988bfab116224699179cf8c1735d3268808d0b2e99b2fa3ef5d42f3
+plan_semantics_version=agentflow.root-export-checker@8
+reducer_revision=reference-reducer-closure@1
+version_note=plan semantics version is not the reducer revision
+journal=RunStarted,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome,RetryDecision,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome
+occurrences=5
+handler_calls=3
+calls=flaky-tool:failed:a1,flaky-tool:failed:a1,recovery-agent:succeeded:a1
+terminal=succeeded
+outputs=recovery=recovered:storm
+recovery_matches=true
+recovery_error=none
+live_projection=dbc198f0071e569febeb5693d93b46f4825967a5b122663d114f8fc95bd4b802
+replay_projection=dbc198f0071e569febeb5693d93b46f4825967a5b122663d114f8fc95bd4b802
+tail_projection=dbc198f0071e569febeb5693d93b46f4825967a5b122663d114f8fc95bd4b802
+tail_verified=true
+tail_checkpoints_checked=10
+tail_checkpoints_matched=10
+tail_scope=in_process_store_model

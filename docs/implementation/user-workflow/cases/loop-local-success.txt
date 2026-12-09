@@ -1,0 +1,16 @@
+case=loop-local-success
+runtime=reference_not_production_executor
+input=topic omitted default=tide items=alpha,beta
+plan_digest=2d24167154266948c29b4d8256a41184f509aaef274ab2c341d18dfed8a05810
+ir_digest=f5f5b8c01983cdd5c156d8f024ada336ae2f72f1a8d812d72002d6c5a891ceee
+reducer_revision=reference-reducer-closure@1
+journal=RunStarted,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome
+handler_calls=3
+calls=marker-tool:succeeded:a1,pair-tool:succeeded:a1,pair-tool:succeeded:a1
+terminal=succeeded
+outputs=marker:op2:branch.0=tide,pair:op4:branch.1/iter.0=tide|alpha,pair:op4:branch.1/iter.1=tide|alpha|beta
+loop_local_exported=false
+recovery_matches=true
+live_projection=df750075d75a6628c5e7a2f18fcbd657ea2fdda2b657978a73241e7f419980eb
+replay_projection=df750075d75a6628c5e7a2f18fcbd657ea2fdda2b657978a73241e7f419980eb
+release=RELEASE_BLOCKED

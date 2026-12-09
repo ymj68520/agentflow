@@ -1,0 +1,38 @@
+case=select-foreach
+expected=reopen projection equals parent live projection
+actual=reexecuted_not_restored
+plan_digest=a59150c2bf28fd550d0807f9d4c9818c3fd5d3e382ac016bd1a56366f7ffd457
+publish_gate_closed=true
+publish_blockers=runtime_obligation_template_idl_not_frozen,opcode_runtime_golden_draft_blocked,plan_core_wire_schema_not_frozen
+outcome=succeeded
+tail_replay_verified=true
+tail_idempotent=true
+live=fa0cc3e362a1932da2a362d3e1b424eba7c4345bf45975c22be880e0104d52dc
+replay=fa0cc3e362a1932da2a362d3e1b424eba7c4345bf45975c22be880e0104d52dc
+tail=fa0cc3e362a1932da2a362d3e1b424eba7c4345bf45975c22be880e0104d52dc
+journal
+RunStarted
+SelectCaseChosen
+InvocationPreparationOutcome
+TaskAttemptStarted
+TaskAttemptOutcome
+InvocationPreparationOutcome
+TaskAttemptStarted
+TaskAttemptOutcome
+instances
+op1: terminal succeeded
+op2:branch.1 terminal succeeded
+op3:branch.1/iter.0 terminal succeeded
+op3:branch.1/iter.1 terminal succeeded
+invocations
+echo echo-tool a1 succeeded
+echo echo-tool a1 succeeded
+input=items:alpha,beta
+reopen_pid=409698
+reopen_outcome=succeeded
+reopen_tail=verified
+reopen_calls=echo:2,other:0
+reopen_projection=fa0cc3e362a1932da2a362d3e1b424eba7c4345bf45975c22be880e0104d52dc
+reopen_plan=a59150c2bf28fd550d0807f9d4c9818c3fd5d3e382ac016bd1a56366f7ffd457
+reopen_publish_closed=true
+reopen_scope=reexecuted_not_restored

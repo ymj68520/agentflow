@@ -1,0 +1,28 @@
+case=retry-many-delays
+runtime=reference_not_production_executor
+input=graph=RETRY→HANDLE delays_us=1,1 budget=3
+plan_digest=d6c8fab04c95051f0c3d8e15fab6861c1e2441fdaef39dfdfcfe7e5598473cba
+plan_semantics_version=agentflow.root-export-checker@8
+reducer_revision=reference-reducer-closure@1
+version_note=plan semantics version is not the reducer revision
+journal=RunStarted,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome,RetryDecision,TimerFired,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome,RetryDecision,TimerFired,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome
+occurrences=6
+handler_calls=4
+calls=flaky-tool:failed:a1,flaky-tool:failed:a1,flaky-tool:failed:a1,recovery-agent:succeeded:a1
+terminal=succeeded
+outputs=recovery=recovered:storm
+recovery_matches=true
+recovery_error=none
+live_projection=6051b70367ba3d04bfa427a600c71d58cc8b07f0adfb9aca692caa64f71a23d8
+replay_projection=6051b70367ba3d04bfa427a600c71d58cc8b07f0adfb9aca692caa64f71a23d8
+tail_projection=6051b70367ba3d04bfa427a600c71d58cc8b07f0adfb9aca692caa64f71a23d8
+tail_verified=true
+tail_checkpoints_checked=17
+tail_checkpoints_matched=17
+tail_scope=in_process_store_model
+delay_count=2
+budget=3
+business_occurrences=3
+retry_decisions=2
+handler_component_calls=1
+timer_fired=2

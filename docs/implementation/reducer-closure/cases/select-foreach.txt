@@ -1,0 +1,22 @@
+case=select-foreach
+runtime=reference_not_production_executor
+input=graph=SELECT→FOREACH selector=1 items=alpha,beta
+plan_digest=a59150c2bf28fd550d0807f9d4c9818c3fd5d3e382ac016bd1a56366f7ffd457
+plan_semantics_version=agentflow.root-export-checker@8
+reducer_revision=reference-reducer-closure@1
+version_note=plan semantics version is not the reducer revision
+journal=RunStarted,SelectCaseChosen,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome
+occurrences=4
+handler_calls=2
+calls=echo-tool:succeeded:a1,echo-tool:succeeded:a1
+terminal=succeeded
+outputs=echo=echo:alpha,echo=echo:beta
+recovery_matches=true
+recovery_error=none
+live_projection=4c6d92716d1efb63700304243c803dcd46f15433331258f769917a231b205bd6
+replay_projection=4c6d92716d1efb63700304243c803dcd46f15433331258f769917a231b205bd6
+tail_projection=4c6d92716d1efb63700304243c803dcd46f15433331258f769917a231b205bd6
+tail_verified=true
+tail_checkpoints_checked=9
+tail_checkpoints_matched=9
+tail_scope=in_process_store_model

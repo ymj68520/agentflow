@@ -1,0 +1,22 @@
+case=nested-replay-tail
+runtime=reference_not_production_executor
+input=topic=storm selector=1
+plan_digest=b052d21be374690578476daa550d12154370947aece62ba2a2c8918b725432eb
+plan_semantics_version=agentflow.root-export-checker@8
+reducer_revision=reference-reducer-closure@1
+version_note=plan semantics version is not the reducer revision
+journal=RunStarted,SelectCaseChosen,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome,RetryDecision,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome
+occurrences=6
+handler_calls=3
+calls=flaky-tool:failed:a1,flaky-tool:failed:a1,recovery-agent:succeeded:a1
+terminal=succeeded
+outputs=recovery=recovered:storm
+recovery_matches=true
+recovery_error=none
+live_projection=014dfe9043366c2a58dd820e409c0fdef7e47fd04e517906730c0184cb7c67a8
+replay_projection=014dfe9043366c2a58dd820e409c0fdef7e47fd04e517906730c0184cb7c67a8
+tail_projection=014dfe9043366c2a58dd820e409c0fdef7e47fd04e517906730c0184cb7c67a8
+tail_verified=true
+tail_checkpoints_checked=10
+tail_checkpoints_matched=10
+tail_scope=in_process_store_model

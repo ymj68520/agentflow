@@ -1,0 +1,22 @@
+case=foreach-parallel
+runtime=reference_not_production_executor
+input=items=alpha,beta seed=shared value_join=blocked
+plan_digest=2ac51fe46d34f6bac625d99730117011045793f3f40c24be3fa0624c507d0197
+plan_semantics_version=agentflow.root-export-checker@8
+reducer_revision=reference-reducer-closure@1
+version_note=plan semantics version is not the reducer revision
+journal=RunStarted,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome
+occurrences=7
+handler_calls=4
+calls=echo-tool:succeeded:a1,echo-tool:succeeded:a1,left-tool:succeeded:a1,right-agent:succeeded:a1
+terminal=succeeded
+outputs=echo=echo-tool:alpha,echo=echo-tool:beta,left=left-tool:shared,right=right-agent:shared
+recovery_matches=true
+recovery_error=none
+live_projection=51244f9458b97e24240b574fe1cfab011599897063732122733a2748e70c1aaf
+replay_projection=51244f9458b97e24240b574fe1cfab011599897063732122733a2748e70c1aaf
+tail_projection=51244f9458b97e24240b574fe1cfab011599897063732122733a2748e70c1aaf
+tail_verified=true
+tail_checkpoints_checked=15
+tail_checkpoints_matched=15
+tail_scope=in_process_store_model

@@ -1,0 +1,50 @@
+case=foreach-retry-success
+expected=reopen projection equals parent live projection
+actual=reexecuted_not_restored
+plan_digest=af1caddd34c81134936d98deae91774e5173038f4ea9bddcfed7856d864b15cb
+publish_gate_closed=true
+publish_blockers=runtime_obligation_template_idl_not_frozen,opcode_runtime_golden_draft_blocked,plan_core_wire_schema_not_frozen
+outcome=succeeded
+tail_replay_verified=true
+tail_idempotent=true
+live=1041c70c3b31795b2c2c8f4ee0d12e1e1e44379f66a833a75df1bd9303d6f0b6
+replay=1041c70c3b31795b2c2c8f4ee0d12e1e1e44379f66a833a75df1bd9303d6f0b6
+tail=1041c70c3b31795b2c2c8f4ee0d12e1e1e44379f66a833a75df1bd9303d6f0b6
+journal
+RunStarted
+InvocationPreparationOutcome
+TaskAttemptStarted
+TaskAttemptOutcome
+RetryDecision
+InvocationPreparationOutcome
+TaskAttemptStarted
+TaskAttemptOutcome
+InvocationPreparationOutcome
+TaskAttemptStarted
+TaskAttemptOutcome
+RetryDecision
+InvocationPreparationOutcome
+TaskAttemptStarted
+TaskAttemptOutcome
+instances
+op1: terminal succeeded
+op2:iter.0 terminal succeeded
+op2:iter.1 terminal succeeded
+op3:iter.0/occ.1 terminal failed
+op3:iter.0/occ.2 terminal succeeded
+op3:iter.1/occ.1 terminal failed
+op3:iter.1/occ.2 terminal succeeded
+invocations
+echo echo-tool a1 failed
+echo echo-tool a1 succeeded
+echo echo-tool a1 failed
+echo echo-tool a1 succeeded
+input=items:alpha,beta
+reopen_pid=409692
+reopen_outcome=succeeded
+reopen_tail=verified
+reopen_calls=echo:4
+reopen_projection=1041c70c3b31795b2c2c8f4ee0d12e1e1e44379f66a833a75df1bd9303d6f0b6
+reopen_plan=af1caddd34c81134936d98deae91774e5173038f4ea9bddcfed7856d864b15cb
+reopen_publish_closed=true
+reopen_scope=reexecuted_not_restored

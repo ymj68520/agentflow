@@ -1,0 +1,22 @@
+case=research-tool-writer
+runtime=reference_not_production_executor
+input=topic=storm
+plan_digest=6e25bff2eaf7b4e12e86c7f01f6629697e8712a1ba9b86009d0146233683b2fe
+plan_semantics_version=agentflow.root-export-checker@8
+reducer_revision=reference-reducer-closure@1
+version_note=plan semantics version is not the reducer revision
+journal=RunStarted,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome
+occurrences=4
+handler_calls=3
+calls=research-agent:succeeded:a1,source-lookup:succeeded:a1,writer-agent:succeeded:a1
+terminal=succeeded
+outputs=lookup=source-lookup:research-agent:storm,research=research-agent:storm,writer=writer-agent:source-lookup:research-agent:storm
+recovery_matches=true
+recovery_error=none
+live_projection=ba61e314461448ec1e04350c570ca65003f6db5d907d5333acd5980331e2188a
+replay_projection=ba61e314461448ec1e04350c570ca65003f6db5d907d5333acd5980331e2188a
+tail_projection=ba61e314461448ec1e04350c570ca65003f6db5d907d5333acd5980331e2188a
+tail_verified=true
+tail_checkpoints_checked=10
+tail_checkpoints_matched=10
+tail_scope=in_process_store_model

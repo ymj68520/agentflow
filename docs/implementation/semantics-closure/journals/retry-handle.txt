@@ -1,0 +1,43 @@
+case=retry-handle
+expected=reopen projection equals parent live projection
+actual=reexecuted_not_restored
+plan_digest=13f915d4a988bfab116224699179cf8c1735d3268808d0b2e99b2fa3ef5d42f3
+publish_gate_closed=true
+publish_blockers=runtime_obligation_template_idl_not_frozen,opcode_runtime_golden_draft_blocked,plan_core_wire_schema_not_frozen
+outcome=succeeded
+tail_replay_verified=true
+tail_idempotent=true
+live=9b4047983fe7c504f04d62ab76095ec3c60b52825ab5e467c2c73c01105c8877
+replay=9b4047983fe7c504f04d62ab76095ec3c60b52825ab5e467c2c73c01105c8877
+tail=9b4047983fe7c504f04d62ab76095ec3c60b52825ab5e467c2c73c01105c8877
+journal
+RunStarted
+InvocationPreparationOutcome
+TaskAttemptStarted
+TaskAttemptOutcome
+RetryDecision
+InvocationPreparationOutcome
+TaskAttemptStarted
+TaskAttemptOutcome
+InvocationPreparationOutcome
+TaskAttemptStarted
+TaskAttemptOutcome
+instances
+op1: terminal succeeded
+op2:branch.0 terminal failed
+op3:branch.0/occ.1 terminal failed
+op3:branch.0/occ.2 terminal failed
+op4:branch.1 terminal succeeded
+invocations
+flaky flaky-tool a1 failed
+flaky flaky-tool a1 failed
+recovery recovery-agent a1 succeeded
+input=topic:storm
+reopen_pid=409707
+reopen_outcome=succeeded
+reopen_tail=verified
+reopen_calls=flaky:2,recovery:1
+reopen_projection=9b4047983fe7c504f04d62ab76095ec3c60b52825ab5e467c2c73c01105c8877
+reopen_plan=13f915d4a988bfab116224699179cf8c1735d3268808d0b2e99b2fa3ef5d42f3
+reopen_publish_closed=true
+reopen_scope=reexecuted_not_restored

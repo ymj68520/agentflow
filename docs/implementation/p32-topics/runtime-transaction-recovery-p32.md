@@ -1,0 +1,5 @@
+# P32 主题 9：事务恢复
+
+恢复八态语义与 TIV/LSV 诊断保留；ACK 丢失仅查询不重跑（LM-11），不同材料重投冲突（LM-12）。
+禁止 ACK_LOST⇒NOT_APPLIED、AUDIT_COMMITTED⇒ADMISSION_COMMITTED、WITNESS⇒ACTION_STARTED、
+PROVIDER_UNKNOWN⇒SAFE_TO_RETRY 推断。TransactionStateStore 不新增第二状态机。

@@ -1,0 +1,36 @@
+case=parallel
+expected=reopen projection equals parent live projection
+actual=reexecuted_not_restored
+plan_digest=88bece10abd9fad12b5e53f777e681bb53b1eae59c49f85813192477c6e52e87
+publish_gate_closed=true
+publish_blockers=runtime_obligation_template_idl_not_frozen,opcode_runtime_golden_draft_blocked,plan_core_wire_schema_not_frozen
+outcome=succeeded
+tail_replay_verified=true
+tail_idempotent=true
+live=b9ca869fc20c74fc3ba9cb24716be68e97790eea928cb26f2c84c8fb6808fe68
+replay=b9ca869fc20c74fc3ba9cb24716be68e97790eea928cb26f2c84c8fb6808fe68
+tail=b9ca869fc20c74fc3ba9cb24716be68e97790eea928cb26f2c84c8fb6808fe68
+journal
+RunStarted
+InvocationPreparationOutcome
+TaskAttemptStarted
+TaskAttemptOutcome
+InvocationPreparationOutcome
+TaskAttemptStarted
+TaskAttemptOutcome
+instances
+op1: terminal succeeded
+op2:branch.1 terminal succeeded
+op3:branch.2 terminal succeeded
+invocations
+left left-tool a1 succeeded
+right right-agent a1 succeeded
+input=topic:shared
+reopen_pid=409701
+reopen_outcome=succeeded
+reopen_tail=verified
+reopen_calls=left:1,right:1
+reopen_projection=b9ca869fc20c74fc3ba9cb24716be68e97790eea928cb26f2c84c8fb6808fe68
+reopen_plan=88bece10abd9fad12b5e53f777e681bb53b1eae59c49f85813192477c6e52e87
+reopen_publish_closed=true
+reopen_scope=reexecuted_not_restored

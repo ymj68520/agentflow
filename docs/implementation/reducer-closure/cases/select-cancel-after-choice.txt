@@ -1,0 +1,12 @@
+input=RunStarted then RunCancelRequested after the chosen attempt starts
+plan_semantics_version=agentflow.root-export-checker@8
+reducer_revision=reference-reducer-closure@1
+journal=RunStarted,SelectCaseChosen,InvocationPreparationOutcome,TaskAttemptStarted,RunCancelRequested,TaskAttemptOutcome
+occurrences=2
+handler_calls=1
+select_case_chosen=1
+unselected_calls=0
+terminal=cancelled
+failure_type=none
+output=none
+recovery=child closes cancelled; parent latches cancelled; no second choice

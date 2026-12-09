@@ -1,0 +1,16 @@
+case=loop-local-explicit
+runtime=reference_not_production_executor
+input=topic=bay items=alpha,beta
+plan_digest=2d24167154266948c29b4d8256a41184f509aaef274ab2c341d18dfed8a05810
+ir_digest=f5f5b8c01983cdd5c156d8f024ada336ae2f72f1a8d812d72002d6c5a891ceee
+reducer_revision=reference-reducer-closure@1
+journal=RunStarted,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome
+handler_calls=3
+calls=marker-tool:succeeded:a1,pair-tool:succeeded:a1,pair-tool:succeeded:a1
+terminal=succeeded
+outputs=marker:op2:branch.0=bay,pair:op4:branch.1/iter.0=bay|alpha,pair:op4:branch.1/iter.1=bay|alpha|beta
+loop_local_exported=false
+recovery_matches=true
+live_projection=02432f5a9e16738a45fd0265b831232cc9c83fed963302801b443b465cf07076
+replay_projection=02432f5a9e16738a45fd0265b831232cc9c83fed963302801b443b465cf07076
+release=RELEASE_BLOCKED

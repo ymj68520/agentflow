@@ -1,0 +1,22 @@
+case=retry-handle-mismatch
+runtime=reference_not_production_executor
+input=graph=RETRY→HANDLE failure_type=other-failure unmatched
+plan_digest=13f915d4a988bfab116224699179cf8c1735d3268808d0b2e99b2fa3ef5d42f3
+plan_semantics_version=agentflow.root-export-checker@8
+reducer_revision=reference-reducer-closure@1
+version_note=plan semantics version is not the reducer revision
+journal=RunStarted,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome,RetryDecision,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome
+occurrences=4
+handler_calls=2
+calls=flaky-tool:failed:a1,flaky-tool:failed:a1
+terminal=failed
+outputs=none
+recovery_matches=true
+recovery_error=none
+live_projection=073e658b6b0068e74a0c214328a59b012f60baff41f220bdd783c6f91d7fd2cb
+replay_projection=073e658b6b0068e74a0c214328a59b012f60baff41f220bdd783c6f91d7fd2cb
+tail_projection=073e658b6b0068e74a0c214328a59b012f60baff41f220bdd783c6f91d7fd2cb
+tail_verified=true
+tail_checkpoints_checked=7
+tail_checkpoints_matched=7
+tail_scope=in_process_store_model

@@ -1,0 +1,49 @@
+schema	reducer-closure-terminal-manifest-v1
+HEAD	af141eaa3b3c45cb7aad2b683792efc5c79cc327
+RELEASE_READINESS	RELEASE_BLOCKED
+P49B	NOT_AUTHORIZED
+SELECT_TERMINAL_VERIFIED	VERIFIED_SUCCESS_FAILURE_AND_CANCEL
+RETRY_BUDGET_VERIFIED	VERIFIED
+FAILURE_PROPAGATION_VERIFIED	PARTIAL
+HISTORICAL_REPLAY_COMPATIBILITY_VERIFIED	PARTIAL
+COMPOSITION_EXECUTION_VERIFIED	VERIFIED_REFERENCE_RUNTIME_NOT_PRODUCTION_EXECUTOR
+FULL_REPLAY_VERIFIED	VERIFIED_FOR_TESTED_WORKFLOWS
+CHECKPOINT_TAIL_REPLAY_VERIFIED	VERIFIED_IN_PROCESS_STORE_MODEL
+EVIDENCE_GENERATION_COMPATIBLE	VERIFIED
+CROSS_PROCESS_CHECKPOINT	BLOCKED
+SELECT_FOREACH_FAILURE_PIN	BLOCKED
+PARALLEL_VALUE_JOIN	BLOCKED
+CURRENT_GENERATION	eev-gen-workspace0004
+CURRENT_SOURCE_TREE	00ec8cdb6a42364c50f126f23585d357d7dcc0f1c8efc2e8a3908dc0dbf93ce0
+CURRENT_LAUNCH_COUNT	0
+PRESERVED	eev-gen-final0001 eev-gen-workspace0002 eev-gen-workspace0003
+WORKSPACE_TEST	2951 passed 0 failed 4 ignored exit 0
+IGNORED	4 spawned reopen workers
+FMT_EXIT	0
+CLIPPY_EXIT	0
+RELEASE_EXIT	0
+SWEEP	40 specialized + check FAIL 0 PASS_COUNT 41
+ORACLE	272/272
+VALIDATOR_HISTORICAL	15 negatives rejected
+PROBES	288/288 environment_failures 0
+REDUCER_BEFORE_SHA256	a28c65ed32913ee1218bb8c7c481f3a82d77bb03ab8c3fab309825bacf34e2eb
+REDUCER_LIVE_SHA256	9b084db1620dc6ca29465884e84dffad9d7f61f957bb1c7fed39c25860000d94
+REDUCER_PIN_MD5_UNCHANGED	393ef11c123171cf5f713e035ddd0216
+CASES	docs/implementation/reducer-closure/cases
+RECOVERY_CURSOR	cases/recovery-cursor.txt
+RECOVERY_CHECKPOINTS	cases/recovery-checkpoints.txt
+SELECT_RETRY_HANDLE_CHECKPOINTS	cases/select-retry-handle-checkpoints.txt
+RECOVERY_TEST	select_retry_handle_checkpoints_cover_fact_and_nofact_turns exit 0
+GATE41_AFTER_CHECKPOINTS	exit 0 model_errors 0 projection 8/8 process_launch_count 32 historical
+SELECT_HANDLE	cases/select-handle.txt tail 7/7
+HANDLE_SELECT	cases/handle-select.txt tail 7/7
+SELECT_FOREACH	cases/select-foreach.txt tail 9/9
+SELECT_RETRY	cases/select-retry.txt tail 7/7
+HANDLE_RETRY	cases/handle-retry.txt tail 10/10
+RETRY_HANDLE_MISMATCH	cases/retry-handle-mismatch.txt recovery_calls 0 terminal failed
+MANY_DELAY_COMPOSITION	cases/retry-many-delays.txt delays 2 budget 3 business_occurrences 3 retry_decisions 2 handler 1 tail 17/17
+SELECT_CANCEL	cases/select-cancel-before-choice.txt cases/select-cancel-after-choice.txt
+RETRY_CANCEL	cases/retry-cancel.txt
+WORKSPACE_RETEST	2951 passed 0 failed 4 ignored exit 0
+PERMIT	permit/1 started_seq 4 run select-retry-handle-recovery
+GIT	no commit

@@ -1,0 +1,17 @@
+case=recovery-checkpoints
+runtime=reference_not_production_executor
+reducer_revision=reference-reducer-closure@1
+plan_semantics_version=agentflow.root-export-checker@8
+checkpoint before_fact processed_seq=1 projection=5182696b3a12de8a
+checkpoint after_fact_before_nofact processed_seq=2 projection=387074af56c898c6
+checkpoint after_nofact processed_seq=2 projection=387074af56c898c6
+checkpoint after_later_fact processed_seq=3 projection=08cd7fdcfa04d7af
+outbox_entries=2
+deliveries=1
+consumed_commands=1
+redispatch=Duplicate ack=Accepted
+outbox_unchanged_by_recovery=true
+permit_ledger=absent
+permit_command_in_closed_eleven=false
+recovery_created_permit=false
+

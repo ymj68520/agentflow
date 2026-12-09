@@ -1,0 +1,22 @@
+case=handle-select
+runtime=reference_not_production_executor
+input=graph=HANDLE→SELECT selector=2 topic=storm
+plan_digest=6008106cbb796065e0aaa63d874ac02c0585451ed76776813ed4d917ea6e5b7d
+plan_semantics_version=agentflow.root-export-checker@8
+reducer_revision=reference-reducer-closure@1
+version_note=plan semantics version is not the reducer revision
+journal=RunStarted,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome,SelectCaseChosen,InvocationPreparationOutcome,TaskAttemptStarted,TaskAttemptOutcome
+occurrences=4
+handler_calls=2
+calls=flaky-tool:failed:a1,recovery-agent:succeeded:a1
+terminal=succeeded
+outputs=recovery=recovered:storm
+recovery_matches=true
+recovery_error=none
+live_projection=aef223eafe169349e36c47daf591cc2201707b487ad526d12bac6cb611d21410
+replay_projection=aef223eafe169349e36c47daf591cc2201707b487ad526d12bac6cb611d21410
+tail_projection=aef223eafe169349e36c47daf591cc2201707b487ad526d12bac6cb611d21410
+tail_verified=true
+tail_checkpoints_checked=7
+tail_checkpoints_matched=7
+tail_scope=in_process_store_model

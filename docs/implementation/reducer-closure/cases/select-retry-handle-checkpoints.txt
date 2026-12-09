@@ -1,0 +1,23 @@
+case=select-retry-handle-checkpoints
+runtime=reference_not_production_executor
+reducer_revision=reference-reducer-closure@1
+plan_semantics_version=agentflow.root-export-checker@8
+plan_digest=788a42661001dc9855d77930bb58e0e9f09f26d49bbef2587a0fef654fa8d70b
+input=topic=storm selector=1 retry_delay_us=1
+checkpoint before_fact index=0 processed_seq=2 projection=285234a1986a88a8
+checkpoint after_fact index=1 processed_seq=3 projection=ab35071c4b668f20
+checkpoint before_nofact index=3 processed_seq=6 projection=0bfee85c306ebf3e
+checkpoint after_nofact index=4 processed_seq=6 projection=0bfee85c306ebf3e
+nofact_turn=5 external_seq=none
+retry_business_occurrences=2
+timer_fired=true
+consumed_commands=1
+redispatch=Duplicate ack=Accepted
+deliveries=1
+outbox_unchanged_by_recovery=true
+permit_id=permit/1
+permit_started_seq=4
+permit_run_id=select-retry-handle-recovery
+recovery_permit_issues=0
+permits_after_recovery=1
+terminal=succeeded

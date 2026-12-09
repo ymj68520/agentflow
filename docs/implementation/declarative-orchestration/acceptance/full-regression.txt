@@ -1,0 +1,54 @@
+# Acceptance receipt — declarative orchestration epoch (NOT in source fingerprint)
+# Stable current generation is authoritative in CURRENT_GENERATION_ID
+# (eev-gen-workspace0018 at time of writing). This file is intentionally
+# excluded from CURRENT_INPUTS so filling totals never changes the published identity.
+
+## Required acceptance commands
+cargo fmt --all -- --check                                                       -> clean
+cargo clippy --locked --offline -j1 --workspace --all-targets --all-features -Dw -> exit 0
+cargo build --locked --offline -j1 --release -p af-audit-runtime -p af-composition -> exit 0
+
+## Full workspace regression (post-publication, exit 0)
+RUST_TEST_THREADS=2 cargo test --locked --offline -j1 --workspace --no-fail-fast
+  -> 3216 passed, 0 failed, 4 ignored (historical baseline was 3178; +38 this epoch)
+Post-rotation targeted re-runs (only constant/report changes after the full run):
+  af-spec         -> 561 passed, 0 failed
+  af-composition  -> 310 passed, 0 failed, 4 ignored (272 -> 310, +38)
+
+## Dynamic enum / frozen surfaces (spec-check check)
+  cross-reference errors: 0 | active ABI: 775 | normative rules: 531 | AFIDL: 17
+
+## Evidence gates (current generation)
+  workspace-extension-admission.py live + self-check                -> verified / negatives rejected
+  evidence-epoch-publication-validator.py --generation <current>     -> RELEASE_BLOCKED, accepted
+  evidence-epoch-publication-oracle.py                               -> 272/272, 0 failed
+  release-probe/verify-independent.py                                -> 288/288, 0 failed, 0 env; identical to frozen report
+
+## Headless / browser evidence (real process counts)
+  headless-orchestration-browser.mjs -> ORCH_BROWSER_HEADLESS_OK (real Google Chrome 151; 15 checks)
+  headless-orchestration.mjs         -> ORCHESTRATION_HEADLESS_OK (real af-bridge subprocess; 13 ops + 401 + shutdown; 24 assertions)
+  headless-orchestration-check.mjs   -> ORCH_EDITOR_HEADLESS_OK (VM contract)
+  headless-agent-check.mjs           -> AGENT_EDITOR_HEADLESS_OK
+  headless-agent-workflow.mjs        -> SCENARIO_H_HEADLESS_OK (real bridge; handler-free replay)
+
+## Honest non-claims
+  cross-process semantic replay: BLOCKED (in-process recorded replay only; handler_calls=0)
+  human drag-and-drop canvas: PARTIAL (headless-browser rendering/wiring tested; no human input)
+  release readiness: RELEASE_BLOCKED; no production provider/network/unsafe/new dependency
+  frozen surfaces unchanged: 13 opcodes, 22 journal events, 11 runtime commands, 5 internal decisions, 14 hash domains
+
+## §10 reconciliation: workspace0012 174 vs 176 discrepancy
+  workspace0012 actual input-manifest unique entries = 176 (verified directly).
+  The "174" figure was an admission bookkeeping field, never the manifest size;
+  no historical bound artifact was modified. Current generation manifest = 186
+  unique entries, matching the admission JSON input_manifest_entries field.
+  Historical per-generation manifest sizes (unique paths):
+    workspace0012=176, 0013=184, 0014=185(interim), 0015=186, 0016=186, current=186.
+
+## Governance procedure actually followed
+  Same-id delete+republish used on workspace0013/0014 early in the epoch is the
+  §10 violation this epoch corrects. From workspace0015 onward every drift uses
+  a fresh unused id with all prior directories preserved; the stabilized current
+  generation is published once and never deleted. Interim 0013-0016 remain on
+  disk as preserved PUBLISHED directories. No eev-gen historical artifact was
+  rewritten.

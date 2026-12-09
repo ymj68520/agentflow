@@ -1,0 +1,94 @@
+manifest=agentflow.user-workflow.run-management.terminal-manifest
+scope=final_worktree_not_a_release_claim
+head=af141eaa3b3c45cb7aad2b683792efc5c79cc327
+evidence_generation=eev-gen-workspace0009
+source_tree_identity=3f3c0c1445cf92a461eff59b31b6722145feb1ade3fde815096a1c042f383e2d
+reducer_revision=reference-reducer-closure@1
+reducer_sha256=64c7251e1816383829ab7348371c3860fd168b97a8bd53816eb83b0c7d87914e
+release=RELEASE_BLOCKED
+p49b=NOT_AUTHORIZED
+commit_made=false
+unsafe_added=false
+new_external_dependencies=0
+new_opcodes=0
+new_journal_events=0
+new_hash_domains=0
+
+# ---- deliverables ----
+run_repository=crates/af-composition/src/runrepo.rs
+harness_catalog=crates/af-composition/src/harness.rs
+experimental_memory=crates/af-composition/src/memory.rs
+cli=crates/af-composition/src/bin/af-compose.rs
+static_editor=crates/af-composition/editor/ (index.html styles.css app.js headless-check.mjs README.md)
+new_examples=agent-loop-bounded,planner-executor-reviewer,foreach-agent-isolation,parallel-agents
+run_records=docs/implementation/user-workflow/harness-cases/ (a-e, 5 files)
+terminal_report=docs/implementation/user-workflow/USER-WORKFLOW-RUN-MANAGEMENT-REPORT.md
+
+# ---- new automated tests (25 total, matching 3012-2987) ----
+tests/run_repository.rs=11
+tests/harness_catalog.rs=5
+tests/representative_workflows.rs=7
+src/memory.rs unit tests=2
+
+# ---- acceptance ----
+fmt_command=cargo fmt --all -- --check
+fmt_exit=0
+clippy_command=cargo clippy --locked --offline -j 1 --workspace --all-targets --all-features -- -D warnings
+clippy_exit=0
+clippy_errors=0
+clippy_warnings=0
+workspace_test_command=RUST_TEST_THREADS=2 cargo test --locked --offline -j 1 --workspace
+workspace_test_exit=0
+workspace_test_passed=3012
+workspace_test_failed=0
+workspace_test_ignored=4
+workspace_test_result_groups=345
+release_build_command=cargo build --locked --offline -j 1 --release -p af-audit-runtime -p af-composition
+release_build_exit=0
+spec_check_sweep=PASS 1 aggregate + 40 specialized, 0 fail
+evidence_oracle=272/272 failed=0 release_blocked
+historical_validator=self-check rejected 15 negative modes
+current_validator=eev-gen-workspace0009 launch_count=0 release_blocked
+extension_self_check=workspace extension negatives rejected
+extension_check=verified release_readiness=RELEASE_BLOCKED
+independent_probes=288/288 verified failed=0
+editor_headless=EDITOR_HEADLESS_OK (editor->CLI validate/inspect/runs->record import)
+
+# ---- cli e2e (target/debug/af-compose) ----
+cli_expected_success_exits=9
+cli_expected_rejection_exits=2 (loop_local_escape, missing record file)
+cli_recorded_replay_handler_calls=0
+cli_failed_workflow_terminal=failed (clean run, exit 0, terminal=failed)
+
+# ---- nine verdicts ----
+RUN_MANAGEMENT=TESTED
+SESSION_ISOLATION=TESTED
+HARNESS_COMPOSITION=TESTED
+AGENT_LOOP=TESTED
+CONTEXT_BINDING=PARTIAL (long-term/durable memory BLOCKED)
+VISUAL_AUTHORING=PARTIAL (real-time run control BLOCKED; static editor + CLI delegation TESTED)
+EXECUTION_BINDING=TESTED
+REPLAY=TESTED in_process (cross-process checkpoint restore BLOCKED)
+EVIDENCE_COMPATIBILITY=TESTED
+
+# ---- standing non-claims ----
+in_process_store_model_only=true
+cross_process_checkpoint_restore=BLOCKED
+parallel_value_join=BLOCKED
+production_agent_platform=false
+model_provider_reachable=false
+plan_core_publishable=false
+
+# ---- log records (relative to this directory) ----
+record_dir=logs/
+record_fmt=fmt-check-after-runrepo-record.txt (empty on success)
+record_clippy=clippy-after-runrepo-record.txt
+record_workspace_test=workspace-test-after-runrepo-rerun-record.txt
+record_release=release-build-after-runrepo-record.txt
+record_spec_check=spec-check-after-runrepo-record.txt
+record_oracle=oracle-after-runrepo-record.txt
+record_validator_historical=validator-historical-after-runrepo-record.txt
+record_validator_current=validator-current-after-runrepo-record.txt
+record_probes=probes-after-runrepo-record.txt
+record_cli_e2e=cli-e2e-after-runrepo-record.txt
+not_a_pass=these checks do not grant release, power-loss durability, hostile same-uid protection, parallel value join, or cross-process restore

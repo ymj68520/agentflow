@@ -1,0 +1,38 @@
+case=foreach-retry-exhaustion
+expected=reopen projection equals parent live projection
+actual=reexecuted_not_restored
+plan_digest=af1caddd34c81134936d98deae91774e5173038f4ea9bddcfed7856d864b15cb
+publish_gate_closed=true
+publish_blockers=runtime_obligation_template_idl_not_frozen,opcode_runtime_golden_draft_blocked,plan_core_wire_schema_not_frozen
+outcome=failed
+tail_replay_verified=true
+tail_idempotent=true
+live=e7e97af9d30541eeccfb2dd520bf31d2c53082118acbca0ad1334615fa8069b0
+replay=e7e97af9d30541eeccfb2dd520bf31d2c53082118acbca0ad1334615fa8069b0
+tail=e7e97af9d30541eeccfb2dd520bf31d2c53082118acbca0ad1334615fa8069b0
+journal
+RunStarted
+InvocationPreparationOutcome
+TaskAttemptStarted
+TaskAttemptOutcome
+RetryDecision
+InvocationPreparationOutcome
+TaskAttemptStarted
+TaskAttemptOutcome
+instances
+op1: terminal failed
+op2:iter.0 terminal failed
+op3:iter.0/occ.1 terminal failed
+op3:iter.0/occ.2 terminal failed
+invocations
+echo echo-tool a1 failed
+echo echo-tool a1 failed
+input=items:alpha,beta
+reopen_pid=409695
+reopen_outcome=failed
+reopen_tail=verified
+reopen_calls=echo:2
+reopen_projection=e7e97af9d30541eeccfb2dd520bf31d2c53082118acbca0ad1334615fa8069b0
+reopen_plan=af1caddd34c81134936d98deae91774e5173038f4ea9bddcfed7856d864b15cb
+reopen_publish_closed=true
+reopen_scope=reexecuted_not_restored
