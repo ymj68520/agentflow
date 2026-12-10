@@ -35,7 +35,7 @@ use crate::durable::tx_index::TransactionIndexEntry;
 use crate::kernel_reader::{LocalKernelReaderGuard, ReaderLockRecord};
 use crate::rrv::ReaderReclamationViolation as RQV;
 use std::fs;
-use std::os::unix::fs::MetadataExt;
+use crate::platform::MetadataExt;
 use std::path::PathBuf;
 
 /// Deterministic phase tokens bracketing a protected read (spec §7.3).

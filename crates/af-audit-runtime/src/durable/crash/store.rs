@@ -97,6 +97,11 @@ impl BarrierControlledTransactionStore {
         owner_identity: String,
         owner_fence: u64,
     ) -> Result<Self, LCR> {
+        // AF-WIN-05-CLOSURE: the P34 crash sandbox writes an owner marker and a
+        // protocol layout, so it is durable material and inherits the platform
+        // capability contract.
+        crate::platform_authority::require_durable_execution_admission()
+            .map_err(|_| LCR::CrashSandboxRootNotApproved)?;
         let root = root.into();
         let canonical = fs::canonicalize(&root).map_err(|_| LCR::CrashSandboxRootNotApproved)?;
         if !canonical.is_dir() {

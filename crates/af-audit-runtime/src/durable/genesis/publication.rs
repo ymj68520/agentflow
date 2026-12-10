@@ -37,7 +37,7 @@ use crate::protected_transaction::ProtectedAppendState;
 use crate::stream::{AuditStream, AuditStreamKey};
 use std::fs;
 use std::io::Write;
-use std::os::unix::fs::MetadataExt;
+use crate::platform::MetadataExt;
 use std::path::Path;
 
 /// Ordered ACK stages for a genesis publication (§7.5).

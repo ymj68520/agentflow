@@ -244,6 +244,12 @@ impl LocalDurableTransactionStore {
         owner_identity: String,
         owner_fence: u64,
     ) -> Result<Self, DurableTransactionError> {
+        // AF-WIN-05-CLOSURE: same reason as `LocalFileTransactionStorePrototype
+        // ::admit` — admission creates the owner marker and the protocol
+        // directories, so it must be refused before the first write when the
+        // platform cannot carry the durable contract.
+        crate::platform_authority::require_durable_execution_admission()
+            .map_err(|_| DLV::SandboxRootNotApproved)?;
         let root = root.into();
         let canonical = fs::canonicalize(&root).map_err(|_| DLV::SandboxRootNotApproved)?;
         if !canonical.is_dir() {

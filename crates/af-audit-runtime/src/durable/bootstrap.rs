@@ -47,7 +47,7 @@ use crate::kernel_writer::VerifiedLocalLockIdentity;
 use crate::protected_transaction::ProtectedAppendState;
 use crate::rrv::ReaderReclamationViolation as RQV;
 use std::fs::{self, OpenOptions};
-use std::os::unix::fs::MetadataExt;
+use crate::platform::MetadataExt;
 use std::path::{Path, PathBuf};
 
 /// Deterministic phase tokens bracketing a protected bootstrap (spec §7.1).

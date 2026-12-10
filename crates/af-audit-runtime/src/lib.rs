@@ -227,6 +227,8 @@ pub mod p45_matrix;
 pub mod p46_matrix;
 pub mod pav;
 pub mod pcv;
+pub mod platform;
+pub mod platform_authority;
 pub mod precommit;
 pub mod precommit_gate;
 pub mod projection;

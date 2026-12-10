@@ -220,6 +220,14 @@ impl LocalFileTransactionStorePrototype {
         owner_identity: String,
         owner_fence: u64,
     ) -> Result<Self, DLV> {
+        // AF-WIN-05-CLOSURE: admitting a store creates durable material (owner
+        // marker plus the generation and temp directories), so the platform
+        // capability contract is enforced before the first write. Without this
+        // the durable entry points would refuse later at the writer guard and
+        // leave an owner-bound, half-built sandbox behind — material that a
+        // later run could mistake for an admitted store.
+        crate::platform_authority::require_durable_execution_admission()
+            .map_err(|_| DLV::SandboxRootNotApproved)?;
         let root = root.into();
         let canonical = fs::canonicalize(&root).map_err(|_| DLV::SandboxRootNotApproved)?;
         if !canonical.is_dir() {

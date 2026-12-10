@@ -15,7 +15,7 @@ use crate::durable::snapshot_v1::{LocalDurableSnapshotV1, is_v1_snapshot};
 use crate::durable::store::{GEN_DIR, POINTER_NAME};
 use crate::gnv::GenesisNamespaceViolation as GNV;
 use crate::integrity::frame_hash;
-use std::os::unix::fs::MetadataExt;
+use crate::platform::MetadataExt;
 use std::path::Path;
 
 /// The outcome of replaying a genesis request against an initialized store.

@@ -8,7 +8,6 @@
 
 use crate::lcr::LocalCrashRecoveryViolation as LCR;
 use std::fs;
-use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 
 /// The three admission verdicts (spec §3.5).
@@ -163,10 +162,14 @@ pub fn evaluate_crash_admission(
 
     // 4. Same filesystem as the workspace (rename premise).
     if let Some(root) = &canonical_root {
+        // Device identity is a Linux premise. On Windows safe std exposes no
+        // volume id, so the premise stays unproven and this admission fails
+        // closed instead of claiming a shared filesystem.
         let same_fs = fs::metadata(root)
             .and_then(|root_meta| {
-                fs::metadata(env!("CARGO_MANIFEST_DIR"))
-                    .map(|ws_meta| root_meta.dev() == ws_meta.dev())
+                fs::metadata(env!("CARGO_MANIFEST_DIR")).map(|ws_meta| {
+                    crate::platform::same_filesystem(&root_meta, &ws_meta).unwrap_or(false)
+                })
             })
             .unwrap_or(false);
         checks.push(check(

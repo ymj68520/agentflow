@@ -16,7 +16,7 @@
 use crate::cpv::CleanupProvenanceViolation as CPV;
 use crate::dlv::DurableLocalViolation as DLV;
 use std::fs;
-use std::os::unix::fs::MetadataExt;
+use crate::platform::MetadataExt;
 use std::path::{Path, PathBuf};
 
 /// The verified identity of a filesystem object, taken from `lstat`.

@@ -26,7 +26,7 @@ use crate::durable::crash::writer::{WRITER_LOCK_NAME, WriterLockRecord};
 use crate::klv::KernelLocalWriterViolation as KLV;
 use std::fs::{File, Metadata, OpenOptions};
 use std::io::Write;
-use std::os::unix::fs::MetadataExt;
+use crate::platform::MetadataExt;
 use std::path::{Path, PathBuf};
 
 /// The verified open-object identity of a held kernel lock (spec §4.3).
@@ -174,9 +174,32 @@ impl LocalKernelWriterGuard {
     /// Acquires the exclusive kernel lock and verified identity for `record`.
     ///
     /// # Errors
-    /// KLV-001 when another holder exists; KLV-009/010/011 when the lock object
-    /// was replaced; other KLV codes for admission/I/O failures.
+    /// KLV-006 when the platform cannot satisfy the durable commit contract, so
+    /// no write authority may be minted at all (AF-WIN-B04); KLV-001 when
+    /// another holder exists; KLV-009/010/011 when the lock object was
+    /// replaced; other KLV codes for admission/I/O failures.
     pub fn acquire(root: &Path, record: WriterLockRecord) -> Result<Self, KLV> {
+        // AF-WIN-B04 admission, before any lock object is created: this guard
+        // exists only to authorise a durable commit, and a platform that cannot
+        // sync a directory cannot satisfy that commit contract. Refusing here
+        // means no authority is issued and no business handler runs, instead of
+        // granting authority and failing later inside the commit sequence.
+        //
+        // AF-WIN-05-CLOSURE: the decision is taken from the declared platform
+        // capability contract (`platform_authority`), which names every premise
+        // a durable commit needs — object identity, volume identity, owner/ACL,
+        // private-file protection, atomic publication, directory durability,
+        // process identity and exit authority. AF-WIN-05A gated on the single
+        // observable fact "this directory cannot be opened as a file object";
+        // that inference is a symptom of one missing premise, not the contract.
+        // The probe below is retained as a second, independent guard so a
+        // platform that declares a capability it does not actually implement
+        // still cannot reach the commit sequence.
+        crate::platform_authority::require_durable_execution_admission()
+            .map_err(|_| KLV::KernelLockAdmissionBlocked)?;
+        crate::platform::require_directory_durability(root)
+            .map_err(|_| KLV::KernelLockAdmissionBlocked)?;
+
         let (lock_path, file) = Self::open_lock_file(root)?;
 
         match file.try_lock() {

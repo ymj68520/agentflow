@@ -34,7 +34,7 @@ use crate::gav::GlobalAuthorityViolation as GAV;
 use crate::integrity::frame_hash;
 use crate::kernel_writer::LocalKernelWriterGuard;
 use std::fs;
-use std::os::unix::fs::MetadataExt;
+use crate::platform::MetadataExt;
 use std::path::{Path, PathBuf};
 
 /// Fixed provenance marker on a sealed local store authority token.

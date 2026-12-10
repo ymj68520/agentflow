@@ -79,9 +79,26 @@ impl GenesisLockGuard {
     /// split so deterministic genesis fault injection can bracket each step.
     ///
     /// # Errors
-    /// GNV-010/011/013/014 for creation/identity conflicts, GNV-003 for sandbox
-    /// containment failures, mapped I/O failures otherwise.
+    /// GNV-003 when the platform cannot satisfy the durable commit contract, so
+    /// no genesis write authority may be minted (AF-WIN-B04); GNV-010/011/013/014
+    /// for creation/identity conflicts, GNV-003 for sandbox containment
+    /// failures, mapped I/O failures otherwise.
     pub fn establish(root: &Path, record: WriterLockRecord) -> Result<Self, GenesisError> {
+        // AF-WIN-B04 admission, before the `O_EXCL` lock object is created:
+        // genesis establishes the write authority for a fresh namespace, and a
+        // namespace whose commit sequence can never sync a directory must not
+        // receive that authority. GNV-003 is this family's existing
+        // admission-not-approved code; the round reuses it rather than
+        // renumbering the GNV family for one new condition.
+        //
+        // AF-WIN-05-CLOSURE: the decision comes from the declared platform
+        // capability contract rather than from the single directory-open probe
+        // (see `platform_authority`). The probe stays as a second guard.
+        crate::platform_authority::require_durable_execution_admission()
+            .map_err(|_| GenesisError::Gnv(GNV::SandboxAdmissionNotApproved))?;
+        crate::platform::require_directory_durability(root)
+            .map_err(|_| GenesisError::Gnv(GNV::SandboxAdmissionNotApproved))?;
+
         let (_canonical, lock_path, file, establishment) = Self::create_object(root, &record)?;
         Self::acquire_exclusive(lock_path, file, record, establishment)
     }
@@ -96,6 +113,18 @@ impl GenesisLockGuard {
         root: &Path,
         record: &WriterLockRecord,
     ) -> Result<(PathBuf, PathBuf, File, GenesisLockEstablishment), GenesisError> {
+        // AF-WIN-05-CLOSURE: this function *is* the `O_EXCL` boundary, so the
+        // platform capability contract is enforced here as well as in
+        // [`Self::establish`]. The reason is a measured bypass: the
+        // fault-injection entry point `initialize_store_genesis` composes
+        // `create_object` + `acquire_exclusive` directly and never calls
+        // `establish`, so a gate only in `establish` would let that path create
+        // a lock object and a candidate and only fail later inside `sync_dir` —
+        // authority issued, then work abandoned. Placing the check on the
+        // boundary itself means every composer inherits it.
+        crate::platform_authority::require_durable_execution_admission()
+            .map_err(|_| GenesisError::Gnv(GNV::SandboxAdmissionNotApproved))?;
+
         let canonical =
             std::fs::canonicalize(root).map_err(|_| GNV::SandboxAdmissionNotApproved)?;
         let lock_path = canonical.join(WRITER_LOCK_NAME);

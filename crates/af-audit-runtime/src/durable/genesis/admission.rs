@@ -20,7 +20,7 @@ use super::lock::GenesisLockGuard;
 use crate::durable::crash::writer::{WRITER_LOCK_NAME, WriterLockRecord};
 use crate::durable::store::{GEN_DIR, OWNER_MARKER, POINTER_NAME, TMP_DIR, ensure_within};
 use crate::gnv::GenesisNamespaceViolation as GNV;
-use std::os::unix::fs::MetadataExt;
+use crate::platform::MetadataExt;
 use std::path::{Path, PathBuf};
 
 /// Fixed provenance marker on a sealed fresh-namespace token.

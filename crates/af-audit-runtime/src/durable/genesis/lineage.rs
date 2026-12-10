@@ -39,7 +39,7 @@ use crate::ghv::GenesisHandoffViolation as GHV;
 use crate::gnv::GenesisNamespaceViolation as GNV;
 use crate::integrity::frame_hash;
 use std::collections::BTreeSet;
-use std::os::unix::fs::MetadataExt;
+use crate::platform::MetadataExt;
 use std::path::{Path, PathBuf};
 
 /// The generation that carries the unique genesis proof.

@@ -17,7 +17,7 @@
 use crate::lcr::LocalCrashRecoveryViolation as LCR;
 use std::fs;
 use std::io::{BufRead, BufReader, Read, Write};
-use std::os::unix::process::ExitStatusExt;
+use crate::platform::ExitStatusExt;
 use std::path::{Path, PathBuf};
 use std::process::{Child, Command, Stdio};
 
