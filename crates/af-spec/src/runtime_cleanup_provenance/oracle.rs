@@ -294,7 +294,7 @@ pub fn run_cleanup_provenance_oracle(root: &Path) -> Vec<CleanupProvenanceVerdic
         let _ = fs::remove_file(&sentinel);
         fs::write(&sentinel, b"outside").unwrap();
         let link = dir.join("tmp/escape-link");
-        std::os::unix::fs::symlink(sentinel.canonicalize().unwrap(), &link).unwrap();
+        crate::platform::symlink(sentinel.canonicalize().unwrap(), &link).unwrap();
         let rejected = safe_cleanup(&dir, OWNER).is_err();
         let sentinel_intact = fs::read_to_string(&sentinel).is_ok_and(|s| s == "outside");
         let _ = fs::remove_file(&sentinel);

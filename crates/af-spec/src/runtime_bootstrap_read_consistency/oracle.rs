@@ -26,7 +26,6 @@ use af_audit_runtime::kernel_writer::LocalKernelWriterGuard;
 use af_audit_runtime::protected_transaction::ProtectedAppendState;
 use af_audit_runtime::stream::{AuditStream, AuditStreamKey};
 use std::fs;
-use std::os::unix::fs::PermissionsExt;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::atomic::{AtomicU64, Ordering};
@@ -362,13 +361,13 @@ pub fn run_bootstrap_consistency_oracle(root: &Path) -> Vec<BootstrapConsistency
         let dir = sandbox(root);
         let mut store = admit(&dir);
         commit_distinct(&mut store, &dir, "q08", 1);
-        fs::set_permissions(dir.join("writer.lock"), fs::Permissions::from_mode(0o400)).unwrap();
+        crate::platform::set_mode(&dir.join("writer.lock"), 0o400).unwrap();
         let result = VerifiedLocalBootstrapSession::open(
             &dir,
             reader_record("q08"),
             BootstrapLockMode::ReadOnlyExisting,
         );
-        fs::set_permissions(dir.join("writer.lock"), fs::Permissions::from_mode(0o600)).unwrap();
+        crate::platform::set_mode(&dir.join("writer.lock"), 0o600).unwrap();
         verdicts.push(runtime(
             "Q-08-readonly-existing-admission",
             result.is_ok_and(|session| session.is_held()),
@@ -381,13 +380,13 @@ pub fn run_bootstrap_consistency_oracle(root: &Path) -> Vec<BootstrapConsistency
         let dir = sandbox(root);
         let mut store = admit(&dir);
         commit_distinct(&mut store, &dir, "q09", 1);
-        fs::set_permissions(dir.join("writer.lock"), fs::Permissions::from_mode(0o000)).unwrap();
+        crate::platform::set_mode(&dir.join("writer.lock"), 0o000).unwrap();
         let result = VerifiedLocalBootstrapSession::open(
             &dir,
             reader_record("q09"),
             BootstrapLockMode::ReadOnlyExisting,
         );
-        fs::set_permissions(dir.join("writer.lock"), fs::Permissions::from_mode(0o600)).unwrap();
+        crate::platform::set_mode(&dir.join("writer.lock"), 0o600).unwrap();
         verdicts.push(runtime(
             "Q-09-permission-denial-no-fallback",
             result.is_err_and(|err| err.code() == "BOV-026"),

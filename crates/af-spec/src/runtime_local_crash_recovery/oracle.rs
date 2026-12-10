@@ -32,7 +32,7 @@ use af_audit_runtime::lcr::LocalCrashRecoveryViolation as LCR;
 use std::collections::hash_map::DefaultHasher;
 use std::fs;
 use std::hash::{Hash, Hasher};
-use std::os::unix::fs::PermissionsExt;
+use crate::platform::PermissionsExt;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 

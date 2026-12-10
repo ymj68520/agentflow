@@ -313,7 +313,7 @@ pub fn run_release_mutation_oracle(root: &Path) -> Vec<ReleaseMutationVerdict> {
         let _ = fs::remove_file(&sentinel);
         fs::write(&sentinel, b"outside").unwrap();
         fs::create_dir_all(dir.join("tmp")).unwrap();
-        std::os::unix::fs::symlink(&sentinel, dir.join("tmp/escape-link")).unwrap();
+        crate::platform::symlink(&sentinel, dir.join("tmp/escape-link")).unwrap();
         let rejected = safe_cleanup(&dir, OWNER).is_err_and(|e| e == DLV::SandboxSymlinkEscape);
         let sentinel_intact = fs::read_to_string(&sentinel).is_ok_and(|s| s == "outside");
         let _ = fs::remove_file(&sentinel);

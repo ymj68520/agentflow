@@ -54,6 +54,7 @@ pub mod error;
 pub mod fs;
 pub mod model;
 pub mod opcodes;
+pub(crate) mod platform;
 pub mod runtime_adjudication;
 pub mod runtime_approval_evidence;
 pub mod runtime_audit_evidence;

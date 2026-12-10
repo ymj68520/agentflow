@@ -447,7 +447,7 @@ pub fn run_kernel_writer_oracle(root: &Path) -> Vec<KernelWriterVerdict> {
     drop(g12);
     let sentinel = root.join("crates/af-audit-runtime/target/p35-gate-sandbox/r12-sentinel");
     fs::write(&sentinel, b"outside").unwrap();
-    std::os::unix::fs::symlink(&sentinel, r12.join("tmp/escape-link")).unwrap();
+    crate::platform::symlink(&sentinel, r12.join("tmp/escape-link")).unwrap();
     let symlink_blocked =
         safe_cleanup(&r12, OWNER).is_err_and(|error| error == DLV::SandboxSymlinkEscape);
     let target_intact = fs::read_to_string(&sentinel).is_ok_and(|text| text == "outside");
@@ -539,7 +539,7 @@ pub fn run_kernel_writer_oracle(root: &Path) -> Vec<KernelWriterVerdict> {
     let g18 = LocalKernelWriterGuard::acquire(&r18, record("gate-r18")).unwrap();
     let evidence = g18.evidence();
     let path_inode = fs::metadata(r18.join("writer.lock"))
-        .map(|metadata| std::os::unix::fs::MetadataExt::ino(&metadata))
+        .map(|metadata| crate::platform::MetadataExt::ino(&metadata))
         .unwrap();
     verdicts.push(KernelWriterVerdict::runtime(
         "R-18-lock-evidence-identity",
