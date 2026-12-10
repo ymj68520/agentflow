@@ -19,7 +19,6 @@ use crate::error::CompositionError;
 use crate::execute::{InvocationImplementation, InvocationReply, InvocationRequest};
 use serde_json::{Value, json};
 use std::collections::{BTreeMap, BTreeSet};
-use std::io::{Read as _, Write as _};
 use std::path::{Path, PathBuf};
 
 pub const R32_CODEC_VERSION: &str = "r32.codec.v1";
@@ -38,6 +37,20 @@ pub const R39_LIVE_PERSISTENT_GRANT_BODY_SHA256: &str =
 pub const R39_LIVE_PERSISTENT_GRANT_FILE: &str =
     "engineering/policies/round39-live-persistent-grant.md";
 pub const R32_HOST_AUTHORITY_LEAF: &str = ".r32-host-authority.json";
+/// Authority record schema identifier (unchanged across record versions).
+pub const R32_HOST_AUTHORITY_SCHEMA: &str = "agentflow.r32.host-authority.experimental";
+/// Version 2: the authority secret is stored in the record. Written only where
+/// the product itself enforces and re-verifies `0600` on the file.
+pub const R32_HOST_AUTHORITY_VERSION_PROTECTED: u64 = 2;
+/// Version 3: metadata only. No secret is stored; the authority secret lives in
+/// memory for the lifetime of the process. Written on a platform whose private
+/// file protection is not product-enforced (AF-WIN-SEC §2.4/§2.6).
+pub const R32_HOST_AUTHORITY_VERSION_METADATA_ONLY: u64 = 3;
+/// Record field naming where the authority secret lives.
+pub const R32_HOST_AUTHORITY_SECRET_STORAGE_FIELD: &str = "secret_storage";
+/// The only accepted value of [`R32_HOST_AUTHORITY_SECRET_STORAGE_FIELD`] in a
+/// metadata-only record.
+pub const R32_HOST_AUTHORITY_SECRET_STORAGE_MEMORY_ONLY: &str = "memory_only";
 pub const R32_HOST_EXIT_RECEIPT_SCHEMA: &str = "agentflow.r32.host-exit-receipt.experimental";
 pub const R34_COLLAB_EXIT_RECEIPT_SCHEMA: &str =
     "agentflow.r34.collab-host-exit-receipt.experimental";
@@ -342,34 +355,21 @@ pub fn installed_package_root() -> Result<PathBuf, CompositionError> {
     ))
 }
 
-/// Canonical `$HOME` of the running user. Std-only; no external directory
-/// crates and no env override beyond the platform's own `HOME`.
+/// Canonical base of the running user's local data (`$HOME` on Linux,
+/// `%LOCALAPPDATA%` on Windows). Std-only; the platform variable is the only
+/// override, so an isolated instance is a process-local environment change.
 fn home_dir_canonical() -> Result<PathBuf, CompositionError> {
-    let home = std::env::var("HOME").map_err(|_| {
-        r32_error(
-            "r32_approved_root_unavailable",
-            "HOME is not set: the fixed user data root cannot be resolved",
-        )
-    })?;
-    if home.trim().is_empty() {
-        return Err(r32_error(
-            "r32_approved_root_unavailable",
-            "HOME is empty: the fixed user data root cannot be resolved",
-        ));
-    }
-    Path::new(&home).canonicalize().map_err(|error| {
-        r32_error(
-            "r32_approved_root_unavailable",
-            format!("HOME {home} unavailable: {error}"),
-        )
+    crate::platform::canonical_user_base_dir().map_err(|detail| {
+        r32_error("r32_approved_root_unavailable", detail)
     })
 }
 
 /// Canonical base of the fixed user data directory
-/// (`$HOME/.local/share/agentflow`). Projects, config, logs, backups and the
-/// user-install approved root live under it; install directories never do.
+/// (`$HOME/.local/share/agentflow` on Linux, `%LOCALAPPDATA%\AgentFlow` on
+/// Windows). Projects, config, logs, backups and the user-install approved root
+/// live under it; install directories never do.
 pub fn user_data_root_path() -> Result<PathBuf, CompositionError> {
-    Ok(home_dir_canonical()?.join(".local/share/agentflow"))
+    Ok(home_dir_canonical()?.join(crate::platform::user_data_root_leaf()))
 }
 
 /// Canonical path of the single fixed user-install approved root.
@@ -636,33 +636,45 @@ fn check_private_regular_file(
     max_bytes: u64,
     code: &'static str,
 ) -> Result<(), CompositionError> {
-    let meta = path
-        .symlink_metadata()
-        .map_err(|error| r32_error(code, format!("{}: {error}", path.display())))?;
-    if !meta.file_type().is_file() || meta.len() > max_bytes {
-        return Err(r32_error(
-            code,
-            format!(
-                "{} must be a bounded regular file (no symlinks)",
-                path.display()
-            ),
-        ));
-    }
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::PermissionsExt as _;
-        let mode = meta.permissions().mode() & 0o777;
-        if mode & 0o077 != 0 {
-            return Err(r32_error(
-                "r32_host_authority_disclosed",
-                format!(
-                    "{} has group/world permissions {:04o}; potentially disclosed authority/receipt rejected",
-                    path.display(),
-                    mode
-                ),
-            ));
+    // AF-WIN-NEXT2 N2-02 §4.4: one call site, two mechanisms. POSIX verifies the
+    // 0600 mode (unchanged); Windows verifies the protected DACL through the
+    // handle that was opened without following a reparse point. The check is no
+    // longer a no-op on Windows, which is the whole point of AR-02A.
+    match crate::platform::verify_private_host_file_typed(path, max_bytes) {
+        Ok(_report) => Ok(()),
+        // A rule wider than declared is a possible disclosure: the caller must not
+        // read the secret through this object, and the reason is reported as such
+        // instead of being folded into a generic validation failure.
+        Err(error) if error.is_disclosure_risk() => {
+            Err(r32_error("r32_host_authority_disclosed", error.to_string()))
         }
+        Err(error) => Err(r32_error(code, error.to_string())),
     }
+}
+
+/// Name of a staging file inside `parent`, unique per process and per call.
+fn r32_staging_path(parent: &Path) -> std::path::PathBuf {
+    parent.join(format!(
+        ".r32-tmp-{}-{}",
+        std::process::id(),
+        NEXT_R32_STAGING_ID.fetch_add(1, std::sync::atomic::Ordering::SeqCst)
+    ))
+}
+
+/// Create `staging`, write `bytes` and flush them, with the private rule installed
+/// before the first byte is written.
+fn stage_private_bytes(
+    staging: &Path,
+    bytes: &[u8],
+    error_code: &'static str,
+) -> Result<(), CompositionError> {
+    let mut file = crate::platform::create_private_host_file(staging).map_err(|detail| {
+        r32_error(error_code, format!("{}: {detail}", staging.display()))
+    })?;
+    file.write_all(bytes)
+        .and_then(|()| file.sync_all())
+        .map_err(|error| r32_error(error_code, error.to_string()))?;
+    drop(file);
     Ok(())
 }
 
@@ -677,26 +689,13 @@ fn write_private_file_atomic(
             format!("{} has no parent directory", path.display()),
         )
     })?;
-    let staging = parent.join(format!(
-        ".r32-tmp-{}-{}",
-        std::process::id(),
-        NEXT_R32_STAGING_ID.fetch_add(1, std::sync::atomic::Ordering::SeqCst)
-    ));
+    let staging = r32_staging_path(parent);
     let outcome = (|| -> Result<(), CompositionError> {
-        let mut options = std::fs::OpenOptions::new();
-        options.write(true).create_new(true);
-        #[cfg(unix)]
-        {
-            use std::os::unix::fs::OpenOptionsExt as _;
-            options.mode(0o600);
-        }
-        let mut file = options
-            .open(&staging)
-            .map_err(|error| r32_error(error_code, format!("{}: {error}", staging.display())))?;
-        file.write_all(bytes)
-            .and_then(|()| file.sync_all())
-            .map_err(|error| r32_error(error_code, error.to_string()))?;
-        drop(file);
+        stage_private_bytes(&staging, bytes, error_code)?;
+        // Publication by link: `hard_link` fails if the destination exists, so this
+        // primitive can only ever create a record, never overwrite a live one. A
+        // caller that needs to replace a record must go through
+        // `replace_authority_record`, which states exactly what it preserves.
         std::fs::hard_link(&staging, path)
             .map_err(|error| r32_error(error_code, format!("{}: {error}", path.display())))?;
         let _ = std::fs::remove_file(&staging);
@@ -706,6 +705,114 @@ fn write_private_file_atomic(
         Ok(())
     })();
     if outcome.is_err() {
+        let _ = std::fs::remove_file(&staging);
+    }
+    outcome
+}
+
+/// Draw a fresh 32-byte authority secret from the platform CSPRNG.
+fn fresh_authority_secret() -> Result<String, CompositionError> {
+    let mut random = [0u8; 32];
+    crate::platform::random_bytes(&mut random).map_err(|error| {
+        r32_error(
+            "r32_host_authority_unavailable",
+            format!("local random capability source failed: {error}"),
+        )
+    })?;
+    Ok(crate::durable_codec::encode_lower_hex(&random))
+}
+
+/// Build the authority record for this platform.
+///
+/// `secret_hex = Some` produces the protected form (version 2) and must only be
+/// used where [`crate::platform::may_persist_authority_secret`] holds;
+/// `None` produces the metadata-only form (version 3) that never contains a
+/// secret.
+fn authority_record_value(
+    approved_root: &Path,
+    root_class: HostRootClass,
+    secret_hex: Option<&str>,
+) -> Value {
+    let mut value = json!({
+        "schema": R32_HOST_AUTHORITY_SCHEMA,
+        "version": if secret_hex.is_some() {
+            R32_HOST_AUTHORITY_VERSION_PROTECTED
+        } else {
+            R32_HOST_AUTHORITY_VERSION_METADATA_ONLY
+        },
+        "approved_root": approved_root.to_string_lossy(),
+        "root_class": root_class.as_str(),
+        "grant_id": R32_GRANT_ID,
+        "grant_body_sha256": R32_GRANT_BODY_SHA256,
+    });
+    match secret_hex {
+        Some(secret) => value["secret_hex"] = json!(secret),
+        None => {
+            value[R32_HOST_AUTHORITY_SECRET_STORAGE_FIELD] =
+                json!(R32_HOST_AUTHORITY_SECRET_STORAGE_MEMORY_ONLY);
+        }
+    }
+    value
+}
+
+/// Whether a legacy protected-secret authority record may be rewritten
+/// automatically in a root of this class.
+///
+/// N2-02 §4.2: a real store is never migrated on its own. Its record is a
+/// historical execution authority that receipts may still reference, so replacing
+/// it without an operator's decision would silently change recorded authority. Only
+/// a synthetic test sandbox may be declassified automatically.
+#[must_use]
+pub fn legacy_authority_record_transition_allowed(root_class: HostRootClass) -> bool {
+    matches!(root_class, HostRootClass::TestSandbox)
+}
+
+/// Replace an existing authority record with `value`.
+///
+/// Used only to declassify a record an earlier candidate wrote with an unprotected
+/// secret, and only for an isolated test sandbox: `open_with_policy` refuses to
+/// migrate a real store automatically (N2-02 §4.2).
+///
+/// # Publication contract (N2-02 §4.3)
+///
+/// The new record is fully prepared first — created with the private rule already
+/// installed, written, flushed — and only then published with a single replace.
+/// The replace keeps the destination either the previous record or the new one;
+/// it is never absent in between, and a failure removes only the staging file we
+/// created.
+///
+/// The previous implementation retried a failed replace by deleting the live
+/// record and renaming the new one into its place. That is a destructive
+/// degradation: on any failure after the delete the historical authority fact is
+/// gone and no valid record exists. It is removed.
+fn replace_authority_record(path: &Path, value: &Value) -> Result<(), CompositionError> {
+    let parent = path.parent().ok_or_else(|| {
+        r32_error(
+            "r32_host_authority_write_failed",
+            format!("{} has no parent directory", path.display()),
+        )
+    })?;
+    let staging = r32_staging_path(parent);
+    let bytes = value.to_string();
+    let outcome = (|| -> Result<(), CompositionError> {
+        stage_private_bytes(&staging, bytes.as_bytes(), "r32_host_authority_write_failed")?;
+        // `std::fs::rename` is `rename(2)` on unix and `MoveFileEx` with
+        // `MOVEFILE_REPLACE_EXISTING` on Windows: both replace an existing
+        // destination. What this does not prove is crash durability of the
+        // replace, which is AR-01B and stays blocked.
+        std::fs::rename(&staging, path).map_err(|error| {
+            r32_error(
+                "r32_host_authority_write_failed",
+                format!("{}: {error}; the previous record is unchanged", path.display()),
+            )
+        })?;
+        if let Ok(dir) = std::fs::File::open(parent) {
+            let _ = dir.sync_all();
+        }
+        Ok(())
+    })();
+    if outcome.is_err() {
+        // Only the file this call created is removed; the live record is not touched.
         let _ = std::fs::remove_file(&staging);
     }
     outcome
@@ -892,10 +999,23 @@ impl R32HostAuthority {
             ]
             .into_iter()
             .collect();
+            let v3_keys: BTreeSet<&str> = [
+                "schema",
+                "version",
+                "approved_root",
+                "root_class",
+                "grant_id",
+                "grant_body_sha256",
+                R32_HOST_AUTHORITY_SECRET_STORAGE_FIELD,
+            ]
+            .into_iter()
+            .collect();
             let valid_version = (keys == v1_keys && value["version"] == 1)
-                || (keys == v2_keys && value["version"] == 2);
+                || (keys == v2_keys && value["version"] == json!(R32_HOST_AUTHORITY_VERSION_PROTECTED))
+                || (keys == v3_keys
+                    && value["version"] == json!(R32_HOST_AUTHORITY_VERSION_METADATA_ONLY));
             if !valid_version
-                || value["schema"] != "agentflow.r32.host-authority.experimental"
+                || value["schema"] != R32_HOST_AUTHORITY_SCHEMA
                 || value["grant_id"] != R32_GRANT_ID
             {
                 return Err(r32_error(
@@ -903,7 +1023,7 @@ impl R32HostAuthority {
                     "host authority schema, version, grant_id or fields are invalid",
                 ));
             }
-            if keys == v2_keys {
+            if keys == v2_keys || keys == v3_keys {
                 let recorded_class = value["root_class"]
                     .as_str()
                     .and_then(HostRootClass::parse)
@@ -922,16 +1042,80 @@ impl R32HostAuthority {
                 }
             }
             let recorded_root = value["approved_root"].as_str().unwrap_or_default();
-            let secret_hex = value["secret_hex"].as_str().unwrap_or_default().to_owned();
             if recorded_root != approved_root.to_string_lossy()
                 || value["grant_body_sha256"] != R32_GRANT_BODY_SHA256
-                || secret_hex.len() != 64
-                || !secret_hex.bytes().all(|byte| byte.is_ascii_hexdigit())
             {
                 return Err(r32_error(
                     "r32_host_authority_invalid",
-                    "host authority root, grant or secret encoding is invalid",
+                    "host authority root or grant is invalid",
                 ));
+            }
+            if keys == v3_keys {
+                // Metadata-only record: this platform never persisted a secret,
+                // so the authority secret is regenerated in memory. Any receipt
+                // signed by an earlier process stays unverifiable and the
+                // restore gates remain closed instead of trusting an
+                // unprotected key.
+                if value[R32_HOST_AUTHORITY_SECRET_STORAGE_FIELD]
+                    != json!(R32_HOST_AUTHORITY_SECRET_STORAGE_MEMORY_ONLY)
+                {
+                    return Err(r32_error(
+                        "r32_host_authority_invalid",
+                        "secret_storage must be memory_only in a metadata-only authority record",
+                    ));
+                }
+                return Ok(Self {
+                    approved_root,
+                    root_class,
+                    secret_hex: fresh_authority_secret()?,
+                });
+            }
+            // v1/v2 carry the secret on disk. That form is only legitimate
+            // where the product enforces the file mode itself.
+            let secret_hex = value["secret_hex"].as_str().unwrap_or_default().to_owned();
+            if secret_hex.len() != 64 || !secret_hex.bytes().all(|byte| byte.is_ascii_hexdigit()) {
+                return Err(r32_error(
+                    "r32_host_authority_invalid",
+                    "host authority secret encoding is invalid",
+                ));
+            }
+            if !crate::platform::may_persist_authority_secret() {
+                // AF-WIN-SEC wrote this secret with no protection basis. It must not
+                // be read or trusted here.
+                let recorded_version = value["version"].clone();
+                if !legacy_authority_record_transition_allowed(root_class) {
+                    // N2-02 §4.2. A legacy protected-secret record in a real store is
+                    // a historical authority fact. Rewriting it automatically would
+                    // silently discard an execution authority that may still be
+                    // referenced by receipts, so the host refuses and says what the
+                    // operator can do instead. Nothing is read from the secret and
+                    // nothing on disk is touched.
+                    return Err(r32_error(
+                        "r32_host_authority_legacy_record_requires_operator_action",
+                        format!(
+                            "{} is a version-{} authority record holding an on-disk authority secret, and \
+                             this build's private-material basis ({}) does not qualify to protect it. The \
+                             record is left exactly as found and its secret is not read. To continue, move \
+                             that file aside deliberately — this discards the old authority secret and \
+                             invalidates any exit receipt signed with it — or run on a platform whose basis \
+                             is product-enforced. The host does not rewrite a live authority record on its \
+                             own.",
+                            path.display(),
+                            recorded_version,
+                            crate::platform::private_material_basis_id()
+                        ),
+                    ));
+                }
+                // Isolated test sandbox: synthetic state, so declassifying it is
+                // legitimate. The publication contract in `replace_authority_record`
+                // keeps the record present throughout.
+                let replacement = authority_record_value(&approved_root, root_class, None);
+                replace_authority_record(&path, &replacement)?;
+                return Ok(Self {
+                    approved_root,
+                    root_class,
+                    secret_hex: fresh_authority_secret()?,
+                });
             }
             let fingerprint = secret_fingerprint(&secret_hex);
             if DISCLOSED_AUTHORITY_SECRET_FINGERPRINTS.contains(&fingerprint.as_str()) {
@@ -947,25 +1131,12 @@ impl R32HostAuthority {
             });
         }
 
-        let mut random = [0u8; 32];
-        std::fs::File::open("/dev/urandom")
-            .and_then(|mut file| file.read_exact(&mut random))
-            .map_err(|error| {
-                r32_error(
-                    "r32_host_authority_unavailable",
-                    format!("local random capability source failed: {error}"),
-                )
-            })?;
-        let secret_hex = crate::durable_codec::encode_lower_hex(&random);
-        let value = json!({
-            "schema": "agentflow.r32.host-authority.experimental",
-            "version": 2,
-            "approved_root": approved_root.to_string_lossy(),
-            "root_class": root_class.as_str(),
-            "grant_id": R32_GRANT_ID,
-            "grant_body_sha256": R32_GRANT_BODY_SHA256,
-            "secret_hex": secret_hex,
-        });
+        let secret_hex = fresh_authority_secret()?;
+        let value = if crate::platform::may_persist_authority_secret() {
+            authority_record_value(&approved_root, root_class, Some(&secret_hex))
+        } else {
+            authority_record_value(&approved_root, root_class, None)
+        };
         match write_private_file_atomic(
             &path,
             value.to_string().as_bytes(),

@@ -2382,6 +2382,14 @@ impl DurableRunStore {
     /// [`DurableRunError`] for identity, binding, sandbox-state or backend
     /// failures.
     pub fn open(root: &Path, binding: &DurableRunBinding) -> Result<Self, DurableRunError> {
+        // AF-WIN-05-CLOSURE: this is the product entry that *creates* a durable
+        // run sandbox. The gate has to be here and not only on the store
+        // primitives, because `resolve_contained_run_root` below creates the run
+        // directory before anything else runs; a later refusal would leave an
+        // empty run sandbox behind and a reviewer could not tell a refused run
+        // from an interrupted one.
+        af_audit_runtime::platform_authority::require_durable_execution_admission()
+            .map_err(|denied| DurableRunError::WriterGuardUnavailable(denied.to_string()))?;
         let (_canonical_root, canonical) = resolve_contained_run_root(root, &binding.run_id, true)?;
         let request = binding.genesis_request();
         let pointer = canonical.join("commit.pointer");

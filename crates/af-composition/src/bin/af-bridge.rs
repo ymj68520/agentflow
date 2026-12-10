@@ -25,6 +25,25 @@ use std::io::{Read, Write};
 use std::net::{TcpListener, TcpStream};
 use std::path::PathBuf;
 use std::process::ExitCode;
+
+// Progress reporting must never take the process down. `println!` panics when
+// the write fails, and a supervisor that stops reading our stdout closes the
+// pipe: on Windows that is ERROR_BROKEN_PIPE (os error 232), which killed the
+// bridge right after `bridge_ready` and made every later connection fail. These
+// macros keep the same output on a healthy console and simply drop a failed
+// write otherwise, so logging can never become a lifecycle decision.
+macro_rules! say {
+    ($($arg:tt)*) => {{
+        use std::io::Write as _;
+        let _ = writeln!(std::io::stdout(), $($arg)*);
+    }};
+}
+macro_rules! say_err {
+    ($($arg:tt)*) => {{
+        use std::io::Write as _;
+        let _ = writeln!(std::io::stderr(), $($arg)*);
+    }};
+}
 use std::time::Duration;
 
 const MAX_BODY_BYTES: usize = 1024 * 1024;
@@ -84,10 +103,36 @@ struct Bridge {
     studio: bool,
 }
 
+/// Reads the loopback access token from the inherited stdin pipe.
+///
+/// The supervising launcher writes exactly one line and closes the pipe. The
+/// value is bounded and must match the launcher's 64-hex-character contract, so
+/// a truncated, padded or substituted pipe cannot be accepted as a shorter
+/// secret. Nothing read here is echoed.
+fn read_token_from_stdin() -> Result<String, String> {
+    use std::io::BufRead as _;
+    let stdin = std::io::stdin();
+    let mut line = String::new();
+    let read = stdin
+        .lock()
+        .read_line(&mut line)
+        .map_err(|error| format!("token_delivery_failed: {error}"))?;
+    if read == 0 {
+        return Err("token_delivery_failed: no token arrived on stdin".to_owned());
+    }
+    let token = line.trim_end_matches(['\r', '\n']);
+    if token.len() != 64 || !token.bytes().all(|byte| byte.is_ascii_hexdigit()) {
+        return Err("token_delivery_failed: the stdin token must be 64 hex characters".to_owned());
+    }
+    Ok(token.to_owned())
+}
+
 fn main() -> ExitCode {
     let args = std::env::args().skip(1).collect::<Vec<_>>();
     let mut port: u16 = 0;
     let mut token = None;
+    let mut token_from_stdin = false;
+    let mut token_from_argv = false;
     let mut studio = false;
     let mut projects: Option<String> = None;
     let mut index = 0;
@@ -96,55 +141,87 @@ fn main() -> ExitCode {
             "--port" => {
                 index += 1;
                 let Some(value) = args.get(index) else {
-                    eprintln!("missing value after --port");
+                    say_err!("missing value after --port");
                     return ExitCode::from(2);
                 };
                 port = if let Ok(port) = value.parse() {
                     port
                 } else {
-                    eprintln!("--port must be a u16");
+                    say_err!("--port must be a u16");
                     return ExitCode::from(2);
                 };
             }
             "--token" => {
                 index += 1;
                 let Some(value) = args.get(index) else {
-                    eprintln!("missing value after --token");
+                    say_err!("missing value after --token");
                     return ExitCode::from(2);
                 };
                 if value.is_empty() {
-                    eprintln!("--token must not be empty");
+                    say_err!("--token must not be empty");
                     return ExitCode::from(2);
                 }
                 token = Some(value.clone());
+                token_from_argv = true;
             }
             "--studio" => studio = true,
+            // The supervising launcher hands the token over an inherited pipe
+            // instead of argv: a command line is readable by any local process
+            // through the process list, which would disclose the RPC
+            // credential to an unrelated user (AF-WIN-SEC section 2.5).
+            "--token-stdin" => token_from_stdin = true,
             "--projects" => {
                 index += 1;
                 let Some(value) = args.get(index) else {
-                    eprintln!("missing value after --projects");
+                    say_err!("missing value after --projects");
                     return ExitCode::from(2);
                 };
                 if value.is_empty() || value.contains('\0') {
-                    eprintln!("--projects must be a local directory path");
+                    say_err!("--projects must be a local directory path");
                     return ExitCode::from(2);
                 }
                 projects = Some(value.clone());
             }
             other => {
-                eprintln!("unknown argument {other}");
+                say_err!("unknown argument {other}");
                 return ExitCode::from(2);
             }
         }
         index += 1;
     }
+    if token_from_stdin {
+        if token.is_some() {
+            say_err!("--token and --token-stdin are mutually exclusive");
+            return ExitCode::from(2);
+        }
+        match read_token_from_stdin() {
+            Ok(value) => token = Some(value),
+            Err(detail) => {
+                say_err!("{detail}");
+                return ExitCode::from(2);
+            }
+        }
+    }
     let Some(token) = token else {
-        eprintln!("af-bridge requires --token <secret>");
-        eprintln!("pass the token with --token; it is not echoed and must not be put in a URL");
+        say_err!("af-bridge requires --token <secret> or --token-stdin");
+        say_err!("the token is never echoed and must not be put in a URL");
         return ExitCode::from(2);
     };
+    if token_from_argv {
+        // N2-02 §4.5: `--token` stays a supported operator contract — a human
+        // starting the bridge by hand has no pipe to write into — but the exposure
+        // is stated instead of implied. Where a process command line is readable
+        // (a POSIX `/proc` mount is world-readable), so is the credential. The
+        // supervised launcher always uses `--token-stdin`, so this path is only ever
+        // the manual one.
+        // AF-WIN-NEXT2 D-19: the exposure statement is emitted later, in the operator
+        // startup report after readiness (see `token_delivery_warning` below). Emitting it
+        // here would either land on stderr — which a consumer treats as a startup failure —
+        // or precede `bridge_ready=` — which breaks a consumer that reads the first stdout
+        // chunk expecting readiness there.
+    }
     if studio && !studio_root_ready() {
-        eprintln!("studio_assets_missing: {}", editor_root().display());
+        say_err!("studio_assets_missing: {}", editor_root().display());
         return ExitCode::from(2);
     }
 
@@ -152,19 +229,19 @@ fn main() -> ExitCode {
         Ok(listener) => listener,
         Err(error) => {
             if error.kind() == std::io::ErrorKind::AddrInUse {
-                eprintln!("bridge_bind_failed: port_conflict: {error}");
+                say_err!("bridge_bind_failed: port_conflict: {error}");
             } else {
-                eprintln!("bridge_bind_failed: {error}");
+                say_err!("bridge_bind_failed: {error}");
             }
             return ExitCode::from(2);
         }
     };
     listener.set_nonblocking(false).expect("blocking listener");
     let Ok(actual_port) = listener.local_addr().map(|addr| addr.port()) else {
-        eprintln!("bridge_bind_failed: no local port");
+        say_err!("bridge_bind_failed: no local port");
         return ExitCode::from(2);
     };
-    println!("bridge_ready=http://127.0.0.1:{actual_port}");
+    say!("bridge_ready=http://127.0.0.1:{actual_port}");
     if af_composition::durable_takeover::installed_package_mode() {
         // Installed package: identify the exact delivered build the user is
         // running. The manifest is read-only context, never an execution
@@ -176,32 +253,42 @@ fn main() -> ExitCode {
             && let Ok(value) = serde_json::from_str::<serde_json::Value>(&text)
             && let Some(version) = value["package_version"].as_str()
         {
-            println!("package_version={version}");
-            println!("data_root_mode=fixed_user_data_directory");
+            say!("package_version={version}");
+            say!("data_root_mode=fixed_user_data_directory");
         }
     }
     if studio {
-        println!("studio_url=http://127.0.0.1:{actual_port}/");
+        say!("studio_url=http://127.0.0.1:{actual_port}/");
     }
-    println!("health=/api/health");
-    println!("shutdown=POST /api/shutdown");
-    println!("token_delivery=operator_supplied");
+    say!("health=/api/health");
+    say!("shutdown=POST /api/shutdown");
+    say!("token_delivery=operator_supplied");
+    if token_from_argv {
+        // AF-WIN-NEXT2 D-19: stated in the operator startup report, after readiness.
+        // Not on stderr (a successful start must leave stderr empty, or a consumer
+        // treats it as a startup failure) and not before `bridge_ready=` (a consumer
+        // that reads the first stdout chunk must find readiness there).
+        say!(
+            "token_delivery_warning=the_value_is_visible_in_this_process_command_line; \
+             prefer --token-stdin when another local process could read it"
+        );
+    }
     let _ = std::io::stdout().flush();
 
     let mut manager = match SessionManager::load() {
         Ok(manager) => manager,
         Err(error) => {
-            eprintln!("session manager failed to load: {error}");
+            say_err!("session manager failed to load: {error}");
             return ExitCode::from(1);
         }
     };
     if let Some(projects) = projects {
         if let Err(error) = std::fs::create_dir_all(&projects) {
-            eprintln!("studio_projects_unusable: {error}");
+            say_err!("studio_projects_unusable: {error}");
             return ExitCode::from(2);
         }
         if let Err(error) = manager.set_project_root(&projects) {
-            eprintln!("studio_projects_unusable: {error}");
+            say_err!("studio_projects_unusable: {error}");
             return ExitCode::from(2);
         }
     }
@@ -220,7 +307,7 @@ fn main() -> ExitCode {
                     break;
                 }
             }
-            Err(error) => eprintln!("bridge_accept_failed: {error}"),
+            Err(error) => say_err!("bridge_accept_failed: {error}"),
         }
     }
     bridge.manager.shutdown();

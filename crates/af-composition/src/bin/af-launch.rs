@@ -12,15 +12,17 @@
 //! * validates the package manifest digests, the user configuration and the
 //!   fixed data directories BEFORE any child starts;
 //! * the data root is the single fixed user directory
-//!   `$HOME/.local/share/agentflow` — install directory and user data are
-//!   strictly separated, and a copied install cannot duplicate Grant state
-//!   (the store identity binds the one approved root);
+//!   (`$HOME/.local/share/agentflow` on Linux, `%LOCALAPPDATA%\AgentFlow` on
+//!   Windows) — install directory and user data are strictly separated, and a
+//!   copied install cannot duplicate Grant state (the store identity binds the
+//!   one approved root);
 //! * single instance: a stable kernel-flocked lock with PID/starttime identity
 //!   refuses duplicate starts and never recovers by delete-plus-recreate;
-//! * spawns only the package's own `bin/af-bridge` with fixed arguments —
-//!   no shell, no user input interpretation, no arbitrary programs;
+//! * spawns only the package's own `bin/af-bridge` (`af-bridge.exe` on Windows)
+//!   with fixed arguments — no shell, no user input interpretation, no
+//!   arbitrary programs;
 //! * binds loopback only (enforced by the bridge itself) and generates a
-//!   fresh access token from `/dev/urandom` on every launch;
+//!   fresh access token from the platform entropy source on every launch;
 //! * after a real `Child::wait` zero exit it records a signed exit receipt;
 //!   a previous generation without a valid receipt is reported honestly and
 //!   takeover of unfinished work stays refused by the durable machinery —
@@ -30,9 +32,28 @@
 
 use af_durability::journal::internal_sha2;
 use serde_json::{Value, json};
-use std::io::{Read, Write};
+use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::{Command, ExitCode, Stdio};
+
+// Progress reporting must never take the process down. `println!` panics when
+// the write fails, and a supervisor that stops reading our stdout closes the
+// pipe: on Windows that is ERROR_BROKEN_PIPE (os error 232), which killed the
+// bridge right after `bridge_ready` and made every later connection fail. These
+// macros keep the same output on a healthy console and simply drop a failed
+// write otherwise, so logging can never become a lifecycle decision.
+macro_rules! say {
+    ($($arg:tt)*) => {{
+        use std::io::Write as _;
+        let _ = writeln!(std::io::stdout(), $($arg)*);
+    }};
+}
+macro_rules! say_err {
+    ($($arg:tt)*) => {{
+        use std::io::Write as _;
+        let _ = writeln!(std::io::stderr(), $($arg)*);
+    }};
+}
 
 const HOST_STATE_SCHEMA: &str = "agentflow.r38.host-state.experimental";
 const EXIT_RECEIPT_SCHEMA: &str = "agentflow.r38.host-exit-receipt.experimental";
@@ -44,12 +65,12 @@ const CONFIG_LEAF: &str = "agentflow.config.json";
 const CONFIG_KEYS: [&str; 3] = ["schema", "port", "language"];
 
 fn fail(code: &str, detail: &str) -> ! {
-    eprintln!("launch_failed: {code}: {detail}");
+    say_err!("launch_failed: {code}: {detail}");
     std::process::exit(2);
 }
 
 fn warn(code: &str, detail: &str) {
-    eprintln!("launch_warning: {code}: {detail}");
+    say_err!("launch_warning: {code}: {detail}");
 }
 
 fn sha256_hex(payload: &[u8]) -> String {
@@ -133,71 +154,127 @@ fn collect_actual_resources(
     }
 }
 
+/// Upper bound on any host-private text payload this launcher writes.
+const MAX_PRIVATE_PAYLOAD_BYTES: u64 = 1 << 20;
+
+/// Publish `payload` at `path` with the platform private rule installed before the
+/// first byte is written, then prove the published object still carries it.
+///
+/// N2-02 §4.4: the mechanism is the platform adapter, not a local `chmod` and not a
+/// no-op. On POSIX it is `0600`; on Windows it is a protected DACL with the current
+/// user, `S-1-5-18` and `S-1-5-32-544`.
 fn write_private(path: &Path, payload: &str, code: &str) {
     if let Some(parent) = path.parent() {
         std::fs::create_dir_all(parent)
             .unwrap_or_else(|error| fail(code, &format!("{}: {error}", parent.display())));
     }
     let staging = path.with_extension("staging");
+    // The staging name belongs to this launcher and is never authoritative, so a
+    // leftover from an interrupted run may be removed: it cannot destroy a fact the
+    // product relies on.
+    let _ = std::fs::remove_file(&staging);
     {
-        let mut file = std::fs::File::create(&staging)
-            .unwrap_or_else(|error| fail(code, &format!("{}: {error}", staging.display())));
+        let mut file = af_composition::platform::create_private_host_file(&staging)
+            .unwrap_or_else(|detail| fail(code, &detail));
         file.write_all(payload.as_bytes())
-            .unwrap_or_else(|error| fail(code, &format!("{}: {error}", staging.display())));
-        set_private_permissions(&staging, code);
+            .unwrap_or_else(|error| fail(code, &error.to_string()));
+        file.sync_all()
+            .unwrap_or_else(|error| fail(code, &error.to_string()));
     }
     std::fs::rename(&staging, path)
         .unwrap_or_else(|error| fail(code, &format!("{}: {error}", path.display())));
+    // A rename moves the object, so the file at `path` is the file whose rule was
+    // verified. Re-proving it at the final name is what rules out a substitution
+    // between the staging name and the destination.
+    af_composition::platform::verify_private_host_file(path, MAX_PRIVATE_PAYLOAD_BYTES)
+        .unwrap_or_else(|detail| fail(code, &detail));
 }
 
-fn set_private_permissions(path: &Path, code: &str) {
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::PermissionsExt;
-        let meta = std::fs::metadata(path)
-            .unwrap_or_else(|error| fail(code, &format!("{}: {error}", path.display())));
-        let mut permissions = meta.permissions();
-        permissions.set_mode(0o600);
-        std::fs::set_permissions(path, permissions)
-            .unwrap_or_else(|error| fail(code, &format!("{}: {error}", path.display())));
-    }
-    #[cfg(not(unix))]
-    {
-        let _ = (path, code);
-    }
-}
-
+/// Ensure a host directory carries the platform private rule.
+///
+/// `adopt_existing` is `true` on purpose: the path is derived from this product's
+/// own fixed data-root layout, and the whole chain has already been accepted by the
+/// resolution-based confinement check. Adoption of an existing directory is logged,
+/// never silent, and never applied to a directory the product did not derive itself.
 fn make_private_dir(path: &Path, code: &str) {
-    std::fs::create_dir_all(path)
-        .unwrap_or_else(|error| fail(code, &format!("{}: {error}", path.display())));
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::PermissionsExt;
-        let meta = std::fs::metadata(path)
-            .unwrap_or_else(|error| fail(code, &format!("{}: {error}", path.display())));
-        let mut permissions = meta.permissions();
-        permissions.set_mode(0o700);
-        let _ = std::fs::set_permissions(path, permissions);
-    }
-    #[cfg(not(unix))]
-    {
-        let _ = path;
-        let _ = code;
+    let report = af_composition::platform::ensure_private_host_directory(path, true)
+        .unwrap_or_else(|detail| fail(code, &detail));
+    if report.hardened() {
+        say!(
+            "host_directory_hardened path={} rule={}",
+            path.display(),
+            report.summary()
+        );
     }
 }
 
-fn now_unix_ms() -> u128 {
-    std::time::SystemTime::now()
+/// Adopt private material that was written before the platform adapter existed.
+///
+/// Every path here is one this product created through its own fixed layout. Before
+/// AR-02A — and before this round wired the adapter — those files were written with
+/// nothing but the inherited profile rule, which the product cannot verify, and the
+/// read-time check now refuses them. The choice is therefore: adopt deliberately and say
+/// so, or refuse to start. Adoption is bounded to this closed list; it is not applied to
+/// every file in the store, because one blanket rule is not the same contract as a rule
+/// chosen per material class.
+///
+/// A file whose rule is already correct is left untouched, so an ordinary restart writes
+/// nothing.
+fn adopt_legacy_private_material(data_root: &Path) {
+    let host_dir = data_root.join(HOST_DIR);
+    let mut candidates = vec![
+        host_dir.join(SUPERVISION_KEY_LEAF),
+        host_dir.join(HOST_STATE_LEAF),
+        data_root
+            .join("approved")
+            .join(af_composition::durable_takeover::R32_HOST_AUTHORITY_LEAF),
+    ];
+    if let Ok(entries) = std::fs::read_dir(host_dir.join(EXIT_RECEIPT_DIR)) {
+        for entry in entries.flatten() {
+            let path = entry.path();
+            if path.extension().is_some_and(|extension| extension == "json") {
+                candidates.push(path);
+            }
+        }
+    }
+    let mut adopted = 0_u32;
+    for path in candidates {
+        if !path.is_file() {
+            continue;
+        }
+        if af_composition::platform::verify_private_host_file(&path, MAX_PRIVATE_PAYLOAD_BYTES)
+            .is_ok()
+        {
+            continue;
+        }
+        match af_composition::platform::harden_private_host_file(&path, MAX_PRIVATE_PAYLOAD_BYTES) {
+            Ok(rule) => {
+                adopted += 1;
+                say!(
+                    "legacy_private_material_adopted path={} rule={rule}",
+                    path.display()
+                );
+            }
+            Err(detail) => fail(
+                "host_private_material_unadoptable",
+                &format!("{}: {detail}", path.display()),
+            ),
+        }
+    }
+    if adopted > 0 {
+        say!("legacy_private_material_adopted_count={adopted}");
+    }
+}
+
+fn now_unix_ms() -> u128 {    std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
         .map_or(0, |duration| duration.as_millis())
 }
 
 fn random_hex(bytes: usize, code: &str) -> String {
     let mut payload = vec![0u8; bytes];
-    std::fs::File::open("/dev/urandom")
-        .unwrap_or_else(|error| fail(code, &format!("/dev/urandom: {error}")))
-        .read_exact(&mut payload)
-        .unwrap_or_else(|error| fail(code, &format!("/dev/urandom read: {error}")));
+    af_composition::platform::random_bytes(&mut payload)
+        .unwrap_or_else(|error| fail(code, &format!("os random source: {error}")));
     af_composition::durable_codec::encode_lower_hex(&payload)
 }
 
@@ -399,7 +476,7 @@ fn main() -> ExitCode {
             ),
         );
     }
-    println!(
+    say!(
         "package_verified=true version={package_version} resources={}",
         declared.len()
     );
@@ -409,12 +486,65 @@ fn main() -> ExitCode {
         Ok(root) => root,
         Err(error) => fail("user_data_root_unavailable", &error.to_string()),
     };
+    if let Err(error) = std::fs::create_dir_all(&data_root) {
+        fail(
+            "user_data_root_unusable",
+            &format!("{}: {error}", data_root.display()),
+        );
+    }
+    // AF-WIN-SEC section 2.3/2.4: host material may only live in the single
+    // fixed per-user data root below the canonical profile base. Resolution,
+    // not the string form, is compared, so a pre-planted directory junction at
+    // that leaf is refused here instead of silently relocating the host data
+    // (and its lifecycle material) into a directory with weaker access rules.
+    match af_composition::platform::enforce_user_data_root_confinement(&data_root) {
+        Ok(converged) => say!(
+            "data_root_confinement=per_user_profile root={} basis={}",
+            converged.display(),
+            af_composition::platform::private_material_basis_id()
+        ),
+        Err(detail) => fail("host_root_not_profile_confined", &detail),
+    }
+    // The protection basis is recorded per generation, not implied: an override
+    // base is legitimate for an isolated instance, but then the host material
+    // inherits that directory's rules and the product says so out loud.
+    let data_root_base_class = if af_composition::platform::base_is_default_profile() {
+        "default_profile"
+    } else {
+        "operator_override"
+    };
+    if data_root_base_class == "operator_override" {
+        warn(
+            "host_data_root_base_overridden",
+            "the user base is not the platform default per-user profile, so host lifecycle material inherits the override directory's access rules, which the product cannot verify",
+        );
+    }
+    say!(
+        "private_material_basis={} data_root_base_class={data_root_base_class}",
+        af_composition::platform::private_material_basis_id()
+    );
+    // N2-02 §4.4 and §4.6: the data root is the parent of every private host
+    // directory, so its own rule is established and verified before anything is
+    // written below it. Confinement above proved *where* the object is; this proves
+    // *who may open it*. The two checks are independent on purpose — passing one is
+    // not evidence for the other.
+    let data_root_rule = af_composition::platform::ensure_private_host_directory(&data_root, true)
+        .unwrap_or_else(|detail| fail("user_data_root_unusable", &detail));
+    say!(
+        "data_root_private_rule={} hardened={}",
+        data_root_rule.summary(),
+        data_root_rule.hardened()
+    );
     for dir in [
         "approved", "projects", "config", "logs", "backups", HOST_DIR,
     ] {
         make_private_dir(&data_root.join(dir), "user_data_root_unusable");
     }
-    println!("data_root={}", data_root.display());
+    // N2-02 §4.4: material written before the adapter existed carries only the inherited
+    // profile rule, which the read path now refuses. The launcher adopts exactly the
+    // files it owns, reports each one, and fails closed if any cannot be adopted.
+    adopt_legacy_private_material(&data_root);
+    say!("data_root={}", data_root.display());
 
     // Configuration: first use copies the delivered template; an existing
     // user configuration is never overwritten by an upgrade.
@@ -428,11 +558,11 @@ fn main() -> ExitCode {
             )
         });
         write_private(&config_path, &template, "config_write_failed");
-        println!("first_run_config_created={}", config_path.display());
+        say!("first_run_config_created={}", config_path.display());
     }
     let config = read_json(&config_path, "config_unreadable");
     let (port, language) = validate_config(&config);
-    println!("config_ok port={port} language={language}");
+    say!("config_ok port={port} language={language}");
 
     // One authority boundary covers the stable kernel lock, supervision-key
     // initialization, previous-state observation, generation allocation,
@@ -447,19 +577,19 @@ fn main() -> ExitCode {
             generation: holder_generation,
             ..
         }) => {
-            eprintln!(
+            say_err!(
                 "duplicate_start_refused: previous AgentFlow host (pid {pid}, generation {holder_generation}) is still running; close it first (Studio 页面右上角“关闭宿主”，或结束该进程)"
             );
             return ExitCode::from(2);
         }
         Err(af_composition::install_lock::LaunchLockRefusal::SurvivingBridge { pid }) => {
-            eprintln!(
+            say_err!(
                 "duplicate_start_refused: the supervised bridge (pid {pid}) of a previous host is still running; close it first"
             );
             return ExitCode::from(2);
         }
         Err(af_composition::install_lock::LaunchLockRefusal::Contended) => {
-            eprintln!(
+            say_err!(
                 "duplicate_start_refused: another AgentFlow launcher currently holds the host authority"
             );
             return ExitCode::from(2);
@@ -502,24 +632,29 @@ fn main() -> ExitCode {
         if previous["started_at_ms"].as_u64().is_none() {
             fail("host_state_invalid", "started_at_ms is missing");
         }
-        match af_composition::install_lock::require_bridge_exited(previous_pid, previous_start) {
-            Ok(()) => {}
-            Err(af_composition::install_lock::LaunchLockRefusal::SurvivingBridge { pid }) => {
-                eprintln!(
-                    "duplicate_start_refused: the bridge (pid {pid}) recorded in host state is still running"
-                );
-                return ExitCode::from(2);
-            }
-            Err(other) => fail(
-                "previous_host_exit_unproven",
-                &format!("the previous bridge identity cannot be resolved safely: {other:?}"),
-            ),
-        }
+        // The signed exit receipt is the supervisor's own `Child::wait`
+        // evidence and is authoritative on every platform. Only when it is
+        // absent does the exact process identity have to prove the exit, which
+        // Windows cannot do (no /proc) - there the launch fails closed instead
+        // of pretending the bridge is gone.
         if verify_previous_exit(&host_dir, &key_hex, &previous) {
-            println!(
+            say!(
                 "previous_host_exit_verified generation={previous_state_generation} pid={previous_pid} exit_code=0"
             );
         } else {
+            match af_composition::install_lock::require_bridge_exited(previous_pid, previous_start) {
+                Ok(()) => {}
+                Err(af_composition::install_lock::LaunchLockRefusal::SurvivingBridge { pid }) => {
+                    say_err!(
+                        "duplicate_start_refused: the bridge (pid {pid}) recorded in host state is still running"
+                    );
+                    return ExitCode::from(2);
+                }
+                Err(other) => fail(
+                    "previous_host_exit_unproven",
+                    &format!("the previous bridge identity cannot be resolved safely: {other:?}"),
+                ),
+            }
             warn(
                 "previous_host_exit_receipt_missing",
                 &format!(
@@ -555,14 +690,16 @@ fn main() -> ExitCode {
                 &format!("host initialization could not be published safely: {error:?}"),
             )
         });
-    println!("single_host_lock_acquired generation={generation}");
+    say!("single_host_lock_acquired generation={generation}");
 
     // Fresh loopback access token for this launch (never written to logs).
     let token = random_hex(32, "token_unavailable");
 
     // Spawn exactly the package's own bridge — fixed program, fixed argument
     // set, no shell, no user input interpretation.
-    let bridge = install_root.join("bin").join("af-bridge");
+    let bridge = install_root
+        .join("bin")
+        .join(af_composition::platform::BRIDGE_BINARY_NAME);
     if !bridge.is_file() {
         fail(
             "bridge_missing",
@@ -582,15 +719,34 @@ fn main() -> ExitCode {
         .arg("--studio")
         .arg("--port")
         .arg(port.to_string())
-        .arg("--token")
-        .arg(&token)
+        // AF-WIN-SEC section 2.5: the access token travels over the inherited
+        // stdin pipe, never on the command line. `argv` is readable by any
+        // local process through the process list, so an argv token would hand
+        // the loopback RPC credential to an unrelated user.
+        .arg("--token-stdin")
         .arg("--projects")
         .arg(data_root.join("projects"))
-        .stdin(Stdio::inherit())
+        .stdin(Stdio::piped())
         .stdout(Stdio::inherit())
         .stderr(Stdio::inherit())
         .spawn()
         .unwrap_or_else(|error| fail("bridge_spawn_failed", &format!("{error}")));
+    {
+        let mut stdin = child.stdin.take().unwrap_or_else(|| {
+            fail(
+                "token_delivery_failed",
+                "the supervised bridge exposes no stdin pipe",
+            )
+        });
+        stdin
+            .write_all(token.as_bytes())
+            .and_then(|()| stdin.write_all(b"\n"))
+            .unwrap_or_else(|error| {
+                fail("token_delivery_failed", &format!("{error}"));
+            });
+        // Dropping the handle closes the write end; the bridge reads exactly
+        // one line and then serves.
+    }
     let bridge_pid = child.id();
     // Bind the supervised bridge into the held lock so a future stale
     // recovery can prove a surviving bridge, then record the real child PID
@@ -609,17 +765,24 @@ fn main() -> ExitCode {
             "version": 1,
             "generation": generation,
             "pid": bridge_pid,
-            "pid_starttime": af_composition::install_lock::pid_starttime(bridge_pid).unwrap_or(0),
+            "pid_starttime": af_composition::install_lock::spawn_marker(bridge_pid),
             "started_at_ms": now_unix_ms(),
             "data_root": data_root.to_string_lossy(),
+            // AF-WIN-SEC: the protection basis and the base class are recorded
+            // with the generation that ran under them, so a reviewer never has
+            // to infer which access rules applied.
+            "private_material_basis": af_composition::platform::private_material_basis_id(),
+            "data_root_base_class": data_root_base_class,
+            "private_material_rule": "verified",
+            "data_root_hardened": data_root_rule.hardened(),
         })
         .to_string(),
         "host_state_write_failed",
     );
-    println!(
+    say!(
         "studio_url=http://127.0.0.1:{port}/ access_token={token} (把访问令牌粘贴到页面“设置”中的令牌输入框)"
     );
-    println!("stop_hint=在 Studio 页面点击“关闭宿主”，或在终端按 Ctrl+C");
+    say!("stop_hint=在 Studio 页面点击“关闭宿主”，或在终端按 Ctrl+C");
 
     // Foreground supervision: exactly one real Child::wait.
     let status = child
@@ -639,7 +802,7 @@ fn main() -> ExitCode {
             let run_root = data_root.join("approved").join("runs");
             match authority.record_run_exit_receipts_from_supervised_exit(&run_root, bridge_pid, 0)
             {
-                Ok(run_ids) => println!("supervised_run_receipts={}", run_ids.len()),
+                Ok(run_ids) => say!("supervised_run_receipts={}", run_ids.len()),
                 Err(error) => warn("run_receipt_recording_failed", &error.to_string()),
             }
             let manifest_path = host_dir.join("shutdown-manifest.json");
@@ -710,7 +873,7 @@ fn main() -> ExitCode {
                                 }
                             }
                         }
-                        println!("supervised_collab_receipts minted={minted} skipped={skipped}");
+                        say!("supervised_collab_receipts minted={minted} skipped={skipped}");
                         // The manifest is consumed: keep it as evidence under
                         // a rotated name so it cannot re-mint receipts.
                         let _ = std::fs::rename(
@@ -752,7 +915,7 @@ fn main() -> ExitCode {
             &receipt.to_string(),
             "exit_receipt_write_failed",
         );
-        println!("host_exit_verified generation={generation} pid={bridge_pid} exit_code=0");
+        say!("host_exit_verified generation={generation} pid={bridge_pid} exit_code=0");
         // Receipt issuance and release remain under the same held authority.
         // The stable lock object is retained with a `released` record; it is
         // never removed or replaced during recovery.

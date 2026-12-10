@@ -29,6 +29,11 @@ af-reference-interpreter = { path = "../af-reference-interpreter" }
 af-resource = { path = "../af-resource" }
 af-semantic = { path = "../af-semantic" }
 af-spec = { path = "../af-spec" }
+# AF-WIN-NEXT2 / AR-02A: the Windows private-material mechanism. This dependency is
+# workspace-internal and carries no new external package: the adapter itself depends on
+# windows-sys = "=0.52.0", which the lock already resolved through ring 0.17.14. The crate
+# is where the reviewed unsafe lives; af-composition keeps forbid(unsafe_code).
+af-platform-win = { path = "../af-platform-win" }
 af-usage = { path = "../af-usage" }
 serde_json = "1"
 # AF-R24-LIVE-GRANT-001: the Round24 live-provider transport is the only

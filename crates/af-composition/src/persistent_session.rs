@@ -109,11 +109,11 @@ fn write_immutable(path: &Path, text: &str) -> Result<(), CompositionError> {
                 format!("revision {} already has different material", path.display()),
             ));
         }
-        std::fs::File::open(parent)
-            .and_then(|directory| directory.sync_all())
-            .map_err(|error| {
-                projection_error("persistent_record_write_failed", error.to_string())
-            })?;
+        // AF-WIN-NEXT2 / AF-WIN-B13: durability is asserted only where the platform
+    // can express it; a platform without directory sync reports the fact instead of
+    // failing an already-successful write.
+    crate::platform::sync_parent_directory(path)
+        .map_err(|error| projection_error("persistent_record_write_failed", error.to_string()))?;
         return Ok(());
     }
     std::fs::create_dir_all(parent).map_err(|error| {
@@ -163,11 +163,11 @@ fn write_immutable(path: &Path, text: &str) -> Result<(), CompositionError> {
         std::fs::remove_file(&staging).map_err(|error| {
             projection_error("persistent_record_write_failed", error.to_string())
         })?;
-        std::fs::File::open(parent)
-            .and_then(|directory| directory.sync_all())
-            .map_err(|error| {
-                projection_error("persistent_record_write_failed", error.to_string())
-            })?;
+        // AF-WIN-NEXT2 / AF-WIN-B13: durability is asserted only where the platform
+    // can express it; a platform without directory sync reports the fact instead of
+    // failing an already-successful write.
+    crate::platform::sync_parent_directory(path)
+        .map_err(|error| projection_error("persistent_record_write_failed", error.to_string()))?;
         Ok(())
     })();
     if result.is_err() {
@@ -218,11 +218,11 @@ fn write_head_atomic(path: &Path, text: &str) -> Result<(), CompositionError> {
         std::fs::rename(&staging, path).map_err(|error| {
             projection_error("persistent_record_write_failed", error.to_string())
         })?;
-        std::fs::File::open(parent)
-            .and_then(|directory| directory.sync_all())
-            .map_err(|error| {
-                projection_error("persistent_record_write_failed", error.to_string())
-            })?;
+        // AF-WIN-NEXT2 / AF-WIN-B13: durability is asserted only where the platform
+    // can express it; a platform without directory sync reports the fact instead of
+    // failing an already-successful write.
+    crate::platform::sync_parent_directory(path)
+        .map_err(|error| projection_error("persistent_record_write_failed", error.to_string()))?;
         Ok(())
     })();
     if result.is_err() {

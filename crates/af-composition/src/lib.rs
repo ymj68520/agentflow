@@ -61,6 +61,7 @@ pub mod observe;
 pub mod orchestration;
 pub mod orchestration_instance;
 pub mod persistent_session;
+pub mod platform;
 pub mod project;
 pub mod provider;
 pub mod provider_adapter;

@@ -16,7 +16,7 @@
 
 use std::fs::{File, Metadata, OpenOptions};
 use std::io::{Read, Seek, SeekFrom, Write};
-use std::os::unix::fs::MetadataExt;
+use af_audit_runtime::platform::MetadataExt;
 use std::path::{Path, PathBuf};
 
 use serde_json::{Value, json};
@@ -126,6 +126,11 @@ pub struct HostLaunchLock {
 enum ProcessObservation {
     Alive,
     Exited,
+    /// Windows only: no `/proc` and no safe-std process start time, so the
+    /// recorded identity can be neither confirmed nor refuted. Callers decide
+    /// per site; nothing treats this as "exited".
+    #[cfg(windows)]
+    Unverifiable,
 }
 
 fn unreadable(detail: impl Into<String>) -> LaunchLockRefusal {
@@ -139,11 +144,33 @@ fn lock_path(host_dir: &Path) -> PathBuf {
 /// `/proc/<pid>/stat` field 22, or `None` for an absent/unreadable record.
 /// Internal authority decisions use [`observe_process`] so absence and an
 /// unparseable process identity are not folded into the same result.
+///
+/// Windows has no `/proc`, so this always reports `None` there; use
+/// [`spawn_marker`] for the value the lock record stores.
 #[must_use]
 pub fn pid_starttime(pid: u32) -> Option<u64> {
     process_starttime(pid).ok().flatten()
 }
 
+/// Start marker the lock record stores for `pid`.
+///
+/// Linux: the real `/proc` start time, or `0` when the process is gone.
+/// Windows: no independent start time exists in safe std, so the pid itself is
+/// recorded. It is a record-shape marker only — Windows decisions never treat
+/// it as proof of a live or dead process (see [`ProcessObservation`]).
+#[must_use]
+pub fn spawn_marker(pid: u32) -> u64 {
+    #[cfg(unix)]
+    {
+        process_starttime(pid).ok().flatten().unwrap_or(0)
+    }
+    #[cfg(windows)]
+    {
+        u64::from(pid)
+    }
+}
+
+#[cfg(unix)]
 fn process_starttime(pid: u32) -> Result<Option<u64>, LaunchLockRefusal> {
     let path = Path::new("/proc").join(pid.to_string()).join("stat");
     let stat = match std::fs::read_to_string(path) {
@@ -173,13 +200,26 @@ fn process_starttime(pid: u32) -> Result<Option<u64>, LaunchLockRefusal> {
     Ok(Some(starttime))
 }
 
+/// Windows exposes no process start time through stable, safe std (the
+/// `windows_by_handle` file-identity API is still unstable and FFI is not
+/// authorized), so no independently verifiable process identity exists.
+#[cfg(windows)]
+fn process_starttime(pid: u32) -> Result<Option<u64>, LaunchLockRefusal> {
+    let _ = pid;
+    Ok(None)
+}
+
 fn observe_process(pid: u32, starttime: u64) -> Result<ProcessObservation, LaunchLockRefusal> {
     if starttime == 0 {
         return Err(unreadable(format!("process {pid} has zero starttime")));
     }
     match process_starttime(pid)? {
         Some(actual) if actual == starttime => Ok(ProcessObservation::Alive),
-        Some(_) | None => Ok(ProcessObservation::Exited),
+        Some(_) => Ok(ProcessObservation::Exited),
+        #[cfg(unix)]
+        None => Ok(ProcessObservation::Exited),
+        #[cfg(windows)]
+        None => Ok(ProcessObservation::Unverifiable),
     }
 }
 
@@ -202,14 +242,25 @@ pub fn require_bridge_exited(pid: u32, starttime: u64) -> Result<(), LaunchLockR
     match observe_process(pid, starttime)? {
         ProcessObservation::Exited => Ok(()),
         ProcessObservation::Alive => Err(LaunchLockRefusal::SurvivingBridge { pid }),
+        // Windows cannot re-prove a foreign process identity. Refusing here is
+        // the honest outcome: the caller must present independent exit
+        // evidence (the signed launcher receipt) instead of assuming absence.
+        #[cfg(windows)]
+        ProcessObservation::Unverifiable => Err(LaunchLockRefusal::UnprovenExit(format!(
+            "process {pid} identity cannot be verified on this platform: Windows exposes no /proc start time and FFI is not authorized, so exit is unproven"
+        ))),
     }
 }
 
 fn self_identity() -> Result<(u32, u64), LaunchLockRefusal> {
     let pid = std::process::id();
-    let starttime = process_starttime(pid)?
-        .ok_or_else(|| unreadable("the current launcher has no /proc identity"))?;
-    Ok((pid, starttime))
+    let marker = spawn_marker(pid);
+    if marker == 0 {
+        return Err(unreadable(
+            "the current launcher has no verifiable process identity",
+        ));
+    }
+    Ok((pid, marker))
 }
 
 fn required_u64(record: &Value, field: &str) -> Result<u64, LaunchLockRefusal> {
@@ -300,6 +351,14 @@ fn evaluate_existing(record: &Value, phase: HostPhase) -> Result<(), LaunchLockR
     let launcher_start = required_u64(record, "launcher_starttime")?;
     let generation = required_u64(record, "generation")?;
     let launcher = observe_process(launcher_pid, launcher_start)?;
+    #[cfg(windows)]
+    let launcher = match launcher {
+        // Windows cannot prove a foreign process alive or dead. Holding this
+        // exclusive lock already proves no other launcher currently owns the
+        // authority, so an unverifiable launcher identity is not a refusal.
+        ProcessObservation::Unverifiable => ProcessObservation::Exited,
+        other => other,
+    };
     if phase != HostPhase::Released && launcher == ProcessObservation::Alive {
         return Err(LaunchLockRefusal::ActiveHolder {
             pid: launcher_pid,
@@ -336,6 +395,21 @@ fn evaluate_existing(record: &Value, phase: HostPhase) -> Result<(), LaunchLockR
     match observe_process(bridge_pid, bridge_start)? {
         ProcessObservation::Alive => Err(LaunchLockRefusal::SurvivingBridge { pid: bridge_pid }),
         ProcessObservation::Exited => Ok(()),
+        // Windows: the phase is the only exit evidence. `exit_receipt_issued`
+        // and `released` are reachable solely through the owning supervisor's
+        // own `Child::wait` under this held exclusive lock, so those two phases
+        // are accepted; every other phase stays unproven and refused.
+        #[cfg(windows)]
+        ProcessObservation::Unverifiable => {
+            if matches!(phase, HostPhase::ExitReceiptIssued | HostPhase::Released) {
+                Ok(())
+            } else {
+                Err(LaunchLockRefusal::UnprovenExit(format!(
+                    "previous bridge {bridge_pid} exit is unproven on this platform (phase {})",
+                    phase.as_str().unwrap_or("legacy")
+                )))
+            }
+        }
     }
 }
 
@@ -383,8 +457,7 @@ fn identity_of(file: &File, path: &Path) -> Result<LockIdentity, LaunchLockRefus
 
 fn new_owner_id() -> Result<String, LaunchLockRefusal> {
     let mut bytes = [0u8; 16];
-    File::open("/dev/urandom")
-        .and_then(|mut file| file.read_exact(&mut bytes))
+    crate::platform::random_bytes(&mut bytes)
         .map_err(|error| unreadable(format!("owner identity unavailable: {error}")))?;
     Ok(crate::durable_codec::encode_lower_hex(&bytes))
 }
@@ -640,9 +713,12 @@ impl HostLaunchLock {
     /// A stale guard, replaced path, dead/unknown bridge or wrong phase fails.
     pub fn bind_bridge(&mut self, bridge_pid: u32) -> Result<(), LaunchLockRefusal> {
         self.ensure_owner()?;
-        let bridge_starttime = process_starttime(bridge_pid)?.ok_or_else(|| {
-            LaunchLockRefusal::UnprovenExit(format!("bridge {bridge_pid} exited before binding"))
-        })?;
+        let bridge_starttime = spawn_marker(bridge_pid);
+        if bridge_starttime == 0 {
+            return Err(LaunchLockRefusal::UnprovenExit(format!(
+                "bridge {bridge_pid} exited before binding"
+            )));
+        }
         self.mutate_record(HostPhase::Starting, |record| {
             record["phase"] = json!("supervising");
             record["bridge_pid"] = json!(bridge_pid);
@@ -667,8 +743,7 @@ impl HostLaunchLock {
             })?;
         if observe_process(bridge.0, bridge.1)? == ProcessObservation::Alive {
             return Err(LaunchLockRefusal::SurvivingBridge { pid: bridge.0 });
-        }
-        self.mutate_record(HostPhase::Supervising, |record| {
+        }        self.mutate_record(HostPhase::Supervising, |record| {
             record["phase"] = json!("exit_receipt_issued");
             Ok(())
         })
