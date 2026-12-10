@@ -94,6 +94,22 @@ CARGO_TARGET_DIR="$PWD/../build/linux-primary-v1" \
 
 源码工作区在 `Cargo.toml` 中声明 Rust 1.85；部分代码使用了较新稳定版本的 API，实际构建前请检查工具链与项目环境要求。开发与验证应遵循 [AGENTS.md](AGENTS.md) 中的 Linux 工作区、资源和依赖规则。
 
+### 从源码构建实验安装包
+
+仓库在 `engineering/packages/` 保存了固定的 `.5` 基线安装包；结合本地构建的
+`af-bridge` 可以组装出版本 `.6` 的安装包（版本、修订、资源集合和运行合同
+一致；由于 bridge 在本机重新编译，归档 SHA-256 不一定与正式交付逐字节相同）：
+
+```bash
+cargo build --locked --release -p af-composition --bin af-bridge
+rm -rf build/install-staging-6 build/agentflow-boundary-closure-6-install.tar.gz
+python3 -I tools/build-install-package.py
+python3 -I tools/audit-install-package.py
+```
+
+输出位于 `build/agentflow-boundary-closure-6-install.tar.gz`。基线来源、冻结
+资源合同和完整说明见 [`engineering/packages/README.md`](engineering/packages/README.md)。
+
 ## 项目结构
 
 | 路径 | 内容 |
