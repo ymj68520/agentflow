@@ -1772,7 +1772,27 @@ impl OrchestrationInstance {
                         return Err(error);
                     }
                     Err(error) => {
-                        return Err(self.fail_latched(error));
+                        let failure = self.fail_latched(error);
+                        // A decisive business failure is already fully decided
+                        // here: every terminal child was settled, the refusal
+                        // fact was latched, and no further business action is
+                        // legal. Commit the authoritative failure snapshot
+                        // through the current Owner/Fence before returning the
+                        // failure, so the persisted phase can never remain at
+                        // the previous non-terminal revision.
+                        match self.persist_durable_control_snapshot(None) {
+                            Ok(()) => return Err(failure),
+                            Err(commit_error) => {
+                                // The business failure is real but its commit
+                                // is not. Fail closed: expose CommitBlocked and
+                                // the commit error instead of publishing a
+                                // terminal phase that the store rejected.
+                                self.phase = CollaborationPhase::CommitBlocked;
+                                let _ = self
+                                    .persist_durable_control_snapshot(Some(commit_error.code()));
+                                return Err(commit_error);
+                            }
+                        }
                     }
                 }
             }
