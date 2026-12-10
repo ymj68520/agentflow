@@ -1,0 +1,41 @@
+[package]
+name = "af-platform-win"
+description = "Independent platform security adapter: create and re-verify private files and directories. AR-02A (option B): Windows DACL protection through the already-locked windows-sys 0.52.0; a POSIX backend keeps the existing 0600/0700 contract on unix so shared callers keep one API."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+# AR-02A option B: reuse the exact `windows-sys` version that is already resolved
+# in Cargo.lock through ring 0.17.14 (cfg(windows)) and already builds offline on
+# this host. No new package, no version change, no checksum change. The feature
+# list is the minimum needed by the seven reviewed call groups:
+#   Win32_Foundation           - HANDLE/BOOL/PSID/CloseHandle/LocalFree/GetLastError
+#   Win32_Security             - ACL/ACE/SID construction, GetSecurityInfo/SetSecurityInfo
+#   Win32_Security_Authorization - GetSecurityInfo/SetSecurityInfo/SE_FILE_OBJECT
+#   Win32_Storage_FileSystem   - CreateFileW/CreateDirectoryW/GetFileInformationByHandle
+#   Win32_System_Threading     - GetCurrentProcess/OpenProcessToken
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "=0.52.0", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Threading",
+] }
+
+# This crate deliberately does NOT inherit `[lints] workspace = true`: the workspace
+# forbids unsafe_code, and AR-02A authorises reviewed unsafe only inside this adapter.
+# Every other member keeps unsafe_code = forbid.
+[lints.rust]
+unsafe_code = "allow"
+# Unsafe operations are confined to explicit `unsafe { }` blocks with a SAFETY note,
+# so an unsafe fn must not implicitly gain the ambient unsafe context.
+unsafe_op_in_unsafe_fn = "deny"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+# The Win32 glue is a sequence of small conversions; splitting further hurts review.
+too_many_lines = "allow"
