@@ -331,6 +331,14 @@
         copyToken();
         await session("session.create", { session_id: "studio-session" }, true).catch(() => null);
         const id = document.getElementById("studio-harness-id").value.trim() || "lookup-loop";
+    const __studioPrepareIds = (() => {
+      const inst = document.getElementById("orch-instance-id");
+      const exec = document.getElementById("orch-execution-id");
+      return {
+        instance: (inst && inst.value.trim()) || "studio-run",
+        execution: (exec && exec.value.trim()) || "studio-exec",
+      };
+    })();
         const steps = document.getElementById("studio-max-steps").value.trim() || "2";
         const data = await session("studio.workspace.prepare", {
           session_id: "studio-session",
@@ -342,8 +350,8 @@
             final_on_observation: "true",
           }),
           instance_name: "primary",
-          instance_id: "studio-run",
-          execution_id: "studio-exec",
+          instance_id: __studioPrepareIds.instance,
+          execution_id: __studioPrepareIds.execution,
           task: "weather report",
         }, true);
         const doc = document.getElementById("orch-doc");
@@ -354,7 +362,13 @@
         if (execution) execution.value = "studio-exec";
         const sessionId = document.getElementById("orch-session-id");
         if (sessionId) sessionId.value = "studio-session";
-        write("prepared " + JSON.stringify(data.prepared), true);
+        // bind the run path to the instance that was just prepared, so a reopened canvas can be
+        // executed again under a fresh identity instead of being refused as already succeeded
+    global.__studioCollab = Object.assign({}, global.__studioCollab || {}, {
+      instance_id: __studioPrepareIds.instance,
+      execution_id: __studioPrepareIds.execution,
+    });
+    write("prepared " + JSON.stringify(data.prepared), true);
       } catch (error) {
         write(String(error && error.message), false);
       }
